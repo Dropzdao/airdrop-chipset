@@ -301,7 +301,7 @@
       .net-disc img { display: block; filter: brightness(0) invert(1); }
       .net-disc.green { background: #00b761; }
       .net-disc.green img { width: 27px; height: 27px; }
-      /* ---------- Supported wallets (under step 5) ---------- */
+      /* ---------- Supported wallets (under step 4) ---------- */
       /* Same logo + name treatment as the network row, but on the page
          background instead of the hero, so it uses the page palette.
          Each logo links to the wallet's official site in a new tab,
@@ -769,7 +769,7 @@
         <!-- Requirements -->
         <section aria-labelledby="req-title">
           <h2 class="section-title" id="req-title">Before you register</h2>
-          <p class="section-sub">All steps must be completed first. Your quote post link, Telegram username, and wallet address will be verified from the form next to this.</p>
+          <p class="section-sub">All steps must be completed first. Only your EVM wallet address is submitted in the form next to this.</p>
 
           <div class="steps">
             <article class="step">
@@ -786,9 +786,9 @@
             <article class="step">
               <div class="step-num">2</div>
               <div>
-                <h3>Like, Repost &amp; Quote the X post</h3>
-                <p>Find the announcement post on the Airdrop Chipset X account, then Like, Repost, and Quote it. Save the link to your quote post, that's the link you submit in the form.</p>
-                <a class="go" href="https://x.com/prabowo/status/2066505978250764722" target="_blank" rel="noopener">Open X
+                <h3>Join our Telegram channel</h3>
+                <p>Join the official Airdrop Chipset Telegram channel and stay subscribed.</p>
+                <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
               </div>
@@ -797,19 +797,8 @@
             <article class="step">
               <div class="step-num">3</div>
               <div>
-                <h3>Join our Telegram channel</h3>
-                <p>Join the official Airdrop Chipset Telegram channel and stay subscribed. Enter the Telegram username you subscribed with in the form, it will be checked against the channel subscriber list.</p>
-                <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <article class="step">
-              <div class="step-num">4</div>
-              <div>
                 <h3>Join our Telegram group</h3>
-                <p>Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member. Use the same Telegram username as in step 3, it will be checked against the group member list.</p>
+                <p>Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member.</p>
                 <a class="go" href="https://t.me/airdropchipset/6370?comment=77627" target="_blank" rel="noopener">Open Telegram
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
@@ -817,7 +806,7 @@
             </article>
 
             <article class="step">
-              <div class="step-num">5</div>
+              <div class="step-num">4</div>
               <div>
                 <h3>Paste your wallet</h3>
                 <p>Paste your EVM wallet address (starting with <span class="mono">0x…</span>) into the wallet field in the form. This is the address that gets early access. Make sure you're the one who controls it.</p>
@@ -900,25 +889,6 @@
             <p class="sub">Fill this in after completing all the requirements, then submit the form to claim your early access spot.</p>
 
             <div class="field">
-              <label class="lbl" for="xUser"><span>Username X</span> <span class="req">*</span></label>
-              <input type="text" id="xUser" name="xUser" placeholder="@yourusername" autocomplete="off" />
-              <div class="err" id="err-xUser">Enter your X username, e.g. @agentai.</div>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="quoteLink"><span>Link Quote Post</span> <span class="req">*</span></label>
-              <input type="url" id="quoteLink" name="quoteLink" placeholder="https://x.com/yourusername/status/…" autocomplete="off" spellcheck="false" />
-              <div class="err" id="err-quoteLink">Enter a valid link to your quote post on X, e.g. https://x.com/yourusername/status/1234567890.</div>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="telegramUser"><span>Telegram Username</span> <span class="req">*</span></label>
-              <input type="text" id="telegramUser" name="telegramUser" placeholder="@yourusername" autocomplete="off" />
-              <p class="hint">Enter the Telegram username that has subscribed to the official Telegram channel in step 3 and joined the Telegram group in step 4.</p>
-              <div class="err" id="err-telegramUser">Enter your Telegram username, e.g. @agentai.</div>
-            </div>
-
-            <div class="field">
               <label class="lbl" for="wallet"><span>EVM Wallet Address</span> <span class="req">*</span></label>
               <input type="text" id="wallet" name="wallet" class="mono" placeholder="0x…" autocomplete="off" spellcheck="false" />
               <div class="err" id="err-wallet">Invalid wallet address: it must start with 0x and be 42 characters long.</div>
@@ -928,7 +898,7 @@
               <span>Get Early Access</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </button>
-            <p class="form-foot">By submitting this form, you agree to have the social steps above verified against the accounts and wallet you registered.</p>
+            <p class="form-foot">By submitting this form, you agree to have your entry recorded under the EVM wallet address you registered.</p>
           </form>
 
           <!-- Closed state (shown automatically after December 10, 2026, 5:03 PM WIB) -->
@@ -1012,9 +982,6 @@
           </div>
 
           <dl class="recap">
-            <div><dt>Username X</dt><dd id="recapX">…</dd></div>
-            <div><dt>Quote Post</dt><dd class="mono" id="recapQuote">…</dd></div>
-            <div><dt>Telegram</dt><dd id="recapTelegram">…</dd></div>
             <div><dt>EVM Wallet</dt><dd class="mono" id="recapWallet">…</dd></div>
           </dl>
 
@@ -1106,7 +1073,7 @@
           heroEyebrow: 'First wave, registration is now open',
           heroEyebrowClosed: 'Registration ended December 10, 2026',
           heroTitle: 'Claim your spot in <span class="hl">Airdrop Chipset</span> early access that will open your future opportunities',
-          heroLede: 'Work through the five quick steps below and send in the form. Everyone who registers moves to the front of the line the moment Airdrop Chipset early access goes live.',
+          heroLede: 'Work through the quick steps below and send in the form with your EVM wallet address. Everyone who registers moves to the front of the line the moment Airdrop Chipset early access goes live.',
           cdTitle: 'Registration closes December 10, 2026 at 5:03 PM WIB',
           cdTitleClosed: 'Registration closed on December 10, 2026 at 5:03 PM WIB',
           cdSub: 'When the countdown reaches zero, registration closes and the form below locks automatically.',
@@ -1115,37 +1082,30 @@
           metaLimited: 'Limited spots', metaLimitedSub: 'Only so many places in this first wave',
           netLabel: 'Supported networks',
           reqTitle: 'Before you register',
-          reqSub: 'All steps must be completed first. Your quote post link, Telegram username, and wallet address will be verified from the form next to this.',
+          reqSub: 'All steps must be completed first. Only your EVM wallet address is submitted in the form next to this.',
           step1Title: 'Follow the official X account',
           step1Body: "Follow the official Airdrop Chipset X account so you don't miss release announcements and the list of accepted applicants.",
-          step2Title: 'Like, Repost & Quote the X post',
-          step2Body: "Find the announcement post on the Airdrop Chipset X account, then Like, Repost, and Quote it. Save the link to your quote post, that's the link you submit in the form.",
-          step3Title: 'Join our Telegram channel',
-          step3Body: 'Join the official Airdrop Chipset Telegram channel and stay subscribed. Enter the Telegram username you subscribed with in the form, it will be checked against the channel subscriber list.',
-          step4Title: 'Join our Telegram group',
-          step4Body: 'Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member. Use the same Telegram username as in step 3, it will be checked against the group member list.',
-          step5Title: 'Paste your wallet',
-          step5Body: 'Paste your EVM wallet address (starting with <span class="mono">0x…</span>) into the wallet field in the form. This is the address that gets early access. Make sure you\'re the one who controls it.',
+          step2Title: 'Join our Telegram channel',
+          step2Body: 'Join the official Airdrop Chipset Telegram channel and stay subscribed.',
+          step3Title: 'Join our Telegram group',
+          step3Body: 'Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member.',
+          step4Title: 'Paste your wallet',
+          step4Body: 'Paste your EVM wallet address (starting with <span class="mono">0x…</span>) into the wallet field in the form. This is the address that gets early access. Make sure you\'re the one who controls it.',
           goX: 'Open X', goTelegram: 'Open Telegram',
           formTitle: 'Registration form',
           formSub: 'Fill this in after completing all the requirements, then submit the form to claim your early access spot.',
-          lblX: 'Username X', lblQuote: 'Link Quote Post', lblTelegram: 'Telegram Username',
           lblWallet: 'EVM Wallet Address',
           phHandle: '@yourusername', phAnswer: 'Your answer',
-          hintTelegram: 'Enter the Telegram username that has subscribed to the official Telegram channel in step 3 and joined the Telegram group in step 4.',
-          errX: 'Enter your X username, e.g. @agentai.',
-          errQuote: 'Enter a valid link to your quote post on X, e.g. https://x.com/yourusername/status/1234567890.',
-          errTelegram: 'Enter your Telegram username, e.g. @agentai.',
           errWallet: 'Invalid wallet address: it must start with 0x and be 42 characters long.',
           submitBtn: 'Get Early Access',
-          formFoot: 'By submitting this form, you agree to have the social steps above verified against the accounts and wallet you registered.',
+          formFoot: 'By submitting this form, you agree to have your entry recorded under the EVM wallet address you registered.',
           closedTitle: 'Registration is closed',
           closedBody: 'Registration for Airdrop Chipset early access closed on <b>December 10, 2026 at 5:03 PM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.',
           closedNote: 'Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.',
           successTitle: "Registration confirmed",
           successBody: "Your registration has been recorded. Save your entry code below, it's proof of your registration if it ever needs to be re-verified.",
           entryCode: 'Entry Code', copyCode: 'Copy code', copied: 'Copied ✓',
-          recapQuoteLabel: 'Quote Post', recapTelegramLabel: 'Telegram', recapWalletLabel: 'EVM Wallet',
+          recapWalletLabel: 'EVM Wallet',
           successNext: 'Next steps will be announced on the official Airdrop Chipset X and Telegram. Keep an eye on both channels.',
           successNote: "This registration is final, once you've registered, your entry can't be cancelled, withdrawn, or changed.",
           footAbout: 'The future of finance is intelligent, open, and on-chain. Airdrop Chipset is building AI-powered financial tools for a new era, making it smarter, faster, and easier for everyone to manage, grow, and move their money, anywhere in the world.',
@@ -1159,7 +1119,7 @@
         }
 
 
-        var FIELD_IDS = ['xUser', 'quoteLink', 'telegramUser', 'wallet'];
+        var FIELD_IDS = ['wallet'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
@@ -1246,13 +1206,6 @@
 
         function isValidWallet(v) { return /^0x[a-fA-F0-9]{40}$/.test(v.trim()); }
 
-        /* A quote post link must be a full X (or Twitter) post URL:
-           https://x.com/<username>/status/<post id>, with an optional
-           trailing path, query, or fragment. */
-        function isValidQuoteLink(v) {
-          return /^https:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+([/?#].*)?$/.test(v.trim());
-        }
-
         function shortWallet(w) {
           return w.length > 14 ? w.slice(0, 8) + '…' + w.slice(-6) : w;
         }
@@ -1265,9 +1218,6 @@
 
         /* ---------- Submit ---------- */
         var VALIDATORS = {
-          xUser:        function (v) { return v.replace('@', '').length >= 1; },
-          quoteLink:    isValidQuoteLink,
-          telegramUser: function (v) { return v.replace('@', '').length >= 2; },
           wallet:       isValidWallet
         };
 
@@ -1300,10 +1250,7 @@
           }
 
           entryCodeEl.textContent = makeEntryCode();
-          byId('recapX').textContent = values.xUser.charAt(0) === '@' ? values.xUser : '@' + values.xUser;
-          byId('recapQuote').textContent = values.quoteLink;
-          byId('recapTelegram').textContent = values.telegramUser.charAt(0) === '@' ? values.telegramUser : '@' + values.telegramUser;
-          byId('recapWallet').textContent = shortWallet(values.wallet);
+          byId('recapWallet').textContent = values.wallet;
 
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the joined page on its
@@ -1413,16 +1360,16 @@
               '<h3>How to register</h3>' +
               '<ol>' +
               '<li><b>Follow the official X account.</b> Announcements and the list of accepted wallets are posted there first.</li>' +
-              '<li><b>Like, Repost &amp; Quote the announcement post.</b> Like the announcement post, repost it, and quote it.</li>' +
-              '<li><b>Join our Telegram channel.</b> Join the official Airdrop Chipset Telegram channel and enter the Telegram username you subscribed with in the form.</li>' +
-              '<li><b>Join our Telegram group.</b> Join the Chipset Discussion group on Telegram with the same Telegram username, and stay a member.</li>' +
+              
+              '<li><b>Join our Telegram channel.</b> Join the official Airdrop Chipset Telegram channel and stay subscribed.</li>' +
+              '<li><b>Join our Telegram group.</b> Join the Chipset Discussion group on Telegram and stay a member.</li>' +
               '<li><b>Paste your wallet.</b> Copy your EVM wallet address (starting with <span class="mono">0x…</span>) into the form. This is the address your early access is attached to, so make sure it is an address you control.</li>' +
-              '<li><b>Submit the form.</b> Fill in your X username, Telegram username, and wallet address, then submit the form. A successful submission shows an entry code like <span class="mono">CHIPSET-XXXXXX</span>. Save it as proof of your registration.</li>' +
+              '<li><b>Submit the form.</b> Fill in your EVM wallet address, then submit the form. A successful submission shows an entry code like <span class="mono">CHIPSET-XXXXXX</span>. Save it as proof of your registration.</li>' +
               '</ol>' +
               '<h3>How verification works</h3>' +
-              '<p>The team matches your X username against the follower list, checks your like, repost, and quote of the announcement post, and checks your Telegram username in the Telegram channel and the Telegram group. Each wallet can only be registered once, so duplicate entries for the same wallet are treated as a single entry.</p>' +
+              '<p>Each wallet can only be registered once, so duplicate entries for the same wallet are treated as a single entry.</p>' +
               '<h3>What happens next</h3>' +
-              '<p>Access opens in waves. When a wave opens, the accepted wallets are announced on the official X account and in the Telegram channel, together with instructions for activating access. Keep your quote post public and stay a member of the Telegram channel and Telegram group until your registration has been verified, because an entry that can no longer be verified may lose its eligibility.</p>' +
+              '<p>Access opens in waves. When a wave opens, the accepted wallets are announced on the official X account and in the Telegram channel, together with instructions for activating access. Stay a member of the Telegram channel and Telegram group until your registration has been verified.</p>' +
               '<p>Registering records your interest and places your wallet in the verification queue. It does not guarantee a place in any particular wave, and it never requires a payment, a deposit, or holding any token.</p>'
           },
           costs: {
@@ -1500,11 +1447,10 @@
             lede: 'Answers to the most common registration problems, how to get help, and how to recognise genuine support.',
             body:
               '<h3>Before you ask for help</h3>' +
-              '<p>Most failed submissions are caused by one of the three checks below. Work through them first, because support will ask about the same points.</p>' +
+              '<p>Most failed submissions are caused by the check below. Work through it first, because support will ask about the same point.</p>' +
               '<h3>Common problems</h3>' +
               '<ul>' +
               '<li><b>Wallet address rejected.</b> The address must be a full EVM address: it starts with <span class="mono">0x</span> and is exactly 42 characters long. Copy and paste it from your wallet instead of typing it.</li>' +
-              '<li><b>Quote post link rejected.</b> The link must be the full URL of your quote post on X, in the form <span class="mono">https://x.com/yourusername/status/…</span>. Copy it from the post itself instead of typing it.</li>' +
               '</ul>' +
               '<h3>Lost your entry code?</h3>' +
               '<p>Your entry code (for example <span class="mono">CHIPSET-XXXXXX</span>) is shown once, right after a successful submission. If you lose it, your registration is still recorded under your wallet address. The code is proof you can present if your entry ever needs to be re-verified; it is not the registration itself.</p>' +
@@ -1525,7 +1471,7 @@
               '<h3>3. Your registration</h3>' +
               '<p>You must submit accurate information, using only X and Telegram accounts and a wallet address that you control. Your entry code is proof that your registration was submitted; keep it somewhere safe. An entry registered to a wallet you cannot access cannot be transferred to another wallet.</p>' +
               '<h3>4. Verification and acceptance</h3>' +
-              '<p>Every entry is verified against the steps listed on this site: following the official X account, a public like, repost, and quote of the announcement post, membership of the Telegram channel, and membership of the Telegram group. Entries that cannot be verified, that duplicate an earlier entry, or that appear to be automated or abusive may be rejected or removed. Registration does not by itself guarantee an early access place, because each wave has a limited size. Accepted wallets are announced on the official X account and Telegram channel.</p>' +
+              '<p>Every entry is verified against the steps listed on this site: following the official X account, membership of the Telegram channel, and membership of the Telegram group. Entries that cannot be verified, that duplicate an earlier entry, or that appear to be automated or abusive may be rejected or removed. Registration does not by itself guarantee an early access place, because each wave has a limited size. Accepted wallets are announced on the official X account and Telegram channel.</p>' +
               '<h3>5. No fees, no payments</h3>' +
               '<p>Registration is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with registration, and any payment requested by a third party using the project name is unauthorised.</p>' +
               '<h3>6. Acceptable use</h3>' +
@@ -1545,22 +1491,19 @@
             lede: 'What the registration form collects, why it is collected, how long it is kept, and the rule that a submitted entry is final.',
             body:
               '<h3>What is collected</h3>' +
-              '<p>The registration form collects exactly four things:</p>' +
+              '<p>The registration form collects exactly one thing:</p>' +
               '<ul>' +
-              '<li>Your X username</li>' +
-              '<li>The link to your quote post on X</li>' +
-              '<li>Your Telegram username</li>' +
               '<li>Your EVM wallet address</li>' +
               '</ul>' +
               '<p>An entry code is also generated for your submission. No password, seed phrase, or private key is ever collected, and you should never enter one on any page claiming to be part of this registration.</p>' +
               '<h3>Why it is collected</h3>' +
               '<p>Your details are used only to verify that you completed the registration steps, to prevent duplicate and automated entries, and to match your wallet when early access waves open. They are not sold, and they are not used for unrelated marketing.</p>' +
               '<h3>Information that is already public</h3>' +
-              '<p>Your X posts, your Telegram channel membership, your Telegram group membership, and your wallet address are public by nature. Registration records them together for verification; it does not make public anything that was not already visible.</p>' +
+              '<p>Your wallet address is public by nature. Registration records it for verification; it does not make public anything that was not already visible.</p>' +
               '<h3>How long it is kept</h3>' +
               '<p>Registration records are kept for as long as the early access programme runs, so that entries can be verified and matched when waves open.</p>' +
               '<h3>Entries are final</h3>' +
-              '<p>Once you have registered, your entry <b>cannot be cancelled, withdrawn, or changed</b>, because verification is based on the details exactly as submitted. Please check your usernames and wallet address carefully before sending the form: an entry registered to a wallet you cannot access cannot be transferred to another wallet.</p>' +
+              '<p>Once you have registered, your entry <b>cannot be cancelled, withdrawn, or changed</b>, because verification is based on the details exactly as submitted. Please check your wallet address carefully before sending the form: an entry registered to a wallet you cannot access cannot be transferred to another wallet.</p>' +
               '<h3>Questions</h3>' +
               '<p>Questions about your registration data can be raised in the official Telegram group. Never share a seed phrase or private key when asking; support will never ask for one.</p>'
           }
