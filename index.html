@@ -479,6 +479,47 @@
       .final-note svg { flex: none; color: var(--ink-faint); }
       .closed-icon { background: var(--warn-soft); color: var(--warn); }
 
+      /* ---------- Join celebration ----------
+         A full-screen overlay that plays for about 3 seconds the
+         moment a registration succeeds: 🎉 bursts bloom like
+         fireworks across the screen while flower emoji drift down
+         like falling petals, with the word "Congratulations" in the
+         centre. It is pointer-events:none so it never blocks the
+         success panel underneath, and it removes itself when done. */
+      .celebration {
+        position: fixed; inset: 0; z-index: 999;
+        display: grid; place-items: center;
+        pointer-events: none; overflow: hidden;
+        background: radial-gradient(720px 460px at 50% 42%, rgba(4, 6, 12, .28), rgba(4, 6, 12, 0) 72%);
+        opacity: 0; transition: opacity .35s ease;
+      }
+      .celebration.show { opacity: 1; }
+      .celebration.out { opacity: 0; }
+      .celebration-word {
+        font-family: var(--font-serif); font-weight: 700;
+        font-size: clamp(44px, 9vw, 88px); line-height: 1.1; letter-spacing: -0.01em;
+        text-align: center; padding: 0 20px;
+        filter: drop-shadow(0 6px 22px rgba(0, 0, 0, .55));
+        animation: celebPop .55s cubic-bezier(.2, 1.4, .4, 1) both;
+      }
+      .celebration-text {
+        background: linear-gradient(100deg, #f6e08a 0%, #d4af37 48%, #a97e0c 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .celebration-party { display: block; font-size: .62em; margin-bottom: 10px; }
+      @keyframes celebPop {
+        0% { transform: scale(.55); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .fw-particle, .fw-petal {
+        position: absolute; left: 0; top: 0;
+        line-height: 1; will-change: transform, opacity; user-select: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .celebration-word { animation: none; }
+      }
+
       /* ---------- Site footer ---------- */
       .site-footer {
         margin-top: 56px;
@@ -961,6 +1002,9 @@
     </div>
     </div>
 
+    <!-- Join celebration overlay (filled and removed by the script) -->
+    <div class="celebration" id="celebration" aria-hidden="true"></div>
+
     <script>
       /* Locked small-desktop fit. The stage is laid out at the fixed
          1200px design width; whenever the width actually available to
@@ -1233,7 +1277,99 @@
           form.style.display = 'none';
           successState.classList.add('show');
           successState.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          celebrate();
         });
+
+        /* ---------- Join celebration ----------
+           Plays once, right after a successful registration, for
+           about 3 seconds: 🎉 particles burst outward like blooming
+           fireworks from several points on screen while flower emoji
+           fall from the top like petals, around a big centred
+           "Congratulations". Everything is animated with the Web
+           Animations API and cleaned up afterwards. Skipped entirely
+           for visitors who prefer reduced motion. */
+        function celebrate() {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var layer = byId('celebration');
+          if (!layer) return;
+          layer.innerHTML = '';
+
+          var word = document.createElement('div');
+          word.className = 'celebration-word';
+          word.innerHTML = '<span class="celebration-party" aria-hidden="true">🎉</span><span class="celebration-text">Congratulations</span>';
+          layer.appendChild(word);
+          layer.classList.remove('out');
+          layer.classList.add('show');
+
+          var W = window.innerWidth, H = window.innerHeight;
+          var timers = [];
+
+          /* Firework bursts: a ring of 🎉 flying out from a centre
+             point, blooming and fading like a firework shell. */
+          function burst() {
+            var cx = W * (0.12 + Math.random() * 0.76);
+            var cy = H * (0.10 + Math.random() * 0.45);
+            var n = 12 + Math.floor(Math.random() * 5);
+            for (var i = 0; i < n; i++) {
+              var p = document.createElement('span');
+              p.className = 'fw-particle';
+              p.textContent = '🎉';
+              p.style.fontSize = (20 + Math.random() * 18) + 'px';
+              p.style.left = cx + 'px';
+              p.style.top = cy + 'px';
+              layer.appendChild(p);
+              var ang = (Math.PI * 2 * i) / n + Math.random() * 0.35;
+              var dist = 90 + Math.random() * 150;
+              var dx = Math.cos(ang) * dist;
+              var dy = Math.sin(ang) * dist + 46;
+              var spin = (Math.random() * 220 - 110) + 'deg';
+              var anim = p.animate([
+                { transform: 'translate(-50%, -50%) scale(.4) rotate(0deg)', opacity: 1 },
+                { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1.15) rotate(' + spin + ')', opacity: 0 }
+              ], { duration: 950 + Math.random() * 350, easing: 'cubic-bezier(.15,.6,.35,1)' });
+              anim.onfinish = (function (el) { return function () { el.remove(); }; })(p);
+            }
+          }
+          burst();
+          [380, 760, 1150, 1550, 1950].forEach(function (delay) {
+            timers.push(setTimeout(burst, delay));
+          });
+
+          /* Falling flowers: petals drift down the full height of
+             the screen, swaying side to side as they fall. */
+          var FLOWERS = ['🌸', '🌺', '🌼', '🌷', '💐', '🌹'];
+          function petal() {
+            var f = document.createElement('span');
+            f.className = 'fw-petal';
+            f.textContent = FLOWERS[Math.floor(Math.random() * FLOWERS.length)];
+            f.style.fontSize = (18 + Math.random() * 20) + 'px';
+            f.style.left = (Math.random() * 96) + 'vw';
+            f.style.top = '-48px';
+            layer.appendChild(f);
+            var sway = 30 + Math.random() * 60;
+            var dur = 2100 + Math.random() * 900;
+            var anim = f.animate([
+              { transform: 'translateX(0) rotate(0deg)', opacity: 0 },
+              { transform: 'translateX(' + sway + 'px) rotate(120deg)', opacity: 1, offset: 0.3 },
+              { transform: 'translateX(' + (-sway) + 'px) rotate(260deg)', opacity: 1, offset: 0.65 },
+              { transform: 'translateX(' + (sway * 0.4) + 'px) translateY(' + (H + 110) + 'px) rotate(380deg)', opacity: .85 }
+            ], { duration: dur, easing: 'ease-in' });
+            anim.onfinish = (function (el) { return function () { el.remove(); }; })(f);
+          }
+          for (var k = 0; k < 10; k++) petal();
+          timers.push(setTimeout(function () { for (var j = 0; j < 10; j++) petal(); }, 500));
+          timers.push(setTimeout(function () { for (var m = 0; m < 8; m++) petal(); }, 1100));
+
+          /* The whole celebration lasts 3 seconds, then fades out. */
+          timers.push(setTimeout(function () {
+            layer.classList.add('out');
+            timers.push(setTimeout(function () {
+              layer.classList.remove('show', 'out');
+              layer.innerHTML = '';
+              timers.forEach(clearTimeout);
+            }, 380));
+          }, 3000));
+        }
 
         /* ---------- Success actions ---------- */
         byId('copyCodeBtn').addEventListener('click', function () {
