@@ -480,19 +480,20 @@
       }
       .success h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 600; margin: 0 0 8px; }
       .success p { color: var(--ink-soft); line-height: 1.6; margin: 0 auto 20px; max-width: 400px; font-size: 15px; }
-      .entry-code {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        background: linear-gradient(160deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .015));
-        border: 1.5px dashed var(--gold-line); border-radius: 12px;
-        padding: 14px 16px; margin-bottom: 18px; text-align: left;
+      /* Social buttons under the celebration banner: the same round
+         buttons as the footer social row, centred in the card. */
+      .success-social { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
+      .success-social a {
+        width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
+        border: 1px solid var(--gold-line);
+        background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+        color: var(--ink);
+        display: grid; place-items: center;
+        transition: filter .12s ease, transform .12s ease;
       }
-      .entry-code .code-label { font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim); font-weight: 700; }
-      .entry-code .code-value { font-family: var(--font-mono); font-size: 19px; font-weight: 600; color: var(--ink); margin-top: 2px; }
-      .copy-btn {
-        flex: none; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
-        border-radius: 8px; padding: 10px 14px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; min-height: 40px;
-      }
-      .copy-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .success-social a:hover { filter: brightness(1.6); }
+      .success-social a:active { transform: scale(.95); }
+      .success-social a:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       .recap { text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 6px 16px; margin-bottom: 20px; }
       .recap div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
       .recap div:last-child { border-bottom: 0; }
@@ -518,8 +519,8 @@
          drifting down a fixed layer that sits BEHIND the joined
          page (the joined page paints above it), so pieces are
          visible in the open space around the card but pass behind
-         the card instead of over its text, entry code, or Copy
-         code button. The banner's own lines are a strict
+         the card instead of over its text or buttons. The banner's
+         own lines are a strict
          exclusion zone on top of that: the script routes every
          piece around the "Congratulation 🎉 / You get $10" lines,
          so no piece ever crosses them, behind or in front. After
@@ -535,23 +536,30 @@
       /* The joined page paints above the confetti layer, so falling
          pieces can never cover its content. */
       #joinedPage { position: relative; z-index: 2; }
+      /* The banner sits in the page flow directly under the lede,
+         with only a small gap before the success card below it, so
+         it reads as one block with the rest of the page rather
+         than a separate floating element. */
       .celebration-banner {
         position: relative; text-align: center;
-        margin-top: 26px; padding: 30px 12px 8px;
+        margin-top: 20px; padding: 14px 12px 0;
       }
       .celebration-banner[hidden] { display: none; }
+      /* A low, wide, faint halo hugging the banner wording — not a
+         big round blob: it stays close to the text, peaks softly,
+         and fades out completely. */
       .celebration-glow {
         position: absolute; left: 50%; top: 50%; z-index: 0;
-        width: min(80vw, 560px); height: min(80vw, 560px);
+        width: min(88vw, 480px); height: 220px;
         border-radius: 50%; pointer-events: none;
-        background: radial-gradient(circle, rgba(212, 175, 55, .30) 0%, rgba(212, 175, 55, .10) 46%, rgba(212, 175, 55, 0) 70%);
-        opacity: 0; transform: translate(-50%, -50%) scale(.55);
+        background: radial-gradient(ellipse, rgba(212, 175, 55, .16) 0%, rgba(212, 175, 55, .05) 48%, rgba(212, 175, 55, 0) 70%);
+        opacity: 0; transform: translate(-50%, -50%) scale(.8);
       }
       .celebration-banner.show .celebration-glow { animation: celebGlow 4.6s ease-out both; }
       @keyframes celebGlow {
-        0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
-        22% { opacity: .95; }
-        100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
+        0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+        22% { opacity: .6; }
+        100% { opacity: 0; transform: translate(-50%, -50%) scale(1.04); }
       }
       .celebration-word {
         position: relative; z-index: 1;
@@ -720,7 +728,7 @@
          detail pages, with the success content in one centred card
          instead of squeezed inside the form card. */
       .joined-card {
-        margin-top: 30px; max-width: 720px;
+        margin-top: 18px; max-width: 720px;
         background: linear-gradient(165deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018) 55%, rgba(212, 175, 55, .03));
         border: 1px solid var(--gold-line); border-radius: 18px;
         padding: 36px 32px 28px;
@@ -1117,7 +1125,7 @@
         <span>Back to home</span>
       </a>
       <div class="page-kicker">Registration complete</div>
-      <p class="page-lede">Your registration has been recorded. This is your own confirmation page — save your entry code, it's proof of your registration if it ever needs to be re-verified.</p>
+      <p class="page-lede">Your registration has been recorded. This is your own confirmation page — your entry is recorded under the wallet below.</p>
 
       <!-- Celebration banner: in-flow, in its own space above the
            success card, so it never overlays the card's content.
@@ -1131,12 +1139,16 @@
 
       <div class="joined-card">
         <div class="success" id="successState" role="status">
-          <div class="entry-code">
-            <div>
-              <div class="code-label">Entry Code</div>
-              <div class="code-value" id="entryCode">CHIPSET-000000</div>
-            </div>
-            <button type="button" class="copy-btn" id="copyCodeBtn">Copy code</button>
+          <div class="success-social">
+            <a href="https://x.com/dzao_web3" target="_blank" rel="noopener" aria-label="Airdrop Chipset on X" title="X">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://github.com/Dropzdao" target="_blank" rel="noopener" aria-label="Airdrop Chipset on GitHub" title="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://t.me/Dzao_web3" target="_blank" rel="noopener" aria-label="Airdrop Chipset on Telegram" title="Telegram">
+              <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg>
+            </a>
           </div>
 
           <dl class="recap">
@@ -1213,7 +1225,6 @@
 
         var form         = byId('regForm');
         var successState = byId('successState');
-        var entryCodeEl  = byId('entryCode');
         var menuBtn      = byId('menuBtn');
         var menuPanel    = byId('menuPanel');
         var topicPage    = byId('topicPage');
@@ -1274,8 +1285,7 @@
           closedBody: 'Registration for Airdrop Chipset early access closed on <b>December 10, 2026 at 5:03 PM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.',
           closedNote: 'Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.',
           successTitle: "Registration confirmed",
-          successBody: "Your registration has been recorded. Save your entry code below, it's proof of your registration if it ever needs to be re-verified.",
-          entryCode: 'Entry Code', copyCode: 'Copy code', copied: 'Copied ✓',
+          successBody: "Your registration has been recorded. Your entry is recorded under the wallet below.",
           recapWalletLabel: 'EVM Wallet',
           successNext: 'Next steps will be announced on the official Airdrop Chipset X and Telegram. Keep an eye on both channels.',
           successNote: "This registration is final, once you've registered, your entry can't be cancelled, withdrawn, or changed.",
@@ -1389,13 +1399,6 @@
         function shortWallet(w) {
           return w.length > 14 ? w.slice(0, 8) + '…' + w.slice(-6) : w;
         }
-        function makeEntryCode() {
-          var s = '';
-          var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-          for (var i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
-          return 'CHIPSET-' + s;
-        }
-
         /* ---------- Submit ---------- */
         var VALIDATORS = {
           x:            isValidX,
@@ -1432,7 +1435,6 @@
             return;
           }
 
-          entryCodeEl.textContent = makeEntryCode();
           byId('recapWallet').textContent = values.wallet;
 
           /* Separate page after joining: hide the whole home page
@@ -1476,8 +1478,8 @@
            never touched here. The confetti drifts down a layer
            painted BEHIND the joined page, so pieces show in the
            open space around the card but pass behind the card
-           instead of over its text, entry code, or Copy code
-           button — and every piece is routed around the banner's
+           instead of over its text or buttons — and every piece
+           is routed around the banner's
            lines, which stay completely clear. At 4.6s the
            confetti layer starts fading; at exactly 5s it is
            removed, leaving the wording and the clean success
@@ -1639,19 +1641,6 @@
             timers.forEach(clearTimeout);
           }, 5000));
         }
-
-        /* ---------- Success actions ---------- */
-        byId('copyCodeBtn').addEventListener('click', function () {
-          var btn = this;
-          var code = entryCodeEl.textContent;
-          function done() {
-            btn.textContent = t('copied');
-            setTimeout(function () { btn.textContent = t('copyCode'); }, 1800);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(code).then(done, done);
-          } else { done(); }
-        });
 
         /* ---------- Detail page content ---------- */
         var TOPICS = {
