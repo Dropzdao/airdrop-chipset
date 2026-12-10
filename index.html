@@ -1308,12 +1308,22 @@
             f.style.top = '-48px';
             layer.appendChild(f);
             var sway = 30 + Math.random() * 60;
+            /* Every keyframe carries the SAME transform functions
+               (translate3d + rotate) with the fall distance growing
+               step by step (0 → 30% → 65% → the full screen height
+               plus a margin). If translateY only appears in the last
+               keyframe, some browsers cannot interpolate the mismatched
+               transform lists and the petals stay stuck at the top,
+               jumping only at the very end — with matching lists they
+               glide visibly from the top of the screen to below the
+               bottom edge. */
+            var fall = H + 140;
             var dur = 2100 + Math.random() * 900;
             var anim = f.animate([
-              { transform: 'translateX(0) rotate(0deg)', opacity: 0 },
-              { transform: 'translateX(' + sway + 'px) rotate(120deg)', opacity: 1, offset: 0.3 },
-              { transform: 'translateX(' + (-sway) + 'px) rotate(260deg)', opacity: 1, offset: 0.65 },
-              { transform: 'translateX(' + (sway * 0.4) + 'px) translateY(' + (H + 110) + 'px) rotate(380deg)', opacity: .85 }
+              { transform: 'translate3d(0, 0, 0) rotate(0deg)', opacity: 0 },
+              { transform: 'translate3d(' + sway + 'px, ' + (fall * 0.3) + 'px, 0) rotate(120deg)', opacity: 1, offset: 0.3 },
+              { transform: 'translate3d(' + (-sway) + 'px, ' + (fall * 0.65) + 'px, 0) rotate(260deg)', opacity: 1, offset: 0.65 },
+              { transform: 'translate3d(' + (sway * 0.4) + 'px, ' + fall + 'px, 0) rotate(380deg)', opacity: .9 }
             ], { duration: dur, easing: 'ease-in' });
             anim.onfinish = (function (el) { return function () { el.remove(); }; })(f);
           }
