@@ -481,11 +481,11 @@
 
       /* ---------- Join celebration ----------
          A full-screen overlay that plays for about 3 seconds the
-         moment a registration succeeds: 🎉 bursts bloom like
-         fireworks across the screen while flower emoji drift down
-         like falling petals, with the word "Congratulations" in the
-         centre. It is pointer-events:none so it never blocks the
-         success panel underneath, and it removes itself when done. */
+         moment a registration succeeds: a single 🎉 above the word
+         "Congratulations" in the centre, while lots of flower emoji
+         drift down like falling petals for the whole duration. It
+         is pointer-events:none so it never blocks the success panel
+         underneath, and it removes itself when done. */
       .celebration {
         position: fixed; inset: 0; z-index: 999;
         display: grid; place-items: center;
@@ -512,7 +512,7 @@
         0% { transform: scale(.55); opacity: 0; }
         100% { transform: scale(1); opacity: 1; }
       }
-      .fw-particle, .fw-petal {
+      .fw-petal {
         position: absolute; left: 0; top: 0;
         line-height: 1; will-change: transform, opacity; user-select: none;
       }
@@ -993,7 +993,6 @@
         <span>Back to home</span>
       </a>
       <div class="page-kicker">Registration complete</div>
-      <h2 class="page-title">You're in!</h2>
       <p class="page-lede">Your registration has been recorded. This is your own confirmation page — save your entry code, it's proof of your registration if it ever needs to be re-verified.</p>
 
       <div class="joined-card">
@@ -1143,7 +1142,7 @@
           closedTitle: 'Registration is closed',
           closedBody: 'Registration for Airdrop Chipset early access closed on <b>December 10, 2026 at 5:03 PM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.',
           closedNote: 'Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.',
-          successTitle: "You're in!",
+          successTitle: "Registration confirmed",
           successBody: "Your registration has been recorded. Save your entry code below, it's proof of your registration if it ever needs to be re-verified.",
           entryCode: 'Entry Code', copyCode: 'Copy code', copied: 'Copied ✓',
           recapQuoteLabel: 'Quote Post', recapTelegramLabel: 'Telegram', recapWalletLabel: 'EVM Wallet',
@@ -1320,18 +1319,18 @@
           if (wrapEl) wrapEl.style.display = 'none';
           topicPage.hidden = true;
           joinedPage.hidden = false;
-          document.title = "You're in! | Airdrop Chipset";
+          document.title = "Registration confirmed | Airdrop Chipset";
           window.scrollTo(0, 0);
         }
 
         /* ---------- Join celebration ----------
            Plays once, right after a successful registration, for
-           about 3 seconds: 🎉 particles burst outward like blooming
-           fireworks from several points on screen while flower emoji
-           fall from the top like petals, around a big centred
-           "Congratulations". Everything is animated with the Web
-           Animations API and cleaned up afterwards. Skipped entirely
-           for visitors who prefer reduced motion. */
+           about 3 seconds: a single 🎉 sits above a big centred
+           "Congratulations" while lots of flower emoji fall from
+           the top like petals for the whole duration. Everything is
+           animated with the Web Animations API and cleaned up
+           afterwards. Skipped entirely for visitors who prefer
+           reduced motion. */
         function celebrate() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           var layer = byId('celebration');
@@ -1348,39 +1347,10 @@
           var W = window.innerWidth, H = window.innerHeight;
           var timers = [];
 
-          /* Firework bursts: a ring of 🎉 flying out from a centre
-             point, blooming and fading like a firework shell. */
-          function burst() {
-            var cx = W * (0.12 + Math.random() * 0.76);
-            var cy = H * (0.10 + Math.random() * 0.45);
-            var n = 12 + Math.floor(Math.random() * 5);
-            for (var i = 0; i < n; i++) {
-              var p = document.createElement('span');
-              p.className = 'fw-particle';
-              p.textContent = '🎉';
-              p.style.fontSize = (20 + Math.random() * 18) + 'px';
-              p.style.left = cx + 'px';
-              p.style.top = cy + 'px';
-              layer.appendChild(p);
-              var ang = (Math.PI * 2 * i) / n + Math.random() * 0.35;
-              var dist = 90 + Math.random() * 150;
-              var dx = Math.cos(ang) * dist;
-              var dy = Math.sin(ang) * dist + 46;
-              var spin = (Math.random() * 220 - 110) + 'deg';
-              var anim = p.animate([
-                { transform: 'translate(-50%, -50%) scale(.4) rotate(0deg)', opacity: 1 },
-                { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1.15) rotate(' + spin + ')', opacity: 0 }
-              ], { duration: 950 + Math.random() * 350, easing: 'cubic-bezier(.15,.6,.35,1)' });
-              anim.onfinish = (function (el) { return function () { el.remove(); }; })(p);
-            }
-          }
-          burst();
-          [380, 760, 1150, 1550, 1950].forEach(function (delay) {
-            timers.push(setTimeout(burst, delay));
-          });
-
-          /* Falling flowers: petals drift down the full height of
-             the screen, swaying side to side as they fall. */
+          /* Falling flowers: the main event. Petals drift down the
+             full height of the screen in several waves across the
+             whole 3 seconds, swaying side to side as they fall, so
+             the screen stays full of falling flowers throughout. */
           var FLOWERS = ['🌸', '🌺', '🌼', '🌷', '💐', '🌹'];
           function petal() {
             var f = document.createElement('span');
@@ -1400,9 +1370,12 @@
             ], { duration: dur, easing: 'ease-in' });
             anim.onfinish = (function (el) { return function () { el.remove(); }; })(f);
           }
-          for (var k = 0; k < 10; k++) petal();
-          timers.push(setTimeout(function () { for (var j = 0; j < 10; j++) petal(); }, 500));
-          timers.push(setTimeout(function () { for (var m = 0; m < 8; m++) petal(); }, 1100));
+          function wave(n) { for (var i = 0; i < n; i++) petal(); }
+          wave(18);
+          timers.push(setTimeout(function () { wave(16); }, 450));
+          timers.push(setTimeout(function () { wave(16); }, 950));
+          timers.push(setTimeout(function () { wave(14); }, 1450));
+          timers.push(setTimeout(function () { wave(12); }, 1950));
 
           /* The whole celebration lasts 3 seconds, then fades out. */
           timers.push(setTimeout(function () {
