@@ -513,14 +513,18 @@
          its own space above the success card and stays there for as
          long as the page is open — it never fades out, collapses, or
          overlays anything.
-         Only the falling flowers are timed: they play once for
+         Only the falling confetti is timed: it plays once for
          exactly 5 seconds the moment a registration succeeds,
          drifting down a fixed layer that sits BEHIND the joined
-         page (the joined page paints above it), so petals are
+         page (the joined page paints above it), so pieces are
          visible in the open space around the card but pass behind
          the card instead of over its text, entry code, or Copy
-         code button. After 5 seconds the petal layer removes
-         itself, leaving the wording and the clean success page. */
+         code button. The banner's own lines are a strict
+         exclusion zone on top of that: the script routes every
+         piece around the "Congratulation 🎉 / You get $10" lines,
+         so no piece ever crosses them, behind or in front. After
+         5 seconds the confetti layer removes itself, leaving the
+         wording and the clean success page. */
       .celebration {
         position: fixed; inset: 0; z-index: 1;
         pointer-events: none; overflow: hidden;
@@ -528,8 +532,8 @@
       }
       .celebration.show { opacity: 1; }
       .celebration.out { opacity: 0; }
-      /* The joined page paints above the petal layer, so falling
-         flowers can never cover its content. */
+      /* The joined page paints above the confetti layer, so falling
+         pieces can never cover its content. */
       #joinedPage { position: relative; z-index: 2; }
       .celebration-banner {
         position: relative; text-align: center;
@@ -598,17 +602,19 @@
         62% { transform: scale(1.03) translateY(0); opacity: 1; }
         100% { transform: scale(1) translateY(0); opacity: 1; }
       }
-      /* Each falling flower is two nested elements: the outer one
-         only falls straight down the screen, the inner one only
-         sways and flutters. Keeping the two motions on separate
+      /* Each confetti piece is two nested elements: the outer one
+         only travels straight down the screen, the inner one only
+         flutters and tumbles. Keeping the two motions on separate
          elements means their transforms never fight each other, so
-         every petal glides smoothly with no jumps or stalls. */
-      .fw-petal {
+         every piece glides smoothly with no jumps or stalls. The
+         piece's colour, size and shape (rectangle, square, circle,
+         ribbon strip) are set inline by the script. */
+      .cf-piece {
         position: absolute; left: 0; top: 0; z-index: 2;
         will-change: transform, opacity; pointer-events: none;
       }
-      .fw-petal-inner {
-        display: block; line-height: 1; user-select: none;
+      .cf-piece-inner {
+        display: block; user-select: none;
         will-change: transform;
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1116,7 +1122,7 @@
       <!-- Celebration banner: in-flow, in its own space above the
            success card, so it never overlays the card's content.
            The wording is permanent — it stays on the joined page.
-           Only the falling flowers are timed (5 seconds). -->
+           Only the falling confetti is timed (5 seconds). -->
       <div class="celebration-banner" id="celebrationBanner" hidden>
         <div class="celebration-glow" aria-hidden="true"></div>
         <div class="celebration-word"><span class="celebration-text">Congratulation</span><span class="celebration-party" aria-hidden="true">🎉</span></div>
@@ -1125,12 +1131,6 @@
 
       <div class="joined-card">
         <div class="success" id="successState" role="status">
-          <div class="success-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h2>Registration confirmed</h2>
-          <p>Keep this page's details somewhere safe. Your entry is recorded under the wallet below.</p>
-
           <div class="entry-code">
             <div>
               <div class="code-label">Entry Code</div>
@@ -1154,9 +1154,10 @@
     </div>
     </div>
 
-    <!-- Falling-flower layer for the join celebration: fixed, but
-         painted behind the joined page so petals never cover its
-         content. Filled and removed by the script. -->
+    <!-- Confetti layer for the join celebration: fixed, but
+         painted behind the joined page so pieces never cover its
+         content, and routed around the banner lines by the script.
+         Filled and removed by the script. -->
     <div class="celebration" id="celebration" aria-hidden="true"></div>
 
     <script>
@@ -1437,7 +1438,7 @@
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the joined page on its
              own, then play the celebration on that page (banner
-             in-flow, petals behind the page — never over it). */
+             in-flow, confetti behind the page — never over it). */
           successState.classList.add('show');
           showJoined();
           celebrate();
@@ -1452,7 +1453,7 @@
           /* The "Congratulation 🎉 / You get $10" banner is a
              permanent part of this page: show it now and leave it —
              nothing ever hides or collapses it again. Only the
-             falling flowers (see celebrate) are timed. */
+             falling confetti (see celebrate) is timed. */
           var banner = byId('celebrationBanner');
           if (banner) {
             banner.hidden = false;
@@ -1468,18 +1469,20 @@
           window.scrollTo(0, 0);
         }
 
-        /* ---------- Join celebration (falling flowers) ----------
-           The 5 seconds apply ONLY to this falling-flower
-           animation. The "Congratulation 🎉 / You get $10" banner
-           is permanent page content (shown by showJoined) and is
-           never touched here. The flowers drift down a layer
-           painted BEHIND the joined page, so petals show in the
+        /* ---------- Join celebration (falling confetti) ----------
+           The 5 seconds apply ONLY to this confetti animation.
+           The "Congratulation 🎉 / You get $10" banner is
+           permanent page content (shown by showJoined) and is
+           never touched here. The confetti drifts down a layer
+           painted BEHIND the joined page, so pieces show in the
            open space around the card but pass behind the card
            instead of over its text, entry code, or Copy code
-           button. At 4.6s the petal layer starts fading; at
-           exactly 5s it is removed, leaving the wording and the
-           clean success page. Skipped entirely for visitors who
-           prefer reduced motion (the banner still shows). */
+           button — and every piece is routed around the banner's
+           lines, which stay completely clear. At 4.6s the
+           confetti layer starts fading; at exactly 5s it is
+           removed, leaving the wording and the clean success
+           page. Skipped entirely for visitors who prefer reduced
+           motion (the banner still shows). */
         function celebrate() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           var layer = byId('celebration');
@@ -1492,65 +1495,141 @@
           var H = window.innerHeight;
           var timers = [];
 
-          /* Falling flowers: the main event. Each petal is two
-             nested elements: the outer one only falls straight down
-             the full height of the screen at a steady, gently
-             accelerating pace, while the inner one only sways side
-             to side and flutters. Because the two motions live on
-             separate elements, their transforms never fight each
-             other, so every petal glides smoothly from above the
-             top edge to below the bottom edge — no jumps, no stalls,
-             no petals stuck at the top. Nearer petals are bigger,
-             sharper and fall faster; farther ones are smaller,
-             softer and slower, which gives the fall real depth.
-             Petals spawn in waves across the whole 5 seconds so the
-             screen stays full of falling flowers throughout. */
-          var FLOWERS = ['🌸', '🌺', '🌼', '🌷', '💐', '🌹'];
-          function petal() {
+          /* Party confetti: small paper pieces — rectangles,
+             squares, circles and ribbon strips — in red, blue,
+             yellow, green and purple, scattered like real party
+             confetti. Each piece is two nested elements: the outer
+             one only travels vertically, while the inner one only
+             flutters and tumbles (sway plus rotateX/rotateY flips,
+             like a scrap of paper catching the air). Because the
+             two motions live on separate elements, their transforms
+             never fight each other, so every piece glides smoothly
+             from above the top edge to below the bottom edge — no
+             jumps, no stalls. Nearer pieces are bigger and fall
+             faster; farther ones are smaller, fainter and slower,
+             which gives the fall real depth.
+             The banner exclusion zone: no piece may ever cross the
+             "Congratulation 🎉 / You get $10" lines — not over them
+             and not behind them. bannerZone() measures the two
+             lines (the gold word and the reward line), centred on
+             the banner, with a safety margin on every side. A piece
+             whose full sideways reach — flutter included — could
+             carry it into the zone's columns is routed around the
+             zone instead: it either fades out just above the zone
+             or only starts falling just below it. Pieces spawn in
+             waves across the whole 5 seconds so the screen stays
+             full of confetti throughout; the first wave waits a
+             beat (120ms) so the stage fit and the banner's pop-in
+             have settled before the zone is measured. */
+          var CONFETTI_COLORS = ['#e63946', '#3a86ff', '#ffd60a', '#2fbf71', '#8338ec'];
+          function bannerZone() {
+            var banner = byId('celebrationBanner');
+            if (!banner || banner.hidden) return null;
+            var text = banner.querySelector('.celebration-text');
+            var reward = banner.querySelector('.celebration-reward');
+            if (!text || !reward) return null;
+            var br = banner.getBoundingClientRect();
+            var cx = br.left + br.width / 2;
+            /* Line widths come from layout sizes, which the
+               banner's pop-in transform never distorts. The reward
+               line is the USDT logo (32px) + the flex gap (11px) +
+               the "You get $10" text span. */
+            var textW = text.offsetWidth || br.width * 0.8;
+            var rewardW = 32 + 11;
+            var rSpan = reward.querySelector('span');
+            if (rSpan) rewardW += rSpan.offsetWidth;
+            var half = Math.max(textW, rewardW) / 2 + 42;
+            return {
+              left: cx - half, right: cx + half,
+              top: br.top - 16, bottom: br.bottom + 32
+            };
+          }
+          function piece() {
             var depth = Math.random();            /* 0 = far, 1 = near */
+            var scale = 0.7 + depth * 0.6;
             var outer = document.createElement('span');
-            outer.className = 'fw-petal';
-            outer.style.left = (Math.random() * 97) + 'vw';
+            outer.className = 'cf-piece';
             var inner = document.createElement('span');
-            inner.className = 'fw-petal-inner';
-            inner.textContent = FLOWERS[Math.floor(Math.random() * FLOWERS.length)];
-            inner.style.fontSize = (17 + depth * 22) + 'px';
-            if (depth < 0.35) {
-              inner.style.opacity = '.7';
-              inner.style.filter = 'blur(1px)';
+            inner.className = 'cf-piece-inner';
+            inner.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+            var shape = Math.random();
+            var pw, ph;
+            if (shape < 0.38) {          /* paper rectangle */
+              pw = (6 + Math.random() * 4) * scale;
+              ph = (9 + Math.random() * 6) * scale;
+              inner.style.borderRadius = '1px';
+            } else if (shape < 0.62) {   /* square */
+              pw = ph = (7 + Math.random() * 5) * scale;
+              inner.style.borderRadius = '1px';
+            } else if (shape < 0.84) {   /* circle */
+              pw = ph = (6 + Math.random() * 5) * scale;
+              inner.style.borderRadius = '50%';
+            } else {                     /* ribbon strip */
+              pw = (3.5 + Math.random() * 2) * scale;
+              ph = (15 + Math.random() * 10) * scale;
+              inner.style.borderRadius = '3px';
             }
+            inner.style.width = pw + 'px';
+            inner.style.height = ph + 'px';
+            if (depth < 0.35) inner.style.opacity = '.75';
             outer.appendChild(inner);
+
+            var sway = 16 + Math.random() * 30;
+            var W = window.innerWidth;
+            var x = 4 + Math.random() * Math.max(10, W - pw - 8);
+            outer.style.left = x + 'px';
             layer.appendChild(outer);
 
-            var fall = H + 160;
+            /* Route around the banner zone (see above): if the
+               piece's sideways reach, flutter included, intersects
+               the zone's columns, the piece travels only above the
+               zone (fading out before it reaches the lines) or
+               only below it (starting under the lines) — it never
+               crosses the lines themselves. */
+            var startY = -50, endY = H + 70, fadeTail = false;
+            var zone = bannerZone();
+            if (zone && x + pw + sway > zone.left && x - sway < zone.right) {
+              if (zone.top > 180 && Math.random() < 0.5) {
+                endY = zone.top - ph - 12;
+                fadeTail = true;
+              } else {
+                startY = zone.bottom + 12;
+              }
+            }
             var fallDur = 2500 + (1 - depth) * 700 + Math.random() * 500;
-            var fallAnim = outer.animate([
-              { transform: 'translate3d(0, -70px, 0)', opacity: 0 },
-              { transform: 'translate3d(0, 26px, 0)', opacity: 1, offset: 0.08 },
-              { transform: 'translate3d(0, ' + fall + 'px, 0)', opacity: 1 }
-            ], { duration: fallDur, easing: 'cubic-bezier(.3, .55, .55, 1)', fill: 'both' });
+            var dist = Math.abs(endY - startY);
+            var dur = Math.max(450, fallDur * dist / (H + 160));
+            var frames = [
+              { transform: 'translate3d(0, ' + startY + 'px, 0)', opacity: 0 },
+              { transform: 'translate3d(0, ' + (startY + Math.min(60, dist * 0.15)) + 'px, 0)', opacity: 1, offset: 0.1 },
+              { transform: 'translate3d(0, ' + endY + 'px, 0)', opacity: fadeTail ? 0 : 1 }
+            ];
+            if (fadeTail) {
+              frames.splice(2, 0, { transform: 'translate3d(0, ' + (endY - 30) + 'px, 0)', opacity: 1, offset: 0.8 });
+            }
+            var fallAnim = outer.animate(frames, { duration: dur, easing: 'cubic-bezier(.3, .55, .55, 1)', fill: 'both' });
             fallAnim.onfinish = (function (el) { return function () { el.remove(); }; })(outer);
 
-            var sway = 26 + Math.random() * 46;
-            var swayDur = 1300 + Math.random() * 900;
+            var swayDur = 900 + Math.random() * 800;
             inner.animate([
-              { transform: 'translateX(0px) rotate(0deg) rotateX(0deg)' },
-              { transform: 'translateX(' + sway + 'px) rotate(130deg) rotateX(55deg)', offset: 0.33 },
-              { transform: 'translateX(' + (-sway) + 'px) rotate(255deg) rotateX(0deg)', offset: 0.66 },
-              { transform: 'translateX(' + (sway * 0.45) + 'px) rotate(380deg) rotateX(45deg)' }
+              { transform: 'translateX(0px) rotate(0deg) rotateX(0deg) rotateY(0deg)' },
+              { transform: 'translateX(' + sway + 'px) rotate(150deg) rotateX(72deg) rotateY(38deg)', offset: 0.33 },
+              { transform: 'translateX(' + (-sway) + 'px) rotate(262deg) rotateX(8deg) rotateY(84deg)', offset: 0.66 },
+              { transform: 'translateX(' + (sway * 0.45) + 'px) rotate(368deg) rotateX(58deg) rotateY(24deg)' }
             ], { duration: swayDur, iterations: Infinity, easing: 'ease-in-out' });
           }
-          function wave(n) { for (var i = 0; i < n; i++) petal(); }
-          wave(18);
-          timers.push(setTimeout(function () { wave(16); }, 600));
-          timers.push(setTimeout(function () { wave(16); }, 1250));
-          timers.push(setTimeout(function () { wave(14); }, 1950));
-          timers.push(setTimeout(function () { wave(12); }, 2650));
-          timers.push(setTimeout(function () { wave(10); }, 3350));
+          function wave(n) { for (var i = 0; i < n; i++) piece(); }
+          timers.push(setTimeout(function () { wave(22); }, 120));
+          timers.push(setTimeout(function () { wave(20); }, 700));
+          timers.push(setTimeout(function () { wave(18); }, 1300));
+          timers.push(setTimeout(function () { wave(16); }, 2000));
+          timers.push(setTimeout(function () { wave(14); }, 2700));
+          timers.push(setTimeout(function () { wave(12); }, 3400));
 
-          /* The flower animation lasts exactly 5 seconds: the
-             fade-out starts at 4.6s and the petal layer is removed
-             at 5s. The banner is not touched — its wording stays. */
+          /* The confetti animation lasts exactly 5 seconds: the
+             fade-out starts at 4.6s and the confetti layer is
+             removed at 5s. The banner is not touched — its wording
+             stays. */
           timers.push(setTimeout(function () {
             layer.classList.add('out');
           }, 4600));
