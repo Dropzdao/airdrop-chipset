@@ -177,6 +177,12 @@
         box-shadow: 0 28px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
         padding: 26px 28px 20px;
         display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px;
+        transform-origin: top right;
+        animation: menuIn .22s cubic-bezier(.22, 1, .36, 1) both;
+      }
+      @keyframes menuIn {
+        from { opacity: 0; transform: translateY(-7px) scale(.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
       .menu-panel[hidden] { display: none; }
       .menu-col h3 {
@@ -191,7 +197,7 @@
       .menu-col a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 4px; }
       /* Desktop layout is always kept — no mobile stacking rules. */
       @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(29,164,99,.0);} 50% { box-shadow: 0 0 0 5px rgba(29,164,99,.18);} }
-      @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) { .live-dot, .hero-emblem img, .hero-emblem::before, .menu-panel, .joined-card, .page:not([hidden]), .cd-num.tick, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Hero ---------- */
       /* Deep near-black navy with a soft radial gold glow in the top
@@ -270,9 +276,19 @@
       .hero-emblem::before {
         content: ""; position: absolute; inset: -72px; border-radius: 50%;
         background: radial-gradient(circle, rgba(212, 175, 55, .30) 0%, rgba(212, 175, 55, .12) 42%, rgba(212, 175, 55, 0) 68%);
+        animation: emblemGlow 7s ease-in-out infinite;
+      }
+      @keyframes emblemGlow {
+        0%, 100% { opacity: .72; }
+        50% { opacity: 1; }
       }
       .hero-emblem img {
         position: relative; display: block; width: 100%; height: 100%;
+        animation: emblemFloat 7s ease-in-out infinite;
+      }
+      @keyframes emblemFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-9px); }
       }
       .hero-meta {
         display: flex; flex-wrap: wrap; gap: 0; margin-top: 32px;
@@ -350,6 +366,13 @@
       }
       .cd-num { font-family: var(--font-mono); font-size: 25px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--gold-bright); }
       .cd-lab { font-size: 10.5px; color: var(--hero-soft); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
+      /* The seconds digit eases in each time it changes, instead of
+         snapping, so the countdown reads as a smooth tick. */
+      .cd-num.tick { animation: cdTick .3s ease; }
+      @keyframes cdTick {
+        0% { transform: translateY(-4px); opacity: .3; }
+        100% { transform: translateY(0); opacity: 1; }
+      }
       /* ---------- FCFS badge ---------- */
       /* Prominent gold pill under the countdown copy carrying the
          "FCFS" mark in mono. */
@@ -500,29 +523,67 @@
       }
       .celebration.show { opacity: 1; }
       .celebration.out { opacity: 0; }
+      .celebration-glow {
+        position: absolute; left: 50%; top: 42%; z-index: 0;
+        width: min(80vw, 660px); height: min(80vw, 660px);
+        border-radius: 50%; pointer-events: none;
+        background: radial-gradient(circle, rgba(212, 175, 55, .32) 0%, rgba(212, 175, 55, .11) 46%, rgba(212, 175, 55, 0) 70%);
+        opacity: 0; transform: translate(-50%, -50%) scale(.55);
+      }
+      .celebration.show .celebration-glow { animation: celebGlow 2.9s ease-out both; }
+      @keyframes celebGlow {
+        0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
+        22% { opacity: .95; }
+        100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
+      }
       .celebration-word {
+        position: relative; z-index: 1;
         font-family: var(--font-serif); font-weight: 700;
         font-size: clamp(44px, 9vw, 88px); line-height: 1.1; letter-spacing: -0.01em;
         text-align: center; padding: 0 20px;
         filter: drop-shadow(0 6px 22px rgba(0, 0, 0, .55));
-        animation: celebPop .55s cubic-bezier(.2, 1.4, .4, 1) both;
+        animation: celebPop .65s cubic-bezier(.22, 1, .36, 1) both;
       }
       .celebration-text {
-        background: linear-gradient(100deg, #f6e08a 0%, #d4af37 48%, #a97e0c 100%);
+        background: linear-gradient(100deg, #f6e08a 0%, #d4af37 36%, #fff3c4 50%, #d4af37 64%, #a97e0c 100%);
+        background-size: 220% 100%;
         -webkit-background-clip: text; background-clip: text;
         -webkit-text-fill-color: transparent; color: transparent;
+        animation: celebShine 2.3s ease-in-out .35s both;
       }
-      .celebration-party { display: block; font-size: .62em; margin-bottom: 10px; }
+      @keyframes celebShine {
+        from { background-position: 115% 0; }
+        to { background-position: -15% 0; }
+      }
+      .celebration-party {
+        display: block; font-size: .62em; margin-bottom: 10px;
+        animation: partyBob 1.5s ease-in-out .7s infinite;
+      }
+      @keyframes partyBob {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-7px) rotate(3deg); }
+      }
       @keyframes celebPop {
-        0% { transform: scale(.55); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
+        0% { transform: scale(.58) translateY(20px); opacity: 0; }
+        62% { transform: scale(1.03) translateY(0); opacity: 1; }
+        100% { transform: scale(1) translateY(0); opacity: 1; }
       }
+      /* Each falling flower is two nested elements: the outer one
+         only falls straight down the screen, the inner one only
+         sways and flutters. Keeping the two motions on separate
+         elements means their transforms never fight each other, so
+         every petal glides smoothly with no jumps or stalls. */
       .fw-petal {
-        position: absolute; left: 0; top: 0;
-        line-height: 1; will-change: transform, opacity; user-select: none;
+        position: absolute; left: 0; top: 0; z-index: 2;
+        will-change: transform, opacity; pointer-events: none;
+      }
+      .fw-petal-inner {
+        display: block; line-height: 1; user-select: none;
+        will-change: transform;
       }
       @media (prefers-reduced-motion: reduce) {
-        .celebration-word { animation: none; }
+        .celebration-word, .celebration-text, .celebration-party,
+        .celebration.show .celebration-glow { animation: none; }
       }
 
       /* ---------- Site footer ---------- */
@@ -561,6 +622,13 @@
          the same offsets as the home page (the home .wrap is hidden
          entirely while a detail page is shown). */
       .page { width: 1200px; max-width: 1200px; margin: 0 auto; padding: 28px 60px 64px; }
+      /* Detail and joined pages ease in when they are shown, instead
+         of snapping in. */
+      .page:not([hidden]) { animation: pageIn .38s ease both; }
+      @keyframes pageIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
       .back-btn {
         display: inline-flex; align-items: center; gap: 8px;
         border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
@@ -621,7 +689,23 @@
         border: 1px solid var(--gold-line); border-radius: 18px;
         padding: 36px 32px 28px;
         box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .07);
+        animation: cardIn .55s cubic-bezier(.22, 1, .36, 1) both;
       }
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      /* The success check pops in, then its tick draws itself. */
+      .success.show .success-icon { animation: iconPop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+      @keyframes iconPop {
+        0% { transform: scale(.4); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .success.show .success-icon svg path {
+        stroke-dasharray: 26; stroke-dashoffset: 26;
+        animation: drawCheck .45s ease .22s forwards;
+      }
+      @keyframes drawCheck { to { stroke-dashoffset: 0; } }
       .joined-card .success { padding: 0; }
       .joined-card .success p { max-width: 520px; }
     </style>
@@ -1224,7 +1308,13 @@
           cdDays.textContent = Math.floor(s / 86400);
           cdHours.textContent = pad2(Math.floor(s % 86400 / 3600));
           cdMins.textContent = pad2(Math.floor(s % 3600 / 60));
-          cdSecs.textContent = pad2(s % 60);
+          var secStr = pad2(s % 60);
+          if (cdSecs.textContent !== secStr) {
+            cdSecs.textContent = secStr;
+            cdSecs.classList.remove('tick');
+            void cdSecs.offsetWidth;
+            cdSecs.classList.add('tick');
+          }
         }
         tickCountdown();
         if (!isClosed) cdTimer = setInterval(tickCountdown, 1000);
@@ -1338,6 +1428,10 @@
           if (!layer) return;
           layer.innerHTML = '';
 
+          var glow = document.createElement('div');
+          glow.className = 'celebration-glow';
+          layer.appendChild(glow);
+
           var word = document.createElement('div');
           word.className = 'celebration-word';
           word.innerHTML = '<span class="celebration-party" aria-hidden="true">🎉</span><span class="celebration-text">Congratulations</span>';
@@ -1345,48 +1439,63 @@
           layer.classList.remove('out');
           layer.classList.add('show');
 
-          var W = window.innerWidth, H = window.innerHeight;
+          var H = window.innerHeight;
           var timers = [];
 
-          /* Falling flowers: the main event. Petals drift down the
-             full height of the screen in several waves across the
-             whole 3 seconds, swaying side to side as they fall, so
-             the screen stays full of falling flowers throughout. */
+          /* Falling flowers: the main event. Each petal is two
+             nested elements: the outer one only falls straight down
+             the full height of the screen at a steady, gently
+             accelerating pace, while the inner one only sways side
+             to side and flutters. Because the two motions live on
+             separate elements, their transforms never fight each
+             other, so every petal glides smoothly from above the
+             top edge to below the bottom edge — no jumps, no stalls,
+             no petals stuck at the top. Nearer petals are bigger,
+             sharper and fall faster; farther ones are smaller,
+             softer and slower, which gives the fall real depth.
+             Petals spawn in waves across the whole 3 seconds so the
+             screen stays full of falling flowers throughout. */
           var FLOWERS = ['🌸', '🌺', '🌼', '🌷', '💐', '🌹'];
           function petal() {
-            var f = document.createElement('span');
-            f.className = 'fw-petal';
-            f.textContent = FLOWERS[Math.floor(Math.random() * FLOWERS.length)];
-            f.style.fontSize = (18 + Math.random() * 20) + 'px';
-            f.style.left = (Math.random() * 96) + 'vw';
-            f.style.top = '-48px';
-            layer.appendChild(f);
-            var sway = 30 + Math.random() * 60;
-            /* Every keyframe carries the SAME transform functions
-               (translate3d + rotate) with the fall distance growing
-               step by step (0 → 30% → 65% → the full screen height
-               plus a margin). If translateY only appears in the last
-               keyframe, some browsers cannot interpolate the mismatched
-               transform lists and the petals stay stuck at the top,
-               jumping only at the very end — with matching lists they
-               glide visibly from the top of the screen to below the
-               bottom edge. */
-            var fall = H + 140;
-            var dur = 2100 + Math.random() * 900;
-            var anim = f.animate([
-              { transform: 'translate3d(0, 0, 0) rotate(0deg)', opacity: 0 },
-              { transform: 'translate3d(' + sway + 'px, ' + (fall * 0.3) + 'px, 0) rotate(120deg)', opacity: 1, offset: 0.3 },
-              { transform: 'translate3d(' + (-sway) + 'px, ' + (fall * 0.65) + 'px, 0) rotate(260deg)', opacity: 1, offset: 0.65 },
-              { transform: 'translate3d(' + (sway * 0.4) + 'px, ' + fall + 'px, 0) rotate(380deg)', opacity: .9 }
-            ], { duration: dur, easing: 'ease-in' });
-            anim.onfinish = (function (el) { return function () { el.remove(); }; })(f);
+            var depth = Math.random();            /* 0 = far, 1 = near */
+            var outer = document.createElement('span');
+            outer.className = 'fw-petal';
+            outer.style.left = (Math.random() * 97) + 'vw';
+            var inner = document.createElement('span');
+            inner.className = 'fw-petal-inner';
+            inner.textContent = FLOWERS[Math.floor(Math.random() * FLOWERS.length)];
+            inner.style.fontSize = (17 + depth * 22) + 'px';
+            if (depth < 0.35) {
+              inner.style.opacity = '.7';
+              inner.style.filter = 'blur(1px)';
+            }
+            outer.appendChild(inner);
+            layer.appendChild(outer);
+
+            var fall = H + 160;
+            var fallDur = 2500 + (1 - depth) * 700 + Math.random() * 500;
+            var fallAnim = outer.animate([
+              { transform: 'translate3d(0, -70px, 0)', opacity: 0 },
+              { transform: 'translate3d(0, 26px, 0)', opacity: 1, offset: 0.08 },
+              { transform: 'translate3d(0, ' + fall + 'px, 0)', opacity: 1 }
+            ], { duration: fallDur, easing: 'cubic-bezier(.3, .55, .55, 1)', fill: 'both' });
+            fallAnim.onfinish = (function (el) { return function () { el.remove(); }; })(outer);
+
+            var sway = 26 + Math.random() * 46;
+            var swayDur = 1300 + Math.random() * 900;
+            inner.animate([
+              { transform: 'translateX(0px) rotate(0deg) rotateX(0deg)' },
+              { transform: 'translateX(' + sway + 'px) rotate(130deg) rotateX(55deg)', offset: 0.33 },
+              { transform: 'translateX(' + (-sway) + 'px) rotate(255deg) rotateX(0deg)', offset: 0.66 },
+              { transform: 'translateX(' + (sway * 0.45) + 'px) rotate(380deg) rotateX(45deg)' }
+            ], { duration: swayDur, iterations: Infinity, easing: 'ease-in-out' });
           }
           function wave(n) { for (var i = 0; i < n; i++) petal(); }
-          wave(18);
-          timers.push(setTimeout(function () { wave(16); }, 450));
-          timers.push(setTimeout(function () { wave(16); }, 950));
-          timers.push(setTimeout(function () { wave(14); }, 1450));
-          timers.push(setTimeout(function () { wave(12); }, 1950));
+          wave(16);
+          timers.push(setTimeout(function () { wave(15); }, 420));
+          timers.push(setTimeout(function () { wave(15); }, 900));
+          timers.push(setTimeout(function () { wave(13); }, 1380));
+          timers.push(setTimeout(function () { wave(11); }, 1840));
 
           /* The whole celebration lasts 3 seconds, then fades out. */
           timers.push(setTimeout(function () {
