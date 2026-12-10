@@ -374,13 +374,13 @@
         100% { transform: translateY(0); opacity: 1; }
       }
       /* ---------- FCFS badge ---------- */
-      /* Prominent gold pill under the countdown copy carrying the
+      /* Prominent blue pill under the countdown copy carrying the
          "FCFS" mark in mono. */
       .fcfs-badge {
         display: inline-flex; align-items: center; gap: 11px; margin-top: 14px;
-        background: linear-gradient(135deg, #eec95e 0%, #c9a227 55%, #9a7b14 100%);
-        color: #171204; border-radius: 999px; padding: 8px 16px 8px 15px;
-        box-shadow: 0 12px 24px -10px rgba(212, 175, 55, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+        background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1e40af 100%);
+        color: #ffffff; border-radius: 999px; padding: 8px 16px 8px 15px;
+        box-shadow: 0 12px 24px -10px rgba(37, 99, 235, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
       }
       .fcfs-short { font-family: var(--font-mono); font-weight: 600; font-size: 16.5px; letter-spacing: .18em; line-height: 1.2; }
       /* ---------- Layout ---------- */
@@ -806,7 +806,7 @@
 
         <div class="countdown" id="countdown">
           <div>
-            <div class="cd-title" id="cdTitle">Registration closes December 10, 2026 at 5:03 PM WIB</div>
+            <div class="cd-title" id="cdTitle">Registration closes December 11, 2026 at 10:05 AM WIB</div>
             <div class="cd-sub" id="cdSub">When the countdown reaches zero, registration closes and the form below locks automatically.</div>
             <div class="fcfs-badge"><span class="fcfs-short">FCFS</span></div>
           </div>
@@ -1067,13 +1067,13 @@
             <p class="form-foot">By submitting this form, you agree to have your entry recorded with the details you registered, under the EVM wallet address you registered.</p>
           </form>
 
-          <!-- Closed state (shown automatically after December 10, 2026, 5:03 PM WIB) -->
+          <!-- Closed state (shown automatically after December 11, 2026, 10:05 AM WIB) -->
           <div class="success" id="closedState" role="status">
             <div class="success-icon closed-icon">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
             </div>
             <h2>Registration is closed</h2>
-            <p>Registration for Airdrop Chipset early access closed on <b>December 10, 2026 at 5:03 PM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.</p>
+            <p>Registration for Airdrop Chipset early access closed on <b>December 11, 2026 at 10:05 AM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.</p>
             <p class="final-note">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <span>Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.</span>
@@ -1251,11 +1251,11 @@
           menuHelp: 'Help Center', menuTerms: 'Terms & Conditions', menuPrivacy: 'Privacy Policy',
           menuOpen: 'Open menu', menuClose: 'Close menu',
           heroEyebrow: 'First wave, registration is now open',
-          heroEyebrowClosed: 'Registration ended December 10, 2026',
+          heroEyebrowClosed: 'Registration ended December 11, 2026',
           heroTitle: 'Claim your spot in <span class="hl">Airdrop Chipset</span> early access that will open your future opportunities',
           heroLede: 'Work through the quick steps below and send in the form with your EVM wallet address. Everyone who registers moves to the front of the line the moment Airdrop Chipset early access goes live.',
-          cdTitle: 'Registration closes December 10, 2026 at 5:03 PM WIB',
-          cdTitleClosed: 'Registration closed on December 10, 2026 at 5:03 PM WIB',
+          cdTitle: 'Registration closes December 11, 2026 at 10:05 AM WIB',
+          cdTitleClosed: 'Registration closed on December 11, 2026 at 10:05 AM WIB',
           cdSub: 'When the countdown reaches zero, registration closes and the form below locks automatically.',
           cdSubClosed: 'Registration is no longer open. Watch the official channels for the accepted wallets and next steps.',
           cdDays: 'Days', cdHours: 'Hours', cdMins: 'Minutes', cdSecs: 'Seconds',
@@ -1286,7 +1286,7 @@
           submitBtn: 'Get Early Access',
           formFoot: 'By submitting this form, you agree to have your entry recorded with the details you registered, under the EVM wallet address you registered.',
           closedTitle: 'Registration is closed',
-          closedBody: 'Registration for Airdrop Chipset early access closed on <b>December 10, 2026 at 5:03 PM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.',
+          closedBody: 'Registration for Airdrop Chipset early access closed on <b>December 11, 2026 at 10:05 AM WIB</b>, and the form is no longer accepting entries. Accepted wallets and next steps will be announced on the official X account and Telegram channel.',
           closedNote: 'Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.',
           successTitle: "Registration confirmed",
           successBody: "Your registration has been recorded. Your entry is recorded under the wallet below.",
@@ -1309,13 +1309,13 @@
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
         /* ---------- Registration closing schedule ----------
-           Registration closes on December 10, 2026 at 5:03 PM WIB —
-           ten hours after the schedule was set on the morning of
+           Registration closes on December 11, 2026 at 10:05 AM WIB —
+           24 hours after the schedule was set on the morning of
            December 10, 2026. A live countdown runs in the hero; the
            moment it reaches zero, or the page is opened after the
            deadline, the form is replaced by the closed state and
            submits are rejected. */
-        var CLOSE_AT = Date.parse('2026-12-10T17:03:00+07:00');
+        var CLOSE_AT = Date.parse('2026-12-11T10:05:00+07:00');
         var isClosed = false;
         var closedState = byId('closedState');
         var liveDot = byId('liveDot');
@@ -1756,7 +1756,7 @@
               '<h3>Lost your entry code?</h3>' +
               '<p>Your entry code (for example <span class="mono">CHIPSET-XXXXXX</span>) is shown once, right after a successful submission. If you lose it, your registration is still recorded under your wallet address. The code is proof you can present if your entry ever needs to be re-verified; it is not the registration itself.</p>' +
               '<h3>Missed the registration deadline?</h3>' +
-              '<p>Registration closes on December 10, 2026 at 5:03 PM WIB. If you miss it, watch the official X account and Telegram channel, because any future registration period will be announced there first. Entries cannot be added after the deadline, and anyone offering to add you in return for a fee is not part of the team.</p>' +
+              '<p>Registration closes on December 11, 2026 at 10:05 AM WIB. If you miss it, watch the official X account and Telegram channel, because any future registration period will be announced there first. Entries cannot be added after the deadline, and anyone offering to add you in return for a fee is not part of the team.</p>' +
               '<h3>Getting help safely</h3>' +
               '<p>Ask in the Airdrop Chipset Telegram group, and describe what you entered and the exact error you saw. Support is only provided through the official channels linked from this site. The team will never contact you first by direct message, and will never ask for your seed phrase, private key, password, or a payment. Anyone who does is impersonating the team.</p>'
           },
