@@ -357,7 +357,12 @@
       }
       .cd-title { font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.25; }
       .cd-sub { font-size: 13px; color: var(--hero-soft); margin-top: 3px; line-height: 1.5; max-width: 340px; }
-      .cd-units { display: flex; gap: 9px; margin-left: auto; }
+      .cd-units { display: flex; gap: 9px; }
+      /* Right-hand cluster of the countdown block: the timer units
+         with the FCFS badge attached directly beneath them, so the
+         badge reads as part of the schedule block instead of a
+         separate pill floating under the copy on the left. */
+      .cd-side { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
       .cd-unit {
         background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
         border: 1px solid var(--gold-line); border-radius: 12px;
@@ -374,15 +379,19 @@
         100% { transform: translateY(0); opacity: 1; }
       }
       /* ---------- FCFS badge ---------- */
-      /* Prominent blue pill under the countdown copy carrying the
-         "FCFS" mark in mono. */
+      /* Chip attached under the countdown units, styled in the same
+         language as the rest of the schedule block — the translucent
+         panel, gold hairline and inset highlight of the timer units
+         and hero chips — carrying the "FCFS" mark in gold mono. */
       .fcfs-badge {
-        display: inline-flex; align-items: center; gap: 11px; margin-top: 14px;
-        background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1e40af 100%);
-        color: #ffffff; border-radius: 999px; padding: 8px 16px 8px 15px;
-        box-shadow: 0 12px 24px -10px rgba(37, 99, 235, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+        display: inline-flex; align-items: center; gap: 9px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+        border: 1px solid var(--gold-line); border-radius: 999px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+        padding: 7px 14px; color: var(--gold-bright);
       }
-      .fcfs-short { font-family: var(--font-mono); font-weight: 600; font-size: 16.5px; letter-spacing: .18em; line-height: 1.2; }
+      .fcfs-badge .tick { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+      .fcfs-short { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; letter-spacing: .18em; line-height: 1.2; }
       /* ---------- Layout ---------- */
       .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; margin-top: 56px; align-items: start; }
 
@@ -808,13 +817,15 @@
           <div>
             <div class="cd-title" id="cdTitle">Registration closes December 11, 2026 at 10:05 AM WIB</div>
             <div class="cd-sub" id="cdSub">When the countdown reaches zero, registration closes and the form below locks automatically.</div>
-            <div class="fcfs-badge"><span class="fcfs-short">FCFS</span></div>
           </div>
-          <div class="cd-units" id="cdUnits" role="timer" aria-label="Time left before registration closes">
-            <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-lab">Days</div></div>
-            <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-lab">Hours</div></div>
-            <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-lab">Minutes</div></div>
-            <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-lab">Seconds</div></div>
+          <div class="cd-side">
+            <div class="cd-units" id="cdUnits" role="timer" aria-label="Time left before registration closes">
+              <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-lab">Days</div></div>
+              <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-lab">Hours</div></div>
+              <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-lab">Minutes</div></div>
+              <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-lab">Seconds</div></div>
+            </div>
+            <div class="fcfs-badge"><span class="tick"></span><span class="fcfs-short">FCFS</span></div>
           </div>
         </div>
 
