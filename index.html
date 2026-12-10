@@ -728,7 +728,11 @@
          detail pages, with the success content in one centred card
          instead of squeezed inside the form card. */
       .joined-card {
-        margin-top: 18px; max-width: 720px;
+        /* The auto side margins are what actually centre the card:
+           without them a max-width block sits flush left in the
+           joined page's column, 50px off the page axis that the
+           full-width banner above it is centred on. */
+        margin: 18px auto 0; max-width: 720px;
         background: linear-gradient(165deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018) 55%, rgba(212, 175, 55, .03));
         border: 1px solid var(--gold-line); border-radius: 18px;
         padding: 36px 32px 28px;
