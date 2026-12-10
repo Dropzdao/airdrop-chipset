@@ -19,6 +19,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Cloudflare Turnstile (real widget): explicit rendering, the
+         main script below renders it into #turnstileWidget via the
+         onload callback once this API script has loaded. -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -466,6 +470,15 @@
       .err { display: none; font-size: 13px; color: var(--danger); margin-top: 6px; font-weight: 600; }
       .err.show { display: block; }
 
+      /* ---------- Human verification — Cloudflare Turnstile ----------
+         The real Turnstile widget renders its own iframe inside
+         #turnstileWidget (see the form markup); this only reserves
+         the widget's space in the form so the layout does not jump
+         while it loads, and flags the widget when a submit is
+         attempted before verification has succeeded. */
+      .cf-turnstile { min-height: 65px; }
+      .cf-turnstile.invalid { outline: 2px solid var(--danger); outline-offset: 3px; border-radius: 4px; }
+
       .submit-btn {
         width: 100%; margin-top: 6px; border: 0; cursor: pointer;
         background: linear-gradient(135deg, #eec95e 0%, #c9a227 55%, #9a7b14 100%);
@@ -478,6 +491,10 @@
       }
       .submit-btn:hover { filter: brightness(1.1); }
       .submit-btn:active { transform: scale(.985); }
+      /* Locked until Cloudflare Turnstile verification succeeds. */
+      .submit-btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
+      .submit-btn[disabled]:hover { filter: none; }
+      .submit-btn[disabled]:active { transform: none; }
       .form-foot { font-size: 12.5px; color: var(--ink-faint); text-align: center; margin: 14px 0 0; line-height: 1.55; }
 
       /* ---------- Success ---------- */
@@ -1071,7 +1088,16 @@
               <div class="err" id="err-wallet">Invalid wallet address: it must start with 0x and be 42 characters long.</div>
             </div>
 
-            <button type="submit" class="submit-btn">
+            <div class="field">
+              <span class="lbl" id="turnstileLbl">Human Verification <span class="req">*</span></span>
+              <!-- Real Cloudflare Turnstile widget: the API script in
+                   the head renders the widget into this container
+                   (explicit rendering, Managed mode). -->
+              <div class="cf-turnstile" id="turnstileWidget" data-sitekey="0x4AAAAAAGpH0MwLvooELH-g"></div>
+              <div class="err" id="err-captcha">Please complete the verification above first: finish the Cloudflare verification to confirm you are human before submitting.</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
               <span>Get Early Access</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </button>
@@ -1414,6 +1440,67 @@
         function shortWallet(w) {
           return w.length > 14 ? w.slice(0, 8) + '…' + w.slice(-6) : w;
         }
+
+        /* ---------- Human verification — Cloudflare Turnstile ----------
+           The real Cloudflare Turnstile widget: the API script in
+           the head (challenges.cloudflare.com) renders it into
+           #turnstileWidget inside the form, in Managed mode. This
+           is a client-side check only — the site is static and has
+           no backend, so there is no server-side token validation
+           and no secret key anywhere in this page. The submit
+           button stays disabled until Turnstile's success callback
+           hands us a token; when a token expires or the widget
+           errors, the button locks again and the widget resets. */
+        var turnstileEl  = byId('turnstileWidget');
+        var captchaErr   = byId('err-captcha');
+        var submitBtn    = byId('submitBtn');
+        var tsToken      = '';
+        var tsWidgetId   = null;
+        var tsRendered   = false;
+
+        function showCaptchaErr() {
+          if (captchaErr) captchaErr.classList.add('show');
+          if (turnstileEl) turnstileEl.classList.add('invalid');
+        }
+        function hideCaptchaErr() {
+          if (captchaErr) captchaErr.classList.remove('show');
+          if (turnstileEl) turnstileEl.classList.remove('invalid');
+        }
+        function lockSubmit() {
+          tsToken = '';
+          if (submitBtn) submitBtn.disabled = true;
+        }
+        function resetTurnstile() {
+          lockSubmit();
+          if (window.turnstile && tsWidgetId !== null) {
+            try { window.turnstile.reset(tsWidgetId); } catch (e) { /* widget already gone */ }
+          }
+        }
+        function renderTurnstile() {
+          if (tsRendered || !window.turnstile || !turnstileEl) return;
+          tsRendered = true;
+          tsWidgetId = window.turnstile.render(turnstileEl, {
+            sitekey: turnstileEl.getAttribute('data-sitekey'),
+            callback: function (token) {
+              tsToken = token || '';
+              if (tsToken) {
+                hideCaptchaErr();
+                if (submitBtn) submitBtn.disabled = false;
+              } else {
+                lockSubmit();
+              }
+            },
+            'expired-callback': function () { resetTurnstile(); },
+            'error-callback': function () { resetTurnstile(); }
+          });
+        }
+        /* The API script calls window.onTurnstileLoad once it has
+           loaded (see the onload parameter on its script tag). If
+           it somehow finished loading before this script ran, the
+           fallback call below renders the widget right away. */
+        window.onTurnstileLoad = renderTurnstile;
+        if (window.turnstile) renderTurnstile();
+
         /* ---------- Submit ---------- */
         var VALIDATORS = {
           x:            isValidX,
@@ -1447,6 +1534,15 @@
 
           if (!allOk) {
             if (firstBad) firstBad.focus();
+            return;
+          }
+
+          /* Human verification gate: the registration only goes
+             through once Cloudflare Turnstile has verified the
+             visitor and handed us a token. */
+          if (!tsToken) {
+            showCaptchaErr();
+            if (turnstileEl) turnstileEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
             return;
           }
 
