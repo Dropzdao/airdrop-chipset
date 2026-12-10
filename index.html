@@ -508,29 +508,48 @@
       .closed-icon { background: var(--warn-soft); color: var(--warn); }
 
       /* ---------- Join celebration ----------
-         A full-screen overlay that plays for about 3 seconds the
-         moment a registration succeeds: a single 🎉 above the word
-         "Congratulations" in the centre, while lots of flower emoji
-         drift down like falling petals for the whole duration. It
-         is pointer-events:none so it never blocks the success panel
-         underneath, and it removes itself when done. */
+         Plays once for exactly 5 seconds the moment a registration
+         succeeds, and never covers the success page's content:
+         - The word "Congratulations" (with a single 🎉 above it)
+           lives in an in-flow banner on the joined page itself, in
+           its own space above the success card — it pushes nothing
+           around and overlays nothing.
+         - The falling flowers drift down a fixed layer that sits
+           BEHIND the joined page (the joined page paints above it),
+           so petals are visible in the open space around the card
+           but pass behind the card instead of over its text, entry
+           code, or Copy code button.
+         After 5 seconds everything fades out and removes itself,
+         leaving the clean success page. */
       .celebration {
-        position: fixed; inset: 0; z-index: 999;
-        display: grid; place-items: center;
+        position: fixed; inset: 0; z-index: 1;
         pointer-events: none; overflow: hidden;
-        background: radial-gradient(720px 460px at 50% 42%, rgba(4, 6, 12, .28), rgba(4, 6, 12, 0) 72%);
-        opacity: 0; transition: opacity .35s ease;
+        opacity: 0; transition: opacity .4s ease;
       }
       .celebration.show { opacity: 1; }
       .celebration.out { opacity: 0; }
+      /* The joined page paints above the petal layer, so falling
+         flowers can never cover its content. */
+      #joinedPage { position: relative; z-index: 2; }
+      .celebration-banner {
+        position: relative; text-align: center;
+        margin-top: 26px; padding: 30px 12px 8px;
+        max-height: 240px; overflow: hidden;
+        transition: opacity .4s ease, max-height .4s ease, padding .4s ease, margin .4s ease;
+      }
+      .celebration-banner[hidden] { display: none; }
+      .celebration-banner.out {
+        opacity: 0; max-height: 0;
+        padding-top: 0; padding-bottom: 0; margin-top: 0;
+      }
       .celebration-glow {
-        position: absolute; left: 50%; top: 42%; z-index: 0;
-        width: min(80vw, 660px); height: min(80vw, 660px);
+        position: absolute; left: 50%; top: 50%; z-index: 0;
+        width: min(80vw, 560px); height: min(80vw, 560px);
         border-radius: 50%; pointer-events: none;
-        background: radial-gradient(circle, rgba(212, 175, 55, .32) 0%, rgba(212, 175, 55, .11) 46%, rgba(212, 175, 55, 0) 70%);
+        background: radial-gradient(circle, rgba(212, 175, 55, .30) 0%, rgba(212, 175, 55, .10) 46%, rgba(212, 175, 55, 0) 70%);
         opacity: 0; transform: translate(-50%, -50%) scale(.55);
       }
-      .celebration.show .celebration-glow { animation: celebGlow 2.9s ease-out both; }
+      .celebration-banner.show .celebration-glow { animation: celebGlow 4.6s ease-out both; }
       @keyframes celebGlow {
         0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
         22% { opacity: .95; }
@@ -539,9 +558,8 @@
       .celebration-word {
         position: relative; z-index: 1;
         font-family: var(--font-serif); font-weight: 700;
-        font-size: clamp(44px, 9vw, 88px); line-height: 1.1; letter-spacing: -0.01em;
-        text-align: center; padding: 0 20px;
-        filter: drop-shadow(0 6px 22px rgba(0, 0, 0, .55));
+        font-size: clamp(38px, 8vw, 62px); line-height: 1.1; letter-spacing: -0.01em;
+        text-align: center; padding: 0 12px;
         animation: celebPop .65s cubic-bezier(.22, 1, .36, 1) both;
       }
       .celebration-text {
@@ -583,7 +601,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .celebration-word, .celebration-text, .celebration-party,
-        .celebration.show .celebration-glow { animation: none; }
+        .celebration-banner.show .celebration-glow { animation: none; }
       }
 
       /* ---------- Site footer ---------- */
@@ -1083,6 +1101,15 @@
       <div class="page-kicker">Registration complete</div>
       <p class="page-lede">Your registration has been recorded. This is your own confirmation page — save your entry code, it's proof of your registration if it ever needs to be re-verified.</p>
 
+      <!-- Celebration banner: in-flow, in its own space above the
+           success card, so it never overlays the card's content.
+           Shown by the script for exactly 5 seconds after joining,
+           then collapsed away. -->
+      <div class="celebration-banner" id="celebrationBanner" hidden>
+        <div class="celebration-glow" aria-hidden="true"></div>
+        <div class="celebration-word"><span class="celebration-party" aria-hidden="true">🎉</span><span class="celebration-text">Congratulations</span></div>
+      </div>
+
       <div class="joined-card">
         <div class="success" id="successState" role="status">
           <div class="success-icon">
@@ -1114,7 +1141,9 @@
     </div>
     </div>
 
-    <!-- Join celebration overlay (filled and removed by the script) -->
+    <!-- Falling-flower layer for the join celebration: fixed, but
+         painted behind the joined page so petals never cover its
+         content. Filled and removed by the script. -->
     <div class="celebration" id="celebration" aria-hidden="true"></div>
 
     <script>
@@ -1394,7 +1423,8 @@
 
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the joined page on its
-             own, then play the celebration over that page. */
+             own, then play the celebration on that page (banner
+             in-flow, petals behind the page — never over it). */
           successState.classList.add('show');
           showJoined();
           celebrate();
@@ -1416,26 +1446,29 @@
 
         /* ---------- Join celebration ----------
            Plays once, right after a successful registration, for
-           about 3 seconds: a single 🎉 sits above a big centred
-           "Congratulations" while lots of flower emoji fall from
-           the top like petals for the whole duration. Everything is
-           animated with the Web Animations API and cleaned up
-           afterwards. Skipped entirely for visitors who prefer
-           reduced motion. */
+           exactly 5 seconds — and never covers the success page:
+           the "Congratulations" banner is part of the joined page's
+           own layout, in its own space above the success card, and
+           the falling flowers drift down a layer painted BEHIND the
+           joined page, so petals show in the open space around the
+           card but pass behind the card instead of over its text,
+           entry code, or Copy code button. At 4.6s everything
+           starts fading; at exactly 5s it is all removed and the
+           banner space collapses, leaving the clean success page.
+           Skipped entirely for visitors who prefer reduced motion. */
         function celebrate() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           var layer = byId('celebration');
-          if (!layer) return;
+          var banner = byId('celebrationBanner');
+          if (!layer || !banner) return;
           layer.innerHTML = '';
 
-          var glow = document.createElement('div');
-          glow.className = 'celebration-glow';
-          layer.appendChild(glow);
+          banner.hidden = false;
+          banner.classList.remove('out');
+          /* Force a reflow so the pop-in animation replays cleanly. */
+          void banner.offsetWidth;
+          banner.classList.add('show');
 
-          var word = document.createElement('div');
-          word.className = 'celebration-word';
-          word.innerHTML = '<span class="celebration-party" aria-hidden="true">🎉</span><span class="celebration-text">Congratulations</span>';
-          layer.appendChild(word);
           layer.classList.remove('out');
           layer.classList.add('show');
 
@@ -1453,7 +1486,7 @@
              no petals stuck at the top. Nearer petals are bigger,
              sharper and fall faster; farther ones are smaller,
              softer and slower, which gives the fall real depth.
-             Petals spawn in waves across the whole 3 seconds so the
+             Petals spawn in waves across the whole 5 seconds so the
              screen stays full of falling flowers throughout. */
           var FLOWERS = ['🌸', '🌺', '🌼', '🌷', '💐', '🌹'];
           function petal() {
@@ -1491,21 +1524,26 @@
             ], { duration: swayDur, iterations: Infinity, easing: 'ease-in-out' });
           }
           function wave(n) { for (var i = 0; i < n; i++) petal(); }
-          wave(16);
-          timers.push(setTimeout(function () { wave(15); }, 420));
-          timers.push(setTimeout(function () { wave(15); }, 900));
-          timers.push(setTimeout(function () { wave(13); }, 1380));
-          timers.push(setTimeout(function () { wave(11); }, 1840));
+          wave(18);
+          timers.push(setTimeout(function () { wave(16); }, 600));
+          timers.push(setTimeout(function () { wave(16); }, 1250));
+          timers.push(setTimeout(function () { wave(14); }, 1950));
+          timers.push(setTimeout(function () { wave(12); }, 2650));
+          timers.push(setTimeout(function () { wave(10); }, 3350));
 
-          /* The whole celebration lasts 3 seconds, then fades out. */
+          /* The celebration lasts exactly 5 seconds: the fade-out
+             starts at 4.6s and everything is removed at 5s. */
           timers.push(setTimeout(function () {
             layer.classList.add('out');
-            timers.push(setTimeout(function () {
-              layer.classList.remove('show', 'out');
-              layer.innerHTML = '';
-              timers.forEach(clearTimeout);
-            }, 380));
-          }, 3000));
+            banner.classList.add('out');
+          }, 4600));
+          timers.push(setTimeout(function () {
+            layer.classList.remove('show', 'out');
+            layer.innerHTML = '';
+            banner.classList.remove('show', 'out');
+            banner.hidden = true;
+            timers.forEach(clearTimeout);
+          }, 5000));
         }
 
         /* ---------- Success actions ---------- */
