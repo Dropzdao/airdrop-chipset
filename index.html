@@ -604,6 +604,21 @@
       }
       .page-nav-links a:hover { border-color: var(--accent); color: var(--accent-strong); }
       .page-nav-links a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+
+      /* ---------- Joined page (separate page after joining) ----------
+         Once a registration succeeds, the whole home page is hidden
+         and this page is shown on its own — same outer frame as the
+         detail pages, with the success content in one centred card
+         instead of squeezed inside the form card. */
+      .joined-card {
+        margin-top: 30px; max-width: 720px;
+        background: linear-gradient(165deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018) 55%, rgba(212, 175, 55, .03));
+        border: 1px solid var(--gold-line); border-radius: 18px;
+        padding: 36px 32px 28px;
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .07);
+      }
+      .joined-card .success { padding: 0; }
+      .joined-card .success p { max-width: 520px; }
     </style>
   </head>
   <body>
@@ -929,35 +944,6 @@
             </p>
           </div>
 
-          <!-- Success state -->
-          <div class="success" id="successState" role="status">
-            <div class="success-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-            </div>
-            <h2>You're in!</h2>
-            <p>Your registration has been recorded. Save your entry code below, it's proof of your registration if it ever needs to be re-verified.</p>
-
-            <div class="entry-code">
-              <div>
-                <div class="code-label">Entry Code</div>
-                <div class="code-value" id="entryCode">CHIPSET-000000</div>
-              </div>
-              <button type="button" class="copy-btn" id="copyCodeBtn">Copy code</button>
-            </div>
-
-            <dl class="recap">
-              <div><dt>Username X</dt><dd id="recapX">…</dd></div>
-              <div><dt>Quote Post</dt><dd class="mono" id="recapQuote">…</dd></div>
-              <div><dt>Telegram</dt><dd id="recapTelegram">…</dd></div>
-              <div><dt>EVM Wallet</dt><dd class="mono" id="recapWallet">…</dd></div>
-            </dl>
-
-            <p style="margin-bottom:6px">Next steps will be announced on the official Airdrop Chipset X and Telegram. Keep an eye on both channels.</p>
-            <p class="final-note">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>This registration is final, once you've registered, your entry can't be cancelled, withdrawn, or changed.</span>
-            </p>
-          </div>
         </section>
       </div>
 
@@ -998,6 +984,48 @@
         <h3 id="pageNavTitle">More pages</h3>
         <div class="page-nav-links" id="pageNavLinks"></div>
       </nav>
+    </main>
+
+    <!-- Joined page (separate page shown only after a successful join) -->
+    <main class="page" id="joinedPage" hidden>
+      <a class="back-btn" href="#" id="joinedBackBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+        <span>Back to home</span>
+      </a>
+      <div class="page-kicker">Registration complete</div>
+      <h2 class="page-title">You're in!</h2>
+      <p class="page-lede">Your registration has been recorded. This is your own confirmation page — save your entry code, it's proof of your registration if it ever needs to be re-verified.</p>
+
+      <div class="joined-card">
+        <div class="success" id="successState" role="status">
+          <div class="success-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h2>Registration confirmed</h2>
+          <p>Keep this page's details somewhere safe. Your entry is recorded under the wallet below.</p>
+
+          <div class="entry-code">
+            <div>
+              <div class="code-label">Entry Code</div>
+              <div class="code-value" id="entryCode">CHIPSET-000000</div>
+            </div>
+            <button type="button" class="copy-btn" id="copyCodeBtn">Copy code</button>
+          </div>
+
+          <dl class="recap">
+            <div><dt>Username X</dt><dd id="recapX">…</dd></div>
+            <div><dt>Quote Post</dt><dd class="mono" id="recapQuote">…</dd></div>
+            <div><dt>Telegram</dt><dd id="recapTelegram">…</dd></div>
+            <div><dt>EVM Wallet</dt><dd class="mono" id="recapWallet">…</dd></div>
+          </dl>
+
+          <p style="margin-bottom:6px">Next steps will be announced on the official Airdrop Chipset X and Telegram. Keep an eye on both channels.</p>
+          <p class="final-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>This registration is final, once you've registered, your entry can't be cancelled, withdrawn, or changed.</span>
+          </p>
+        </div>
+      </div>
     </main>
     </div>
     </div>
@@ -1058,6 +1086,7 @@
         var menuBtn      = byId('menuBtn');
         var menuPanel    = byId('menuPanel');
         var topicPage    = byId('topicPage');
+        var joinedPage   = byId('joinedPage');
         var pageKicker   = byId('pageKicker');
         var pageTitle    = byId('pageTitle');
         var pageLede     = byId('pageLede');
@@ -1172,6 +1201,9 @@
             form.style.display = 'none';
             closedState.classList.add('show');
           }
+          /* If the joined page is already showing, registration has
+             succeeded for this visitor, so never swap it for the
+             closed state. */
         }
 
         function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -1274,11 +1306,23 @@
           byId('recapTelegram').textContent = values.telegramUser.charAt(0) === '@' ? values.telegramUser : '@' + values.telegramUser;
           byId('recapWallet').textContent = shortWallet(values.wallet);
 
-          form.style.display = 'none';
+          /* Separate page after joining: hide the whole home page
+             (hero, steps and form) and show the joined page on its
+             own, then play the celebration over that page. */
           successState.classList.add('show');
-          successState.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showJoined();
           celebrate();
         });
+
+        /* ---------- Joined page ---------- */
+        function showJoined() {
+          for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = 'none';
+          if (wrapEl) wrapEl.style.display = 'none';
+          topicPage.hidden = true;
+          joinedPage.hidden = false;
+          document.title = "You're in! | Airdrop Chipset";
+          window.scrollTo(0, 0);
+        }
 
         /* ---------- Join celebration ----------
            Plays once, right after a successful registration, for
@@ -1571,6 +1615,7 @@
              its top/bottom padding stays behind as dead space above the
              detail page and the page no longer starts on the home frame. */
           if (wrapEl) wrapEl.style.display = 'none';
+          if (joinedPage) joinedPage.hidden = true;
           topicPage.hidden = false;
           document.title = topic.title + ' | Airdrop Chipset';
           window.scrollTo(0, 0);
@@ -1580,6 +1625,7 @@
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = '';
           if (wrapEl) wrapEl.style.display = '';
           topicPage.hidden = true;
+          if (joinedPage) joinedPage.hidden = true;
           document.title = baseTitle;
         }
 
@@ -1616,6 +1662,13 @@
           ev.preventDefault();
           if (window.history && window.history.length > 1) window.history.back();
           else { window.location.hash = ''; showHome(); }
+        });
+
+        byId('joinedBackBtn').addEventListener('click', function (ev) {
+          ev.preventDefault();
+          window.location.hash = '';
+          showHome();
+          window.scrollTo(0, 0);
         });
 
         route();
