@@ -508,20 +508,19 @@
       .closed-icon { background: var(--warn-soft); color: var(--warn); }
 
       /* ---------- Join celebration ----------
-         Plays once for exactly 5 seconds the moment a registration
-         succeeds, and never covers the success page's content:
-         - The word "Congratulation" (with a single 🎉 below it
-           and a "You get $10" line with the USDT logo under that)
-           lives in an in-flow banner on the joined page itself, in
-           its own space above the success card — it pushes nothing
-           around and overlays nothing.
-         - The falling flowers drift down a fixed layer that sits
-           BEHIND the joined page (the joined page paints above it),
-           so petals are visible in the open space around the card
-           but pass behind the card instead of over its text, entry
-           code, or Copy code button.
-         After 5 seconds everything fades out and removes itself,
-         leaving the clean success page. */
+         The "Congratulation 🎉 / You get $10" wording is a permanent
+         part of the joined page: it lives in an in-flow banner in
+         its own space above the success card and stays there for as
+         long as the page is open — it never fades out, collapses, or
+         overlays anything.
+         Only the falling flowers are timed: they play once for
+         exactly 5 seconds the moment a registration succeeds,
+         drifting down a fixed layer that sits BEHIND the joined
+         page (the joined page paints above it), so petals are
+         visible in the open space around the card but pass behind
+         the card instead of over its text, entry code, or Copy
+         code button. After 5 seconds the petal layer removes
+         itself, leaving the wording and the clean success page. */
       .celebration {
         position: fixed; inset: 0; z-index: 1;
         pointer-events: none; overflow: hidden;
@@ -535,14 +534,8 @@
       .celebration-banner {
         position: relative; text-align: center;
         margin-top: 26px; padding: 30px 12px 8px;
-        max-height: 340px; overflow: hidden;
-        transition: opacity .4s ease, max-height .4s ease, padding .4s ease, margin .4s ease;
       }
       .celebration-banner[hidden] { display: none; }
-      .celebration-banner.out {
-        opacity: 0; max-height: 0;
-        padding-top: 0; padding-bottom: 0; margin-top: 0;
-      }
       .celebration-glow {
         position: absolute; left: 50%; top: 50%; z-index: 0;
         width: min(80vw, 560px); height: min(80vw, 560px);
@@ -1122,8 +1115,8 @@
 
       <!-- Celebration banner: in-flow, in its own space above the
            success card, so it never overlays the card's content.
-           Shown by the script for exactly 5 seconds after joining,
-           then collapsed away. -->
+           The wording is permanent — it stays on the joined page.
+           Only the falling flowers are timed (5 seconds). -->
       <div class="celebration-banner" id="celebrationBanner" hidden>
         <div class="celebration-glow" aria-hidden="true"></div>
         <div class="celebration-word"><span class="celebration-text">Congratulation</span><span class="celebration-party" aria-hidden="true">🎉</span></div>
@@ -1456,6 +1449,17 @@
           if (wrapEl) wrapEl.style.display = 'none';
           topicPage.hidden = true;
           joinedPage.hidden = false;
+          /* The "Congratulation 🎉 / You get $10" banner is a
+             permanent part of this page: show it now and leave it —
+             nothing ever hides or collapses it again. Only the
+             falling flowers (see celebrate) are timed. */
+          var banner = byId('celebrationBanner');
+          if (banner) {
+            banner.hidden = false;
+            /* Force a reflow so the pop-in animation plays cleanly. */
+            void banner.offsetWidth;
+            banner.classList.add('show');
+          }
           /* The success page leaves the locked desktop fit: the fit
              script sees this class and renders the stage fluid, at
              the real screen width. */
@@ -1464,30 +1468,23 @@
           window.scrollTo(0, 0);
         }
 
-        /* ---------- Join celebration ----------
-           Plays once, right after a successful registration, for
-           exactly 5 seconds — and never covers the success page:
-           the "Congratulation" banner is part of the joined page's
-           own layout, in its own space above the success card, and
-           the falling flowers drift down a layer painted BEHIND the
-           joined page, so petals show in the open space around the
-           card but pass behind the card instead of over its text,
-           entry code, or Copy code button. At 4.6s everything
-           starts fading; at exactly 5s it is all removed and the
-           banner space collapses, leaving the clean success page.
-           Skipped entirely for visitors who prefer reduced motion. */
+        /* ---------- Join celebration (falling flowers) ----------
+           The 5 seconds apply ONLY to this falling-flower
+           animation. The "Congratulation 🎉 / You get $10" banner
+           is permanent page content (shown by showJoined) and is
+           never touched here. The flowers drift down a layer
+           painted BEHIND the joined page, so petals show in the
+           open space around the card but pass behind the card
+           instead of over its text, entry code, or Copy code
+           button. At 4.6s the petal layer starts fading; at
+           exactly 5s it is removed, leaving the wording and the
+           clean success page. Skipped entirely for visitors who
+           prefer reduced motion (the banner still shows). */
         function celebrate() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           var layer = byId('celebration');
-          var banner = byId('celebrationBanner');
-          if (!layer || !banner) return;
+          if (!layer) return;
           layer.innerHTML = '';
-
-          banner.hidden = false;
-          banner.classList.remove('out');
-          /* Force a reflow so the pop-in animation replays cleanly. */
-          void banner.offsetWidth;
-          banner.classList.add('show');
 
           layer.classList.remove('out');
           layer.classList.add('show');
@@ -1551,17 +1548,15 @@
           timers.push(setTimeout(function () { wave(12); }, 2650));
           timers.push(setTimeout(function () { wave(10); }, 3350));
 
-          /* The celebration lasts exactly 5 seconds: the fade-out
-             starts at 4.6s and everything is removed at 5s. */
+          /* The flower animation lasts exactly 5 seconds: the
+             fade-out starts at 4.6s and the petal layer is removed
+             at 5s. The banner is not touched — its wording stays. */
           timers.push(setTimeout(function () {
             layer.classList.add('out');
-            banner.classList.add('out');
           }, 4600));
           timers.push(setTimeout(function () {
             layer.classList.remove('show', 'out');
             layer.innerHTML = '';
-            banner.classList.remove('show', 'out');
-            banner.hidden = true;
             timers.forEach(clearTimeout);
           }, 5000));
         }
