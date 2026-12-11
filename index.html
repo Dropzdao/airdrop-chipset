@@ -327,7 +327,8 @@ padding: 7px 14px; background: #ffffff;
          Tasks and form fields are merged per item in ONE compact
          card: each step carries its own field directly below it
          (step 1 -> X Username, step 2 -> Quote Post Link,
-         step 4 -> Telegram Username), laid out as a 2 x 2 grid so
+         step 3 -> Telegram Username, step 4 -> Gmail Address),
+         laid out as a 2 x 2 grid so
          the card stays short. Human verification and the submit
          button close the same card. There is no separate
          registration-form block or heading. */
@@ -362,10 +363,6 @@ padding: 7px 14px; background: #ffffff;
       /* The field sits at the bottom of its step, so the inputs in
          a row line up even when the step copy wraps differently. */
       .step .field { margin-top: auto; padding-top: 12px; }
-      /* Step 3 has no field; its button drops to the bottom of the
-         cell instead, level with step 4's field. */
-      .step-no-field p { margin-bottom: 12px; }
-      .step.step-no-field .go { margin-top: auto; }
       .step-num {
         flex: none; width: 34px; text-align: center;
         font-family: var(--font-mono); font-weight: 600; font-size: 15px;
@@ -412,7 +409,7 @@ padding: 7px 14px; background: #ffffff;
       /* Inputs sit at 16px on purpose: below 16px some mobile browsers
          force a zoom-in when a field gains focus, which would fight the
          locked viewport scale. At 16px a tap focuses without zooming. */
-      input[type="text"], input[type="url"] {
+      input[type="text"], input[type="url"], input[type="email"] {
         width: 100%; padding: 10px 13px; border-radius: 10px;
         border: 1.5px solid var(--line-strong); background: #ffffff;
         color: var(--ink); font: inherit; font-size: 16px; min-height: 44px;
@@ -1028,29 +1025,31 @@ padding: 7px 14px; background: #ffffff;
               </div>
             </article>
 
-            <article class="step step-no-field">
+            <article class="step">
               <div class="step-num">3</div>
               <div class="step-main">
                 <h3>Join our Telegram channel</h3>
-                <p>Join the official Airdrop Chipset Telegram channel and stay subscribed.</p>
+                <p>Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.</p>
                 <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <article class="step">
-              <div class="step-num">4</div>
-              <div class="step-main">
-                <h3>Join our Telegram group</h3>
-                <p>Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member.</p>
-                <a class="go" href="https://t.me/airdropchipset/6370?comment=77627" target="_blank" rel="noopener">Open Telegram
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
                 <div class="field">
                   <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
                   <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
                   <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and be at least 5 characters long.</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step">
+              <div class="step-num">4</div>
+              <div class="step-main">
+                <h3>Submit Gmail</h3>
+                <p>Submit your Gmail address below so we can contact you about your registration and early access updates.</p>
+                <div class="field">
+                  <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
+                  <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
+                  <div class="err" id="err-gmail">Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.</div>
                 </div>
               </div>
             </article>
@@ -1184,6 +1183,7 @@ padding: 7px 14px; background: #ffffff;
           <dl class="recap">
             <div><dt>X Username</dt><dd id="recapX">…</dd></div>
             <div><dt>Telegram Username</dt><dd id="recapTelegram">…</dd></div>
+            <div><dt>Gmail Address</dt><dd id="recapGmail">…</dd></div>
           </dl>
 
           <p style="margin-bottom:6px">Next steps will be announced on the official Airdrop Chipset X and Telegram. Keep an eye on both channels.</p>
@@ -1295,15 +1295,16 @@ padding: 7px 14px; background: #ffffff;
           step2Title: 'Like, repost & quote the announcement post',
           step2Body: 'Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.',
           step3Title: 'Join our Telegram channel',
-          step3Body: 'Join the official Airdrop Chipset Telegram channel and stay subscribed.',
-          step4Title: 'Join our Telegram group',
-          step4Body: 'Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member.',
+          step3Body: 'Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.',
+          step4Title: 'Submit Gmail',
+          step4Body: 'Submit your Gmail address below so we can contact you about your registration and early access updates.',
           goX: 'Open X', goTelegram: 'Open Telegram',
-          lblX: 'X Username', lblQuote: 'Quote Post Link', lblTelegram: 'Telegram Username',
-          phHandle: '@username', phQuote: 'https://x.com/username/status/…', phAnswer: 'Your answer',
+          lblX: 'X Username', lblQuote: 'Quote Post Link', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
+          phHandle: '@username', phQuote: 'https://x.com/username/status/…', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
           errX: 'Invalid X username: it must start with @ and use only letters, numbers, and underscores.',
           errQuote: 'Invalid quote post link: paste the full link to your quote post on X (it contains /status/).',
           errTelegram: 'Invalid Telegram username: it must start with @ and be at least 5 characters long.',
+          errGmail: 'Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.',
           submitBtn: 'Get Early Access',
           formFoot: 'By submitting this form, you agree to have your entry recorded with the details you registered.',
           closedTitle: 'Registration is closed',
@@ -1324,7 +1325,7 @@ padding: 7px 14px; background: #ffffff;
         }
 
 
-        var FIELD_IDS = ['x', 'quote', 'telegram'];
+        var FIELD_IDS = ['x', 'quote', 'telegram', 'gmail'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
@@ -1420,6 +1421,7 @@ padding: 7px 14px; background: #ffffff;
         function isValidX(v) { return /^@[A-Za-z0-9_]{1,15}$/.test(v.trim()); }
         function isValidQuote(v) { return /^https:\/\/(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+/.test(v.trim()); }
         function isValidTelegram(v) { return /^@[A-Za-z0-9_]{5,32}$/.test(v.trim()); }
+        function isValidGmail(v) { return /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(v.trim()); }
 
         /* ---------- Human verification — Cloudflare Turnstile ----------
            The real Cloudflare Turnstile widget: the API script in
@@ -1489,7 +1491,8 @@ padding: 7px 14px; background: #ffffff;
         var VALIDATORS = {
           x:            isValidX,
           quote:        isValidQuote,
-          telegram:     isValidTelegram
+          telegram:     isValidTelegram,
+          gmail:        isValidGmail
         };
 
         form.addEventListener('submit', function (ev) {
@@ -1531,6 +1534,7 @@ padding: 7px 14px; background: #ffffff;
 
           byId('recapX').textContent = values.x;
           byId('recapTelegram').textContent = values.telegram;
+          byId('recapGmail').textContent = values.gmail;
 
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the joined page on its
@@ -1750,14 +1754,14 @@ padding: 7px 14px; background: #ffffff;
               '<ol>' +
               '<li><b>Follow the official X account.</b> Announcements and the list of accepted entries are posted there first.</li>' +
               '<li><b>Like, repost, and quote the announcement post.</b> Like and repost the official announcement post on X, then quote it with your own comment and copy the link to your quote post.</li>' +
-              '<li><b>Join our Telegram channel.</b> Join the official Airdrop Chipset Telegram channel and stay subscribed.</li>' +
-              '<li><b>Join our Telegram group.</b> Join the Chipset Discussion group on Telegram and stay a member.</li>' +
-              '<li><b>Submit the form.</b> Fill in your X username, the link to your quote post, and your Telegram username, complete the human verification, then submit the form. A successful submission shows an entry code like <span class="mono">CHIPSET-XXXXXX</span>. Save it as proof of your registration.</li>' +
+              '<li><b>Join our Telegram channel.</b> Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username.</li>' +
+              '<li><b>Submit Gmail.</b> Submit your Gmail address so we can contact you about your registration and early access updates.</li>' +
+              '<li><b>Submit the form.</b> Fill in your X username, the link to your quote post, your Telegram username, and your Gmail address, complete the human verification, then submit the form. A successful submission shows an entry code like <span class="mono">CHIPSET-XXXXXX</span>. Save it as proof of your registration.</li>' +
               '</ol>' +
               '<h3>How verification works</h3>' +
               '<p>Each person can only be registered once, so duplicate entries are treated as a single entry.</p>' +
               '<h3>What happens next</h3>' +
-              '<p>Access opens in waves. When a wave opens, the accepted entries are announced on the official X account and in the Telegram channel, together with instructions for activating access. Stay a member of the Telegram channel and Telegram group until your registration has been verified.</p>' +
+              '<p>Access opens in waves. When a wave opens, the accepted entries are announced on the official X account and in the Telegram channel, together with instructions for activating access. Stay subscribed to the Telegram channel until your registration has been verified.</p>' +
               '<p>Registering records your interest and places your entry in the verification queue. It does not guarantee a place in any particular wave, and it never requires a payment, a deposit, or holding any token.</p>'
           },
           costs: {
@@ -1841,6 +1845,7 @@ padding: 7px 14px; background: #ffffff;
               '<li><b>X username rejected.</b> It must start with <span class="mono">@</span> and use only letters, numbers, and underscores (15 characters at most), exactly as it appears on your X profile.</li>' +
               '<li><b>Quote post link rejected.</b> Paste the full link to your quote post: it starts with <span class="mono">https://x.com/</span> and contains <span class="mono">/status/</span>. Open your quote post, copy the address from the share menu, and paste that.</li>' +
               '<li><b>Telegram username rejected.</b> It must start with <span class="mono">@</span> and be at least 5 characters long, using only letters, numbers, and underscores.</li>' +
+              '<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces.</li>' +
               '</ul>' +
               '<h3>Lost your entry code?</h3>' +
               '<p>Your entry code (for example <span class="mono">CHIPSET-XXXXXX</span>) is shown once, right after a successful submission. If you lose it, your registration is still recorded with the details you submitted. The code is proof you can present if your entry ever needs to be re-verified; it is not the registration itself.</p>' +
@@ -1859,9 +1864,9 @@ padding: 7px 14px; background: #ffffff;
               '<h3>2. Eligibility</h3>' +
               '<p>You may register only if taking part is lawful where you live, and you are responsible for complying with the laws that apply to you. Each person may register once.</p>' +
               '<h3>3. Your registration</h3>' +
-              '<p>You must submit accurate information, using only X and Telegram accounts that you control. Your entry code is proof that your registration was submitted; keep it somewhere safe. An entry cannot be transferred to another person.</p>' +
+              '<p>You must submit accurate information, using only X and Telegram accounts and a Gmail address that you control. Your entry code is proof that your registration was submitted; keep it somewhere safe. An entry cannot be transferred to another person.</p>' +
               '<h3>4. Verification and acceptance</h3>' +
-              '<p>Every entry is verified against the steps listed on this site: following the official X account, liking, reposting, and quoting the announcement post, membership of the Telegram channel, and membership of the Telegram group. Entries that cannot be verified, that duplicate an earlier entry, or that appear to be automated or abusive may be rejected or removed. Registration does not by itself guarantee an early access place, because each wave has a limited size. Accepted entries are announced on the official X account and Telegram channel.</p>' +
+              '<p>Every entry is verified against the steps listed on this site: following the official X account, liking, reposting, and quoting the announcement post, membership of the Telegram channel, and a valid Gmail address. Entries that cannot be verified, that duplicate an earlier entry, or that appear to be automated or abusive may be rejected or removed. Registration does not by itself guarantee an early access place, because each wave has a limited size. Accepted entries are announced on the official X account and Telegram channel.</p>' +
               '<h3>5. No fees, no payments</h3>' +
               '<p>Registration is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with registration, and any payment requested by a third party using the project name is unauthorised.</p>' +
               '<h3>6. Acceptable use</h3>' +
@@ -1881,11 +1886,12 @@ padding: 7px 14px; background: #ffffff;
             lede: 'What the registration form collects, why it is collected, how long it is kept, and the rule that a submitted entry is final.',
             body:
               '<h3>What is collected</h3>' +
-              '<p>The registration form collects exactly three things:</p>' +
+              '<p>The registration form collects exactly four things:</p>' +
               '<ul>' +
               '<li>Your X username</li>' +
               '<li>The link to your quote post on X</li>' +
               '<li>Your Telegram username</li>' +
+              '<li>Your Gmail address</li>' +
               '</ul>' +
               '<p>An entry code is also generated for your submission. No password, seed phrase, or private key is ever collected, and you should never enter one on any page claiming to be part of this registration.</p>' +
               '<h3>Why it is collected</h3>' +
