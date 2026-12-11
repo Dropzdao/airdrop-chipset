@@ -293,12 +293,14 @@ padding: 7px 14px; background: #ffffff;
       /* Right-hand cluster of the countdown block: the timer units,
          pushed to the right edge opposite the schedule copy. */
       .cd-side { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-      /* Numbers only, no unit labels: each box is a calendar leaf.
-         The digit is split at the middle seam, and when the value
-         changes the old top half folds down around that seam and
-         the new bottom half lands in its place, like a page of a
-         tear-off calendar (split-flap). All four boxes share one
-         fixed size, so they stay in a neat row while flipping. */
+      /* Numbers only, no unit labels: each box is one page of a
+         tear-off date calendar. When the value changes, the whole
+         old page is lifted up from its bottom edge — hinged at the
+         top, bottom edge sweeping up and toward the viewer with a
+         growing shadow — and disappears over the top, revealing
+         the new page already sitting underneath. All four boxes
+         share one fixed size, so they stay in a neat row while a
+         page lifts. */
       .cd-unit {
         background: #ffffff;
         border: 1px solid var(--gold-line); border-radius: 12px;
@@ -321,47 +323,82 @@ padding: 7px 14px; background: #ffffff;
       .flip-top { top: 0; border-radius: 12px 12px 0 0; }
       .flip-bottom { bottom: 0; border-radius: 0 0 12px 12px; background: #f2f6fc; }
       .flip-bottom span { transform: translateY(-32px); }
-      /* The seam the leaf folds around, with a small notch at each
-         end like the hinge of a calendar page. */
-      .cd-flip::after {
-        content: ""; position: absolute; left: 0; right: 0; top: 50%;
-        height: 1px; margin-top: -0.5px; z-index: 4;
-        background: rgba(16, 26, 46, .22);
-        box-shadow: 0 1px 0 rgba(255, 255, 255, .7);
-        pointer-events: none;
+      /* Shadow the lifting page casts onto the new page beneath
+         it: darkest at the bottom while the page is just peeling
+         up, gone once the page has swung away over the top. */
+      .cd-flip.flipping::before {
+        content: ""; position: absolute; inset: 0; z-index: 2;
+        border-radius: 12px; pointer-events: none;
+        background: linear-gradient(to top, rgba(16, 26, 46, .34), rgba(16, 26, 46, .12) 45%, rgba(16, 26, 46, 0) 75%);
+        animation: flipCastShadow .62s ease-out both;
       }
-      .flip-leaf { z-index: 3; backface-visibility: hidden; will-change: transform; }
-      .flip-leaf::after {
-        content: ""; position: absolute; inset: 0; background: #101a2e;
-        opacity: 0; pointer-events: none;
+      @keyframes flipCastShadow {
+        0% { opacity: 0; }
+        22% { opacity: 1; }
+        100% { opacity: 0; }
       }
-      /* Old value: its top half folds down toward the viewer. */
-      .flip-leaf-top {
-        top: 0; border-radius: 12px 12px 0 0;
-        transform-origin: 50% 100%;
-        animation: flipLeafDown .28s ease-in both;
-      }
-      .flip-leaf-top::after { animation: flipShadeIn .28s ease-in both; }
-      /* New value: its bottom half swings down and settles flat. */
-      .flip-leaf-bottom {
-        bottom: 0; border-radius: 0 0 12px 12px; background: #f2f6fc;
+      /* The old page itself, one full sheet over the box. Hinged
+         along its top edge (transform-origin 50% 0), so a positive
+         rotateX lifts its bottom edge up and out toward the
+         viewer — the tear-off calendar gesture. The sheet carries
+         its own border and a deepening drop shadow so the lifted
+         edge stays clearly defined against the page beneath, and
+         the perspective on .cd-flip makes the rising bottom edge
+         loom larger as it comes toward the viewer. */
+      .flip-leaf {
+        z-index: 5; height: 100%; top: 0;
+        border: 1px solid var(--line-strong); border-radius: 12px;
+        background: linear-gradient(to top, #e3ecf9 0%, #ffffff 34%);
+        backface-visibility: hidden; will-change: transform, opacity;
         transform-origin: 50% 0;
-        transform: rotateX(90deg);
-        animation: flipLeafLand .3s cubic-bezier(.25, .8, .35, 1) .28s both;
+        animation: flipPageLift .62s cubic-bezier(.45, .05, .55, 1) both;
       }
-      .flip-leaf-bottom span { transform: translateY(-32px); }
-      .flip-leaf-bottom::after { animation: flipShadeOut .3s ease-out .28s both; }
-      @keyframes flipLeafDown {
-        from { transform: rotateX(0deg); }
-        to { transform: rotateX(-90deg); }
+      /* Curl shading: the sheet darkens as it turns away from the
+         light, with a bright band along the rising bottom edge
+         where the paper bends. */
+      .flip-leaf::after {
+        content: ""; position: absolute; inset: 0; border-radius: 12px;
+        background:
+          linear-gradient(to top, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 16%),
+          linear-gradient(to top, rgba(16, 26, 46, .38), rgba(16, 26, 46, .05) 70%);
+        opacity: 0; pointer-events: none;
+        animation: flipPageShade .62s ease-in both;
       }
-      @keyframes flipLeafLand {
-        0% { transform: rotateX(90deg); }
-        78% { transform: rotateX(-4deg); }
-        100% { transform: rotateX(0deg); }
+      /* Peels up noticeably right away, sweeps past vertical, and
+         is gone over the top — about 0.6s end to end, so the
+         seconds page visibly lifts on every tick. */
+      @keyframes flipPageLift {
+        0% {
+          transform: rotateX(0deg) translateY(0);
+          box-shadow: 0 2px 6px -2px rgba(16, 26, 46, .25);
+          opacity: 1;
+        }
+        24% {
+          transform: rotateX(26deg) translateY(-2px);
+          box-shadow: 0 16px 20px -6px rgba(16, 26, 46, .45);
+          opacity: 1;
+        }
+        58% {
+          transform: rotateX(64deg) translateY(-5px);
+          box-shadow: 0 26px 28px -8px rgba(16, 26, 46, .5);
+          opacity: 1;
+        }
+        84% {
+          transform: rotateX(96deg) translateY(-8px);
+          box-shadow: 0 30px 30px -10px rgba(16, 26, 46, .35);
+          opacity: .55;
+        }
+        100% {
+          transform: rotateX(112deg) translateY(-10px);
+          box-shadow: 0 30px 30px -10px rgba(16, 26, 46, 0);
+          opacity: 0;
+        }
       }
-      @keyframes flipShadeIn { from { opacity: 0; } to { opacity: .18; } }
-      @keyframes flipShadeOut { from { opacity: .22; } to { opacity: 0; } }
+      @keyframes flipPageShade {
+        0% { opacity: 0; }
+        45% { opacity: .55; }
+        100% { opacity: 1; }
+      }
       /* ---------- Layout ----------
          Tasks and form fields are merged per item in ONE compact
          card: each step carries its own field directly below it
@@ -1315,13 +1352,13 @@ padding: 7px 14px; background: #ffffff;
         }
 
         function pad2(n) { return (n < 10 ? '0' : '') + n; }
-        /* Calendar flip: when a value changes, the old top half
-           folds down around the middle seam and the new bottom
-           half lands flat, like a tear-off calendar page. The
-           static top already shows the new value (revealed as the
-           leaf falls) and the static bottom keeps the old value
-           until the new leaf lands over it. The first value and
-           reduced-motion visitors get a plain swap, no flip. */
+        /* Calendar page lift: when a value changes, the static
+           face underneath switches to the new value at once and a
+           full sheet carrying the old value is laid over it, then
+           lifted up from its bottom edge and away over the top
+           (see flipPageLift, ~0.62s), revealing the new page
+           beneath. The first value and reduced-motion visitors
+           get a plain swap, no lift. */
         var cdReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function flipStatic(el, val) {
           el.querySelector('.flip-top span').textContent = val;
@@ -1335,27 +1372,22 @@ padding: 7px 14px; background: #ffffff;
           var stale = el.querySelectorAll('.flip-leaf');
           for (var i = 0; i < stale.length; i++) stale[i].remove();
           if (!old || old === '--' || cdReduceMotion) { flipStatic(el, val); return; }
-          el.querySelector('.flip-top span').textContent = val;
-          el.querySelector('.flip-bottom span').textContent = old;
-          el.setAttribute('data-value', val);
-          var leafTop = document.createElement('div');
-          leafTop.className = 'flip-leaf flip-leaf-top';
-          leafTop.innerHTML = '<span></span>';
-          leafTop.firstChild.textContent = old;
-          var leafBottom = document.createElement('div');
-          leafBottom.className = 'flip-leaf flip-leaf-bottom';
-          leafBottom.innerHTML = '<span></span>';
-          leafBottom.firstChild.textContent = val;
-          el.appendChild(leafTop);
-          el.appendChild(leafBottom);
+          /* New page underneath, old page as the sheet that lifts. */
+          flipStatic(el, val);
+          var leaf = document.createElement('div');
+          leaf.className = 'flip-leaf';
+          leaf.setAttribute('aria-hidden', 'true');
+          leaf.innerHTML = '<span></span>';
+          leaf.firstChild.textContent = old;
+          el.classList.add('flipping');
+          el.appendChild(leaf);
           var token = (el._flipToken || 0) + 1;
           el._flipToken = token;
           setTimeout(function () {
             if (el._flipToken !== token) return;
-            leafTop.remove();
-            leafBottom.remove();
-            flipStatic(el, el.getAttribute('data-value'));
-          }, 620);
+            leaf.remove();
+            el.classList.remove('flipping');
+          }, 660);
         }
         function tickCountdown() {
           var remain = CLOSE_AT - Date.now();
