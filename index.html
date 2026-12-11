@@ -177,7 +177,7 @@
       .menu-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
       /* Desktop layout only, on every device (see the fixed
          desktop stage above): no phone/tablet variant exists. */
-      @media (prefers-reduced-motion: reduce) { .menu-panel, .joined-card, .page:not([hidden]), .cd-num.tick, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) { .menu-panel, .joined-card, .page:not([hidden]), .flip-leaf, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Hero ---------- */
       /* Flat bright white hero — an even, clean background with no
@@ -293,23 +293,75 @@ padding: 7px 14px; background: #ffffff;
       /* Right-hand cluster of the countdown block: the timer units,
          pushed to the right edge opposite the schedule copy. */
       .cd-side { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+      /* Numbers only, no unit labels: each box is a calendar leaf.
+         The digit is split at the middle seam, and when the value
+         changes the old top half folds down around that seam and
+         the new bottom half lands in its place, like a page of a
+         tear-off calendar (split-flap). All four boxes share one
+         fixed size, so they stay in a neat row while flipping. */
       .cd-unit {
         background: #ffffff;
         border: 1px solid var(--gold-line); border-radius: 12px;
         box-shadow: 0 10px 22px -14px rgba(16, 26, 46, .35);
-        padding: 8px 7px 7px; min-width: 68px; text-align: center;
+        width: 72px; height: 64px; flex: none; text-align: center;
       }
-      .cd-num { font-family: var(--font-mono); font-size: 23px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--gold-bright); }
-      .cd-lab { font-size: 10.5px; color: var(--hero-soft); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
-      /* The seconds digit eases in each time it changes, instead of
-         snapping, so the countdown reads as a smooth tick. It stays
-         at full opacity throughout, so the seconds are always as
-         readable as the other countdown numbers. */
-      .cd-num.tick { animation: cdTick .3s ease; }
-      @keyframes cdTick {
-        0% { transform: translateY(-3px); }
-        100% { transform: translateY(0); }
+      .cd-flip {
+        position: relative; width: 100%; height: 100%;
+        font-family: var(--font-mono); font-size: 30px; font-weight: 600;
+        font-variant-numeric: tabular-nums; color: var(--gold-bright);
+        perspective: 320px;
       }
+      .flip-half, .flip-leaf {
+        position: absolute; left: 0; right: 0; height: 50%;
+        overflow: hidden; background: #ffffff;
+      }
+      .flip-half span, .flip-leaf span {
+        display: block; height: 64px; line-height: 64px; text-align: center;
+      }
+      .flip-top { top: 0; border-radius: 12px 12px 0 0; }
+      .flip-bottom { bottom: 0; border-radius: 0 0 12px 12px; background: #f2f6fc; }
+      .flip-bottom span { transform: translateY(-32px); }
+      /* The seam the leaf folds around, with a small notch at each
+         end like the hinge of a calendar page. */
+      .cd-flip::after {
+        content: ""; position: absolute; left: 0; right: 0; top: 50%;
+        height: 1px; margin-top: -0.5px; z-index: 4;
+        background: rgba(16, 26, 46, .22);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+        pointer-events: none;
+      }
+      .flip-leaf { z-index: 3; backface-visibility: hidden; will-change: transform; }
+      .flip-leaf::after {
+        content: ""; position: absolute; inset: 0; background: #101a2e;
+        opacity: 0; pointer-events: none;
+      }
+      /* Old value: its top half folds down toward the viewer. */
+      .flip-leaf-top {
+        top: 0; border-radius: 12px 12px 0 0;
+        transform-origin: 50% 100%;
+        animation: flipLeafDown .28s ease-in both;
+      }
+      .flip-leaf-top::after { animation: flipShadeIn .28s ease-in both; }
+      /* New value: its bottom half swings down and settles flat. */
+      .flip-leaf-bottom {
+        bottom: 0; border-radius: 0 0 12px 12px; background: #f2f6fc;
+        transform-origin: 50% 0;
+        transform: rotateX(90deg);
+        animation: flipLeafLand .3s cubic-bezier(.25, .8, .35, 1) .28s both;
+      }
+      .flip-leaf-bottom span { transform: translateY(-32px); }
+      .flip-leaf-bottom::after { animation: flipShadeOut .3s ease-out .28s both; }
+      @keyframes flipLeafDown {
+        from { transform: rotateX(0deg); }
+        to { transform: rotateX(-90deg); }
+      }
+      @keyframes flipLeafLand {
+        0% { transform: rotateX(90deg); }
+        78% { transform: rotateX(-4deg); }
+        100% { transform: rotateX(0deg); }
+      }
+      @keyframes flipShadeIn { from { opacity: 0; } to { opacity: .18; } }
+      @keyframes flipShadeOut { from { opacity: .22; } to { opacity: 0; } }
       /* ---------- Layout ----------
          Tasks and form fields are merged per item in ONE compact
          card: each step carries its own field directly below it
@@ -794,10 +846,10 @@ padding: 7px 14px; background: #ffffff;
           </div>
           <div class="cd-side">
             <div class="cd-units" id="cdUnits" role="timer" aria-label="Time left before the join form closes">
-              <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-lab">Days</div></div>
-              <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-lab">Hours</div></div>
-              <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-lab">Minutes</div></div>
-              <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-lab">Seconds</div></div>
+              <div class="cd-unit"><div class="cd-flip" id="cdDays" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
+              <div class="cd-unit"><div class="cd-flip" id="cdHours" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
+              <div class="cd-unit"><div class="cd-flip" id="cdMins" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
+              <div class="cd-unit"><div class="cd-flip" id="cdSecs" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
             </div>
           </div>
         </div>
@@ -1187,7 +1239,6 @@ padding: 7px 14px; background: #ffffff;
           heroLede: 'This site is an invitation to join the Airdrop Chipset Telegram channel — a community for learning about AI Agents, Web3, and crypto, smartly and safely, together.',
           cdTitle: 'The join form closes March 12, 2027 at 10:05 AM WIB',
           cdTitleClosed: 'The join form closed on March 12, 2027 at 10:05 AM WIB',
-          cdDays: 'Days', cdHours: 'Hours', cdMins: 'Minutes', cdSecs: 'Seconds',
           netLabel: 'Platforms currently supported',
           reqTitle: 'Before you join',
           reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and submit to join the community.',
@@ -1264,27 +1315,72 @@ padding: 7px 14px; background: #ffffff;
         }
 
         function pad2(n) { return (n < 10 ? '0' : '') + n; }
+        /* Calendar flip: when a value changes, the old top half
+           folds down around the middle seam and the new bottom
+           half lands flat, like a tear-off calendar page. The
+           static top already shows the new value (revealed as the
+           leaf falls) and the static bottom keeps the old value
+           until the new leaf lands over it. The first value and
+           reduced-motion visitors get a plain swap, no flip. */
+        var cdReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function flipStatic(el, val) {
+          el.querySelector('.flip-top span').textContent = val;
+          el.querySelector('.flip-bottom span').textContent = val;
+          el.setAttribute('data-value', val);
+        }
+        function setFlip(el, val) {
+          val = String(val);
+          var old = el.getAttribute('data-value');
+          if (old === val) return;
+          var stale = el.querySelectorAll('.flip-leaf');
+          for (var i = 0; i < stale.length; i++) stale[i].remove();
+          if (!old || old === '--' || cdReduceMotion) { flipStatic(el, val); return; }
+          el.querySelector('.flip-top span').textContent = val;
+          el.querySelector('.flip-bottom span').textContent = old;
+          el.setAttribute('data-value', val);
+          var leafTop = document.createElement('div');
+          leafTop.className = 'flip-leaf flip-leaf-top';
+          leafTop.innerHTML = '<span></span>';
+          leafTop.firstChild.textContent = old;
+          var leafBottom = document.createElement('div');
+          leafBottom.className = 'flip-leaf flip-leaf-bottom';
+          leafBottom.innerHTML = '<span></span>';
+          leafBottom.firstChild.textContent = val;
+          el.appendChild(leafTop);
+          el.appendChild(leafBottom);
+          var token = (el._flipToken || 0) + 1;
+          el._flipToken = token;
+          setTimeout(function () {
+            if (el._flipToken !== token) return;
+            leafTop.remove();
+            leafBottom.remove();
+            flipStatic(el, el.getAttribute('data-value'));
+          }, 620);
+        }
         function tickCountdown() {
           var remain = CLOSE_AT - Date.now();
           if (remain <= 0) {
-            cdDays.textContent = '0';
-            cdHours.textContent = '00';
-            cdMins.textContent = '00';
-            cdSecs.textContent = '00';
+            flipStatic(cdDays, '0');
+            flipStatic(cdHours, '00');
+            flipStatic(cdMins, '00');
+            flipStatic(cdSecs, '00');
             applyClosed();
             return;
           }
           var s = Math.floor(remain / 1000);
-          cdDays.textContent = Math.floor(s / 86400);
-          cdHours.textContent = pad2(Math.floor(s % 86400 / 3600));
-          cdMins.textContent = pad2(Math.floor(s % 3600 / 60));
-          var secStr = pad2(s % 60);
-          if (cdSecs.textContent !== secStr) {
-            cdSecs.textContent = secStr;
-            cdSecs.classList.remove('tick');
-            void cdSecs.offsetWidth;
-            cdSecs.classList.add('tick');
-          }
+          var d = Math.floor(s / 86400);
+          var h = pad2(Math.floor(s % 86400 / 3600));
+          var m = pad2(Math.floor(s % 3600 / 60));
+          var sec = pad2(s % 60);
+          setFlip(cdDays, d);
+          setFlip(cdHours, h);
+          setFlip(cdMins, m);
+          setFlip(cdSecs, sec);
+          /* The boxes show numbers only; the units live in the
+             timer's accessible name for screen readers. */
+          cdUnits.setAttribute('aria-label',
+            'Time left before the join form closes: ' + d + ' days, ' +
+            h + ' hours, ' + m + ' minutes, ' + sec + ' seconds');
         }
         tickCountdown();
         if (!isClosed) cdTimer = setInterval(tickCountdown, 1000);
