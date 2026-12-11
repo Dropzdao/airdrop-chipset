@@ -3,16 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Locked small-desktop view: the layout is designed at a fixed
-         1200px width and is fitted to narrower screens by scaling a
-         stage element with a CSS transform (see #fitWrap / #fitStage
-         and the fit script before the main script). The viewport meta
-         deliberately stays a plain device-width one: rewriting the
-         meta at runtime does not re-apply reliably in mobile Chrome,
-         and a meta inside a framed document is ignored entirely, which
-         is why the page used to open zoomed in and cut off on phones.
-         A transform fit depends only on the width actually available
-         to this document, so it holds everywhere. -->
+    <!-- Responsive layout: the design is capped at 1200px on wide
+         screens and reflows to the real screen width on phones
+         (see the phone layout rules at the end of the stylesheet),
+         so every line of text wraps inside the screen and nothing
+         is cut off at the right edge. -->
     <!-- Permanent light theme (owner's instruction): "only light"
          opts the page out of browser auto-dark / forced dark mode,
          so it stays bright even on phones set to dark mode. There
@@ -99,24 +94,19 @@
       ::selection { background: var(--accent); color: var(--accent-ink); }
       a { color: var(--link); }
 
-      /* ---------- Locked desktop fit ----------
-         All page content lives on a stage that is always laid out at
-         the 1200px design width. On screens narrower than that, the
-         fit script scales the whole stage down with a transform so
-         the complete desktop layout is visible at once, small and
-         locked; the outer wrap clips the unscaled overflow and its
-         height is set to the scaled height, so the page scrolls
-         exactly as far as the visible content goes. On wide screens
-         the scale is 1 and the stage simply centres. */
-      #fitWrap { position: relative; width: 100%; overflow: hidden; }
-      #fitStage { width: 1200px; margin: 0 auto; transform-origin: 0 0; }
-      /* Joined (success) page exception: while it is shown, the stage
-         goes fluid — no locked 1200px desktop fit and no scaling — so
-         the success page renders at the real width of the screen. */
-      #fitStage.fluid { width: 100%; }
-      #fitStage.fluid #joinedPage { width: 100%; max-width: 860px; padding: 16px 20px 32px; }
+      /* ---------- Fluid stage ----------
+         All page content lives on a stage that is capped at the
+         1200px design width on wide screens and shrinks to the
+         real screen width on narrower ones, so text always wraps
+         inside the screen instead of being scaled down or cut off
+         at the right edge. */
+      #fitWrap { position: relative; width: 100%; overflow-x: clip; }
+      #fitStage { width: 100%; max-width: 1200px; margin: 0 auto; }
+      body.joined-mode #joinedPage { width: 100%; max-width: 860px; padding: 16px 20px 32px; }
 
-      .wrap { width: 1200px; max-width: 1200px; margin: 0 auto; padding: 16px 48px 36px; }
+      .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 48px 36px; }
+      img { max-width: 100%; }
+      p, h1, h2, h3, li, .section-sub, .lede { overflow-wrap: break-word; }
 
       /* ---------- Top bar ---------- */
       .topbar {
@@ -326,8 +316,8 @@ padding: 7px 14px; background: #ffffff;
       /* ---------- Layout ----------
          Tasks and form fields are merged per item in ONE compact
          card: each step carries its own field directly below it
-         (step 1 -> X Username, step 2 -> Quote Post Link,
-         step 3 -> Telegram Username, step 4 -> Gmail Address),
+         (step 1 -> Gmail Address, step 2 -> X Username,
+         step 3 -> Quote Post Link, step 4 -> Telegram Username),
          laid out as a 2 x 2 grid so
          the card stays short. Human verification and the submit
          button close the same card. There is no separate
@@ -340,12 +330,7 @@ padding: 7px 14px; background: #ffffff;
         box-shadow: var(--shadow);
       }
 
-      .section-title { font-family: var(--font-serif); font-size: 25px; font-weight: 700; margin: 0 0 7px; letter-spacing: -0.01em; padding-bottom: 8px; position: relative; }
-      .section-title::after {
-        content: ""; position: absolute; left: 0; bottom: 0;
-        width: 56px; height: 2px; border-radius: 2px;
-        background: linear-gradient(90deg, var(--gold), rgba(212, 175, 55, 0));
-      }
+      .section-title { font-family: var(--font-serif); font-size: 25px; font-weight: 700; margin: 0 0 7px; letter-spacing: -0.01em; }
       .section-sub { color: var(--ink-soft); font-size: 14.5px; line-height: 1.52; margin: 0; }
 
       /* ---------- Steps (each with its field below it) ---------- */
@@ -428,7 +413,8 @@ padding: 7px 14px; background: #ffffff;
          the widget's space in the form so the layout does not jump
          while it loads, and flags the widget when a submit is
          attempted before verification has succeeded. */
-      .cf-turnstile { min-height: 65px; }
+      .cf-turnstile { min-height: 65px; max-width: 100%; }
+      .cf-turnstile iframe { max-width: 100%; }
       .cf-turnstile.invalid { outline: 2px solid var(--danger); outline-offset: 3px; border-radius: 4px; }
 
       .submit-btn {
@@ -678,7 +664,7 @@ padding: 7px 14px; background: #ffffff;
       /* Same outer frame as .wrap, so a detail page starts at exactly
          the same offsets as the home page (the home .wrap is hidden
          entirely while a detail page is shown). */
-      .page { width: 1200px; max-width: 1200px; margin: 0 auto; padding: 18px 48px 40px; }
+      .page { width: 100%; max-width: 1200px; margin: 0 auto; padding: 18px 48px 40px; }
       /* Detail and joined pages ease in when they are shown, instead
          of snapping in. */
       .page:not([hidden]) { animation: pageIn .38s ease both; }
@@ -770,14 +756,76 @@ padding: 7px 14px; background: #ffffff;
       .joined-card .success { padding: 0; }
       .joined-card .success p { max-width: 520px; }
 
-      /* ---------- Phone layout ----------
-         The merged card keeps its compact 2 x 2 step grid on
-         phone-width screens too (the locked stage scales it to
-         fit), so the card never stretches into a long single
-         column; only the footer copy runs the full width. */
-      @media (max-width: 760px) {
-        .join-card { width: 100%; }
+      /* ---------- Tablet / small laptop ---------- */
+      @media (max-width: 900px) {
+        .wrap { padding: 14px 20px 28px; }
+        .page { padding: 16px 20px 32px; }
+        .hero { padding: 26px 24px; }
+        .hero-emblem { margin: 20px -24px 0; padding: 28px 24px 24px; }
+        h1 { font-size: 36px; }
+        .countdown { flex-wrap: wrap; }
+        .cd-side { margin-left: 0; align-items: flex-start; }
+        .steps { gap: 0 24px; }
+        .verify-row { gap: 12px 24px; }
+        .site-footer { padding: 24px; }
+        .menu-panel { width: min(520px, calc(100vw - 40px)); }
+      }
+
+      /* ---------- Phone layout (360-412px and below) ----------
+         Everything reflows to the real screen width: the top bar
+         wraps its status chip onto its own row, the countdown
+         units share one row of four equal cells, and the merged
+         task/form card stacks each step full-width so every line
+         of text wraps normally and nothing is cut off. */
+      @media (max-width: 640px) {
+        .wrap { padding: 12px 14px 24px; }
+        .page { padding: 14px 14px 28px; }
+        .topbar { flex-wrap: wrap; gap: 8px 10px; padding-bottom: 10px; }
+        .mark img { height: 32px; }
+        .brand-name { font-size: 15.5px; }
+        .brand-sub { font-size: 11.5px; }
+        .menu-wrap { order: 3; margin-left: auto; }
+        .menu-btn { width: 42px; height: 42px; min-height: 42px; }
+        .live-chip { order: 4; margin-left: 0; padding: 6px 11px; font-size: 12px; }
+        .menu-panel { width: calc(100vw - 28px); padding: 20px; gap: 8px 20px; }
+        .menu-col a { font-size: 15.5px; }
+        .hero { padding: 22px 18px; border-radius: 18px; }
+        .hero-eyebrow { font-size: 11px; letter-spacing: .08em; padding: 6px 10px; }
+        h1 { font-size: 29px; margin: 14px 0 9px; }
+        h1 .hl { white-space: normal; }
+        .lede { font-size: 15px; }
+        .hero-emblem { margin: 18px -18px 0; padding: 26px 18px 22px; }
+        .hero-emblem-inner { max-width: 340px; }
+        .hero-for-everyone { font-size: 11px; letter-spacing: .3em; text-indent: .3em; }
+        .countdown { flex-direction: column; align-items: stretch; gap: 14px; }
+        .cd-title { font-size: 17px; }
+        .cd-sub { max-width: none; }
+        .cd-side { align-items: stretch; }
+        .cd-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+        .cd-unit { min-width: 0; padding: 7px 2px 6px; }
+        .cd-num { font-size: 20px; }
+        .cd-lab { font-size: 9.5px; letter-spacing: .06em; }
+        .meta-item { padding-right: 0; margin-right: 0; }
+        .net-row { gap: 8px 6px; }
+        .net-row li { width: 42px; }
+        .net-row img.net-logo, .net-base, .net-disc { width: 36px; height: 36px; }
+        .join-card { width: 100%; margin-top: 18px; padding: 20px 16px; border-radius: 16px; }
+        .section-title { font-size: 23px; }
+        .section-sub { font-size: 14px; max-width: 100%; }
+        .steps { grid-template-columns: 1fr; }
+        .step { gap: 11px; padding: 13px 0 15px; }
+        .step-num { width: 30px; height: 30px; font-size: 14px; }
+        .step h3 { font-size: 15.5px; }
+        .step p { font-size: 14px; }
+        .step .go { max-width: 100%; white-space: normal; }
+        .verify-row { grid-template-columns: 1fr; gap: 14px; }
+        .site-footer { margin-top: 20px; padding: 22px 18px; border-radius: 18px; }
         .foot-about p, .foot-membership, .foot-bottom { max-width: none; width: 100%; }
+        .page-title { font-size: 31px; }
+        .page-lede { font-size: 15.5px; }
+        .joined-card { padding: 22px 18px 18px; }
+        .recap div { flex-wrap: wrap; }
+        body.joined-mode #joinedPage { padding: 14px 14px 28px; }
       }
     </style>
   </head>
@@ -996,6 +1044,18 @@ padding: 7px 14px; background: #ffffff;
             <article class="step">
               <div class="step-num">1</div>
               <div class="step-main">
+                <h3>Submit Gmail</h3>
+                <p>Submit your Gmail address below so we can contact you about your registration and early access updates.</p>
+                <div class="field">
+                  <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
+                  <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
+                  <div class="err" id="err-gmail">Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.</div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">2</div>
+              <div class="step-main">
                 <h3>Follow the owner X</h3>
                 <p>Follow the owner X account so you don't miss release announcements and the list of accepted applicants.</p>
                 <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Follow on X
@@ -1008,9 +1068,8 @@ padding: 7px 14px; background: #ffffff;
                 </div>
               </div>
             </article>
-
             <article class="step">
-              <div class="step-num">2</div>
+              <div class="step-num">3</div>
               <div class="step-main">
                 <h3>Like, repost &amp; quote the announcement post</h3>
                 <p>Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.</p>
@@ -1024,9 +1083,8 @@ padding: 7px 14px; background: #ffffff;
                 </div>
               </div>
             </article>
-
             <article class="step">
-              <div class="step-num">3</div>
+              <div class="step-num">4</div>
               <div class="step-main">
                 <h3>Join our Telegram channel</h3>
                 <p>Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.</p>
@@ -1037,19 +1095,6 @@ padding: 7px 14px; background: #ffffff;
                   <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
                   <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
                   <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and be at least 5 characters long.</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="step">
-              <div class="step-num">4</div>
-              <div class="step-main">
-                <h3>Submit Gmail</h3>
-                <p>Submit your Gmail address below so we can contact you about your registration and early access updates.</p>
-                <div class="field">
-                  <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
-                  <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
-                  <div class="err" id="err-gmail">Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.</div>
                 </div>
               </div>
             </article>
@@ -1204,50 +1249,6 @@ padding: 7px 14px; background: #ffffff;
     <div class="celebration" id="celebration" aria-hidden="true"></div>
 
     <script>
-      /* Locked small-desktop fit. The stage is laid out at the fixed
-         1200px design width; whenever the width actually available to
-         this document (device screen, browser window, or the frame the
-         page is embedded in) is narrower, the stage is scaled down by
-         exactly available/1200 with a CSS transform, and the outer
-         wrap's height is set to the scaled content height so the page
-         scrolls to match what is visible. The fit is recomputed on
-         resize and rotation, and a ResizeObserver re-fits whenever
-         the content height changes (success state, detail pages, web
-         fonts arriving). Because the fit is a transform on the page's
-         own elements — not a viewport-meta rewrite — it applies the
-         same way everywhere and cannot drift or be overridden by the
-         browser zooming in on its own. */
-      (function () {
-        var DESIGN_W = 1200;
-        var fitWrap = document.getElementById('fitWrap');
-        var fitStage = document.getElementById('fitStage');
-        if (!fitWrap || !fitStage) return;
-        function fit() {
-          var avail = fitWrap.clientWidth ||
-            document.documentElement.clientWidth || DESIGN_W;
-          /* Joined (success) page: no desktop fit — the stage goes
-             fluid and renders at the real screen width, unscaled. */
-          var fluid = document.body.classList.contains('joined-mode');
-          fitStage.classList.toggle('fluid', fluid);
-          var s = fluid ? 1 : (avail < DESIGN_W ? avail / DESIGN_W : 1);
-          fitStage.style.transform = s === 1 ? '' : 'scale(' + s + ')';
-          fitWrap.style.height = Math.ceil(fitStage.offsetHeight * s) + 'px';
-        }
-        fit();
-        var rt = null;
-        window.addEventListener('resize', function () {
-          clearTimeout(rt);
-          rt = setTimeout(fit, 60);
-        });
-        window.addEventListener('orientationchange', function () { setTimeout(fit, 80); });
-        window.addEventListener('load', fit);
-        if (window.ResizeObserver) {
-          new ResizeObserver(function () { fit(); }).observe(fitStage);
-        }
-      })();
-    </script>
-
-    <script>
       (function () {
         'use strict';
 
@@ -1290,14 +1291,14 @@ padding: 7px 14px; background: #ffffff;
           netLabel: 'Supported AI',
           reqTitle: 'Before you register',
           reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and claim your spot.',
-          step1Title: 'Follow the owner X',
-          step1Body: "Follow the owner X account so you don't miss release announcements and the list of accepted applicants.",
-          step2Title: 'Like, repost & quote the announcement post',
-          step2Body: 'Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.',
-          step3Title: 'Join our Telegram channel',
-          step3Body: 'Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.',
-          step4Title: 'Submit Gmail',
-          step4Body: 'Submit your Gmail address below so we can contact you about your registration and early access updates.',
+          step1Title: 'Submit Gmail',
+          step1Body: 'Submit your Gmail address below so we can contact you about your registration and early access updates.',
+          step2Title: 'Follow the owner X',
+          step2Body: "Follow the owner X account so you don't miss release announcements and the list of accepted applicants.",
+          step3Title: 'Like, repost & quote the announcement post',
+          step3Body: 'Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.',
+          step4Title: 'Join our Telegram channel',
+          step4Body: 'Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.',
           goX: 'Open X', goTelegram: 'Open Telegram',
           lblX: 'X Username', lblQuote: 'Quote Post Link', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
           phHandle: '@username', phQuote: 'https://x.com/username/status/…', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
@@ -1325,7 +1326,7 @@ padding: 7px 14px; background: #ffffff;
         }
 
 
-        var FIELD_IDS = ['x', 'quote', 'telegram', 'gmail'];
+        var FIELD_IDS = ['gmail', 'x', 'quote', 'telegram'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
