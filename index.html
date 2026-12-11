@@ -701,15 +701,18 @@
          Telegram contacts under the social row: a small gold label
          over three links in a row, each showing only that
          account's real Telegram profile photo (assets/tg-*.jpg,
-         taken from the public og:image on its t.me page), plain
-         with no circular button, ring, or frame around it. */
+         taken from the public og:image on its t.me page). All
+         three are cropped to the exact same 48px circle — like
+         @TanazuXyz's round profile photo — with no ring, border,
+         or frame outside the circle. */
       .foot-contact { margin-top: 28px; }
       .foot-contact-label { font-size: 15px; font-weight: 700; letter-spacing: .01em; color: var(--gold-dim); margin-bottom: 14px; }
-      .foot-contact-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
+      .foot-contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; list-style: none; margin: 0; padding: 0; }
+      .foot-contact-list li { flex: none; line-height: 0; }
       .foot-contact-list a {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 48px; height: 48px; padding: 0; border-radius: 12px;
-        border: 0; background: transparent;
+        width: 48px; height: 48px; padding: 0; border-radius: 50%;
+        border: 0; background: transparent; overflow: hidden;
         color: var(--hero-ink); text-decoration: none;
         transition: filter .12s ease, transform .12s ease;
       }
@@ -718,8 +721,9 @@
       .foot-contact-list a:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       .tg-avatar {
         flex: none; display: block; width: 48px; height: 48px;
-        border-radius: 12px; object-fit: cover;
-        border: 0;
+        aspect-ratio: 1 / 1; border-radius: 50%;
+        object-fit: cover; object-position: center;
+        border: 0; box-shadow: none;
       }
       .foot-bottom {
         margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--hero-line);
