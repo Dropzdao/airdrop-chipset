@@ -2,12 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Responsive layout: the design is capped at 1200px on wide
-         screens and reflows to the real screen width on phones
-         (see the phone layout rules at the end of the stylesheet),
-         so every line of text wraps inside the screen and nothing
-         is cut off at the right edge. -->
+    <meta name="viewport" content="width=1280" />
+    <!-- Desktop mode locked (owner's instruction): the layout
+         viewport is fixed at the 1280px desktop width on every
+         device, phones included, and there are no mobile/tablet
+         media queries, so the desktop layout is always used and
+         never reflows into a phone layout. No initial-scale or
+         user-scalable restriction is set, so a phone scales the
+         whole desktop page to fit its screen and pinch-zoom
+         still works. -->
     <!-- Permanent light theme (owner's instruction): "only light"
          opts the page out of browser auto-dark / forced dark mode,
          so it stays bright even on phones set to dark mode. There
@@ -85,7 +88,7 @@
         background: var(--bg);
         color: var(--ink);
         min-height: 100vh;
-        overflow-x: hidden;
+        min-width: 1280px;
         line-height: 1.55;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
@@ -94,14 +97,17 @@
       ::selection { background: var(--accent); color: var(--accent-ink); }
       a { color: var(--link); }
 
-      /* ---------- Fluid stage ----------
-         All page content lives on a stage that is capped at the
-         1200px design width on wide screens and shrinks to the
-         real screen width on narrower ones, so text always wraps
-         inside the screen instead of being scaled down or cut off
-         at the right edge. */
-      #fitWrap { position: relative; width: 100%; overflow-x: clip; }
-      #fitStage { width: 100%; max-width: 1200px; margin: 0 auto; }
+      /* ---------- Fixed desktop stage ----------
+         Desktop mode is locked: all page content lives on a
+         fixed 1200px stage centred inside a fixed 1280px frame,
+         exactly as on a desktop browser. The stage never shrinks
+         or reflows for narrower screens — on a phone the 1280px
+         viewport (see the meta tag in the head) is scaled down
+         to fit the screen whole, and the reader can pinch-zoom
+         in; on a narrow desktop window the page scrolls sideways
+         instead of restacking. */
+      #fitWrap { position: relative; width: 1280px; margin: 0 auto; overflow-x: clip; }
+      #fitStage { width: 1200px; margin: 0 auto; }
       body.joined-mode #joinedPage { width: 100%; max-width: 860px; padding: 16px 20px 32px; }
 
       .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 48px 36px; }
@@ -169,9 +175,8 @@
         color: var(--hero-ink); text-decoration: none;
       }
       .menu-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-      /* The desktop layout is kept on wide screens; on phones the
-         requirements/form grid stacks (see the phone layout rules
-         at the end of this stylesheet). */
+      /* Desktop layout only, on every device (see the fixed
+         desktop stage above): no phone/tablet variant exists. */
       @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(29,164,99,.0);} 50% { box-shadow: 0 0 0 5px rgba(29,164,99,.18);} }
       @media (prefers-reduced-motion: reduce) { .live-dot, .menu-panel, .joined-card, .page:not([hidden]), .cd-num.tick, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
 
@@ -255,11 +260,10 @@ padding: 7px 14px; background: #ffffff;
       .meta-item .ml { font-size: 12.5px; color: var(--hero-soft); margin-top: 3px; font-weight: 500; max-width: 300px; line-height: 1.55; }
       /* ---------- Platform build tools ----------
          Twenty-seven logos as small circular discs in two centred
-         rows (14 + 13) on desktop: each item is a fixed 62px slot,
-         so exactly fourteen fit across the hero's inner width and
-         the second row centres itself under the first. On phones
-         the slots share the row width seven across (7 + 7 + 7 + 6),
-         so the rows stay balanced at any phone width. Termux sits
+         rows (14 + 13): each item is a fixed 62px slot, so exactly
+         fourteen fit across the hero's inner width and the second
+         row centres itself under the first, on every device since
+         the desktop layout is locked. Termux sits
          first and Hark second. Every logo links to that tool's
          official site in a new tab. */
       .networks { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--hero-line); }
@@ -397,9 +401,10 @@ padding: 7px 14px; background: #ffffff;
       .lbl { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
       .lbl .req { color: var(--danger); }
       .hint { font-size: 12.5px; color: var(--ink-faint); margin-top: 4px; line-height: 1.5; }
-      /* Inputs sit at 16px on purpose: below 16px some mobile browsers
-         force a zoom-in when a field gains focus, which would fight the
-         locked viewport scale. At 16px a tap focuses without zooming. */
+      /* Inputs sit at 16px, the desktop field size, on every device:
+         the locked 1280px viewport means a phone shows the same
+         fields as desktop, scaled to fit, and pinch-zoom stays
+         available for anyone who wants them larger. */
       input[type="text"], input[type="url"], input[type="email"] {
         width: 100%; padding: 10px 13px; border-radius: 10px;
         border: 1.5px solid var(--line-strong); background: #ffffff;
@@ -523,7 +528,7 @@ padding: 7px 14px; background: #ffffff;
          and fades out completely. */
       .celebration-glow {
         position: absolute; left: 50%; top: 50%; z-index: 0;
-        width: min(88vw, 480px); height: 220px;
+        width: 480px; height: 220px;
         border-radius: 50%; pointer-events: none;
         background: radial-gradient(ellipse, rgba(212, 175, 55, .3) 0%, rgba(212, 175, 55, .1) 48%, rgba(212, 175, 55, 0) 70%);
         opacity: 0; transform: translate(-50%, -50%) scale(.8);
@@ -537,7 +542,7 @@ padding: 7px 14px; background: #ffffff;
       .celebration-word {
         position: relative; z-index: 1;
         font-family: var(--font-serif); font-weight: 700;
-        font-size: clamp(38px, 8vw, 62px); line-height: 1.1; letter-spacing: -0.01em;
+        font-size: 62px; line-height: 1.1; letter-spacing: -0.01em;
         text-align: center; padding: 0 12px;
         animation: celebPop .65s cubic-bezier(.22, 1, .36, 1) both;
       }
@@ -738,107 +743,9 @@ padding: 7px 14px; background: #ffffff;
       .joined-card .success { padding: 0; }
       .joined-card .success p { max-width: 520px; }
 
-      /* ---------- Tablet / small laptop ---------- */
-      @media (max-width: 900px) {
-        .wrap { padding: 14px 20px 28px; }
-        .page { padding: 16px 20px 32px; }
-        .hero { padding: 26px 24px; }
-        .hero-emblem { margin: 20px -24px 0; padding: 28px 24px 24px; }
-        h1 { font-size: 36px; }
-        .countdown { flex-wrap: wrap; }
-        .cd-side { margin-left: 0; align-items: flex-start; }
-        .site-footer { padding: 24px; }
-        .menu-panel { width: min(520px, calc(100vw - 40px)); }
-      }
-
-      /* ---------- Phone layout (360-412px and below) ----------
-         Everything reflows to the real screen width: the top bar
-         wraps its status chip onto its own row, the countdown
-         units share one row of four equal cells, and the merged
-         task/form card stacks each step full-width so every line
-         of text wraps normally and nothing is cut off. */
-      @media (max-width: 640px) {
-        /* Phone scale: everything one notch smaller than desktop —
-           tighter card padding, a shorter logo band, normal phone
-           text sizes for the tasks/form, standard-height fields
-           and buttons, and close spacing between sections — so
-           the page fits a phone screen without feeling oversized,
-           while staying clearly readable and never cut off. */
-        .wrap { padding: 10px 12px 20px; }
-        .page { padding: 12px 12px 24px; }
-        .topbar { flex-wrap: wrap; gap: 7px 9px; padding-bottom: 8px; }
-        .mark { border-radius: 11px; padding: 4px 6px; }
-        .mark img { height: 28px; }
-        .brand-name { font-size: 15px; }
-        .brand-sub { font-size: 11px; }
-        .menu-wrap { order: 3; margin-left: auto; }
-        .menu-btn { width: 40px; height: 40px; min-height: 40px; }
-        .live-chip { order: 4; margin-left: 0; padding: 5px 10px; font-size: 11.5px; }
-        .menu-panel { width: calc(100vw - 24px); padding: 18px; gap: 8px 18px; }
-        .menu-col a { font-size: 15px; padding: 7px 0; min-height: 38px; }
-        .hero { padding: 18px 16px; border-radius: 16px; }
-        .hero-eyebrow { font-size: 10.5px; letter-spacing: .07em; padding: 5px 9px; }
-        h1 { font-size: 25px; line-height: 1.13; margin: 11px 0 7px; }
-        h1 .hl { white-space: normal; }
-        .lede { font-size: 14.5px; line-height: 1.5; }
-        .hero-emblem { margin: 14px -16px 0; padding: 18px 16px 15px; }
-        .hero-emblem-inner { max-width: 262px; }
-        .hero-for-everyone { font-size: 10px; letter-spacing: .28em; text-indent: .28em; margin-top: 9px; }
-        .countdown { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 14px; padding-top: 12px; }
-        .cd-title { font-size: 16px; }
-        .cd-sub { font-size: 12.5px; max-width: none; }
-        .cd-side { align-items: stretch; }
-        .cd-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-        .cd-unit { min-width: 0; padding: 6px 2px 5px; border-radius: 10px; }
-        .cd-num { font-size: 18px; }
-        .cd-lab { font-size: 9px; letter-spacing: .05em; }
-        .hero-meta { margin-top: 12px; }
-        .meta-item { padding: 10px 0 0; margin-right: 0; }
-        .meta-item .mv { font-size: 18px; }
-        .meta-item .ml { font-size: 12px; }
-        .networks { margin-top: 12px; padding-top: 11px; }
-        .net-label { font-size: 11.5px; margin-bottom: 8px; }
-        .net-row { gap: 7px 5px; }
-        .net-row li { width: calc((100% - 30px) / 7); }
-        .net-row a.net-link { padding: 2px 1px; }
-        .net-row img.net-logo, .net-base, .net-disc { width: 32px; height: 32px; }
-        .net-base img { width: 24px; height: 24px; }
-        .net-disc.green img { width: 22px; height: 22px; }
-        .join-card { width: 100%; margin-top: 14px; padding: 16px 14px; border-radius: 15px; }
-        .section-title { font-size: 20px; margin-bottom: 5px; }
-        .section-sub { font-size: 13.5px; line-height: 1.48; max-width: 100%; }
-        .steps { grid-template-columns: 1fr; margin-top: 8px; }
-        .step { gap: 10px; padding: 10px 0 11px; }
-        .step-num { width: 28px; height: 28px; font-size: 13px; }
-        .step h3 { font-size: 15px; margin: 2px 0; }
-        .step .field { margin-top: 8px; }
-        .lbl { font-size: 13px; }
-        .hint { font-size: 12px; }
-        .step .go { width: 158px; max-width: 100%; white-space: normal; font-size: 12.5px; padding: 5px 11px; min-height: 32px; margin-top: 7px; }
-        input[type="text"], input[type="url"], input[type="email"] { padding: 9px 12px; min-height: 42px; border-radius: 9px; }
-        .verify-row { gap: 12px; margin-top: 13px; }
-        .submit-btn { font-size: 15px; padding: 10px; min-height: 44px; border-radius: 9px; }
-        .form-foot { font-size: 12px; margin-top: 8px; }
-        .note { margin-top: 11px; padding: 10px 12px; font-size: 13.5px; }
-        .site-footer { margin-top: 14px; padding: 18px 16px; border-radius: 16px; }
-        .foot-brand { font-size: 15px; }
-        .foot-about p, .foot-bottom { max-width: none; width: 100%; font-size: 13px; }
-        .foot-social { gap: 10px; margin-top: 11px; }
-        .foot-social a { width: 40px; height: 40px; min-height: 40px; }
-        .foot-contact { margin-top: 14px; }
-        .foot-contact-label { font-size: 14px; margin-bottom: 8px; }
-        .foot-contact-list { gap: 10px; }
-        .foot-contact-list a, .tg-avatar { width: 44px; height: 44px; }
-        .foot-bottom { margin-top: 15px; padding-top: 11px; }
-        .page-title { font-size: 27px; }
-        .page-lede { font-size: 15px; }
-        .page-body p, .page-body li { font-size: 14.5px; }
-        .joined-card { padding: 20px 16px 16px; }
-        .success h2 { font-size: 23px; }
-        .success p { font-size: 14.5px; }
-        .recap div { flex-wrap: wrap; font-size: 13.5px; }
-        body.joined-mode #joinedPage { padding: 12px 12px 24px; }
-      }
+      /* No tablet/phone media queries: desktop mode is locked on
+         every device (fixed 1280px viewport + fixed 1200px stage
+         above), so nothing restacks or shrinks for small screens. */
     </style>
   </head>
   <body>
