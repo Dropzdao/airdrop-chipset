@@ -211,7 +211,7 @@ padding: 7px 14px; background: #ffffff;
         font-size: 47px; line-height: 1.07; letter-spacing: -0.01em;
         margin: 16px 0 10px; max-width: 920px;
       }
-      h1, .page-title, .section-title, .join-form h2, .success h2, .page-body h3 { font-optical-sizing: auto; color: var(--ink); }
+      h1, .page-title, .section-title, .success h2, .page-body h3 { font-optical-sizing: auto; color: var(--ink); }
       h1, .page-title { text-wrap: balance; }
       h1 .hl {
         font-style: normal; white-space: nowrap;
@@ -324,10 +324,13 @@ padding: 7px 14px; background: #ffffff;
         100% { transform: translateY(0); }
       }
       /* ---------- Layout ----------
-         The four steps and the registration form live together in
-         ONE compact card: compact full-width step rows on top, then
-         the form directly below them in the same card, separated
-         only by a hairline — no separate sections, no big gap. */
+         Tasks and form fields are merged per item in ONE compact
+         card: each step carries its own field directly below it
+         (step 1 -> X Username, step 2 -> Quote Post Link,
+         step 4 -> Telegram Username), laid out as a 2 x 2 grid so
+         the card stays short. Human verification and the submit
+         button close the same card. There is no separate
+         registration-form block or heading. */
       .join-card {
         margin-top: 24px;
         background: linear-gradient(165deg, #ffffff, #f2f7ff 130%);
@@ -344,13 +347,25 @@ padding: 7px 14px; background: #ffffff;
       }
       .section-sub { color: var(--ink-soft); font-size: 14.5px; line-height: 1.52; margin: 0; }
 
-      /* ---------- Steps ---------- */
-      .steps { border-top: 1px solid var(--line-strong); margin-top: 10px; }
+      /* ---------- Steps (each with its field below it) ---------- */
+      .steps {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px;
+        border-top: 1px solid var(--line-strong); margin-top: 10px;
+      }
       .step {
         display: flex; gap: 14px; align-items: flex-start;
-        padding: 10px 0;
+        padding: 14px 0 16px;
         border-bottom: 1px solid var(--line);
+        min-width: 0;
       }
+      .step-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-self: stretch; }
+      /* The field sits at the bottom of its step, so the inputs in
+         a row line up even when the step copy wraps differently. */
+      .step .field { margin-top: auto; padding-top: 12px; }
+      /* Step 3 has no field; its button drops to the bottom of the
+         cell instead, level with step 4's field. */
+      .step-no-field p { margin-bottom: 12px; }
+      .step.step-no-field .go { margin-top: auto; }
       .step-num {
         flex: none; width: 34px; text-align: center;
         font-family: var(--font-mono); font-weight: 600; font-size: 15px;
@@ -363,11 +378,17 @@ padding: 7px 14px; background: #ffffff;
       .step h3 { margin: 3px 0 3px; font-size: 16px; font-weight: 700; }
       .step p { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink-soft); }
       .step .go {
-        display: inline-flex; align-items: center; gap: 6px; margin-top: 3px;
-        font-size: 13.5px; font-weight: 700; color: var(--link);
-        text-decoration: none; padding: 4px 2px; min-height: 32px;
+        display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
+        align-self: flex-start;
+        font-size: 14px; font-weight: 700; color: var(--accent-strong);
+        background: var(--accent-soft);
+        border: 1px solid rgba(23, 92, 211, .35); border-radius: 999px;
+        text-decoration: none; padding: 8px 16px; min-height: 38px;
+        transition: background .12s ease, color .12s ease, transform .12s ease;
       }
-      .step .go:hover { text-decoration: underline; }
+      .step .go:hover { background: var(--accent); color: #ffffff; }
+      .step .go:active { transform: scale(.97); }
+      .step .go:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
 
       .note {
         margin-top: 14px; border-radius: 12px;
@@ -378,15 +399,12 @@ padding: 7px 14px; background: #ffffff;
       }
       .note b { color: var(--ink); }
 
-      /* ---------- Form (inside the same card, below the steps) ---------- */
-      .join-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-strong); }
-      .join-form h2 { font-family: var(--font-serif); font-size: 23px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
-      .join-form .sub { color: var(--ink-soft); font-size: 14.5px; margin: 0; line-height: 1.52; }
-      /* Fields in two columns so the form stays short; heading,
-         intro and footer line span both columns. */
-      #regForm { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
-      #regForm > h2, #regForm > .sub, #regForm > .form-foot { grid-column: 1 / -1; }
-      #regForm .submit-btn { grid-column: 1 / -1; margin-top: 0; }
+      /* ---------- Verification + submit (foot of the same card) ---------- */
+      .verify-row {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px;
+        align-items: end; margin-top: 16px;
+      }
+      .verify-row .submit-btn { margin-top: 0; }
       .field { margin-bottom: 0; min-width: 0; }
       .lbl { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
       .lbl .req { color: var(--danger); }
@@ -756,13 +774,12 @@ padding: 7px 14px; background: #ffffff;
       .joined-card .success p { max-width: 520px; }
 
       /* ---------- Phone layout ----------
-         On phone-width screens the merged card stays one vertical
-         column at full width — the four steps first, the form
-         directly below them in the same card, fields stacked —
-         and the footer copy runs the full width of its card. */
+         The merged card keeps its compact 2 x 2 step grid on
+         phone-width screens too (the locked stage scales it to
+         fit), so the card never stretches into a long single
+         column; only the footer copy runs the full width. */
       @media (max-width: 760px) {
         .join-card { width: 100%; }
-        #regForm { grid-template-columns: 1fr; }
         .foot-about p, .foot-membership, .foot-bottom { max-width: none; width: 100%; }
       }
     </style>
@@ -971,37 +988,49 @@ padding: 7px 14px; background: #ffffff;
         </div>
       </header>
 
-      <!-- Steps + registration form: one merged compact card -->
+      <!-- Tasks + form merged per item: one compact card, each
+           step carries its own field directly below it -->
       <section class="join-card" aria-labelledby="req-title">
-          <h2 class="section-title" id="req-title">Before you register</h2>
-          <p class="section-sub">All four steps must be completed first, then fill in the form below with your X username, the link to your quote post, your Telegram username.</p>
+        <h2 class="section-title" id="req-title">Before you register</h2>
+        <p class="section-sub" id="req-sub">Complete each step and fill in the field right below it. When all four are done, verify below and claim your spot.</p>
 
+        <form id="regForm" novalidate>
           <div class="steps">
             <article class="step">
               <div class="step-num">1</div>
-              <div>
+              <div class="step-main">
                 <h3>Follow the owner X</h3>
                 <p>Follow the owner X account so you don't miss release announcements and the list of accepted applicants.</p>
                 <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Follow on X
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
+                <div class="field">
+                  <label class="lbl" for="x"><span>X Username</span> <span class="req">*</span></label>
+                  <input type="text" id="x" name="x" placeholder="@username" autocomplete="off" spellcheck="false" />
+                  <div class="err" id="err-x">Invalid X username: it must start with @ and use only letters, numbers, and underscores.</div>
+                </div>
               </div>
             </article>
 
             <article class="step">
               <div class="step-num">2</div>
-              <div>
+              <div class="step-main">
                 <h3>Like, repost &amp; quote the announcement post</h3>
-                <p>Like and repost the official announcement post on X, then quote it with your own comment. Copy the link to your quote post — you will paste it into the form.</p>
+                <p>Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.</p>
                 <a class="go" href="https://x.com/Panurotto/status/2066553051226534352" target="_blank" rel="noopener">Open X
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
+                <div class="field">
+                  <label class="lbl" for="quote"><span>Quote Post Link</span> <span class="req">*</span></label>
+                  <input type="url" id="quote" name="quote" placeholder="https://x.com/username/status/…" autocomplete="off" spellcheck="false" />
+                  <div class="err" id="err-quote">Invalid quote post link: paste the full link to your quote post on X (it contains /status/).</div>
+                </div>
               </div>
             </article>
 
-            <article class="step">
+            <article class="step step-no-field">
               <div class="step-num">3</div>
-              <div>
+              <div class="step-main">
                 <h3>Join our Telegram channel</h3>
                 <p>Join the official Airdrop Chipset Telegram channel and stay subscribed.</p>
                 <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram
@@ -1012,39 +1041,22 @@ padding: 7px 14px; background: #ffffff;
 
             <article class="step">
               <div class="step-num">4</div>
-              <div>
+              <div class="step-main">
                 <h3>Join our Telegram group</h3>
                 <p>Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member.</p>
                 <a class="go" href="https://t.me/airdropchipset/6370?comment=77627" target="_blank" rel="noopener">Open Telegram
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
+                <div class="field">
+                  <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
+                  <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
+                  <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and be at least 5 characters long.</div>
+                </div>
               </div>
             </article>
           </div>
-        <!-- Form, directly below the steps in the same card -->
-        <div class="join-form">
-          <form id="regForm" novalidate>
-            <h2 id="form-title">Registration form</h2>
-            <p class="sub">Fill this in after completing all the requirements, then submit the form to claim your early access spot.</p>
 
-            <div class="field">
-              <label class="lbl" for="x"><span>X Username</span> <span class="req">*</span></label>
-              <input type="text" id="x" name="x" placeholder="@username" autocomplete="off" spellcheck="false" />
-              <div class="err" id="err-x">Invalid X username: it must start with @ and use only letters, numbers, and underscores.</div>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="quote"><span>Quote Post Link</span> <span class="req">*</span></label>
-              <input type="url" id="quote" name="quote" placeholder="https://x.com/username/status/…" autocomplete="off" spellcheck="false" />
-              <div class="err" id="err-quote">Invalid quote post link: paste the full link to your quote post on X (it contains /status/).</div>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
-              <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
-              <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and be at least 5 characters long.</div>
-            </div>
-
+          <div class="verify-row">
             <div class="field">
               <span class="lbl" id="turnstileLbl">Human Verification <span class="req">*</span></span>
               <!-- Real Cloudflare Turnstile widget: the API script in
@@ -1058,22 +1070,21 @@ padding: 7px 14px; background: #ffffff;
               <span>Get Early Access</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </button>
-            <p class="form-foot">By submitting this form, you agree to have your entry recorded with the details you registered.</p>
-          </form>
-
-          <!-- Closed state (shown automatically after March 12, 2027, 10:05 AM WIB) -->
-          <div class="success" id="closedState" role="status">
-            <div class="success-icon closed-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <h2>Registration is closed</h2>
-            <p>Registration for Airdrop Chipset early access closed on <b>March 12, 2027 at 10:05 AM WIB</b>, and the form is no longer accepting entries. Accepted entries and next steps will be announced on the official X account and Telegram channel.</p>
-            <p class="final-note">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.</span>
-            </p>
           </div>
+          <p class="form-foot">By submitting this form, you agree to have your entry recorded with the details you registered.</p>
+        </form>
 
+        <!-- Closed state (shown automatically after March 12, 2027, 10:05 AM WIB) -->
+        <div class="success" id="closedState" role="status">
+          <div class="success-icon closed-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h2>Registration is closed</h2>
+          <p>Registration for Airdrop Chipset early access closed on <b>March 12, 2027 at 10:05 AM WIB</b>, and the form is no longer accepting entries. Accepted entries and next steps will be announced on the official X account and Telegram channel.</p>
+          <p class="final-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Entries submitted before the deadline stay recorded, and closing registration does not remove or change them.</span>
+          </p>
         </div>
       </section>
 
@@ -1278,18 +1289,16 @@ padding: 7px 14px; background: #ffffff;
           metaLimited: 'Limited spots', metaLimitedSub: 'Only so many places in this first wave',
           netLabel: 'Supported AI',
           reqTitle: 'Before you register',
-          reqSub: 'All four steps must be completed first, then fill in the form below with your X username, the link to your quote post, your Telegram username.',
+          reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and claim your spot.',
           step1Title: 'Follow the owner X',
           step1Body: "Follow the owner X account so you don't miss release announcements and the list of accepted applicants.",
           step2Title: 'Like, repost & quote the announcement post',
-          step2Body: 'Like and repost the official announcement post on X, then quote it with your own comment. Copy the link to your quote post — you will paste it into the form.',
+          step2Body: 'Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.',
           step3Title: 'Join our Telegram channel',
           step3Body: 'Join the official Airdrop Chipset Telegram channel and stay subscribed.',
           step4Title: 'Join our Telegram group',
           step4Body: 'Join the Airdrop Chipset Telegram group, Chipset Discussion, and stay a member.',
           goX: 'Open X', goTelegram: 'Open Telegram',
-          formTitle: 'Registration form',
-          formSub: 'Fill this in after completing all the requirements, then submit the form to claim your early access spot.',
           lblX: 'X Username', lblQuote: 'Quote Post Link', lblTelegram: 'Telegram Username',
           phHandle: '@username', phQuote: 'https://x.com/username/status/…', phAnswer: 'Your answer',
           errX: 'Invalid X username: it must start with @ and use only letters, numbers, and underscores.',
@@ -1354,6 +1363,8 @@ padding: 7px 14px; background: #ffffff;
           cdUnits.style.display = 'none';
           if (!successState.classList.contains('show')) {
             form.style.display = 'none';
+            var reqSub = byId('req-sub');
+            if (reqSub) reqSub.style.display = 'none';
             closedState.classList.add('show');
           }
           /* If the joined page is already showing, registration has
