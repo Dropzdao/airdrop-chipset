@@ -62,11 +62,11 @@
         --danger-soft: #fdecea;
         --warn: #856008;
         --warn-soft: #fdf3d3;
-        --gold: #b08a1c;
-        --gold-bright: #8a6807;
-        --gold-deep: #7a5f07;
-        --gold-dim: #87691a;
-        --gold-line: rgba(154, 123, 20, .38);
+        --gold: #175cd3;
+        --gold-bright: #16233f;
+        --gold-deep: #16233f;
+        --gold-dim: #3f4c66;
+        --gold-line: rgba(16, 26, 46, .18);
         --hero-bg: #ffffff;
         --hero-bg-2: #eaf0fa;
         --hero-ink: #101a2e;
@@ -99,7 +99,7 @@
 
       /* ---------- Fixed desktop stage ----------
          Desktop mode is locked: all page content lives on a
-         fixed 1200px stage centred inside a fixed 1280px frame,
+         full-width 1280px stage inside a fixed 1280px frame,
          exactly as on a desktop browser. The stage never shrinks
          or reflows for narrower screens — on a phone the 1280px
          viewport (see the meta tag in the head) is scaled down
@@ -107,10 +107,10 @@
          in; on a narrow desktop window the page scrolls sideways
          instead of restacking. */
       #fitWrap { position: relative; width: 1280px; margin: 0 auto; overflow-x: clip; }
-      #fitStage { width: 1200px; margin: 0 auto; }
+      #fitStage { width: 1280px; margin: 0 auto; }
       body.joined-mode #joinedPage { width: 100%; max-width: 860px; padding: 16px 20px 32px; }
 
-      .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 48px 36px; }
+      .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 20px 36px; }
       img { max-width: 100%; }
       p, h1, h2, h3, li, .section-sub, .lede { overflow-wrap: break-word; }
 
@@ -119,22 +119,13 @@
         display: flex; align-items: center; gap: 12px;
         padding: 2px 0 12px;
       }
-      .mark { flex: none; display: grid; place-items: center; background: linear-gradient(150deg, #16233f, #0a1120); border-radius: 14px; padding: 5px 7px; box-shadow: 0 10px 22px -12px rgba(16, 26, 46, .55); }
-      .mark img { display: block; height: 38px; width: auto; }
+      .mark { flex: none; display: grid; place-items: center; background: linear-gradient(150deg, #16233f, #0a1120); border-radius: 14px; padding: 5px 7px; box-shadow: none; }
+      .mark img { display: block; height: 38px; width: auto; box-shadow: none; filter: none; }
       .brand-name { font-weight: 800; font-size: 17px; letter-spacing: .06em; line-height: 1.15; }
       .brand-sub { font-size: 12.5px; color: var(--ink-faint); font-weight: 500; margin-top: 1px; }
-      .live-chip {
-        margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
-        border: 1px solid var(--gold-line);
-        background: #ffffff;
-        border-radius: 999px; padding: 7px 13px;
-        font-size: 13px; font-weight: 600; color: var(--ink-soft);
-        box-shadow: 0 6px 16px -10px rgba(16, 26, 46, .35);
-      }
-      .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #1da463; animation: pulse 1.8s ease-in-out infinite; }
 
       /* ---------- Hamburger menu (Protocol / Support columns inside) ---------- */
-      .menu-wrap { position: relative; flex: none; }
+      .menu-wrap { position: relative; flex: none; margin-left: auto; }
       .menu-btn {
         width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
         border: 1px solid var(--gold-line);
@@ -150,7 +141,7 @@
         position: absolute; top: calc(100% + 12px); right: 0; z-index: 60;
         width: 520px;
         background:
-          radial-gradient(420px 220px at 92% -20%, rgba(212, 175, 55, .2), rgba(212, 175, 55, 0) 65%),
+          radial-gradient(420px 220px at 92% -20%, rgba(23, 92, 211, .1), rgba(23, 92, 211, 0) 65%),
           linear-gradient(150deg, #ffffff, var(--hero-bg-2) 130%);
         color: var(--hero-ink);
         border: 1px solid var(--gold-line); border-radius: 16px;
@@ -177,8 +168,7 @@
       .menu-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
       /* Desktop layout only, on every device (see the fixed
          desktop stage above): no phone/tablet variant exists. */
-      @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(29,164,99,.0);} 50% { box-shadow: 0 0 0 5px rgba(29,164,99,.18);} }
-      @media (prefers-reduced-motion: reduce) { .live-dot, .menu-panel, .joined-card, .page:not([hidden]), .cd-num.tick, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) { .menu-panel, .joined-card, .page:not([hidden]), .cd-num.tick, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Hero ---------- */
       /* Flat bright white hero — an even, clean background with no
@@ -190,7 +180,7 @@
         border: 1px solid var(--hero-line);
         border-radius: 22px;
         box-shadow: 0 34px 70px -36px rgba(16, 26, 46, .3);
-        padding: 34px 44px;
+        padding: 34px 40px;
         position: relative; overflow: hidden;
       }
       .hero > * { position: relative; }
@@ -230,46 +220,38 @@ padding: 7px 14px; background: #ffffff;
          sits under the logo inside the band, centred between two
          fading gold hairlines. */
       .hero-emblem {
-        margin: 22px -44px 0;
+        margin: 22px -40px 0;
         background: linear-gradient(150deg, #16233f, #0a1120);
-        padding: 34px 44px 30px;
+        padding: 34px 40px 30px;
         pointer-events: none;
       }
       .hero-emblem-inner { max-width: 440px; margin: 0 auto; }
-      .hero-emblem img { display: block; width: 100%; height: auto; }
+      .hero-emblem img { display: block; width: 100%; height: auto; box-shadow: none; filter: none; }
       .hero-for-everyone {
         display: flex; align-items: center; gap: 16px;
         margin-top: 13px;
         font-size: 13.5px; font-weight: 700; letter-spacing: .38em;
         text-indent: .38em; white-space: nowrap;
-        color: #f0d47a;
+        color: #ffffff;
       }
       .hero-for-everyone::before,
       .hero-for-everyone::after {
         content: ""; flex: 1; height: 1px;
       }
-      .hero-for-everyone::before { background: linear-gradient(90deg, rgba(212, 175, 55, 0), rgba(212, 175, 55, .55)); }
-      .hero-for-everyone::after { background: linear-gradient(90deg, rgba(212, 175, 55, .55), rgba(212, 175, 55, 0)); }
-      .hero-meta {
-        display: flex; flex-wrap: wrap; gap: 0; margin-top: 18px;
-        border-top: 1px solid var(--hero-line);
-      }
-      .meta-item { padding: 13px 28px 0 0; margin-right: 28px; }
-      .meta-item:last-child { margin-right: 0; }
-      .meta-item .mv { font-family: var(--font-serif); font-size: 21px; font-weight: 600; color: var(--hero-ink); line-height: 1.2; }
-      .meta-item .ml { font-size: 12.5px; color: var(--hero-soft); margin-top: 3px; font-weight: 500; max-width: 300px; line-height: 1.55; }
-      /* ---------- Platform build tools ----------
+      .hero-for-everyone::before { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55)); }
+      .hero-for-everyone::after { background: linear-gradient(90deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
+      /* ---------- Platform yang mendukung saat ini ----------
          Twenty-seven logos as small circular discs in two centred
-         rows (14 + 13): each item is a fixed 62px slot, so exactly
+         rows (14 + 13): each item is a fixed 74px slot, so exactly
          fourteen fit across the hero's inner width and the second
          row centres itself under the first, on every device since
          the desktop layout is locked. Termux sits
          first and Hark second. Every logo links to that tool's
          official site in a new tab. */
       .networks { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--hero-line); }
-      .net-label { font-size: 12.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--link); margin-bottom: 10px; }
+      .net-label { font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--link); margin-bottom: 10px; }
       .net-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; list-style: none; margin: 0; padding: 0; }
-      .net-row li { width: 62px; flex: none; text-align: center; }
+      .net-row li { width: 74px; flex: none; text-align: center; }
       .net-row a.net-link {
         display: flex; flex-direction: column; align-items: center; gap: 7px;
         text-decoration: none; color: inherit; border-radius: 14px; padding: 4px 2px;
@@ -280,7 +262,7 @@ padding: 7px 14px; background: #ffffff;
       .net-row a.net-link:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       /* The hairline ring keeps the pale discs defined against the
          bright hero instead of melting into it. */
-      .net-row img.net-logo { display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: contain; border: 1px solid rgba(16, 26, 46, .16); background: #ffffff; box-shadow: 0 5px 14px -6px rgba(16, 26, 46, .35); }
+      .net-row img.net-logo { display: block; width: 44px; height: 44px; border-radius: 50%; object-fit: contain; border: 1px solid rgba(16, 26, 46, .16); background: #ffffff; box-shadow: 0 5px 14px -6px rgba(16, 26, 46, .35); }
       .net-base { width: 40px; height: 40px; border-radius: 50%; background: #ffffff; display: grid; place-items: center; border: 1px solid rgba(16, 26, 46, .16); box-shadow: 0 5px 14px -6px rgba(16, 26, 46, .35); }
       .net-base img { display: block; width: 29px; height: 29px; border-radius: 7px; }
       /* Coloured discs for marks that ship as a bare symbol: the official
@@ -298,7 +280,6 @@ padding: 7px 14px; background: #ffffff;
         border-top: 1px solid var(--hero-line);
       }
       .cd-title { font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.25; }
-      .cd-sub { font-size: 13px; color: var(--hero-soft); margin-top: 3px; line-height: 1.5; max-width: 340px; }
       .cd-units { display: flex; gap: 9px; }
       /* Right-hand cluster of the countdown block: the timer units,
          pushed to the right edge opposite the schedule copy. */
@@ -530,7 +511,7 @@ padding: 7px 14px; background: #ffffff;
         position: absolute; left: 50%; top: 50%; z-index: 0;
         width: 480px; height: 220px;
         border-radius: 50%; pointer-events: none;
-        background: radial-gradient(ellipse, rgba(212, 175, 55, .3) 0%, rgba(212, 175, 55, .1) 48%, rgba(212, 175, 55, 0) 70%);
+        background: radial-gradient(ellipse, rgba(23, 92, 211, .22) 0%, rgba(23, 92, 211, .08) 48%, rgba(23, 92, 211, 0) 70%);
         opacity: 0; transform: translate(-50%, -50%) scale(.8);
       }
       .celebration-banner.show .celebration-glow { animation: celebGlow 4.6s ease-out both; }
@@ -601,11 +582,11 @@ padding: 7px 14px; background: #ffffff;
         padding: 30px 40px;
       }
       .foot-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 16px; letter-spacing: .06em; }
-      .foot-brand img { display: block; height: 32px; width: auto; border-radius: 9px; flex: none; background: linear-gradient(150deg, #16233f, #0a1120); padding: 4px 5px; box-sizing: content-box; }
+      .foot-brand img { display: block; height: 32px; width: auto; border-radius: 9px; flex: none; background: linear-gradient(150deg, #16233f, #0a1120); padding: 4px 5px; box-sizing: content-box; box-shadow: none; filter: none; }
       .foot-about p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--hero-soft); }
-      .foot-social { display: flex; gap: 12px; margin-top: 14px; }
+      .foot-social { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
       .foot-social a {
-        width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
+        width: 48px; height: 48px; min-height: 48px; flex: none; border-radius: 50%;
         border: 1px solid var(--gold-line); background: #ffffff;
         color: var(--hero-ink);
         display: grid; place-items: center;
@@ -619,9 +600,10 @@ padding: 7px 14px; background: #ffffff;
          over three links in a row, each showing only that
          account's real Telegram profile photo (assets/tg-*.jpg,
          taken from the public og:image on its t.me page). All
-         three are cropped to the exact same 48px circle — like
-         @TanazuXyz's round profile photo — with no ring, border,
-         or frame outside the circle. */
+         three are cropped to the exact same 48px circle as the
+         social logo buttons below them, with the same hairline
+         ring, gap, and left alignment, so the two rows line up
+         column for column. */
       .foot-contact { margin-top: 18px; }
       .foot-contact-label { font-size: 15px; font-weight: 700; letter-spacing: .01em; color: var(--ink); margin-bottom: 10px; }
       .foot-contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; list-style: none; margin: 0; padding: 0; }
@@ -640,7 +622,7 @@ padding: 7px 14px; background: #ffffff;
         flex: none; display: block; width: 48px; height: 48px;
         aspect-ratio: 1 / 1; border-radius: 50%;
         object-fit: cover; object-position: center;
-        border: 0; box-shadow: none;
+        border: 1px solid var(--gold-line); box-shadow: none;
       }
       .foot-bottom {
         margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hero-line);
@@ -651,7 +633,7 @@ padding: 7px 14px; background: #ffffff;
       /* Same outer frame as .wrap, so a detail page starts at exactly
          the same offsets as the home page (the home .wrap is hidden
          entirely while a detail page is shown). */
-      .page { width: 100%; max-width: 1200px; margin: 0 auto; padding: 18px 48px 40px; }
+      .page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 20px 40px; }
       /* Detail and joined pages ease in when they are shown, instead
          of snapping in. */
       .page:not([hidden]) { animation: pageIn .38s ease both; }
@@ -744,7 +726,7 @@ padding: 7px 14px; background: #ffffff;
       .joined-card .success p { max-width: 520px; }
 
       /* No tablet/phone media queries: desktop mode is locked on
-         every device (fixed 1280px viewport + fixed 1200px stage
+         every device (fixed 1280px viewport + fixed 1280px stage
          above), so nothing restacks or shrinks for small screens. */
     </style>
   </head>
@@ -761,7 +743,6 @@ padding: 7px 14px; background: #ffffff;
           <div class="brand-name">Airdrop Chipset</div>
           <div class="brand-sub">Telegram Community · Learn AI, Web3 &amp; Crypto</div>
         </div>
-        <div class="live-chip" id="liveChip"><span class="live-dot" id="liveDot"></span><span id="liveChipText">Community open — join us</span></div>
         <div class="menu-wrap">
           <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
@@ -800,7 +781,6 @@ padding: 7px 14px; background: #ffffff;
         <div class="countdown" id="countdown">
           <div>
             <div class="cd-title" id="cdTitle">The join form closes March 12, 2027 at 10:05 AM WIB</div>
-            <div class="cd-sub" id="cdSub">When the countdown reaches zero, the form below locks automatically. The Telegram channel itself stays open — you can join it any time.</div>
           </div>
           <div class="cd-side">
             <div class="cd-units" id="cdUnits" role="timer" aria-label="Time left before the join form closes">
@@ -812,15 +792,8 @@ padding: 7px 14px; background: #ffffff;
           </div>
         </div>
 
-        <div class="hero-meta">
-          <div class="meta-item">
-            <div class="mv">Open for everyone</div>
-            <div class="ml">Anyone can join the channel and learn with the community</div>
-          </div>
-        </div>
-
         <div class="networks">
-          <div class="net-label">Platform build tool that supports</div>
+          <div class="net-label">Platform yang mendukung saat ini</div>
           <ul class="net-row">
             <li>
               <a class="net-link" href="https://termux.dev" target="_blank" rel="noopener" title="Termux" aria-label="Termux official site (opens in a new tab)">
@@ -1086,7 +1059,7 @@ padding: 7px 14px; background: #ffffff;
         </div>
         <div class="foot-social">
           <a href="https://x.com/dzao_web3" target="_blank" rel="noopener" aria-label="Airdrop Chipset on X" title="X">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
           <a href="https://t.me/Dzao_web3" target="_blank" rel="noopener" aria-label="Airdrop Chipset on Telegram" title="Telegram">
             <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg>
@@ -1137,7 +1110,7 @@ padding: 7px 14px; background: #ffffff;
         <div class="success" id="successState" role="status">
           <div class="success-social">
             <a href="https://x.com/dzao_web3" target="_blank" rel="noopener" aria-label="Airdrop Chipset on X" title="X">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             </a>
             <a href="https://github.com/Dropzdao" target="_blank" rel="noopener" aria-label="Airdrop Chipset on GitHub" title="GitHub">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -1194,8 +1167,6 @@ padding: 7px 14px; background: #ffffff;
         /* ---------- Page copy ---------- */
         var STRINGS = {
           brandSub: 'Telegram Community · Learn AI, Web3 & Crypto',
-          liveOpen: 'Community open — join us',
-          liveClosed: 'Join form closed',
           menuProtocol: 'Protocol', menuSupport: 'Support',
           menuHow: 'How it works', menuCosts: 'Costs', menuHouse: 'The house', menuDocs: 'Docs',
           menuHelp: 'Help Center', menuTerms: 'Terms & Conditions', menuPrivacy: 'Privacy Policy',
@@ -1206,11 +1177,8 @@ padding: 7px 14px; background: #ffffff;
           heroLede: 'This site is an invitation to join the Airdrop Chipset Telegram channel — a community for learning about AI Agents, Web3, and crypto, smartly and safely, together.',
           cdTitle: 'The join form closes March 12, 2027 at 10:05 AM WIB',
           cdTitleClosed: 'The join form closed on March 12, 2027 at 10:05 AM WIB',
-          cdSub: 'When the countdown reaches zero, the form below locks automatically. The Telegram channel itself stays open — you can join it any time.',
-          cdSubClosed: 'The form is no longer open, but the community is: join the official Telegram channel directly and learn with us there.',
           cdDays: 'Days', cdHours: 'Hours', cdMins: 'Minutes', cdSecs: 'Seconds',
-          metaOpen: 'Open for everyone', metaOpenSub: 'Anyone can join the channel and learn with the community',
-          netLabel: 'Platform build tool that supports',
+          netLabel: 'Platform yang mendukung saat ini',
           reqTitle: 'Before you join',
           reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and submit to join the community.',
           step1Title: 'Submit Gmail',
@@ -1258,11 +1226,8 @@ padding: 7px 14px; background: #ffffff;
         var CLOSE_AT = Date.parse('2027-03-12T10:05:00+07:00');
         var isClosed = false;
         var closedState = byId('closedState');
-        var liveDot = byId('liveDot');
-        var liveChipText = byId('liveChipText');
         var heroEyebrow = byId('heroEyebrow');
         var cdTitle = byId('cdTitle');
-        var cdSub = byId('cdSub');
         var cdUnits = byId('cdUnits');
         var cdDays = byId('cdDays');
         var cdHours = byId('cdHours');
@@ -1274,12 +1239,8 @@ padding: 7px 14px; background: #ffffff;
           if (isClosed) return;
           isClosed = true;
           if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-          liveChipText.textContent = t('liveClosed');
-          liveDot.style.background = '#b3261e';
-          liveDot.style.animation = 'none';
           heroEyebrow.innerHTML = '<span class="tick"></span> ' + t('heroEyebrowClosed');
           cdTitle.textContent = t('cdTitleClosed');
-          cdSub.textContent = t('cdSubClosed');
           cdUnits.style.display = 'none';
           if (!successState.classList.contains('show')) {
             form.style.display = 'none';
