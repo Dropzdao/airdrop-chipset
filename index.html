@@ -87,9 +87,7 @@
       body {
         margin: 0;
         font-family: var(--font-sans);
-        background:
-          radial-gradient(1100px 520px at 50% -180px, rgba(212, 175, 55, .16), rgba(212, 175, 55, 0) 70%),
-          var(--bg);
+        background: var(--bg);
         color: var(--ink);
         min-height: 100vh;
         overflow-x: hidden;
@@ -181,21 +179,18 @@
         color: var(--hero-ink); text-decoration: none;
       }
       .menu-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-      /* Desktop layout is always kept — no mobile stacking rules. */
+      /* The desktop layout is kept on wide screens; on phones the
+         requirements/form grid stacks (see the phone layout rules
+         at the end of this stylesheet). */
       @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(29,164,99,.0);} 50% { box-shadow: 0 0 0 5px rgba(29,164,99,.18);} }
       @media (prefers-reduced-motion: reduce) { .live-dot, .menu-panel, .joined-card, .page:not([hidden]), .cd-num.tick, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Hero ---------- */
-      /* Bright white hero with a soft radial gold glow in the top
-         corner over a pale blue base gradient — no grid, pattern,
-         or tiled line layers anywhere on it. */
+      /* Flat bright white hero — an even, clean background with no
+         gradient glow in any corner. */
       .hero {
         background-color: var(--hero-bg);
-        background-image:
-          radial-gradient(880px 460px at 88% -12%, rgba(212, 175, 55, .24), rgba(212, 175, 55, 0) 62%),
-          radial-gradient(720px 520px at -12% 112%, rgba(96, 140, 220, .14), rgba(96, 140, 220, 0) 58%),
-          linear-gradient(150deg, #ffffff, var(--hero-bg-2) 90%);
-        background-repeat: no-repeat;
+        background-image: none;
         color: var(--hero-ink);
         border: 1px solid var(--hero-line);
         border-radius: 22px;
@@ -320,11 +315,13 @@ padding: 7px 14px; background: #ffffff;
       .cd-num { font-family: var(--font-mono); font-size: 25px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--gold-bright); }
       .cd-lab { font-size: 10.5px; color: var(--hero-soft); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
       /* The seconds digit eases in each time it changes, instead of
-         snapping, so the countdown reads as a smooth tick. */
+         snapping, so the countdown reads as a smooth tick. It stays
+         at full opacity throughout, so the seconds are always as
+         readable as the other countdown numbers. */
       .cd-num.tick { animation: cdTick .3s ease; }
       @keyframes cdTick {
-        0% { transform: translateY(-4px); opacity: .3; }
-        100% { transform: translateY(0); opacity: 1; }
+        0% { transform: translateY(-3px); }
+        100% { transform: translateY(0); }
       }
       /* ---------- Layout ---------- */
       .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; margin-top: 56px; align-items: start; }
@@ -411,7 +408,7 @@ padding: 7px 14px; background: #ffffff;
 
       .submit-btn {
         width: 100%; margin-top: 6px; border: 0; cursor: pointer;
-        background: linear-gradient(135deg, #1d4fa3 0%, #14315f 55%, #0a1120 100%);
+        background: var(--navy);
         color: #ffffff;
         font-family: var(--font-sans); font-weight: 700; font-size: 16px; letter-spacing: .02em;
         padding: 15px; border-radius: 10px; min-height: 52px;
@@ -421,8 +418,11 @@ padding: 7px 14px; background: #ffffff;
       }
       .submit-btn:hover { filter: brightness(1.1); }
       .submit-btn:active { transform: scale(.985); }
-      /* Locked until Cloudflare Turnstile verification succeeds. */
-      .submit-btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
+      /* Locked until Cloudflare Turnstile verification succeeds.
+         The disabled state is a muted slate navy — clearly not
+         active yet, but the white label stays fully readable
+         instead of fading out with an opacity drop. */
+      .submit-btn[disabled] { background: #4c5a72; color: #ffffff; opacity: 1; cursor: not-allowed; box-shadow: none; }
       .submit-btn[disabled]:hover { filter: none; }
       .submit-btn[disabled]:active { transform: none; }
       .form-foot { font-size: 12.5px; color: var(--ink-faint); text-align: center; margin: 14px 0 0; line-height: 1.55; }
@@ -589,9 +589,7 @@ padding: 7px 14px; background: #ffffff;
       /* ---------- Site footer ---------- */
       .site-footer {
         margin-top: 56px;
-        background:
-          radial-gradient(760px 380px at 92% -30%, rgba(212, 175, 55, .22), rgba(212, 175, 55, 0) 62%),
-          linear-gradient(150deg, #ffffff, var(--hero-bg-2) 110%);
+        background: #ffffff;
         color: var(--hero-ink);
         border: 1px solid var(--hero-line);
         border-radius: 22px;
@@ -600,7 +598,7 @@ padding: 7px 14px; background: #ffffff;
       }
       .foot-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 16px; letter-spacing: .06em; }
       .foot-brand img { display: block; height: 32px; width: auto; border-radius: 9px; flex: none; background: linear-gradient(150deg, #16233f, #0a1120); padding: 4px 5px; box-sizing: content-box; }
-      .foot-about p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--hero-soft); max-width: 560px; }
+      .foot-about p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--hero-soft); }
       .foot-social { display: flex; gap: 12px; margin-top: 20px; }
       .foot-social a {
         width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
@@ -616,7 +614,7 @@ padding: 7px 14px; background: #ffffff;
          the Support contact block: be a wise member, no scam links
          or illegal websites, no rude language, discuss kindly and
          respectfully, or be removed from the channel and group. */
-      .foot-membership { margin: 16px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--hero-soft); max-width: 560px; }
+      .foot-membership { margin: 16px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--hero-soft); }
       .foot-membership b { color: var(--danger); font-weight: 700; }
       /* ---------- Footer contacts ----------
          Telegram contacts under the social row: a small navy label
@@ -746,6 +744,20 @@ padding: 7px 14px; background: #ffffff;
       @keyframes drawCheck { to { stroke-dashoffset: 0; } }
       .joined-card .success { padding: 0; }
       .joined-card .success p { max-width: 520px; }
+
+      /* ---------- Phone layout ----------
+         On phone-width screens the requirements and the form no
+         longer sit side by side in two narrow columns: they stack
+         vertically at full width, the four steps first and the
+         registration form below them, and the footer copy runs
+         the full width of its card instead of being squeezed
+         into the left half. */
+      @media (max-width: 760px) {
+        .grid { grid-template-columns: 1fr; gap: 40px; }
+        .grid > section { width: 100%; min-width: 0; }
+        .form-card { width: 100%; }
+        .foot-about p, .foot-membership, .foot-bottom { max-width: none; width: 100%; }
+      }
     </style>
   </head>
   <body>
