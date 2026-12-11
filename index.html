@@ -318,10 +318,11 @@ padding: 7px 14px; background: #ffffff;
          card: each step carries its own field directly below it
          (step 1 -> Gmail Address, step 2 -> X Username,
          step 3 -> Quote Post Link, step 4 -> Telegram Username),
-         laid out as a 2 x 2 grid so
-         the card stays short. Human verification and the submit
-         button close the same card. There is no separate
-         registration-form block or heading. */
+         stacked in a single column, one block per step: title,
+         action button under it, then label and field. Human
+         verification (full width) and the submit button (full
+         width below it) close the same card. There is no
+         separate registration-form block or heading. */
       .join-card {
         margin-top: 24px;
         background: linear-gradient(165deg, #ffffff, #f2f7ff 130%);
@@ -335,7 +336,7 @@ padding: 7px 14px; background: #ffffff;
 
       /* ---------- Steps (each with its field below it) ---------- */
       .steps {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px;
+        display: grid; grid-template-columns: 1fr; gap: 0;
         border-top: 1px solid var(--line-strong); margin-top: 10px;
       }
       .step {
@@ -345,18 +346,11 @@ padding: 7px 14px; background: #ffffff;
         min-width: 0;
       }
       .step-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-      /* The field sits directly under its step copy with the same
-         small gap in all four steps — never pushed to the bottom
-         of the row, which left a large empty gap under the copy
-         of the step without an action button. The action button
-         shares the field's label row (see .field-head), so every
-         step is the same height and no empty space is left over. */
-      .step .field { margin-top: 10px; }
-      .field-head {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 8px 12px; flex-wrap: wrap; min-height: 36px; margin-bottom: 6px;
-      }
-      .field-head .lbl { margin-bottom: 0; min-width: 0; }
+      /* One column, one block per step: title, then the action
+         button directly under it (left-aligned, same size in
+         every step), then the field label and input tight below.
+         No description text under the titles. */
+      .step .field { margin-top: 8px; }
       .step-num {
         flex: none; width: 34px; text-align: center;
         font-family: var(--font-mono); font-weight: 600; font-size: 15px;
@@ -366,11 +360,11 @@ padding: 7px 14px; background: #ffffff;
         background: var(--panel-2);
         box-shadow: 0 6px 14px -10px rgba(16, 26, 46, .4);
       }
-      .step h3 { margin: 3px 0 3px; font-size: 16px; font-weight: 700; }
-      .step p { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink-soft); }
+      .step h3 { margin: 3px 0 0; font-size: 16px; font-weight: 700; }
       .step .go {
-        display: inline-flex; align-items: center; gap: 6px;
-        flex: none; margin-left: auto;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        flex: none; align-self: flex-start; width: 172px; max-width: 100%;
+        margin-top: 8px;
         font-size: 13.5px; font-weight: 700; color: var(--accent-strong);
         background: var(--accent-soft);
         border: 1px solid rgba(23, 92, 211, .35); border-radius: 999px;
@@ -392,8 +386,8 @@ padding: 7px 14px; background: #ffffff;
 
       /* ---------- Verification + submit (foot of the same card) ---------- */
       .verify-row {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px;
-        align-items: end; margin-top: 16px;
+        display: flex; flex-direction: column; gap: 12px;
+        align-items: stretch; margin-top: 16px;
       }
       .verify-row .submit-btn { margin-top: 0; }
       .field { margin-bottom: 0; min-width: 0; }
@@ -774,8 +768,6 @@ padding: 7px 14px; background: #ffffff;
         h1 { font-size: 36px; }
         .countdown { flex-wrap: wrap; }
         .cd-side { margin-left: 0; align-items: flex-start; }
-        .steps { gap: 0 24px; }
-        .verify-row { gap: 12px 24px; }
         .site-footer { padding: 24px; }
         .menu-panel { width: min(520px, calc(100vw - 40px)); }
       }
@@ -840,14 +832,12 @@ padding: 7px 14px; background: #ffffff;
         .step { gap: 10px; padding: 10px 0 11px; }
         .step-num { width: 28px; height: 28px; font-size: 13px; }
         .step h3 { font-size: 15px; margin: 2px 0; }
-        .step p { font-size: 13.5px; line-height: 1.47; }
         .step .field { margin-top: 8px; }
-        .field-head { min-height: 32px; margin-bottom: 5px; }
         .lbl { font-size: 13px; }
         .hint { font-size: 12px; }
-        .step .go { max-width: 100%; white-space: normal; font-size: 12.5px; padding: 5px 11px; min-height: 32px; }
+        .step .go { width: 158px; max-width: 100%; white-space: normal; font-size: 12.5px; padding: 5px 11px; min-height: 32px; margin-top: 7px; }
         input[type="text"], input[type="url"], input[type="email"] { padding: 9px 12px; min-height: 42px; border-radius: 9px; }
-        .verify-row { grid-template-columns: 1fr; gap: 12px; margin-top: 13px; }
+        .verify-row { gap: 12px; margin-top: 13px; }
         .submit-btn { font-size: 15px; padding: 10px; min-height: 44px; border-radius: 9px; }
         .form-foot { font-size: 12px; margin-top: 8px; }
         .note { margin-top: 11px; padding: 10px 12px; font-size: 13.5px; }
@@ -1088,11 +1078,8 @@ padding: 7px 14px; background: #ffffff;
               <div class="step-num">1</div>
               <div class="step-main">
                 <h3>Submit Gmail</h3>
-                <p>Submit your Gmail address below so we can contact you about your registration and early access updates.</p>
                 <div class="field">
-                  <div class="field-head">
-                    <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
-                  </div>
+                  <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
                   <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
                   <div class="err" id="err-gmail">Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.</div>
                 </div>
@@ -1102,14 +1089,11 @@ padding: 7px 14px; background: #ffffff;
               <div class="step-num">2</div>
               <div class="step-main">
                 <h3>Follow the owner X</h3>
-                <p>Follow the owner X account so you don't miss release announcements and the list of accepted applicants.</p>
+                <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Follow on X
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
                 <div class="field">
-                  <div class="field-head">
-                    <label class="lbl" for="x"><span>X Username</span> <span class="req">*</span></label>
-                    <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Follow on X
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-                    </a>
-                  </div>
+                  <label class="lbl" for="x"><span>X Username</span> <span class="req">*</span></label>
                   <input type="text" id="x" name="x" placeholder="@username" autocomplete="off" spellcheck="false" />
                   <div class="err" id="err-x">Invalid X username: it must start with @ and use only letters, numbers, and underscores.</div>
                 </div>
@@ -1119,14 +1103,11 @@ padding: 7px 14px; background: #ffffff;
               <div class="step-num">3</div>
               <div class="step-main">
                 <h3>Like, repost &amp; quote the announcement post</h3>
-                <p>Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.</p>
+                <a class="go" href="https://x.com/Panurotto/status/2066553051226534352" target="_blank" rel="noopener">Open X
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
                 <div class="field">
-                  <div class="field-head">
-                    <label class="lbl" for="quote"><span>Quote Post Link</span> <span class="req">*</span></label>
-                    <a class="go" href="https://x.com/Panurotto/status/2066553051226534352" target="_blank" rel="noopener">Open X
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-                    </a>
-                  </div>
+                  <label class="lbl" for="quote"><span>Quote Post Link</span> <span class="req">*</span></label>
                   <input type="url" id="quote" name="quote" placeholder="https://x.com/username/status/…" autocomplete="off" spellcheck="false" />
                   <div class="err" id="err-quote">Invalid quote post link: paste the full link to your quote post on X (it contains /status/).</div>
                 </div>
@@ -1136,14 +1117,11 @@ padding: 7px 14px; background: #ffffff;
               <div class="step-num">4</div>
               <div class="step-main">
                 <h3>Join our Telegram channel</h3>
-                <p>Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.</p>
+                <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
                 <div class="field">
-                  <div class="field-head">
-                    <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
-                    <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-                    </a>
-                  </div>
+                  <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
                   <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
                   <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and be at least 5 characters long.</div>
                 </div>
@@ -1343,13 +1321,9 @@ padding: 7px 14px; background: #ffffff;
           reqTitle: 'Before you register',
           reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and claim your spot.',
           step1Title: 'Submit Gmail',
-          step1Body: 'Submit your Gmail address below so we can contact you about your registration and early access updates.',
           step2Title: 'Follow the owner X',
-          step2Body: "Follow the owner X account so you don't miss release announcements and the list of accepted applicants.",
           step3Title: 'Like, repost & quote the announcement post',
-          step3Body: 'Like and repost the official announcement post on X, then quote it with your own comment and paste the link to your quote post below.',
           step4Title: 'Join our Telegram channel',
-          step4Body: 'Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username below.',
           goX: 'Open X', goTelegram: 'Open Telegram',
           lblX: 'X Username', lblQuote: 'Quote Post Link', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
           phHandle: '@username', phQuote: 'https://x.com/username/status/…', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
