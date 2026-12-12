@@ -2,15 +2,70 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1280" />
+    <meta id="viewportMeta" name="viewport" content="width=1280" />
     <!-- Desktop mode locked (owner's instruction): the layout
          viewport is fixed at the 1280px desktop width on every
          device, phones included, and there are no mobile/tablet
          media queries, so the desktop layout is always used and
-         never reflows into a phone layout. No initial-scale or
-         user-scalable restriction is set, so a phone scales the
-         whole desktop page to fit its screen and pinch-zoom
-         still works. -->
+         never reflows into a phone layout.
+         Refresh reset (owner's instruction): width=1280 alone let
+         phone browsers restore the previous pinch-zoom and scroll
+         position on refresh, so the page came back zoomed-in and
+         cropped instead of full desktop. The script below runs
+         before first paint and sets initial-scale to exactly
+         screen-width / 1280, so every load and refresh starts
+         with the whole 1280px desktop sheet fitted to the screen
+         width, scroll at the top, no leftover zoom. Pinch-zoom
+         still works after load (maximum-scale is relaxed again
+         right after the reset); the next refresh resets it. -->
+    <script>
+      (function () {
+        var DESKTOP_WIDTH = 1280;
+        function fitScale() {
+          var w = (window.screen && window.screen.width) || 0;
+          if (!w || w >= DESKTOP_WIDTH) return 1;
+          return Math.round((w / DESKTOP_WIDTH) * 10000) / 10000;
+        }
+        function applyViewport(clampZoom) {
+          var meta = document.getElementById('viewportMeta');
+          if (!meta) return;
+          var s = fitScale();
+          meta.setAttribute('content',
+            'width=' + DESKTOP_WIDTH +
+            ', initial-scale=' + s +
+            ', minimum-scale=' + s +
+            ', maximum-scale=' + (clampZoom ? s : 5) +
+            ', user-scalable=yes');
+        }
+        /* Never let the browser restore the old scroll position
+           (or, with the clamped scale above, the old zoom) on
+           refresh / back-forward restore. */
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual';
+        }
+        function resetToDesktopFit() {
+          /* Clamping maximum-scale to the fit scale for a beat
+             forces any zoom restored by the browser back out to
+             the full desktop fit; then maximum-scale relaxes so
+             pinch-zoom works again until the next refresh. */
+          applyViewport(true);
+          window.scrollTo(0, 0);
+          window.setTimeout(function () {
+            applyViewport(false);
+            window.scrollTo(0, 0);
+          }, 350);
+        }
+        applyViewport(true);
+        document.addEventListener('DOMContentLoaded', function () { window.scrollTo(0, 0); });
+        window.addEventListener('load', function () { window.scrollTo(0, 0); });
+        /* pageshow covers first load, refresh, and bfcache
+           restores alike — every one starts at the desktop fit. */
+        window.addEventListener('pageshow', resetToDesktopFit);
+        window.addEventListener('orientationchange', function () {
+          window.setTimeout(resetToDesktopFit, 50);
+        });
+      })();
+    </script>
     <!-- Permanent light theme (owner's instruction): "only light"
          opts the page out of browser auto-dark / forced dark mode,
          so it stays bright even on phones set to dark mode. There
