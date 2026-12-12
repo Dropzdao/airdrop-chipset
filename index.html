@@ -229,7 +229,12 @@
       .brand-name { font-weight: 800; font-size: 16px; letter-spacing: .06em; line-height: 1.15; }
       .brand-sub { font-size: 12px; color: var(--ink-faint); font-weight: 500; margin-top: 1px; }
 
-      /* ---------- Hamburger menu (Protocol / Support columns inside) ---------- */
+      /* ---------- Hamburger menu ----------
+         Clicking the three-line button opens the Airdrop board
+         first (ongoing testnets with their faucets, airdrops
+         ending soon, and the onchain network list), with the
+         Protocol / Support columns below it. The panel scrolls
+         inside itself so the page behind it never has to move. */
       .menu-wrap { position: relative; flex: none; margin-left: auto; }
       .menu-btn {
         width: 40px; height: 40px; min-height: 40px; border-radius: 50%;
@@ -244,15 +249,19 @@
       .menu-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       .menu-panel {
         position: absolute; top: calc(100% + 12px); right: 0; z-index: 60;
-        width: 520px; max-width: calc(100vw - 32px);
+        width: 580px; max-width: calc(100vw - 32px);
+        max-height: calc(100svh - 92px);
+        overflow-y: auto; overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
         background:
           radial-gradient(420px 220px at 92% -20%, rgba(23, 92, 211, .1), rgba(23, 92, 211, 0) 65%),
           linear-gradient(150deg, #ffffff, var(--hero-bg-2) 130%);
         color: var(--hero-ink);
         border: 1px solid var(--gold-line); border-radius: 16px;
         box-shadow: 0 28px 60px -24px rgba(16, 26, 46, .35);
-        padding: 26px 28px 20px;
-        display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px;
+        padding: 0;
+        display: block;
         transform-origin: top right;
         animation: menuIn .22s cubic-bezier(.22, 1, .36, 1) both;
       }
@@ -271,6 +280,96 @@
         color: var(--hero-ink); text-decoration: none;
       }
       .menu-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+      /* Protocol / Support: the two columns, below the Airdrop
+         board inside the same panel. */
+      .menu-cols {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px;
+        padding: 20px 28px 16px;
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, .55);
+      }
+
+      /* ---------- Airdrop board (top of the hamburger menu) ---------- */
+      .menu-airdrop { padding: 22px 28px 20px; }
+      .drop-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+      .drop-head h3 {
+        margin: 0; font-family: var(--font-serif);
+        font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink);
+      }
+      .drop-badge {
+        font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        color: var(--warn); background: var(--warn-soft);
+        border: 1px solid rgba(133, 96, 8, .35); border-radius: 999px; padding: 2px 9px;
+      }
+      .drop-updated { font-size: 12px; color: var(--ink-faint); font-weight: 500; }
+      .drop-intro { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+      .drop-sec { margin-top: 20px; }
+      .drop-sec > h4 {
+        display: flex; align-items: center; gap: 8px;
+        margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink);
+      }
+      .drop-sec > h4 .count {
+        font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+        color: var(--accent-strong); background: var(--accent-soft);
+        border-radius: 999px; padding: 1px 8px;
+      }
+      .drop-sec > h4 .count.soon { color: var(--danger); background: var(--danger-soft); }
+      .drop-list { list-style: none; margin: 0; padding: 0; }
+      .drop-item {
+        display: flex; align-items: flex-start; gap: 12px;
+        padding: 11px 0; border-bottom: 1px solid var(--line);
+      }
+      .drop-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .drop-main { flex: 1; min-width: 0; }
+      .drop-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+      .drop-name .tag {
+        display: inline-block; vertical-align: 1px; margin-left: 6px;
+        font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        color: #146c43; background: rgba(29, 164, 99, .14);
+        border-radius: 999px; padding: 1px 7px; white-space: nowrap;
+      }
+      .drop-name .tag.soon { color: var(--danger); background: var(--danger-soft); }
+      .drop-meta {
+        font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint);
+        margin-top: 2px; line-height: 1.5; overflow-wrap: break-word;
+      }
+      .drop-desc { font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin-top: 3px; }
+      .drop-desc b { color: var(--ink); }
+      .faucet-btn {
+        flex: none; display: inline-flex; align-items: center; gap: 6px;
+        min-height: 40px; padding: 8px 14px; margin-top: 1px;
+        font-size: 13px; font-weight: 700; color: #ffffff; text-decoration: none;
+        background: var(--navy); border-radius: 999px;
+        box-shadow: 0 10px 20px -12px rgba(16, 42, 92, .6);
+        transition: filter .12s ease, transform .12s ease;
+      }
+      .faucet-btn:hover { filter: brightness(1.18); }
+      .faucet-btn:active { transform: scale(.96); }
+      .faucet-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+      .drop-deadline {
+        flex: none; text-align: center; min-width: 74px;
+        border: 1px solid rgba(179, 38, 30, .35); background: var(--danger-soft);
+        border-radius: 12px; padding: 7px 8px;
+      }
+      .drop-deadline .d { display: block; font-size: 15px; font-weight: 800; color: var(--danger); line-height: 1.15; }
+      .drop-deadline .t { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-soft); margin-top: 1px; line-height: 1.3; }
+      /* Onchain networks: every major chain as a chip with its
+         native token, wrapping to the panel width — no sideways
+         scrolling on a phone. */
+      .chain-list { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 8px 0 0; padding: 0; }
+      .chain-list li {
+        font-size: 13px; font-weight: 600; color: var(--ink);
+        background: #ffffff; border: 1px solid var(--line-strong);
+        border-radius: 999px; padding: 5px 11px; line-height: 1.35;
+      }
+      .chain-list li span { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-faint); margin-left: 4px; }
+      .drop-note {
+        margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-soft);
+        border: 1px solid var(--line); background: #ffffff;
+        border-radius: 12px; padding: 11px 14px;
+      }
+      .drop-note b { color: var(--ink); }
+      .drop-note a { font-weight: 600; }
       /* Menu sizing for phones and wider screens lives in the
          responsive layer at the end of this stylesheet. */
       @media (prefers-reduced-motion: reduce) { .menu-panel, .page:not([hidden]), .flip-leaf, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
@@ -1043,12 +1142,18 @@ padding: 5px 12px; background: #ffffff;
       }
       .menu-btn { width: 44px; height: 44px; min-height: 44px; }
       .menu-panel {
-        width: min(520px, calc(100vw - 32px));
-        padding: 20px 20px 14px; gap: 8px 24px;
+        width: min(580px, calc(100vw - 24px));
+        max-height: calc(100svh - 84px);
+        padding: 0;
       }
+      .menu-airdrop { padding: 18px 18px 16px; }
+      .menu-cols { padding: 18px 18px 12px; gap: 8px 24px; }
       .menu-col a { font-size: 15.5px; min-height: 44px; padding: 10px 0; }
+      .drop-item { gap: 10px; }
+      .faucet-btn { min-height: 44px; padding: 9px 13px; }
       @media (min-width: 720px) {
-        .menu-panel { padding: 26px 28px 20px; gap: 10px 36px; }
+        .menu-airdrop { padding: 22px 28px 20px; }
+        .menu-cols { padding: 20px 28px 16px; gap: 10px 36px; }
         .menu-col a { font-size: 17px; padding: 8px 0; }
       }
 
@@ -1271,19 +1376,185 @@ padding: 5px 12px; background: #ffffff;
           <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
           </button>
-          <nav class="menu-panel" id="menuPanel" aria-label="Protocol and Support" hidden>
-            <div class="menu-col">
-              <h3>Protocol</h3>
-              <a href="#/how">How it works</a>
-              <a href="#/costs">Costs</a>
-              <a href="#/house">The house</a>
-              <a href="#/docs">Docs</a>
+          <nav class="menu-panel" id="menuPanel" aria-label="Airdrop, Protocol and Support" hidden>
+            <!-- Airdrop board: ongoing testnets with faucets,
+                 airdrops ending soon, and the onchain network
+                 list. Draft list, checked December 12, 2026 —
+                 no airdrop below is guaranteed unless the
+                 project itself has announced one. -->
+            <div class="menu-airdrop">
+              <div class="drop-head">
+                <h3>Airdrop</h3>
+                <span class="drop-badge">Draft</span>
+                <span class="drop-updated">Updated Dec 12, 2026</span>
+              </div>
+              <p class="drop-intro">Testnets you can farm for free right now, airdrops that are about to end, and every major onchain network in one place. Claim the faucet first, then do the on-chain activity.</p>
+
+              <section class="drop-sec" aria-label="Ongoing airdrops, testnet and faucet">
+                <h4>Ongoing — Testnet &amp; Faucet <span class="count">8</span></h4>
+                <ul class="drop-list">
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">GIWA Sepolia<span class="tag">Live</span></div>
+                      <div class="drop-meta">Ethereum L2 (OP Stack) · Chain ID 91342 · 0.005 test ETH / 24h</div>
+                      <div class="drop-desc">Upbit/Dunamu&rsquo;s L2, still testnet-only. Add the network, claim the faucet, then swap, transfer, and try the Playground. <b>No token or airdrop announced yet</b> — early activity is speculative.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://faucet.giwa.io" target="_blank" rel="noopener" aria-label="GIWA Sepolia faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Monad Testnet<span class="tag">Live</span></div>
+                      <div class="drop-meta">EVM Layer 1 · Chain ID 10143 · 1 MON / 24h</div>
+                      <div class="drop-desc">Parallel-execution EVM chain. Claim test MON, then swap, stake, mint, and use ecosystem dApps weekly. Wallet needs a small Ethereum mainnet balance to claim.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://www.alchemy.com/faucets/monad-testnet" target="_blank" rel="noopener" aria-label="Monad Testnet faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">MegaETH Testnet<span class="tag">Live</span></div>
+                      <div class="drop-meta">Real-time Ethereum L2 · test ETH, USDM &amp; MEGA / 24h</div>
+                      <div class="drop-desc">Claim from the official testnet portal, then run swaps and weekly transactions on ecosystem dApps. <b>No testnet reward announced</b> — testnet tokens cannot be bridged to mainnet.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://testnet.megaeth.com/" target="_blank" rel="noopener" aria-label="MegaETH testnet faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Base Sepolia<span class="tag">Live</span></div>
+                      <div class="drop-meta">Coinbase Ethereum L2 · Chain ID 84532 · test ETH &amp; USDC</div>
+                      <div class="drop-desc">Base&rsquo;s official testnet. Claim test ETH from the Coinbase Developer faucet (free account), then deploy, swap, and test Base ecosystem apps.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noopener" aria-label="Base Sepolia faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">BNB Chain Testnet<span class="tag">Live</span></div>
+                      <div class="drop-meta">BSC Testnet (Chapel) · Chain ID 97 · 0.3 tBNB / day</div>
+                      <div class="drop-desc">Official BNB Chain faucet — wallet needs at least 0.002 BNB on BSC mainnet as an anti-bot check. Use tBNB for testnet swaps, mints, and contract deploys.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/" target="_blank" rel="noopener" aria-label="BNB Chain testnet faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Ethereum Sepolia<span class="tag">Live</span></div>
+                      <div class="drop-meta">Ethereum testnet · Chain ID 11155111 · 0.1 ETH / 24h</div>
+                      <div class="drop-desc">The default Ethereum testnet most campaigns start from. Claim Sepolia ETH, then bridge and interact with L2 testnets. Needs 0.001 ETH on mainnet to claim.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener" aria-label="Ethereum Sepolia faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Solana Devnet<span class="tag">Live</span></div>
+                      <div class="drop-meta">Solana test cluster · 2 requests / 8h, more with GitHub</div>
+                      <div class="drop-desc">Official Solana Foundation faucet. Switch your wallet to Devnet, claim test SOL, then try swaps, mints, and program interactions.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://faucet.solana.com" target="_blank" rel="noopener" aria-label="Solana Devnet faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Sui Testnet<span class="tag">Live</span></div>
+                      <div class="drop-meta">Sui test network · free test SUI, proof-of-work faucet</div>
+                      <div class="drop-desc">Official Sui faucet — pick Testnet, paste your address, request SUI. Then test Move contracts and Sui ecosystem dApps.</div>
+                    </div>
+                    <a class="faucet-btn" href="https://faucet.sui.io" target="_blank" rel="noopener" aria-label="Sui Testnet faucet (opens in a new tab)">Faucet</a>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="drop-sec" aria-label="Airdrops ending soon">
+                <h4>Ending Soon <span class="count soon">4</span></h4>
+                <ul class="drop-list">
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Checkpoint — Galxe rewards<span class="tag soon">Ends soon</span></div>
+                      <div class="drop-meta">Testnet XP · Galxe campaign rewards</div>
+                      <div class="drop-desc">Testnet XP is still running, but the Galxe quests have ended. <b>Eligible Galxe users must claim campaign rewards by December 15, 2026</b> (no exact hour published).</div>
+                    </div>
+                    <div class="drop-deadline"><span class="d">Dec 15</span><span class="t">2026 · claim by</span></div>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Extended (XTEN)<span class="tag soon">Ends soon</span></div>
+                      <div class="drop-meta">Community airdrop · points snapshot Nov 6, 2026</div>
+                      <div class="drop-desc">Claim-only — new wallets cannot join. Eligible points holders must <b>accept the Community Distribution Terms in the Extended app by Dec 31, 2026, 23:59 UTC</b>, or the allocation goes to the Ecosystem Fund.</div>
+                    </div>
+                    <div class="drop-deadline"><span class="d">Dec 31</span><span class="t">2026 · 23:59 UTC</span></div>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Predict.fun (PREDICT)<span class="tag soon">Postponed</span></div>
+                      <div class="drop-meta">Season 1 · TGE &amp; claim postponed Nov 17, 2026</div>
+                      <div class="drop-desc">Claims were due at TGE but were postponed; the team targets a launch within weeks, no date yet. Once claims open, the window <b>closes 30 days later</b> and unclaimed allocations are forfeited.</div>
+                    </div>
+                    <div class="drop-deadline"><span class="d">TBA</span><span class="t">30 days after claims open</span></div>
+                  </li>
+                  <li class="drop-item">
+                    <div class="drop-main">
+                      <div class="drop-name">Variational (VAR)<span class="tag soon">Register now</span></div>
+                      <div class="drop-meta">Airdrop registration · Arbitrum · Omni app</div>
+                      <div class="drop-desc">Points holders: register your wallet and sign the VAR airdrop terms in the Omni app. Sign before the first cutoff (date not announced) to receive VAR at TGE; <b>unsigned by Feb 27, 2027, 00:00 UTC means forfeited</b>. US &amp; Canadian persons excluded.</div>
+                    </div>
+                    <div class="drop-deadline"><span class="d">Feb 27</span><span class="t">2027 · 00:00 UTC</span></div>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="drop-sec" aria-label="Onchain networks">
+                <h4>Onchain Networks <span class="count">34</span></h4>
+                <ul class="chain-list">
+                  <li>Ethereum<span>ETH</span></li>
+                  <li>BNB Chain<span>BNB</span></li>
+                  <li>Solana<span>SOL</span></li>
+                  <li>Base<span>ETH</span></li>
+                  <li>Arbitrum<span>ETH</span></li>
+                  <li>Optimism<span>ETH</span></li>
+                  <li>Polygon<span>POL</span></li>
+                  <li>Avalanche<span>AVAX</span></li>
+                  <li>Sui<span>SUI</span></li>
+                  <li>Aptos<span>APT</span></li>
+                  <li>TON<span>TON</span></li>
+                  <li>Tron<span>TRX</span></li>
+                  <li>Near<span>NEAR</span></li>
+                  <li>Cosmos<span>ATOM</span></li>
+                  <li>Starknet<span>STRK</span></li>
+                  <li>zkSync Era<span>ETH</span></li>
+                  <li>Linea<span>ETH</span></li>
+                  <li>Scroll<span>ETH</span></li>
+                  <li>Mantle<span>MNT</span></li>
+                  <li>Blast<span>ETH</span></li>
+                  <li>Sei<span>SEI</span></li>
+                  <li>Injective<span>INJ</span></li>
+                  <li>Celestia<span>TIA</span></li>
+                  <li>Hyperliquid<span>HYPE</span></li>
+                  <li>Berachain<span>BERA</span></li>
+                  <li>Sonic<span>S</span></li>
+                  <li>Unichain<span>ETH</span></li>
+                  <li>World Chain<span>ETH</span></li>
+                  <li>opBNB<span>BNB</span></li>
+                  <li>Abstract<span>ETH</span></li>
+                  <li>Monad<span>MON</span></li>
+                  <li>MegaETH<span>ETH</span></li>
+                  <li>GIWA<span>ETH</span></li>
+                  <li>Bitcoin<span>BTC</span></li>
+                </ul>
+              </section>
+
+              <p class="drop-note"><b>Stay safe:</b> testnet tokens have no value and no airdrop is guaranteed. A real faucet only needs your public address — never your seed phrase, private key, or a payment. Deadlines checked Dec 12, 2026; always confirm on the project&rsquo;s official channels before you claim.</p>
             </div>
-            <div class="menu-col">
-              <h3>Support</h3>
-              <a href="#/help">Help Center</a>
-              <a href="#/terms">Terms &amp; Conditions</a>
-              <a href="#/privacy">Privacy Policy</a>
+
+            <div class="menu-cols">
+              <div class="menu-col">
+                <h3>Protocol</h3>
+                <a href="#/how">How it works</a>
+                <a href="#/costs">Costs</a>
+                <a href="#/house">The house</a>
+                <a href="#/docs">Docs</a>
+              </div>
+              <div class="menu-col">
+                <h3>Support</h3>
+                <a href="#/help">Help Center</a>
+                <a href="#/terms">Terms &amp; Conditions</a>
+                <a href="#/privacy">Privacy Policy</a>
+              </div>
             </div>
           </nav>
         </div>
