@@ -1538,6 +1538,91 @@ padding: 5px 12px; background: #ffffff;
         </div>
       </div>
 
+      <section class="join-card" aria-labelledby="req-title">
+        <h2 class="section-title" id="req-title">Before you join</h2>
+        <p class="section-sub" id="req-sub">Complete each step and fill in the fields below them. When all four are done, verify below and submit to join the community.</p>
+
+        <form id="joinForm" novalidate>
+          <div class="steps">
+            <article class="step">
+              <div class="step-num">1</div>
+              <div class="step-main">
+                <h3>Full Name</h3>
+                <div class="field">
+                  <label class="lbl" for="fullname"><span>Full Name</span> <span class="req">*</span></label>
+                  <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" spellcheck="false" />
+                  <div class="err" id="err-fullname">Please enter your real full name (at least 3 letters).</div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">2</div>
+              <div class="step-main">
+                <h3>Follow us on X</h3>
+                <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Open X</a>
+                <div class="field">
+                  <label class="lbl" for="xusername"><span>X Username</span> <span class="req">*</span></label>
+                  <input type="text" id="xusername" name="xusername" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                  <div class="err" id="err-xusername">Enter your real X username without @: 4–15 characters, only letters, numbers, and underscores.</div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">3</div>
+              <div class="step-main">
+                                <div class="field">
+                  <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
+                  <input type="text" id="telegram" name="telegram" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="err-telegram tg-status" />
+                  <div class="err" id="err-telegram">Enter your real Telegram username without @: 5–32 characters, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
+                  <div class="tg-status" id="tg-status" role="status" aria-live="polite">
+                    <span class="tg-check" id="tg-check" hidden aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span id="tg-status-text"></span>
+                    <button type="button" class="tg-retry" id="tg-retry" hidden>Try again</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">4</div>
+              <div class="step-main">
+                                <div class="field">
+                  <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
+                  <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
+                  <div class="code-row"><button type="button" class="code-btn" id="sendCodeBtn">Send code</button><input type="text" id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" /></div><div class="code-status" id="codeStatus" role="status" aria-live="polite"></div>
+                  <div class="err" id="err-gmail">Enter your real Gmail address: at least 6 characters before @gmail.com, only letters, numbers, and single dots — no leading, trailing, or double dots, and no fake patterns like qwerty or 123456.</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="verify-row">
+            <div class="field">
+              <span class="lbl" id="turnstileLbl">Human Verification <span class="req">*</span></span>
+              <!-- Real Cloudflare Turnstile widget: the API script in
+                   the head renders the widget into this container
+                   (explicit rendering, Managed mode). -->
+              <div class="cf-turnstile" id="turnstileWidget" data-sitekey="0x4AAAAAAGpH0MwLvooELH-g"></div>
+              <div class="err" id="err-captcha">Please complete the verification above first: finish the Cloudflare verification to confirm you are human before submitting.</div>
+            </div>
+
+            <div class="field">
+              <label class="confirm-row" id="confirmRow" for="confirmOwn">
+                <input type="checkbox" id="confirmOwn" name="confirmOwn" />
+                <span>I confirm this Telegram username and Gmail address are mine and active. <span class="req">*</span></span>
+              </label>
+              <div class="err" id="err-confirm">Please tick the box to confirm this Telegram username and Gmail address are yours and active.</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+              <span>Join the Community</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="form-foot">By submitting this form, you agree to have your details recorded to confirm the steps you completed.</p>
+        </form>
+
+      </section>
+
       <header class="hero">
         <div class="hero-top">
           <span class="hero-eyebrow" id="heroEyebrow"><span class="tick"></span><span>Welcome to our official website</span></span>
@@ -1695,90 +1780,6 @@ padding: 5px 12px; background: #ffffff;
 
       <!-- Tasks + form merged per item: one compact card, each
            step carries its own field directly below it -->
-      <section class="join-card" aria-labelledby="req-title">
-        <h2 class="section-title" id="req-title">Before you join</h2>
-        <p class="section-sub" id="req-sub">Complete each step and fill in the fields below them. When all four are done, verify below and submit to join the community.</p>
-
-        <form id="joinForm" novalidate>
-          <div class="steps">
-            <article class="step">
-              <div class="step-num">1</div>
-              <div class="step-main">
-                <h3>Full Name</h3>
-                <div class="field">
-                  <label class="lbl" for="fullname"><span>Full Name</span> <span class="req">*</span></label>
-                  <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" spellcheck="false" />
-                  <div class="err" id="err-fullname">Please enter your real full name (at least 3 letters).</div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">2</div>
-              <div class="step-main">
-                <h3>Follow us on X</h3>
-                <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Open X</a>
-                <div class="field">
-                  <label class="lbl" for="xusername"><span>X Username</span> <span class="req">*</span></label>
-                  <input type="text" id="xusername" name="xusername" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" />
-                  <div class="err" id="err-xusername">Enter your real X username without @: 4–15 characters, only letters, numbers, and underscores.</div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">3</div>
-              <div class="step-main">
-                                <div class="field">
-                  <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
-                  <input type="text" id="telegram" name="telegram" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="err-telegram tg-status" />
-                  <div class="err" id="err-telegram">Enter your real Telegram username without @: 5–32 characters, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
-                  <div class="tg-status" id="tg-status" role="status" aria-live="polite">
-                    <span class="tg-check" id="tg-check" hidden aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    <span id="tg-status-text"></span>
-                    <button type="button" class="tg-retry" id="tg-retry" hidden>Try again</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">4</div>
-              <div class="step-main">
-                                <div class="field">
-                  <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
-                  <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
-                  <div class="code-row"><button type="button" class="code-btn" id="sendCodeBtn">Send code</button><input type="text" id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" /></div><div class="code-status" id="codeStatus" role="status" aria-live="polite"></div>
-                  <div class="err" id="err-gmail">Enter your real Gmail address: at least 6 characters before @gmail.com, only letters, numbers, and single dots — no leading, trailing, or double dots, and no fake patterns like qwerty or 123456.</div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="verify-row">
-            <div class="field">
-              <span class="lbl" id="turnstileLbl">Human Verification <span class="req">*</span></span>
-              <!-- Real Cloudflare Turnstile widget: the API script in
-                   the head renders the widget into this container
-                   (explicit rendering, Managed mode). -->
-              <div class="cf-turnstile" id="turnstileWidget" data-sitekey="0x4AAAAAAGpH0MwLvooELH-g"></div>
-              <div class="err" id="err-captcha">Please complete the verification above first: finish the Cloudflare verification to confirm you are human before submitting.</div>
-            </div>
-
-            <div class="field">
-              <label class="confirm-row" id="confirmRow" for="confirmOwn">
-                <input type="checkbox" id="confirmOwn" name="confirmOwn" />
-                <span>I confirm this Telegram username and Gmail address are mine and active. <span class="req">*</span></span>
-              </label>
-              <div class="err" id="err-confirm">Please tick the box to confirm this Telegram username and Gmail address are yours and active.</div>
-            </div>
-
-            <button type="submit" class="submit-btn" id="submitBtn" disabled>
-              <span>Join the Community</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-          <p class="form-foot">By submitting this form, you agree to have your details recorded to confirm the steps you completed.</p>
-        </form>
-
-      </section>
 
       <footer class="site-footer">
         <div class="foot-about">
