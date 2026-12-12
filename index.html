@@ -1530,10 +1530,9 @@ padding: 5px 12px; background: #ffffff;
         </div>
         <div>
           <div class="brand-name">Airdrop Chipset</div>
-          <div class="brand-sub">Telegram Community · Learn AI, Web3 &amp; Crypto</div>
         </div>
         <div class="menu-wrap">
-          <button type="button" class="menu-btn" id="menuBtn" aria-controls="airdropPage" aria-label="Open airdrop page">
+          <button type="button" class="menu-btn" id="menuBtn" hidden aria-controls="airdropPage" aria-label="Open airdrop page">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
           </button>
         </div>
@@ -2872,7 +2871,7 @@ padding: 5px 12px; background: #ffffff;
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the success page on
              its own. */
-          document.querySelector('.join-card').hidden=true;document.getElementById('page2').hidden=false;window.scrollTo(0,0);
+          document.querySelector('.join-card').hidden=true;document.getElementById('page2').hidden=false;document.getElementById('menuBtn').hidden=false;window.scrollTo(0,0);
         });
 
         /* ---------- Joined page ----------
