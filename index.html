@@ -84,14 +84,18 @@
       }
 
       * { box-sizing: border-box; }
-      /* The page is glued to the screen edges: no sideways drift
-         while scrolling vertically (overflow-x clip + vertical-only
-         touch panning, pinch-zoom still allowed) and no overscroll
-         bounce/stretch at the top or bottom, so the sheet never
-         feels like it is floating loose when scrolled. */
+      /* The page is glued to the screen edges sideways: no
+         horizontal overscroll bounce, so the sheet never drifts
+         or feels like it is floating loose when scrolled.
+         Vertical overscroll is deliberately left at auto —
+         overscroll-behavior: none on the vertical axis is what
+         killed pull-to-refresh on phones (the browser never
+         gets the overscroll gesture it turns into a refresh),
+         so only the x axis is locked here. */
       html {
         scroll-behavior: smooth; background-color: var(--bg); color-scheme: only light;
-        overflow-x: clip; overscroll-behavior: none;
+        overflow-x: clip;
+        overscroll-behavior-x: none; overscroll-behavior-y: auto;
       }
       body {
         margin: 0;
@@ -105,8 +109,13 @@
            browser chrome shows/hides during scrolling. */
         min-height: 100vh;
         display: flex; flex-direction: column;
-        overflow-x: clip; overscroll-behavior: none;
-        touch-action: pan-y pinch-zoom;
+        overflow-x: clip;
+        /* Same split as html: horizontal overscroll locked,
+           vertical overscroll auto so pull-to-refresh works.
+           No touch-action restriction either — the default
+           lets the browser handle vertical panning, pinch-zoom
+           and the pull-to-refresh gesture itself. */
+        overscroll-behavior-x: none; overscroll-behavior-y: auto;
         line-height: 1.55;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
@@ -136,12 +145,22 @@
          screen, and without the stretch the footer stopped
          mid-screen with a blank white void under it. Internal
          padding (40px sides) keeps text off the edges. */
+      /* True desktop lock, belt and braces: the 1280px viewport
+         meta above makes a phone lay the page out at 1280px and
+         scale the whole desktop sheet down to fit its screen,
+         and min-width: 1280px here means the layout itself can
+         never shrink below desktop width either — even in a
+         browser or in-app webview that ignores the viewport
+         meta, the sheet stays the 1280px desktop layout instead
+         of reflowing into a phone layout. On screens wider than
+         1280px the stage is still fluid full-width, so sections
+         run edge to edge with no empty space at the sides. */
       #fitWrap {
-        position: relative; width: 100%; margin: 0; overflow-x: clip; background: #ffffff;
+        position: relative; width: 100%; min-width: 1280px; margin: 0; overflow-x: clip; background: #ffffff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
       #fitStage {
-        width: 100%; margin: 0; background: #ffffff;
+        width: 100%; min-width: 1280px; margin: 0; background: #ffffff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
       body.joined-mode #joinedPage {
