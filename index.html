@@ -3219,7 +3219,7 @@ padding: 5px 12px; background: #ffffff;
 document.querySelectorAll('#tabBar button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display=x.dataset.tab===b.dataset.go?'':'none';});
  document.querySelectorAll('#tabBar button').forEach(function(y){var on=y===b;y.style.background=on?'#16233f':'#fff';y.style.color=on?'#fff':'#16233f';});
- window.scrollTo(0,0);
+ document.querySelectorAll('#tabBar button').forEach(function(y){y.style.display=y===b?'':'none';});window.scrollTo(0,0);
 });});
 document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display=x.dataset.tab==='community'?'':'none';});
 </script>
