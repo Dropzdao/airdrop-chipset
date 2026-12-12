@@ -1865,7 +1865,7 @@ padding: 5px 12px; background: #ffffff;
 </div>
 <section class="drop-sec tab-pane" data-tab="wallet">
 <style>/* Chipset Wallet — identitas visual Airdrop Chipset (hitam + putih bersih), bukan tiruan aplikasi lain */
-.bgw{background:linear-gradient(165deg,#000000 0%,#0a0a0a 55%,#161616 100%);color:#f5f5f5;border:1px solid rgba(255,255,255,.28);border-radius:24px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;margin:0 -4px;box-shadow:0 14px 38px rgba(0,0,0,.55)}
+.bgw{background:#000000;color:#f5f5f5;border:1px solid rgba(255,255,255,.28);border-radius:24px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;margin:0 -4px;box-shadow:none}
 .bgw *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .bgw button{font-family:inherit;cursor:pointer}
 .bgw .bgw-view{display:none;min-height:640px;padding:16px 16px 28px}
@@ -1878,14 +1878,13 @@ padding: 5px 12px; background: #ffffff;
 .bgw-brand span small{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;color:#ffffff;text-transform:uppercase;margin-top:1px}
 .bgw-iconbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#f5f5f5;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;flex:none;font-size:16px}
 .bgw-iconbtn:active{background:rgba(255,255,255,.18)}
-.bgw-balance{margin-top:14px;border-radius:20px;padding:18px 18px 16px;background:linear-gradient(135deg,#1a1a1a 0%,#262626 58%,#333333 100%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 24px rgba(0,0,0,.45);position:relative;overflow:hidden}
-.bgw-balance::after{content:"";position:absolute;right:-46px;top:-46px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.30),rgba(255,255,255,0) 68%)}
+.bgw-balance{margin-top:14px;border-radius:20px;padding:18px 18px 16px;background:#141414;border:1px solid rgba(255,255,255,.38);box-shadow:none;position:relative;overflow:hidden}
 .bgw-balance .lbl{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#ffffff}
 .bgw-total{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-top:6px;color:#fff;display:flex;align-items:center;gap:8px;position:relative;z-index:1}
 .bgw-total .eye{background:none;border:0;color:#d4d4d4;display:grid;place-items:center;padding:4px}
 .bgw-change{font-size:13px;margin-top:3px;color:#d4d4d4;position:relative;z-index:1}
 .bgw-acct{display:flex;align-items:center;gap:8px;margin-top:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 12px 8px 8px;color:#f5f5f5;max-width:100%;position:relative;z-index:1}
-.bgw-acct .ava{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ffffff,#d4d4d4);display:grid;place-items:center;color:#000000;font-weight:800;font-size:12px;flex:none}
+.bgw-acct .ava{width:26px;height:26px;border-radius:9px;background:#ffffff;display:grid;place-items:center;color:#000000;font-weight:800;font-size:12px;flex:none}
 .bgw-acct b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bgw-acct span{color:#a3a3a3;font-size:12px;white-space:nowrap}
 .bgw-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#ffffff;white-space:nowrap}
@@ -1894,7 +1893,7 @@ padding: 5px 12px; background: #ffffff;
 .bgw-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 6px}
 .bgw-pill{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px 6px;background:rgba(255,255,255,.06);color:#f5f5f5;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .bgw-pill .ic{font-size:17px;line-height:1;color:#ffffff}
-.bgw-pill.main{background:linear-gradient(135deg,#ffffff,#e5e5e5);border-color:transparent;color:#000000}
+.bgw-pill.main{background:#ffffff;border-color:transparent;color:#000000}
 .bgw-pill.main .ic{color:#000000}
 .bgw-pill:active{opacity:.85}
 .bgw-row{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:16px;color:#f5f5f5;padding:13px 14px;text-align:left;margin-top:10px}
@@ -1918,11 +1917,11 @@ padding: 5px 12px; background: #ffffff;
 .bgw-netrow .grow{flex:1;min-width:0}
 .bgw-netrow small{display:block;color:#a3a3a3;font-weight:400;font-size:12px;margin-top:2px}
 .bgw-check{color:#ffffff;font-weight:900;font-size:18px}
-.bgw-addnet{position:sticky;bottom:12px;width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#ffffff,#e5e5e5);color:#000000;font-weight:800;font-size:16px;padding:16px;margin-top:18px;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.bgw-addnet{position:sticky;bottom:12px;width:100%;border:0;border-radius:16px;background:#ffffff;color:#000000;font-weight:800;font-size:16px;padding:16px;margin-top:18px;box-shadow:none}
 .bgw-tabs{display:flex;gap:6px;overflow-x:auto;padding:5px;scrollbar-width:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-top:12px}
 .bgw-tabs::-webkit-scrollbar{display:none}
 .bgw-tabs button{background:none;border:0;color:#a3a3a3;font-weight:700;font-size:13.5px;padding:8px 13px;white-space:nowrap;border-radius:10px}
-.bgw-tabs button.on{color:#000000;background:linear-gradient(135deg,#ffffff,#e5e5e5)}
+.bgw-tabs button.on{color:#000000;background:#ffffff}
 .bgw-plus{width:34px;height:34px;border-radius:11px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#ffffff;font-size:19px;display:grid;place-items:center;flex:none}
 .bgw-plus.added{border-color:rgba(255,255,255,.35);color:#a3a3a3;background:rgba(255,255,255,.05)}
 .bgw-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-top:14px}
@@ -1936,20 +1935,20 @@ padding: 5px 12px; background: #ffffff;
 .bgw-mini{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#ffffff;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
 .bgw-sheet-wrap{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;display:none;align-items:flex-end;justify-content:center}
 .bgw-sheet-wrap.on{display:flex}
-.bgw-sheet{background:linear-gradient(170deg,#0a0a0a,#141414);border-top:1px solid rgba(255,255,255,.35);color:#f5f5f5;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:0 18px 26px;animation:bgwUp .22s ease}
+.bgw-sheet{background:#0a0a0a;border-top:1px solid rgba(255,255,255,.35);color:#f5f5f5;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:0 18px 26px;animation:bgwUp .22s ease}
 @keyframes bgwUp{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
-.bgw-receive-top{background:linear-gradient(150deg,#262626,#0a0a0a 78%);margin:0 -18px;padding:24px 18px 10px;text-align:center;border-radius:24px 24px 0 0;border-bottom:1px solid rgba(255,255,255,.30)}
+.bgw-receive-top{background:#0a0a0a;margin:0 -18px;padding:24px 18px 10px;text-align:center;border-radius:24px 24px 0 0;border-bottom:1px solid rgba(255,255,255,.30)}
 .bgw-receive-top img{width:58px;height:58px;border-radius:17px;background:#fff;object-fit:cover;border:2px solid rgba(255,255,255,.55)}
 .bgw-receive-top h3{margin:10px 0 4px;color:#fff;font-size:20px}
 .bgw-receive-top p{margin:0;color:#d4d4d4;font-size:13px}
 .bgw-qr{background:#fff;border-radius:18px;padding:18px;width:fit-content;margin:18px auto 6px;border:3px solid rgba(255,255,255,.65)}
 .bgw-qr img,.bgw-qr canvas{display:block}
-.bgw-share{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#ffffff,#e5e5e5);color:#000000;font-weight:800;font-size:16px;padding:16px;margin-top:16px}
+.bgw-share{width:100%;border:0;border-radius:16px;background:#ffffff;color:#000000;font-weight:800;font-size:16px;padding:16px;margin-top:16px}
 .bgw-field{margin-top:16px}
 .bgw-field label{display:block;color:#a3a3a3;font-size:13px;font-weight:700;margin-bottom:8px}
 .bgw-field input,.bgw-field textarea,.bgw-field select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#fff;padding:14px;font-size:15px;outline:0}
 .bgw-field input:focus,.bgw-field textarea:focus{border-color:#ffffff}
-.bgw-primary{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#ffffff,#e5e5e5);color:#000000;font-weight:800;font-size:16px;padding:16px;margin-top:20px}
+.bgw-primary{width:100%;border:0;border-radius:16px;background:#ffffff;color:#000000;font-weight:800;font-size:16px;padding:16px;margin-top:20px}
 .bgw-primary:disabled{opacity:.4}
 .bgw-ghost{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.04);color:#f5f5f5;font-weight:700;font-size:15px;padding:15px;margin-top:12px}
 .bgw-warn{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.40);color:#ffffff;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.55;margin-top:16px}
@@ -1968,24 +1967,24 @@ padding: 5px 12px; background: #ffffff;
 .bgw-hist-ic{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#ffffff;flex:none}
 .bgw-spark{width:100%;height:64px;display:block;margin-top:8px}
 .bgw-acctrow{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;color:#f5f5f5;padding:14px;margin-top:10px;text-align:left}
-.bgw-acctrow .ava{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#ffffff,#d4d4d4);display:grid;place-items:center;color:#000000;font-weight:800;flex:none}
+.bgw-acctrow .ava{width:40px;height:40px;border-radius:13px;background:#ffffff;display:grid;place-items:center;color:#000000;font-weight:800;flex:none}
 @media(max-width:420px){.bgw-total{font-size:30px}.bgw-detail-bal{font-size:31px}}
 
 /* Saat tab Wallet terbuka, seluruh bingkai di sekelilingnya ikut
    hitam + putih bersih: tidak ada navy/biru sama sekali di layar
    Wallet. Halaman/tab lain tetap navy seperti semula. */
 body.wallet-open{background:#f5f5f5!important}
-body.wallet-open #airdropPage{background:linear-gradient(180deg,#ffffff,#f5f5f5 140%)!important}
+body.wallet-open #airdropPage{background:#000000!important}
 body.wallet-open .airdrop-brand{color:#000000!important}
-body.wallet-open .airdrop-brand img{background:linear-gradient(150deg,#262626,#000000)!important;filter:grayscale(1) contrast(1.15)}
+body.wallet-open .airdrop-brand img{background:#000000!important;filter:grayscale(1) contrast(1.15)}
 body.wallet-open .back-btn{border-color:#d4d4d4!important;background:#ffffff!important;color:#000000!important}
 body.wallet-open .back-btn:hover{border-color:#000000!important;color:#000000!important}
-body.wallet-open #airdropPage .menu-panel{background:#ffffff!important;border:1px solid #e5e5e5!important;box-shadow:0 18px 44px -24px rgba(0,0,0,.35)!important}
+body.wallet-open #airdropPage .menu-panel{background:#ffffff!important;border:1px solid #e5e5e5!important;box-shadow:none!important}
 body.wallet-open #tabBar button{background:#ffffff!important;color:#000000!important;border-color:#d4d4d4!important}
 body.wallet-open #tabBar button[data-go="wallet"]{background:#000000!important;color:#ffffff!important;border-color:#000000!important}
 
 /* Polesan Wallet: hierarki, spasi, detail — tetap hitam/putih/abu */
-.bgw{border-color:rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.bgw{border-color:rgba(255,255,255,.16);box-shadow:none}
 .bgw .bgw-view{padding:18px 16px 30px}
 .bgw-head{min-height:44px}
 .bgw-head h3{font-size:16.5px;letter-spacing:.015em}
@@ -2018,9 +2017,9 @@ body.wallet-open #tabBar button[data-go="wallet"]{background:#000000!important;c
 .bgw-card{border-radius:19px;padding:18px}
 .bgw-detail-bal{font-variant-numeric:tabular-nums;letter-spacing:-1px}
 .bgw-sheet{border-radius:26px 26px 0 0;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
-.bgw-qr{border-width:1px;border-color:#e5e5e5;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.bgw-qr{border-width:1px;border-color:#e5e5e5;box-shadow:none}
 .bgw-field input,.bgw-field textarea,.bgw-field select{border-radius:15px;padding:15px 14px}
-.bgw-field input:focus,.bgw-field textarea:focus,.bgw-field select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.bgw-field input:focus,.bgw-field textarea:focus,.bgw-field select:focus{border-color:#fff;box-shadow:none}
 .bgw-primary,.bgw-share,.bgw-addnet{border-radius:17px;padding:16px;transition:transform .1s,opacity .15s}
 .bgw-primary:active,.bgw-share:active,.bgw-addnet:active{transform:scale(.985)}
 .bgw-ghost{border-radius:17px;padding:15px}
@@ -2036,7 +2035,7 @@ body.wallet-open #tabBar button[data-go="wallet"]{background:#000000!important;c
    file aslinya; bentuk yang terlihat adalah bentuk logo itu sendiri. */
 .bgw-logo{width:44px;height:44px}
 .bgw-logo img.main{width:44px;height:44px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
-.bgw-logo img.net{width:19px;height:19px;right:-5px;bottom:-5px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06) drop-shadow(0 0 2px #000)}
+.bgw-logo img.net{width:19px;height:19px;right:-5px;bottom:-5px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
 .bgw-netrow img{width:40px;height:40px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
 .bgw-receive-top img{width:62px;height:62px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
 /* Logo monokrom hitam transparan (World Chain): dibalik jadi putih
@@ -2071,6 +2070,21 @@ body.wallet-open #airdropPage .menu-panel{background:#000000!important;border:0!
 body.wallet-open #airdropPage .menu-airdrop{padding:0!important}
 body.wallet-open .drop-sec[data-tab="wallet"]{margin-top:0}
 .bgw{border:0;border-radius:0;margin:0}
+/* Tanpa bayangan berwarna/glow: semua gradasi Wallet diratakan jadi
+   warna polos, tidak ada box-shadow/drop-shadow/text-shadow sama
+   sekali. Pemisah cukup border abu halus. Logo token/jaringan tetap
+   warna penuh tanpa bingkai, latar hitam penuh tepi-ke-tepi. */
+.bgw,.bgw *,body.wallet-open #bottomNav,body.wallet-open #bottomNav button{box-shadow:none!important;text-shadow:none!important}
+.bgw{background:#000000}
+.bgw-balance{background:#141414}
+.bgw-balance::after{display:none}
+.bgw-acct .ava,.bgw-acctrow .ava{background:#ffffff}
+.bgw-pill.main,.bgw-addnet,.bgw-tabs button.on,.bgw-share,.bgw-primary{background:#ffffff}
+.bgw-sheet{background:#0a0a0a}
+.bgw-receive-top{background:#0a0a0a}
+.bgw-field input:focus,.bgw-field textarea:focus,.bgw-field select:focus{box-shadow:none!important}
+.bgw-logo img.net{filter:saturate(1.22) contrast(1.06)}
+body.wallet-open .airdrop-brand img{background:#000000!important}
 </style>
 <div class="bgw" id="bgwApp">
   <!-- HOME -->
