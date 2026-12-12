@@ -67,8 +67,7 @@
         --line-strong: #b4c1d8;
         /* Text palette: navy for main text, blue-grey for secondary
            text, blue for links and interactive accents. Gold below
-           is only a small accent now (badge dot, FOR EVERYONE,
-           countdown numbers) — never body text. */
+           is only a small accent now (badge dot, FOR EVERYONE) — never body text. */
         --accent: #175cd3;
         --accent-strong: #0f4cb0;
         --accent-soft: rgba(23, 92, 211, .14);
@@ -500,7 +499,7 @@
       .drop-note a { font-weight: 600; }
       /* Menu sizing for phones and wider screens lives in the
          responsive layer at the end of this stylesheet. */
-      @media (prefers-reduced-motion: reduce) { .menu-panel, .page:not([hidden]), .flip-leaf, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } .faucet-btn, .faucet-arrow { transition: none; } html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) { .menu-panel, .page:not([hidden]), .success.show .success-icon, .success.show .success-icon svg path { animation: none; } .faucet-btn, .faucet-arrow { transition: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Hero ---------- */
       /* Flat bright white hero — an even, clean background with no
@@ -563,7 +562,7 @@ padding: 5px 12px; background: #ffffff;
          the headline and lede, which run the full width above it
          with nothing overlapping them. The band is part of the
          hero's own structure — a deliberate strip dividing the
-         headline from the countdown — not a floating card: it has
+         headline from the platform logos — not a floating card: it has
          no radius, border, or shadow of its own, and its navy is
          the same deep navy as the top-bar mark. "FOR EVERYONE"
          sits under the logo inside the band, centred between two
@@ -630,128 +629,12 @@ padding: 5px 12px; background: #ffffff;
       .net-disc img { display: block; filter: brightness(0) invert(1); }
       .net-disc.green { background: #00b761; }
       .net-disc.green img { width: 27px; height: 27px; }
-      /* ---------- Countdown ---------- */
-      .countdown {
-        display: flex; align-items: center; gap: 18px 26px; flex-wrap: nowrap;
-        margin-top: 12px; padding-top: 10px;
-        border-top: 1px solid var(--hero-line);
-      }
-      .cd-title { font-family: var(--font-serif); font-size: 17px; font-weight: 600; line-height: 1.25; }
-      .cd-units { display: flex; gap: 9px; }
-      /* Right-hand cluster of the countdown block: the timer units,
-         pushed to the right edge opposite the schedule copy. */
-      .cd-side { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-      /* Numbers only, no unit labels: each box is one page of a
-         tear-off date calendar. When the value changes, the whole
-         old page is lifted up from its bottom edge — hinged at the
-         top, bottom edge sweeping up and toward the viewer with a
-         growing shadow — and disappears over the top, revealing
-         the new page already sitting underneath. All four boxes
-         share one fixed size, so they stay in a neat row while a
-         page lifts. */
-      .cd-unit {
-        background: #ffffff;
-        border: 1px solid var(--gold-line); border-radius: 12px;
-        box-shadow: 0 10px 22px -14px rgba(16, 26, 46, .35);
-        width: 64px; height: 54px; flex: none; text-align: center;
-      }
-      .cd-flip {
-        position: relative; width: 100%; height: 100%;
-        font-family: var(--font-mono); font-size: 26px; font-weight: 600;
-        font-variant-numeric: tabular-nums; color: var(--gold-bright);
-        perspective: 320px;
-      }
-      .flip-half, .flip-leaf {
-        position: absolute; left: 0; right: 0; height: 50%;
-        overflow: hidden; background: #ffffff;
-      }
-      .flip-half span, .flip-leaf span {
-        display: block; height: 54px; line-height: 54px; text-align: center;
-      }
-      .flip-top { top: 0; border-radius: 12px 12px 0 0; }
-      .flip-bottom { bottom: 0; border-radius: 0 0 12px 12px; background: #f2f6fc; }
-      .flip-bottom span { transform: translateY(-27px); }
-      /* Shadow the lifting page casts onto the new page beneath
-         it: darkest at the bottom while the page is just peeling
-         up, gone once the page has swung away over the top. */
-      .cd-flip.flipping::before {
-        content: ""; position: absolute; inset: 0; z-index: 2;
-        border-radius: 12px; pointer-events: none;
-        background: linear-gradient(to top, rgba(16, 26, 46, .34), rgba(16, 26, 46, .12) 45%, rgba(16, 26, 46, 0) 75%);
-        animation: flipCastShadow .62s ease-out both;
-      }
-      @keyframes flipCastShadow {
-        0% { opacity: 0; }
-        22% { opacity: 1; }
-        100% { opacity: 0; }
-      }
-      /* The old page itself, one full sheet over the box. Hinged
-         along its top edge (transform-origin 50% 0), so a positive
-         rotateX lifts its bottom edge up and out toward the
-         viewer — the tear-off calendar gesture. The sheet carries
-         its own border and a deepening drop shadow so the lifted
-         edge stays clearly defined against the page beneath, and
-         the perspective on .cd-flip makes the rising bottom edge
-         loom larger as it comes toward the viewer. */
-      .flip-leaf {
-        z-index: 5; height: 100%; top: 0;
-        border: 1px solid var(--line-strong); border-radius: 12px;
-        background: linear-gradient(to top, #e3ecf9 0%, #ffffff 34%);
-        backface-visibility: hidden; will-change: transform, opacity;
-        transform-origin: 50% 0;
-        animation: flipPageLift .62s cubic-bezier(.45, .05, .55, 1) both;
-      }
-      /* Curl shading: the sheet darkens as it turns away from the
-         light, with a bright band along the rising bottom edge
-         where the paper bends. */
-      .flip-leaf::after {
-        content: ""; position: absolute; inset: 0; border-radius: 12px;
-        background:
-          linear-gradient(to top, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 16%),
-          linear-gradient(to top, rgba(16, 26, 46, .38), rgba(16, 26, 46, .05) 70%);
-        opacity: 0; pointer-events: none;
-        animation: flipPageShade .62s ease-in both;
-      }
-      /* Peels up noticeably right away, sweeps past vertical, and
-         is gone over the top — about 0.6s end to end, so the
-         seconds page visibly lifts on every tick. */
-      @keyframes flipPageLift {
-        0% {
-          transform: rotateX(0deg) translateY(0);
-          box-shadow: 0 2px 6px -2px rgba(16, 26, 46, .25);
-          opacity: 1;
-        }
-        24% {
-          transform: rotateX(26deg) translateY(-2px);
-          box-shadow: 0 16px 20px -6px rgba(16, 26, 46, .45);
-          opacity: 1;
-        }
-        58% {
-          transform: rotateX(64deg) translateY(-5px);
-          box-shadow: 0 26px 28px -8px rgba(16, 26, 46, .5);
-          opacity: 1;
-        }
-        84% {
-          transform: rotateX(96deg) translateY(-8px);
-          box-shadow: 0 30px 30px -10px rgba(16, 26, 46, .35);
-          opacity: .55;
-        }
-        100% {
-          transform: rotateX(112deg) translateY(-10px);
-          box-shadow: 0 30px 30px -10px rgba(16, 26, 46, 0);
-          opacity: 0;
-        }
-      }
-      @keyframes flipPageShade {
-        0% { opacity: 0; }
-        45% { opacity: .55; }
-        100% { opacity: 1; }
-      }
       /* ---------- Layout ----------
          Tasks and form fields are merged per item in ONE compact
          card: each step carries its own field directly below it
          (step 1 -> Full Name, step 2 -> Gmail Address,
-         step 3 -> X Username, step 4 -> Telegram Username),
+         step 3 -> Telegram Username, step 4 -> Telegram group
+         with no field),
          stacked in a single column, one block per step: title,
          action button under it, then label and field. Human
          verification (full width) and the submit button (full
@@ -899,7 +782,6 @@ padding: 5px 12px; background: #ffffff;
         margin: 10px 0 0; line-height: 1.5;
       }
       .final-note svg { flex: none; color: var(--ink-faint); }
-      .closed-icon { background: var(--warn-soft); color: var(--warn); }
 
       /* ---------- Site footer ---------- */
       .site-footer {
@@ -1251,7 +1133,7 @@ padding: 5px 12px; background: #ffffff;
       /* ---------- Responsive / mobile-first layer ----------
          Owner's instruction: the whole site is a mobile layout
          first (device-width viewport), expanding on wider
-         screens — header, hero logo band, countdown, task form,
+         screens — header, hero logo band, task form,
          platform logos, footer, detail pages, and the success
          page all reflow to the screen instead of a locked
          desktop sheet shrinking down. These rules come last so
@@ -1302,33 +1184,6 @@ padding: 5px 12px; background: #ffffff;
         .hero-eyebrow { font-size: 12px; letter-spacing: .14em; }
         .lede { font-size: 15px; line-height: 1.45; }
         .hero-emblem { padding-top: 20px; padding-bottom: 16px; }
-      }
-
-      /* Countdown stacks on phones: schedule copy first, then the
-         four flip boxes sharing the full width evenly. */
-      .countdown {
-        flex-direction: column; align-items: stretch;
-        gap: 12px; margin-top: 14px; padding-top: 14px;
-      }
-      .cd-title { font-size: 16.5px; }
-      .cd-side { margin-left: 0; align-items: stretch; }
-      .cd-units { width: 100%; gap: 8px; }
-      .cd-unit { flex: 1 1 0; width: auto; height: 58px; }
-      .flip-half span, .flip-leaf span { height: 58px; line-height: 58px; }
-      .flip-bottom span { transform: translateY(-29px); }
-      .cd-flip { font-size: 27px; }
-      @media (min-width: 720px) {
-        .countdown {
-          flex-direction: row; align-items: center;
-          gap: 18px 26px; margin-top: 12px; padding-top: 10px;
-        }
-        .cd-title { font-size: 17px; }
-        .cd-side { margin-left: auto; align-items: flex-end; }
-        .cd-units { width: auto; gap: 9px; }
-        .cd-unit { flex: none; width: 64px; height: 54px; }
-        .flip-half span, .flip-leaf span { height: 54px; line-height: 54px; }
-        .flip-bottom span { transform: translateY(-27px); }
-        .cd-flip { font-size: 26px; }
       }
 
       /* Platform logos: six even columns on phones, the original
@@ -1657,20 +1512,6 @@ padding: 5px 12px; background: #ffffff;
           </div>
         </div>
 
-        <div class="countdown" id="countdown">
-          <div>
-            <div class="cd-title" id="cdTitle">The join form closes March 12, 2027 at 10:05 AM WIB</div>
-          </div>
-          <div class="cd-side">
-            <div class="cd-units" id="cdUnits" role="timer" aria-label="Time left before the join form closes">
-              <div class="cd-unit"><div class="cd-flip" id="cdDays" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
-              <div class="cd-unit"><div class="cd-flip" id="cdHours" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
-              <div class="cd-unit"><div class="cd-flip" id="cdMins" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
-              <div class="cd-unit"><div class="cd-flip" id="cdSecs" data-value="--"><div class="flip-half flip-top"><span>--</span></div><div class="flip-half flip-bottom"><span>--</span></div></div></div>
-            </div>
-          </div>
-        </div>
-
         <div class="networks">
           <div class="net-label">Platforms currently supported</div>
           <ul class="net-row">
@@ -1817,7 +1658,7 @@ padding: 5px 12px; background: #ffffff;
            step carries its own field directly below it -->
       <section class="join-card" aria-labelledby="req-title">
         <h2 class="section-title" id="req-title">Before you join</h2>
-        <p class="section-sub" id="req-sub">Complete each step and fill in the field right below it. When all four are done, verify below and submit to join the community.</p>
+        <p class="section-sub" id="req-sub">Complete each step and fill in the fields below them. When all four are done, verify below and submit to join the community.</p>
 
         <form id="joinForm" novalidate>
           <div class="steps">
@@ -1846,18 +1687,6 @@ padding: 5px 12px; background: #ffffff;
             <article class="step">
               <div class="step-num">3</div>
               <div class="step-main">
-                <h3>Follow X</h3>
-                <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Follow on X</a>
-                <div class="field">
-                  <label class="lbl" for="x"><span>X Username</span> <span class="req">*</span></label>
-                  <input type="text" id="x" name="x" placeholder="@username" autocomplete="off" spellcheck="false" />
-                  <div class="err" id="err-x">Invalid X username: it must start with @ and use only letters, numbers, and underscores.</div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">4</div>
-              <div class="step-main">
                 <h3>Join our Telegram channel</h3>
                 <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram</a>
                 <div class="field">
@@ -1865,6 +1694,13 @@ padding: 5px 12px; background: #ffffff;
                   <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
                   <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and use only letters, numbers, and underscores.</div>
                 </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">4</div>
+              <div class="step-main">
+                <h3>Join our Telegram group</h3>
+                <a class="go" href="https://t.me/chipsetdiscution" target="_blank" rel="noopener">Open Telegram Group</a>
               </div>
             </article>
           </div>
@@ -1887,18 +1723,6 @@ padding: 5px 12px; background: #ffffff;
           <p class="form-foot">By submitting this form, you agree to have your details recorded to confirm the steps you completed.</p>
         </form>
 
-        <!-- Closed state (shown automatically after March 12, 2027, 10:05 AM WIB) -->
-        <div class="success" id="closedState" role="status">
-          <div class="success-icon closed-icon">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <h2>The join form is closed</h2>
-          <p>This join form closed on <b>March 12, 2027 at 10:05 AM WIB</b> and is no longer accepting submissions. The community itself is still open: join the official Airdrop Chipset Telegram channel directly and learn with us there.</p>
-          <p class="final-note">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Details submitted before the deadline stay recorded, and closing the form does not remove or change them.</span>
-          </p>
-        </div>
       </section>
 
       <footer class="site-footer">
@@ -2314,30 +2138,23 @@ padding: 5px 12px; background: #ffffff;
           menuHelp: 'Help Center', menuTerms: 'Terms & Conditions', menuPrivacy: 'Privacy Policy',
           menuOpen: 'Open menu', menuClose: 'Close menu',
           heroEyebrow: 'Welcome to our official website',
-          heroEyebrowClosed: 'The join form ended March 12, 2027 — the channel stays open',
           heroTitle: 'AI Agent Education Around Web3 & Crypto for the Future',
           heroLede: 'This site is an invitation to join the Airdrop Chipset Telegram channel — a community for learning about AI Agents, Web3, and crypto, smartly and safely, together.',
-          cdTitle: 'The join form closes March 12, 2027 at 10:05 AM WIB',
-          cdTitleClosed: 'The join form closed on March 12, 2027 at 10:05 AM WIB',
           netLabel: 'Platforms currently supported',
           reqTitle: 'Before you join',
-          reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and submit to join the community.',
+          reqSub: 'Complete each step and fill in the fields below them. When all four are done, verify below and submit to join the community.',
           step1Title: 'Full Name',
           step2Title: 'Submit Gmail',
-          step3Title: 'Follow X',
-          step4Title: 'Join our Telegram channel',
-          goX: 'Follow on X', goTelegram: 'Open Telegram',
-          lblFullName: 'Full Name', lblX: 'X Username', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
+          step3Title: 'Join our Telegram channel',
+          step4Title: 'Join our Telegram group',
+          goTelegram: 'Open Telegram', goTelegramGroup: 'Open Telegram Group',
+          lblFullName: 'Full Name', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
           phFullName: 'Your full name', phHandle: '@username', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
-          errX: 'Invalid X username: it must start with @ and use only letters, numbers, and underscores.',
           errTelegram: 'Invalid Telegram username: it must start with @ and use only letters, numbers, and underscores.',
           errFullName: 'Please enter your full name.',
           errGmail: 'Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.',
           submitBtn: 'Join the Community',
           formFoot: 'By submitting this form, you agree to have your details recorded to confirm the steps you completed.',
-          closedTitle: 'The join form is closed',
-          closedBody: 'This join form closed on <b>March 12, 2027 at 10:05 AM WIB</b> and is no longer accepting submissions. The community itself is still open: join the official Airdrop Chipset Telegram channel directly and learn with us there.',
-          closedNote: 'Details submitted before the deadline stay recorded, and closing the form does not remove or change them.',
           successTitle: 'Thank you, join the telegram channel',
           successNote: 'Stay subscribed to the Telegram channel so you do not miss new learning posts and community updates.',
           footAbout: 'Airdrop Chipset is a learning community on Telegram. We share guides and discussion about AI Agents, Web3, and crypto so everyone can understand the technology and use it more smartly and safely.',
@@ -2351,112 +2168,9 @@ padding: 5px 12px; background: #ffffff;
         }
 
 
-        var FIELD_IDS = ['fullname', 'gmail', 'x', 'telegram'];
+        var FIELD_IDS = ['fullname', 'gmail', 'telegram'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
-
-        /* ---------- Join form closing schedule ----------
-           The join form is open for a 3-month window from
-           December 12, 2026 and closes on March 12, 2027 at
-           10:05 AM WIB. A live countdown runs in the hero; the
-           moment it reaches zero, or the page is opened after the
-           deadline, the form is replaced by the closed state and
-           submits are rejected. */
-        var CLOSE_AT = Date.parse('2027-03-12T10:05:00+07:00');
-        var isClosed = false;
-        var closedState = byId('closedState');
-        var heroEyebrow = byId('heroEyebrow');
-        var cdTitle = byId('cdTitle');
-        var cdUnits = byId('cdUnits');
-        var cdDays = byId('cdDays');
-        var cdHours = byId('cdHours');
-        var cdMins = byId('cdMins');
-        var cdSecs = byId('cdSecs');
-        var cdTimer = null;
-
-        function applyClosed() {
-          if (isClosed) return;
-          isClosed = true;
-          if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-          heroEyebrow.innerHTML = '<span class="tick"></span> ' + t('heroEyebrowClosed');
-          cdTitle.textContent = t('cdTitleClosed');
-          cdUnits.style.display = 'none';
-          if (!successState.classList.contains('show') && !hasJoined) {
-            form.style.display = 'none';
-            var reqSub = byId('req-sub');
-            if (reqSub) reqSub.style.display = 'none';
-            closedState.classList.add('show');
-          }
-          /* If the joined page is already showing, joining has
-             succeeded for this visitor, so never swap it for the
-             closed state. */
-        }
-
-        function pad2(n) { return (n < 10 ? '0' : '') + n; }
-        /* Calendar page lift: when a value changes, the static
-           face underneath switches to the new value at once and a
-           full sheet carrying the old value is laid over it, then
-           lifted up from its bottom edge and away over the top
-           (see flipPageLift, ~0.62s), revealing the new page
-           beneath. The first value and reduced-motion visitors
-           get a plain swap, no lift. */
-        var cdReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function flipStatic(el, val) {
-          el.querySelector('.flip-top span').textContent = val;
-          el.querySelector('.flip-bottom span').textContent = val;
-          el.setAttribute('data-value', val);
-        }
-        function setFlip(el, val) {
-          val = String(val);
-          var old = el.getAttribute('data-value');
-          if (old === val) return;
-          var stale = el.querySelectorAll('.flip-leaf');
-          for (var i = 0; i < stale.length; i++) stale[i].remove();
-          if (!old || old === '--' || cdReduceMotion) { flipStatic(el, val); return; }
-          /* New page underneath, old page as the sheet that lifts. */
-          flipStatic(el, val);
-          var leaf = document.createElement('div');
-          leaf.className = 'flip-leaf';
-          leaf.setAttribute('aria-hidden', 'true');
-          leaf.innerHTML = '<span></span>';
-          leaf.firstChild.textContent = old;
-          el.classList.add('flipping');
-          el.appendChild(leaf);
-          var token = (el._flipToken || 0) + 1;
-          el._flipToken = token;
-          setTimeout(function () {
-            if (el._flipToken !== token) return;
-            leaf.remove();
-            el.classList.remove('flipping');
-          }, 660);
-        }
-        function tickCountdown() {
-          var remain = CLOSE_AT - Date.now();
-          if (remain <= 0) {
-            flipStatic(cdDays, '0');
-            flipStatic(cdHours, '00');
-            flipStatic(cdMins, '00');
-            flipStatic(cdSecs, '00');
-            applyClosed();
-            return;
-          }
-          var s = Math.floor(remain / 1000);
-          var d = Math.floor(s / 86400);
-          var h = pad2(Math.floor(s % 86400 / 3600));
-          var m = pad2(Math.floor(s % 3600 / 60));
-          var sec = pad2(s % 60);
-          setFlip(cdDays, d);
-          setFlip(cdHours, h);
-          setFlip(cdMins, m);
-          setFlip(cdSecs, sec);
-          /* The boxes show numbers only; the units live in the
-             timer's accessible name for screen readers. */
-          cdUnits.setAttribute('aria-label',
-            'Time left before the join form closes: ' + d + ' days, ' +
-            h + ' hours, ' + m + ' minutes, ' + sec + ' seconds');
-        }
-        tickCountdown();
-        if (!isClosed) cdTimer = setInterval(tickCountdown, 1000);
 
         /* ---------- Validation helpers ---------- */
         function inputFor(key) { return inputs[key]; }
@@ -2477,7 +2191,6 @@ padding: 5px 12px; background: #ffffff;
           inputs[id].addEventListener('input', function () { hideErr(id); });
         });
 
-        function isValidX(v) { return /^@[A-Za-z0-9_]{1,15}$/.test(v.trim()); }
         function isValidTelegram(v) { return /^@[A-Za-z0-9_]{1,32}$/.test(v.trim()); }
         function isValidFullName(v) { var t = v.trim(); return t.length >= 3 && /[A-Za-z\u00C0-\u024F]/.test(t); }
         function isValidGmail(v) { return /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(v.trim()); }
@@ -2555,15 +2268,11 @@ padding: 5px 12px; background: #ffffff;
         var VALIDATORS = {
           fullname:     isValidFullName,
           gmail:        isValidGmail,
-          x:            isValidX,
           telegram:     isValidTelegram
         };
 
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
-
-          /* Deadline gate: no submissions after the join form closes */
-          if (isClosed || Date.now() >= CLOSE_AT) { applyClosed(); return; }
 
           var values = {};
           FIELD_IDS.forEach(function (id) { values[id] = inputs[id].value.trim(); });
@@ -2697,9 +2406,9 @@ padding: 5px 12px; background: #ffffff;
               '<ol>' +
               '<li><b>Full Name.</b> Fill in your full name.</li>' +
               '<li><b>Submit Gmail.</b> Submit your Gmail address so we can contact you about community updates.</li>' +
-              '<li><b>Follow X.</b> Follow the official X account. Community announcements and new learning posts are shared there as well.</li>' +
               '<li><b>Join our Telegram channel.</b> Join the Airdrop Chipset Telegram channel and fill in your Telegram username.</li>' +
-              '<li><b>Submit the form.</b> Fill in your full name, Gmail address, X username, and Telegram username, complete the human verification, then submit.</li>' +
+              '<li><b>Join our Telegram group.</b> Join the Chipset Discussion Telegram group to discuss and learn together with other members.</li>' +
+              '<li><b>Submit the form.</b> Fill in your full name, Gmail address, and Telegram username, complete the human verification, then submit.</li>' +
               '</ol>' +
               '<h3>What you will find in the channel</h3>' +
               '<ul>' +
@@ -2709,7 +2418,7 @@ padding: 5px 12px; background: #ffffff;
               '<li><b>Community discussion</b> — questions, shared experience, and learning together.</li>' +
               '</ul>' +
               '<h3>What happens next</h3>' +
-              '<p>After submitting, stay subscribed to the Telegram channel and follow the learning posts. New material and community updates are announced on the official X account and in the channel. Joining is about learning together — take your time, ask questions, and explore at your own pace.</p>'
+              '<p>After submitting, stay subscribed to the Telegram channel, stay in the Telegram group, and follow the learning posts. New material and community updates are announced in the channel. Joining is about learning together — take your time, ask questions, and explore at your own pace.</p>'
           },
           costs: {
             group: 'Protocol',
@@ -2717,7 +2426,7 @@ padding: 5px 12px; background: #ffffff;
             lede: 'What it costs to join the Airdrop Chipset community and read its learning material, and how to recognise anyone trying to charge you.',
             body:
               '<h3>Joining is free</h3>' +
-              '<p>Joining the Telegram channel, following the official X account, submitting the form on this site, and reading the learning material in the channel all cost nothing. There is no membership fee and no purchase of any kind required to be part of the community.</p>' +
+              '<p>Joining the Telegram channel, joining the Telegram group, submitting the form on this site, and reading the learning material in the channel all cost nothing. There is no membership fee and no purchase of any kind required to be part of the community.</p>' +
               '<div class="page-callout"><b>Never pay to join.</b> The team will never ask you to send crypto to a wallet address or pay a fee in order to join the channel or read its material. Anyone who asks you to do so is not acting for Airdrop Chipset, even if they use the project name or logo.</div>' +
               '<h3>Costs outside the community</h3>' +
               '<p>Learning sometimes leads people to try tools and networks on their own. Those are separate from this community, and some of them can involve costs:</p>' +
@@ -2726,7 +2435,7 @@ padding: 5px 12px; background: #ffffff;
               '<li><b>Third-party tools.</b> Some AI or Web3 tools charge for their own plans or usage. Always check the price on the official site of that tool before you pay for anything.</li>' +
               '</ul>' +
               '<h3>No hidden charges</h3>' +
-              '<p>Airdrop Chipset does not charge for joining, for the form on this site, or for reading the docs, the help center, and channel announcements. If that ever changes, it will be announced clearly on the official X account and Telegram channel first.</p>'
+              '<p>Airdrop Chipset does not charge for joining, for the form on this site, or for reading the docs, the help center, and channel announcements. If that ever changes, it will be announced clearly in the Telegram channel and group first.</p>'
           },
           house: {
             group: 'Protocol',
@@ -2738,18 +2447,18 @@ padding: 5px 12px; background: #ffffff;
               '<h3>What happens in the house</h3>' +
               '<ul>' +
               '<li><b>Learning posts</b> — guides and explanations about AI, Web3, and crypto, written for everyone.</li>' +
-              '<li><b>Announcements</b> — community updates, always posted in the channel and on the official X account.</li>' +
+              '<li><b>Announcements</b> — community updates, always posted in the channel.</li>' +
               '<li><b>Discussion</b> — members ask questions, share experience, and help each other understand new topics.</li>' +
               '</ul>' +
               '<h3>House rules</h3>' +
               '<ul>' +
               '<li>Be respectful: no spam, no insults, and no flooding the channel.</li>' +
               '<li>Never share your seed phrase, private key, or password with anyone — support will never ask for them.</li>' +
-              '<li>Only trust links posted in the official channel and on the official X account. Anyone contacting you first by direct message saying they are the team is an impersonator.</li>' +
+              '<li>Only trust links posted in the official Telegram channel and group. Anyone contacting you first by direct message saying they are the team is an impersonator.</li>' +
               '<li>Learning material is educational only and is not financial advice. Always do your own research before making decisions.</li>' +
               '</ul>' +
               '<h3>Come in</h3>' +
-              '<p>Join the channel through the form on the home page, say hello, and start with the pinned learning posts. Everyone is welcome, whether you are just starting out or already experienced.</p>'
+              '<p>Join the channel and the Telegram group through the form on the home page, say hello, and start with the pinned learning posts. Everyone is welcome, whether you are just starting out or already experienced.</p>'
           },
           docs: {
             group: 'Protocol',
@@ -2766,9 +2475,9 @@ padding: 5px 12px; background: #ffffff;
               '<li><b>Security</b> — how to recognise the official channels and avoid impersonators and scams</li>' +
               '</ul>' +
               '<h3>Where to find it</h3>' +
-              '<p>Learning material is published in the official Telegram channel, with summaries and announcements on the official X account. Everything you need to join is already on this site: the <b>How it works</b> page covers the steps, the <b>Help Center</b> covers common form problems, and the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b> pages set out the rules that apply.</p>' +
+              '<p>Learning material is published in the official Telegram channel, with discussion in the Telegram group. Everything you need to join is already on this site: the <b>How it works</b> page covers the steps, the <b>Help Center</b> covers common form problems, and the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b> pages set out the rules that apply.</p>' +
               '<h3>Keeping information consistent</h3>' +
-              '<p>Material is updated as AI and Web3 develop. Announcements on X and Telegram summarise updates, but the pages on this site are the reference version. If anything appears to conflict with the Terms &amp; Conditions, the Terms &amp; Conditions apply.</p>'
+              '<p>Material is updated as AI and Web3 develop. Announcements in the Telegram channel summarise updates, but the pages on this site are the reference version. If anything appears to conflict with the Terms &amp; Conditions, the Terms &amp; Conditions apply.</p>'
           },
           help: {
             group: 'Support',
@@ -2780,15 +2489,12 @@ padding: 5px 12px; background: #ffffff;
               '<h3>Common problems</h3>' +
               '<ul>' +
               '<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces.</li>' +
-              '<li><b>X username rejected.</b> It must start with <span class="mono">@</span> and use only letters, numbers, and underscores (15 characters at most), exactly as it appears on your X profile.</li>' +
               '<li><b>Telegram username rejected.</b> It must start with <span class="mono">@</span> and use only letters, numbers, and underscores, exactly as it appears on your Telegram profile.</li>' +
               '<li><b>Full name rejected.</b> Enter your full name.</li>' +
               '<li><b>Submit button locked.</b> Complete the human verification first; the button unlocks once verification succeeds.</li>' +
               '</ul>' +
               '<h3>Already submitted?</h3>' +
-              '<p>After a successful submission you will see a confirmation page with the details you sent. There is nothing else you need to do — just stay subscribed to the Telegram channel and follow the learning posts.</p>' +
-              '<h3>Missed the form deadline?</h3>' +
-              '<p>The join form closes on March 12, 2027 at 10:05 AM WIB. If you miss it, you can still join the official Telegram channel directly and be part of the community. Anyone offering to add you in return for a fee is not part of the team.</p>' +
+              '<p>After a successful submission you will see a confirmation page with the details you sent. There is nothing else you need to do — just stay subscribed to the Telegram channel, stay in the Telegram group, and follow the learning posts.</p>' +
               '<h3>Getting help safely</h3>' +
               '<p>Ask in the Airdrop Chipset Telegram channel, and describe what you entered and the exact error you saw. Support is only provided through the official channels linked from this site. The team will never contact you first by direct message, and will never ask for your seed phrase, private key, password, or a payment. Anyone who does is impersonating the team.</p>'
           },
@@ -2802,9 +2508,9 @@ padding: 5px 12px; background: #ffffff;
               '<h3>2. Eligibility</h3>' +
               '<p>You may join only if taking part is lawful where you live, and you are responsible for complying with the laws that apply to you.</p>' +
               '<h3>3. Your details</h3>' +
-              '<p>You must submit accurate information, using only X and Telegram accounts and a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
+              '<p>You must submit accurate information, using only a Telegram account and a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
               '<h3>4. Checking the steps</h3>' +
-              '<p>Submissions may be checked against the steps listed on this site: your full name, a valid Gmail address, following the official X account, and joining our Telegram channel. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
+              '<p>Submissions may be checked against the steps listed on this site: your full name, a valid Gmail address, joining our Telegram channel, and joining our Telegram group. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
               '<h3>5. No fees, no payments</h3>' +
               '<p>Joining the community is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with joining, and any payment requested by a third party using the project name is unauthorised.</p>' +
               '<h3>6. Acceptable use</h3>' +
@@ -2824,11 +2530,10 @@ padding: 5px 12px; background: #ffffff;
             lede: 'What the join form collects, why it is collected, and how long it is kept.',
             body:
               '<h3>What is collected</h3>' +
-              '<p>The join form collects exactly four things:</p>' +
+              '<p>The join form collects exactly three things:</p>' +
               '<ul>' +
               '<li>Your full name</li>' +
               '<li>Your Gmail address</li>' +
-              '<li>Your X username</li>' +
               '<li>Your Telegram username</li>' +
               '</ul>' +
               '<p>No password, seed phrase, or private key is ever collected, and you should never enter one on any page saying it is part of this community.</p>' +
