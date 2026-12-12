@@ -963,70 +963,140 @@ padding: 5px 12px; background: #ffffff;
       /* ---------- Joined page: mobile mode only ----------
          Owner's instruction: after the form is submitted, the
          success page is a phone layout, not the desktop sheet
-         shrunk down. The main script swaps the viewport meta to
-         width=device-width and adds .joined-mode to <body> when
-         this page shows (and restores the locked 1280px desktop
-         viewport on the way back), so these overrides size the
-         headline, recap card, and button to fill a phone screen
-         edge to edge with real, readable type — no tiny content
-         floating in a big empty area. On a wide desktop screen
-         the same phone column is centred at 560px. The home and
-         detail pages are untouched: still desktop-locked. */
+         shrunk down, and the thank-you sentence, recap, and
+         Telegram button fill the marked area of the phone screen
+         in one view — large, edge to edge, nothing tiny floating
+         in a big empty area and nothing pushed below the fold by
+         the logo band or the footer. The main script swaps the
+         viewport meta to width=device-width and adds
+         .joined-mode to <body> when this page shows (and restores
+         the locked 1280px desktop viewport on the way back).
+         Every size below is in container-query units (cqw) of
+         #joinedPage itself, with a px fallback first: 1cqw is
+         1% of the success column's width, so the layout keeps
+         exactly the same proportions whether the browser applies
+         the device-width viewport (column = phone width) or
+         ignores the swap and stays on the scaled-down 1280px
+         desktop viewport (column = 1280px, scaled to the phone)
+         — either way the sentence renders at the same large
+         physical size and the whole block fits one screen.
+         On a wide desktop screen with a mouse the same phone
+         column is centred at 560px. The home and detail pages
+         are untouched: still desktop-locked. */
       body.joined-mode #fitWrap,
       body.joined-mode #fitStage { min-width: 0; width: 100%; }
       body.joined-mode #joinedPage {
-        width: 100%; max-width: 560px; margin: 0 auto;
+        width: 100%; max-width: none; margin: 0 auto;
         min-height: 100vh; min-height: 100svh;
+        container-type: inline-size;
       }
+      @media (min-width: 700px) and (pointer: fine) {
+        body.joined-mode #joinedPage { max-width: 560px; }
+      }
+      /* Slim logo band: it caps the screen without eating the
+         space the sentence needs below it. */
       body.joined-mode .joined-band {
-        flex: none; padding: 30px 24px 24px;
+        flex: none; padding: 18px 24px 16px;
+        padding: 4.6cqw 6cqw 4cqw;
       }
-      body.joined-mode .joined-band img { width: min(300px, 82vw); }
+      body.joined-mode .joined-band img { width: 226px; width: 58cqw; max-width: 100%; }
       body.joined-mode .joined-band .hero-for-everyone {
-        max-width: 100%; margin-top: 12px;
-        font-size: 11px; letter-spacing: .32em; text-indent: .32em;
+        max-width: 100%; margin-top: 8px; margin-top: 2cqw;
+        font-size: 11px; font-size: 2.8cqw;
+        letter-spacing: .32em; text-indent: .32em;
       }
+      /* The marked area: check, sentence, recap, and button
+         together fill the rest of the first screen. */
       body.joined-mode .joined-main {
         flex: 1 1 auto; justify-content: center;
-        padding: 36px 22px 32px;
+        padding: 18px 22px 14px; padding: 4.6cqw 5.6cqw 3.6cqw;
       }
-      body.joined-mode .joined-main .success { max-width: none; }
+      body.joined-mode .joined-main .success { max-width: none; width: 100%; }
       body.joined-mode .joined-main .success-icon {
-        width: 64px; height: 64px; margin: 0 auto 18px;
+        width: 46px; height: 46px; width: 11.8cqw; height: 11.8cqw;
+        margin: 0 auto 12px; margin-bottom: 3cqw;
       }
-      body.joined-mode .joined-main .success-icon svg { width: 34px; height: 34px; }
+      body.joined-mode .joined-main .success-icon svg {
+        width: 24px; height: 24px; width: 6.2cqw; height: 6.2cqw;
+      }
       body.joined-mode .success h2.joined-title {
-        font-size: 31px; line-height: 1.18; max-width: none;
+        font-size: 30px; font-size: 7.7cqw; line-height: 1.16; max-width: none;
       }
       body.joined-mode .success p.joined-sub {
-        font-size: 15.5px; line-height: 1.6; margin-top: 14px; max-width: none;
+        font-size: 15px; font-size: 3.85cqw; line-height: 1.5;
+        margin-top: 10px; margin-top: 2.6cqw; max-width: none;
       }
       body.joined-mode .joined-recap {
-        max-width: none; margin-top: 26px;
-        padding: 6px 18px; border-radius: 16px;
+        max-width: none; margin-top: 18px; margin-top: 4.6cqw;
+        padding: 2px 18px; padding: .5cqw 4.6cqw; border-radius: 16px; border-radius: 4cqw;
       }
-      /* Label above value, left aligned: the long quote-post
-         link wraps inside the card instead of squeezing the
-         label column, and the card fills the screen width. */
+      /* Label left, value right on one row each, so all four
+         rows plus the button stay inside the first screen; the
+         long quote-post link wraps inside its own column. */
       body.joined-mode .joined-recap div {
-        flex-direction: column; gap: 2px;
-        padding: 12px 0; font-size: 14.5px;
+        flex-direction: row; align-items: baseline;
+        gap: 14px; gap: 3.6cqw;
+        padding: 8px 0; padding: 2cqw 0;
+        font-size: 14px; font-size: 3.6cqw; line-height: 1.4;
       }
-      body.joined-mode .joined-recap dd { text-align: left; overflow-wrap: anywhere; }
-      body.joined-mode .joined-actions { margin-top: 24px; }
+      body.joined-mode .joined-recap dt { width: 104px; width: 26.5cqw; }
+      body.joined-mode .joined-recap dd {
+        flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere;
+      }
+      body.joined-mode .joined-actions { margin-top: 18px; margin-top: 4.6cqw; }
       body.joined-mode .joined-btn {
-        width: 100%; min-height: 54px; padding: 13px 24px;
-        border-radius: 14px; font-size: 16px;
+        width: 100%; min-height: 54px; min-height: 13.8cqw;
+        padding: 13px 24px; padding: 3.3cqw 6cqw;
+        border-radius: 14px; border-radius: 3.6cqw;
+        font-size: 16px; font-size: 4.1cqw;
+      }
+      body.joined-mode .joined-btn svg {
+        width: 20px; height: 20px; width: 5.1cqw; height: 5.1cqw; flex: none;
       }
       body.joined-mode .success p.joined-note {
-        font-size: 13.5px; margin-top: 16px; max-width: none;
+        font-size: 13px; font-size: 3.4cqw; line-height: 1.5;
+        margin-top: 12px; margin-top: 3cqw; max-width: none;
       }
+      /* Compact footer under the marked area: brand, support
+         contacts, and social buttons on shared rows, copyright
+         beneath — it never covers or crowds out the sentence. */
       body.joined-mode .joined-foot {
-        flex-direction: column; align-items: flex-start; gap: 18px;
-        padding: 22px 22px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        flex-direction: row; align-items: center; flex-wrap: wrap;
+        gap: 10px 18px; gap: 2.6cqw 4.6cqw;
+        padding: 16px 22px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding: 4cqw 5.6cqw calc(4cqw + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
-      body.joined-mode .joined-foot .foot-about { flex: none; min-width: 0; width: 100%; }
-      body.joined-mode .joined-foot .foot-social { margin: 0; }
+      body.joined-mode .joined-foot .foot-about { flex: 1 1 100%; min-width: 0; width: 100%; }
+      body.joined-mode .joined-foot .foot-brand {
+        font-size: 15px; font-size: 3.9cqw; gap: 10px; gap: 2.6cqw;
+      }
+      body.joined-mode .joined-foot .foot-brand img {
+        height: 26px; height: 6.7cqw; padding: 4px 5px; padding: 1cqw 1.3cqw;
+        border-radius: 9px; border-radius: 2.3cqw;
+      }
+      body.joined-mode .joined-foot .foot-about p {
+        font-size: 12.5px; font-size: 3.2cqw; margin-top: 5px; margin-top: 1.3cqw;
+      }
+      body.joined-mode .joined-foot .foot-bottom {
+        font-size: 11.5px; font-size: 3cqw;
+        margin-top: 6px; margin-top: 1.5cqw;
+      }
+      body.joined-mode .joined-foot .foot-contact-label {
+        font-size: 14px; font-size: 3.6cqw; margin-bottom: 6px; margin-bottom: 1.5cqw;
+      }
+      body.joined-mode .joined-foot .foot-contact-list { gap: 10px; gap: 2.6cqw; }
+      body.joined-mode .joined-foot .foot-contact-list a,
+      body.joined-mode .joined-foot .tg-avatar {
+        width: 40px; height: 40px; width: 10.3cqw; height: 10.3cqw;
+      }
+      body.joined-mode .joined-foot .foot-social { margin: 0 0 0 auto; gap: 10px; gap: 2.6cqw; }
+      body.joined-mode .joined-foot .foot-social a {
+        width: 40px; height: 40px; min-height: 40px;
+        width: 10.3cqw; height: 10.3cqw; min-height: 10.3cqw;
+      }
+      body.joined-mode .joined-foot .foot-social svg {
+        width: 20px; height: 20px; width: 5.1cqw; height: 5.1cqw;
+      }
 
       /* The success check pops in, then its tick draws itself. */
       .success.show .success-icon { animation: iconPop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
@@ -1807,16 +1877,33 @@ padding: 5px 12px; background: #ffffff;
            phone screen; leaving it restores the exact desktop
            fit the head script applies on load. */
         var viewportMeta = byId('viewportMeta');
-        function setMobileViewport() {
-          if (viewportMeta) {
-            viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1');
+        /* Replace the meta element itself instead of only changing
+           its content attribute: some phone browsers and in-app
+           webviews ignore an attribute change after load and keep
+           the old 1280px desktop viewport, which left the success
+           sentence tiny in a big empty area. A fresh element is
+           re-evaluated. (The joined-mode CSS is sized in cqw, so
+           the sentence stays large even if a browser still keeps
+           the desktop viewport.) */
+        function replaceViewport(content) {
+          var fresh = document.createElement('meta');
+          fresh.id = 'viewportMeta';
+          fresh.name = 'viewport';
+          fresh.setAttribute('content', content);
+          if (viewportMeta && viewportMeta.parentNode) {
+            viewportMeta.parentNode.replaceChild(fresh, viewportMeta);
+          } else {
+            document.head.appendChild(fresh);
           }
+          viewportMeta = fresh;
+        }
+        function setMobileViewport() {
+          replaceViewport('width=device-width, initial-scale=1, viewport-fit=cover');
         }
         function setDesktopViewport() {
-          if (!viewportMeta) return;
           var w = (window.screen && window.screen.width) || 0;
           var s = (!w || w >= 1280) ? 1 : Math.round((w / 1280) * 10000) / 10000;
-          viewportMeta.setAttribute('content',
+          replaceViewport(
             'width=1280, initial-scale=' + s +
             ', minimum-scale=' + s +
             ', maximum-scale=5, user-scalable=yes');
@@ -1825,14 +1912,24 @@ padding: 5px 12px; background: #ffffff;
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = 'none';
           if (wrapEl) wrapEl.style.display = 'none';
           topicPage.hidden = true;
-          joinedPage.hidden = false;
+          /* Mobile mode first, then reveal: the thank-you block
+             (.success) is display:none until .show, so set that
+             here as well as in the submit handler — the sentence
+             must never stay hidden on this page. */
           document.body.classList.add('joined-mode');
           setMobileViewport();
+          successState.classList.add('show');
+          joinedPage.hidden = false;
           document.title = "Welcome to the community | Airdrop Chipset";
           window.scrollTo(0, 0);
           /* The viewport swap reflows the page a beat later;
-             land at the top again once it has. */
+             land at the top again once it has, so the sentence
+             starts in view instead of below the fold. */
+          if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(function () { window.scrollTo(0, 0); });
+          }
           window.setTimeout(function () { window.scrollTo(0, 0); }, 60);
+          window.setTimeout(function () { window.scrollTo(0, 0); }, 350);
         }
 
         /* ---------- Detail page content ---------- */
