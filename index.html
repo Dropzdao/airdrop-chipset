@@ -2031,15 +2031,26 @@ body.wallet-open #tabBar button[data-go="wallet"]{background:#000000!important;c
 .bgw-acctrow:active{background:rgba(255,255,255,.10)}
 .bgw-hist-row{padding:14px 0}
 .bgw :focus-visible{outline:2px solid #fff;outline-offset:2px}
-/* Logo tidak pudar: tile gelap (bukan putih) supaya logo transparan
-   berwarna tampil penuh dan tajam di atas latar hitam, tanpa
-   grayscale/opacity. Logo resmi tetap file aslinya. */
+/* Logo tanpa bingkai/lingkaran: tampil apa adanya, warna penuh tidak
+   pudar, tanpa tile/border/radius di belakangnya. Logo resmi tetap
+   file aslinya; bentuk yang terlihat adalah bentuk logo itu sendiri. */
 .bgw-logo{width:44px;height:44px}
-.bgw-logo img.main{width:44px;height:44px;background:#202020;border:1px solid rgba(255,255,255,.16);opacity:1;filter:saturate(1.22) contrast(1.06)}
-.bgw-logo img.net{width:19px;height:19px;right:-5px;bottom:-5px;background:#202020;border:2px solid #000000;opacity:1;filter:saturate(1.22) contrast(1.06)}
-.bgw-netrow img{width:40px;height:40px;background:#202020;border:1px solid rgba(255,255,255,.16);opacity:1;filter:saturate(1.22) contrast(1.06)}
-.bgw-receive-top img{width:62px;height:62px;background:#202020;border:2px solid rgba(255,255,255,.35);opacity:1;filter:saturate(1.22) contrast(1.06)}
-.bgw img.lighttile{background:#f5f5f5!important}
+.bgw-logo img.main{width:44px;height:44px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
+.bgw-logo img.net{width:19px;height:19px;right:-5px;bottom:-5px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06) drop-shadow(0 0 2px #000)}
+.bgw-netrow img{width:40px;height:40px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
+.bgw-receive-top img{width:62px;height:62px;background:transparent;border:0;border-radius:0;object-fit:contain;opacity:1;filter:saturate(1.22) contrast(1.06)}
+/* Logo monokrom hitam transparan (World Chain): dibalik jadi putih
+   supaya tetap terlihat di latar hitam tanpa tile terang. Bentuknya
+   persis logo resminya, hanya warnanya versi terang. */
+.bgw img.lighttile{background:transparent!important;filter:invert(1)}
+/* Rata, tidak melayang: bayangan besar dihilangkan, pemisah cukup
+   border abu halus. Sheet receive menempel rapi di bawah. */
+.bgw{box-shadow:none}
+.bgw-balance{box-shadow:none}
+.bgw-balance::after{display:none}
+.bgw-addnet{box-shadow:none}
+.bgw-qr{box-shadow:none}
+.bgw-sheet{box-shadow:none}
 .bgw-brand img{filter:none;background:#000000}
 body.wallet-open .airdrop-brand img{filter:none!important;background:#000000!important}
 </style>
@@ -2659,7 +2670,7 @@ function renderSelectNet(){
  var q=($('bgwNetSearch').value||'').toLowerCase();
  var html='';
  if(!q||'all networks'.indexOf(q)>=0){
-  html+='<button type="button" class="bgw-netrow" data-selnet="all"><span style="width:38px;height:38px;border-radius:50%;background:#262626;display:grid;place-items:center;font-size:20px;flex:none;filter:saturate(1.35)">🌐</span><span class="grow">All networks</span>'+(state.selectedNet==='all'?'<span class="bgw-check">✓</span>':'')+'</button>';
+  html+='<button type="button" class="bgw-netrow" data-selnet="all"><span style="width:40px;height:40px;display:grid;place-items:center;font-size:26px;flex:none">🌐</span><span class="grow">All networks</span>'+(state.selectedNet==='all'?'<span class="bgw-check">✓</span>':'')+'</button>';
  }
  state.addedNets.forEach(function(nid){
   var n=netById(nid);if(!n)return;
@@ -2835,7 +2846,7 @@ function openDetail(key){
  var t=tokenByKey(key);if(!t)return;
  state.detailKey=key;
  var net=netById(t.netId),acct=activeAccount(),bal=balOf(t),price=priceOf(t),ch=changeOf(t);
- $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="27" height="27" style="border-radius:50%;background:'+((t.native||t.custom)&&net&&net.lightLogo?'#f5f5f5':'#202020')+';border:1px solid rgba(255,255,255,.25);filter:saturate(1.22) contrast(1.06);vertical-align:-7px"> '+esc(t.sym)+' <small style="color:#a3a3a3;font-weight:400">'+esc(net?net.name:'')+'</small>';
+ $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="27" height="27" style="object-fit:contain;filter:'+((t.native||t.custom)&&net&&net.lightLogo?'invert(1)':'saturate(1.22) contrast(1.06)')+';vertical-align:-7px"> '+esc(t.sym)+' <small style="color:#a3a3a3;font-weight:400">'+esc(net?net.name:'')+'</small>';
  $('bgwDetailBal').textContent=fmtAmt(bal);
  $('bgwDetailIdr').textContent=price?'≈ '+fmtRp(bal*price):'';
  $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
@@ -4218,21 +4229,22 @@ document.querySelectorAll('#tabBar button').forEach(function(b){b.addEventListen
 document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display='none';});
 </script>
 <style>
-/* Panel menu bawah: melayang, ikon garis satu gaya, tab aktif tegas.
-   Tab situs = navy identitas Airdrop Chipset; tab Wallet aktif =
-   hitam-putih mengikuti tema Wallet. */
-#page2{padding-bottom:118px}
-#bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:2px;width:min(480px,calc(100% - 20px));padding:6px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #d7e0ec;border-radius:22px;box-shadow:0 16px 38px -12px rgba(22,35,63,.35),0 2px 8px rgba(22,35,63,.10);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+/* Panel menu bawah: flat menempel rata di bawah layar full-width,
+   garis pemisah tipis di atas, tanpa bayangan/blur melayang. Ikon
+   garis satu gaya, tab aktif tegas. Tab situs = navy identitas
+   Airdrop Chipset; tab Wallet = hitam-putih mengikuti tema Wallet. */
+#page2{padding-bottom:96px}
+#bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:2px;width:100%;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#ffffff;border:0;border-top:1px solid #d7e0ec;border-radius:0;box-shadow:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
 #bottomNav[hidden]{display:none}
 #bottomNav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 2px 6px;background:none;border:0;border-radius:16px;color:#7c8aa5;font-size:10.5px;font-weight:700;letter-spacing:.01em;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s,color .18s,transform .1s}
 #bottomNav button svg{width:23px;height:23px;flex:none}
 #bottomNav button:active{transform:scale(.95)}
-#bottomNav button.on{background:#16233f;color:#ffffff;box-shadow:0 8px 18px -8px rgba(22,35,63,.65)}
+#bottomNav button.on{background:#16233f;color:#ffffff;box-shadow:none}
 #bottomNav button:focus-visible{outline:2px solid #16233f;outline-offset:2px}
-body.wallet-open #bottomNav{background:rgba(10,10,10,.94);border-color:rgba(255,255,255,.18);box-shadow:0 16px 38px -12px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.4)}
+body.wallet-open #bottomNav{background:#0a0a0a;border-top:1px solid rgba(255,255,255,.18);box-shadow:none}
 body.wallet-open #bottomNav button{color:#c9c9c9}
 body.wallet-open #bottomNav button svg{stroke-width:2.1}
-body.wallet-open #bottomNav button.on{background:#ffffff;color:#000000;box-shadow:0 8px 18px -8px rgba(255,255,255,.45)}
+body.wallet-open #bottomNav button.on{background:#ffffff;color:#000000;box-shadow:none}
 body.wallet-open #bottomNav button:focus-visible{outline-color:#ffffff}
 </style>
 <nav id="bottomNav" hidden aria-label="Menu utama"><button type="button" data-bottom="community" aria-label="Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.3 4.3"/></svg><span>Community</span></button><button type="button" data-bottom="airdrop" aria-label="Airdrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.3 8.3 0 0 1 8.3 8.3H3.7A8.3 8.3 0 0 1 12 3.2z"/><path d="M12 3.2v8.3M7.6 4.6c1.2 1.9 1.9 4.2 2 6.9M16.4 4.6c-1.2 1.9-1.9 4.2-2 6.9"/><path d="M5.2 11.5 9.4 17M18.8 11.5 14.6 17M12 11.5V17"/><rect x="9.3" y="17" width="5.4" height="4" rx="1.2"/></svg><span>Airdrop</span></button><button type="button" data-bottom="onchain" aria-label="Block Explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 20 7.6v8.8L12 20.6 4 16.4V7.6z"/><path d="M4 7.6 12 11.8l8-4.2M12 11.8v8.8"/></svg><span>Block Explorer</span></button><button type="button" data-bottom="faucet" aria-label="Faucet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c2.9 3.9 5.8 7 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 10.4 9.1 7.3 12 3.4z"/><path d="M9.4 14.2a2.7 2.7 0 0 0 2 3"/></svg><span>Faucet</span></button><button type="button" data-bottom="wallet" aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="13" rx="3.2"/><path d="M3.2 9.8h17.6"/><circle cx="16.9" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Wallet</span></button></nav>
