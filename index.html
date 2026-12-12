@@ -701,7 +701,7 @@ padding: 5px 12px; background: #ffffff;
       .closed-icon { background: var(--warn-soft); color: var(--warn); }
 
       /* ---------- Join celebration ----------
-         The "Welcome aboard 🎉" wording is a permanent
+         The "Thank you for joining & supporting our community 🎉" wording is a permanent
          part of the joined page: it lives in an in-flow banner in
          its own space above the success card and stays there for as
          long as the page is open — it never fades out, collapses, or
@@ -714,7 +714,7 @@ padding: 5px 12px; background: #ffffff;
          the card instead of over its text or buttons. The banner's
          own lines are a strict
          exclusion zone on top of that: the script routes every
-         piece around the "Welcome aboard 🎉" lines,
+         piece around the "Thank you for joining & supporting our community 🎉" lines,
          so no piece ever crosses them, behind or in front. After
          5 seconds the confetti layer removes itself, leaving the
          wording and the clean success page. */
@@ -764,11 +764,16 @@ padding: 5px 12px; background: #ffffff;
       .celebration-word {
         position: relative; z-index: 1;
         font-family: var(--font-serif); font-weight: 700;
-        font-size: 62px; line-height: 1.1; letter-spacing: -0.01em;
-        text-align: center; padding: 0 12px;
+        /* The success wording is a full sentence, so it is sized
+           to wrap into balanced lines and stay centred on both
+           the desktop sheet and a phone-width joined page. */
+        font-size: clamp(30px, 6vw, 54px); line-height: 1.15; letter-spacing: -0.01em;
+        text-align: center; text-wrap: balance;
+        max-width: 920px; margin: 0 auto; padding: 0 12px;
         animation: celebPop .65s cubic-bezier(.22, 1, .36, 1) both;
       }
       .celebration-text {
+        display: inline-block; max-width: 100%;
         background: linear-gradient(100deg, #0a1120 0%, #14315f 36%, #175cd3 50%, #14315f 64%, #0a1120 100%);
         background-size: 220% 100%;
         -webkit-background-clip: text; background-clip: text;
@@ -1367,7 +1372,7 @@ padding: 5px 12px; background: #ffffff;
         <span>Back to home</span>
       </a>
       <div class="page-kicker">Welcome to the community</div>
-      <p class="page-lede">Thank you for joining Airdrop Chipset. Your details have been recorded below — see you in the Telegram channel.</p>
+      <p class="page-lede">Your details have been recorded below — see you in the Telegram channel.</p>
 
       <!-- Celebration banner: in-flow, in its own space above the
            success card, so it never overlays the card's content.
@@ -1375,7 +1380,7 @@ padding: 5px 12px; background: #ffffff;
            Only the falling confetti is timed (5 seconds). -->
       <div class="celebration-banner" id="celebrationBanner" hidden>
         <div class="celebration-glow" aria-hidden="true"></div>
-        <div class="celebration-word"><span class="celebration-text">Welcome aboard</span><span class="celebration-party" aria-hidden="true">🎉</span></div>
+        <div class="celebration-word"><span class="celebration-text">Thank you for joining &amp; supporting our community</span><span class="celebration-party" aria-hidden="true">🎉</span></div>
       </div>
 
       <div class="joined-card">
@@ -1398,7 +1403,7 @@ padding: 5px 12px; background: #ffffff;
             <div><dt>Gmail Address</dt><dd id="recapGmail">…</dd></div>
           </dl>
 
-          <p style="margin-bottom:6px">Thank you for joining. Say hello in the Telegram channel, follow the learning posts, and keep an eye on the official X account for updates.</p>
+          <p style="margin-bottom:6px">Say hello in the Telegram channel, follow the learning posts, and keep an eye on the official X account for updates.</p>
           <p class="final-note">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>Stay subscribed to the Telegram channel so you do not miss new learning posts and community updates.</span>
@@ -1468,9 +1473,9 @@ padding: 5px 12px; background: #ffffff;
           closedTitle: 'The join form is closed',
           closedBody: 'This join form closed on <b>March 12, 2027 at 10:05 AM WIB</b> and is no longer accepting submissions. The community itself is still open: join the official Airdrop Chipset Telegram channel directly and learn with us there.',
           closedNote: 'Details submitted before the deadline stay recorded, and closing the form does not remove or change them.',
-          successTitle: 'Thank you for joining',
-          successBody: 'Thank you for joining Airdrop Chipset. Your details have been recorded — see you in the Telegram channel.',
-          successNext: 'Thank you for joining. Say hello in the Telegram channel, follow the learning posts, and keep an eye on the official X account for updates.',
+          successTitle: 'Thank you for joining & supporting our community',
+          successBody: 'Thank you for joining & supporting our community. Your details have been recorded — see you in the Telegram channel.',
+          successNext: 'Say hello in the Telegram channel, follow the learning posts, and keep an eye on the official X account for updates.',
           successNote: 'Stay subscribed to the Telegram channel so you do not miss new learning posts and community updates.',
           footAbout: 'Airdrop Chipset is a learning community on Telegram. We share guides and discussion about AI Agents, Web3, and crypto so everyone can understand the technology and use it more smartly and safely.',
           footBottom: '© 2026 Airdrop Chipset. All rights reserved. By accessing and using this website, you agree to be bound by our Terms & Conditions and Privacy Policy. Nothing on this website constitutes financial advice.',
@@ -1742,7 +1747,7 @@ padding: 5px 12px; background: #ffffff;
           if (wrapEl) wrapEl.style.display = 'none';
           topicPage.hidden = true;
           joinedPage.hidden = false;
-          /* The "Welcome aboard 🎉" banner is a
+          /* The "Thank you for joining & supporting our community 🎉" banner is a
              permanent part of this page: show it now and leave it —
              nothing ever hides or collapses it again. Only the
              falling confetti (see celebrate) is timed. */
@@ -1763,7 +1768,7 @@ padding: 5px 12px; background: #ffffff;
 
         /* ---------- Join celebration (falling confetti) ----------
            The 5 seconds apply ONLY to this confetti animation.
-           The "Welcome aboard 🎉" banner is
+           The "Thank you for joining & supporting our community 🎉" banner is
            permanent page content (shown by showJoined) and is
            never touched here. The confetti drifts down a layer
            painted BEHIND the joined page, so pieces show in the
@@ -1801,7 +1806,7 @@ padding: 5px 12px; background: #ffffff;
              faster; farther ones are smaller, fainter and slower,
              which gives the fall real depth.
              The banner exclusion zone: no piece may ever cross the
-             "Welcome aboard 🎉" lines — not over them
+             "Thank you for joining & supporting our community 🎉" lines — not over them
              and not behind them. bannerZone() measures the two
              lines (the celebration word), centred on
              the banner, with a safety margin on every side. A piece
