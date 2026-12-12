@@ -3185,7 +3185,7 @@ padding: 5px 12px; background: #ffffff;
             window.history.back();
           } else { window.location.hash = ''; showHome(); }
         }
-        menuBtn.addEventListener('click', function () {
+        menuBtn.addEventListener('click', function () { document.querySelectorAll('#tabBar button').forEach(function(y){y.style.display='';var on=y.dataset.go==='community';y.style.background=on?'#16233f':'#fff';y.style.color=on?'#fff':'#16233f';}); document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display=x.dataset.tab==='community'?'':'none';});
           airdropFromHome = true;
           if (window.location.hash === '#/airdrop') showAirdrop();
           else window.location.hash = '#/airdrop';
