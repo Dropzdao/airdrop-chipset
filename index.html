@@ -2,125 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta id="viewportMeta" name="viewport" content="width=1280" />
-    <!-- Desktop mode locked (owner's instruction): the layout
-         viewport is fixed at the 1280px desktop width on every
-         device, phones included, and there are no mobile/tablet
-         media queries, so the desktop layout is always used and
-         never reflows into a phone layout.
-         Refresh reset (owner's instruction): width=1280 alone let
-         phone browsers restore the previous pinch-zoom and scroll
-         position on refresh, so the page came back zoomed-in and
-         cropped instead of full desktop. The script below runs
-         before first paint and sets initial-scale to exactly
-         screen-width / 1280, so every load and refresh starts
-         with the whole 1280px desktop sheet fitted to the screen
-         width, scroll at the top, no leftover zoom. Pinch-zoom
-         still works after load (maximum-scale is relaxed again
-         right after the reset); the next refresh resets it. -->
+    <meta id="viewportMeta" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Mobile-first (owner's instruction): the layout viewport is
+         the device width on every screen, so phones get a real
+         phone layout that fills the screen and larger screens
+         expand from the same responsive sheet — never a desktop
+         layout shrunk down. The script below only reads the
+         joined flag before first paint (so a refresh after
+         joining goes straight to the success page without the
+         form flashing up first) and stops the browser restoring
+         an old scroll position on refresh. -->
     <script>
       (function () {
-        var DESKTOP_WIDTH = 1280;
-        /* Joined status (owner's instruction): once the form has
-           been submitted successfully, a plain "joined" flag is
-           kept in this browser's localStorage (the flag only —
-           none of the submitted form data is stored), so a
-           refresh or a later visit in the same browser goes
-           straight back to the mobile success page instead of
-           starting the form over. It is read here, before first
-           paint, so the success page gets its mobile viewport
-           from the very start and the form never flashes up
-           first. Keep this key in sync with the main script. */
         var JOINED_KEY = 'airdrop-chipset-joined';
-        var joinedRestored = false;
         try {
-          joinedRestored = window.localStorage.getItem(JOINED_KEY) === '1';
-        } catch (e) { joinedRestored = false; }
-        if (joinedRestored) {
-          document.documentElement.classList.add('joined-restored');
-        }
-        function fitScale() {
-          var w = (window.screen && window.screen.width) || 0;
-          if (!w || w >= DESKTOP_WIDTH) return 1;
-          return Math.round((w / DESKTOP_WIDTH) * 10000) / 10000;
-        }
-        function applyViewport(clampZoom) {
-          var meta = document.getElementById('viewportMeta');
-          if (!meta) return;
-          var s = fitScale();
-          meta.setAttribute('content',
-            'width=' + DESKTOP_WIDTH +
-            ', initial-scale=' + s +
-            ', minimum-scale=' + s +
-            ', maximum-scale=' + (clampZoom ? s : 5) +
-            ', user-scalable=yes');
-        }
-        /* Never let the browser restore the old scroll position
-           (or, with the clamped scale above, the old zoom) on
-           refresh / back-forward restore. */
+          if (window.localStorage.getItem(JOINED_KEY) === '1') {
+            document.documentElement.classList.add('joined-restored');
+          }
+        } catch (e) { /* storage unavailable */ }
         if ('scrollRestoration' in window.history) {
           window.history.scrollRestoration = 'manual';
         }
-        function applyMobileViewport() {
-          var meta = document.getElementById('viewportMeta');
-          if (!meta) return;
-          meta.setAttribute('content',
-            'width=device-width, initial-scale=1, viewport-fit=cover');
-        }
-        function resetToDesktopFit() {
-          /* Exception (owner's instruction): the joined/success
-             page runs in mobile mode (device-width viewport, set
-             by the main script when that page is shown), so the
-             desktop reset must never fight it — not on refresh
-             restore, not on rotation. The same goes for a
-             refresh after joining: the restored success page
-             stays in mobile mode, never reset to the desktop
-             form sheet. (If a detail page is open instead, the
-             main script has already put the desktop viewport
-             back, and skipping here leaves it as it is.) */
-          /* Re-read the flag too: a page restored from the
-             back/forward cache may predate joining (submitted
-             in another tab since), and its cached copy of the
-             flag would still say not joined. */
-          if (!joinedRestored) {
-            try {
-              joinedRestored = window.localStorage.getItem(JOINED_KEY) === '1';
-            } catch (e) { /* storage unavailable */ }
-            if (joinedRestored) {
-              document.documentElement.classList.add('joined-restored');
-            }
-          }
-          if (joinedRestored) return;
-          if (document.body && document.body.classList.contains('joined-mode')) return;
-          /* Clamping maximum-scale to the fit scale for a beat
-             forces any zoom restored by the browser back out to
-             the full desktop fit; then maximum-scale relaxes so
-             pinch-zoom works again until the next refresh. */
-          applyViewport(true);
-          window.scrollTo(0, 0);
-          window.setTimeout(function () {
-            /* The success page may have taken over in the
-               meantime (joined flag synced in by the main
-               script) — never pull its mobile viewport back
-               to the desktop fit. */
-            if (joinedRestored) return;
-            if (document.body && document.body.classList.contains('joined-mode')) return;
-            applyViewport(false);
-            window.scrollTo(0, 0);
-          }, 350);
-        }
-        /* Already joined in this browser: start in the success
-           page's mobile mode right away, not the desktop fit. */
-        if (joinedRestored) applyMobileViewport();
-        else applyViewport(true);
-        document.addEventListener('DOMContentLoaded', function () { window.scrollTo(0, 0); });
-        window.addEventListener('load', function () { window.scrollTo(0, 0); });
-        /* pageshow covers first load, refresh, and bfcache
-           restores alike — every one starts at the desktop fit. */
-        window.addEventListener('pageshow', resetToDesktopFit);
-        window.addEventListener('orientationchange', function () {
-          window.setTimeout(resetToDesktopFit, 50);
-        });
       })();
     </script>
     <!-- Permanent light theme (owner's instruction): "only light"
@@ -271,49 +173,18 @@
       ::selection { background: var(--accent); color: var(--accent-ink); }
       a { color: var(--link); }
 
-      /* ---------- Full-width desktop stage ----------
-         Desktop mode is locked by the 1280px viewport (see the
-         meta tag in the head): on a phone the whole desktop
-         layout is scaled down to fit the screen width whole,
-         and the reader can pinch-zoom in. The stage itself is
-         fluid full-width — never a fixed 1280px box centred
-         with empty space at the sides — so on any screen wider
-         than the layout width the sections still run edge to
-         edge, and on a narrow desktop window the sheet simply
-         narrows instead of scrolling sideways. */
-      /* Flush full-bleed sheet (owner's instruction): no section
-         carries side margins, gaps, rounded corners, or shadows
-         — top bar, hero, join form, and footer stack edge to
-         edge as one continuous sheet, so scrolling never shows
-         a card floating over empty space at the sides. The flex
-         column chain (body -> stage -> wrap -> footer) also
-         stretches the sheet to at least the full screen height:
-         on a phone the scaled-down content is shorter than the
-         screen, and without the stretch the footer stopped
-         mid-screen with a blank white void under it. Internal
-         padding (40px sides) keeps text off the edges. */
-      /* True desktop lock, belt and braces: the 1280px viewport
-         meta above makes a phone lay the page out at 1280px and
-         scale the whole desktop sheet down to fit its screen,
-         and min-width: 1280px here means the layout itself can
-         never shrink below desktop width either — even in a
-         browser or in-app webview that ignores the viewport
-         meta, the sheet stays the 1280px desktop layout instead
-         of reflowing into a phone layout. On screens wider than
-         1280px the stage is still fluid full-width, so sections
-         run edge to edge with no empty space at the sides. */
-      /* No overflow clip here either (see the html rule): the
-         root clip alone keeps the sheet glued sideways, and a
-         second full-page clip layer only adds repaint ghosting
-         while scrolling. Nothing inside overflows horizontally
-         anyway — the stage is exactly the locked 1280px layout
-         width or wider. */
+      /* ---------- Full-width responsive stage ----------
+         Mobile-first: the stage is fluid full-width at the
+         device width, so sections run edge to edge on phones
+         and on wider screens alike, with internal padding
+         (--pad, see the responsive layer at the end of this
+         stylesheet) keeping text off the edges. */
       #fitWrap {
-        position: relative; width: 100%; min-width: 1280px; margin: 0; background: #ffffff;
+        position: relative; width: 100%; min-width: 0; margin: 0; background: #ffffff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
       #fitStage {
-        width: 100%; min-width: 1280px; margin: 0; background: #ffffff;
+        width: 100%; min-width: 0; margin: 0; background: #ffffff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
       /* Joined (success) page: mobile mode only (owner's
@@ -400,8 +271,8 @@
         color: var(--hero-ink); text-decoration: none;
       }
       .menu-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-      /* Desktop layout only, on every device (see the fixed
-         desktop stage above): no phone/tablet variant exists. */
+      /* Menu sizing for phones and wider screens lives in the
+         responsive layer at the end of this stylesheet. */
       @media (prefers-reduced-motion: reduce) { .menu-panel, .page:not([hidden]), .flip-leaf, .success.show .success-icon, .success.show .success-icon svg path { animation: none; } html { scroll-behavior: auto; } }
 
       /* ---------- Hero ---------- */
@@ -1148,13 +1019,240 @@ padding: 5px 12px; background: #ffffff;
       }
       @keyframes drawCheck { to { stroke-dashoffset: 0; } }
 
-      /* No tablet/phone media queries: desktop mode is locked on
-         every device by the fixed 1280px viewport, and the stage
-         above is fluid full-width, so nothing restacks for small
-         screens and nothing floats with empty space at the sides
-         or under the footer. The one exception is the joined
-         page's mobile mode above, switched by class + viewport
-         meta, not by screen size. */
+      /* Phone/tablet/desktop sizing for every section lives in
+         the responsive layer right below. */
+
+      /* ---------- Responsive / mobile-first layer ----------
+         Owner's instruction: the whole site is a mobile layout
+         first (device-width viewport), expanding on wider
+         screens — header, hero logo band, countdown, task form,
+         platform logos, footer, detail pages, and the success
+         page all reflow to the screen instead of a locked
+         desktop sheet shrinking down. These rules come last so
+         they govern the sizes above; --pad is the shared side
+         padding every full-bleed section uses. */
+      :root { --pad: 20px; }
+      @media (min-width: 720px) { :root { --pad: 32px; } }
+      @media (min-width: 1024px) { :root { --pad: 40px; } }
+
+      .topbar { padding: 10px var(--pad) 8px; }
+      .brand-name { font-size: 15px; }
+      .brand-sub { font-size: 11.5px; line-height: 1.35; }
+      @media (min-width: 720px) {
+        .brand-name { font-size: 16px; }
+        .brand-sub { font-size: 12px; }
+      }
+      .menu-btn { width: 44px; height: 44px; min-height: 44px; }
+      .menu-panel {
+        width: min(520px, calc(100vw - 32px));
+        padding: 20px 20px 14px; gap: 8px 24px;
+      }
+      .menu-col a { font-size: 15.5px; min-height: 44px; padding: 10px 0; }
+      @media (min-width: 720px) {
+        .menu-panel { padding: 26px 28px 20px; gap: 10px 36px; }
+        .menu-col a { font-size: 17px; padding: 8px 0; }
+      }
+
+      .hero { padding: 16px var(--pad) 14px; }
+      .hero-eyebrow { font-size: 11px; letter-spacing: .1em; padding: 6px 12px; }
+      h1 { font-size: clamp(29px, 8.2vw, 40px); margin: 12px 0 8px; }
+      .lede { font-size: 15.5px; line-height: 1.55; }
+      .hero-emblem {
+        margin: 16px calc(-1 * var(--pad)) 0;
+        padding: 22px var(--pad) 18px;
+      }
+      .hero-for-everyone {
+        font-size: clamp(11px, 3.4vw, 14px);
+        letter-spacing: .3em; text-indent: .3em; gap: 12px;
+      }
+      @media (min-width: 720px) {
+        .hero { padding-top: 18px; }
+        .hero-eyebrow { font-size: 12px; letter-spacing: .14em; }
+        .lede { font-size: 15px; line-height: 1.45; }
+        .hero-emblem { padding-top: 20px; padding-bottom: 16px; }
+      }
+
+      /* Countdown stacks on phones: schedule copy first, then the
+         four flip boxes sharing the full width evenly. */
+      .countdown {
+        flex-direction: column; align-items: stretch;
+        gap: 12px; margin-top: 14px; padding-top: 14px;
+      }
+      .cd-title { font-size: 16.5px; }
+      .cd-side { margin-left: 0; align-items: stretch; }
+      .cd-units { width: 100%; gap: 8px; }
+      .cd-unit { flex: 1 1 0; width: auto; height: 58px; }
+      .flip-half span, .flip-leaf span { height: 58px; line-height: 58px; }
+      .flip-bottom span { transform: translateY(-29px); }
+      .cd-flip { font-size: 27px; }
+      @media (min-width: 720px) {
+        .countdown {
+          flex-direction: row; align-items: center;
+          gap: 18px 26px; margin-top: 12px; padding-top: 10px;
+        }
+        .cd-title { font-size: 17px; }
+        .cd-side { margin-left: auto; align-items: flex-end; }
+        .cd-units { width: auto; gap: 9px; }
+        .cd-unit { flex: none; width: 64px; height: 54px; }
+        .flip-half span, .flip-leaf span { height: 54px; line-height: 54px; }
+        .flip-bottom span { transform: translateY(-27px); }
+        .cd-flip { font-size: 26px; }
+      }
+
+      /* Platform logos: six even columns on phones, the original
+         centred rows on wider screens. */
+      .networks { margin-top: 14px; padding-top: 14px; }
+      .net-label { font-size: 13.5px; margin-bottom: 10px; }
+      .net-row {
+        display: grid; grid-template-columns: repeat(6, 1fr);
+        gap: 12px 6px; justify-content: stretch;
+      }
+      .net-row li { width: auto; }
+      .net-row a.net-link { min-height: 44px; justify-content: center; }
+      .net-row img.net-logo { width: 42px; height: 42px; }
+      @media (min-width: 560px) {
+        .net-row { grid-template-columns: repeat(9, 1fr); }
+      }
+      @media (min-width: 900px) {
+        .networks { margin-top: 10px; padding-top: 10px; }
+        .net-label { font-size: 13px; margin-bottom: 6px; }
+        .net-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+        .net-row li { width: 74px; }
+        .net-row img.net-logo { width: 38px; height: 38px; }
+      }
+
+      /* Task form: one step per block, big touch targets, 16px
+         inputs so phone browsers never auto-zoom on focus. */
+      .join-card { padding: 18px var(--pad) 16px; }
+      .section-title { font-size: 23px; }
+      .section-sub { font-size: 14.5px; line-height: 1.55; }
+      .steps { grid-template-rows: none; margin-top: 8px; }
+      .step { align-items: flex-start; gap: 12px; padding: 16px 0; }
+      .step-num { width: 30px; height: 30px; margin-top: 1px; }
+      .step h3 { font-size: 16.5px; line-height: 1.35; }
+      .step .go {
+        width: auto; min-width: 168px; min-height: 44px;
+        margin-top: 10px; padding: 10px 18px; font-size: 14px;
+      }
+      .step .field { margin-top: 12px; }
+      .lbl { font-size: 14px; margin-bottom: 6px; }
+      input[type="text"], input[type="url"], input[type="email"] {
+        font-size: 16px; min-height: 50px; padding: 12px 14px;
+        border-radius: 12px;
+      }
+      input.mono { font-size: 15px; }
+      .err { font-size: 13.5px; line-height: 1.5; }
+      .verify-row { gap: 12px; margin-top: 16px; }
+      .cf-turnstile { width: 100%; max-width: 420px; }
+      .submit-btn { min-height: 54px; font-size: 16px; border-radius: 12px; padding: 14px; }
+      .form-foot { font-size: 12.5px; margin-top: 10px; }
+      @media (min-width: 900px) {
+        .join-card { padding-top: 16px; padding-bottom: 14px; }
+        .section-title { font-size: 22px; }
+        .section-sub { font-size: 13.5px; }
+        .step { align-items: center; padding: 9px 0 10px; }
+        .step h3 { font-size: 15px; }
+        .step .go { width: 172px; min-height: 32px; margin-top: 5px; padding: 5px 12px; font-size: 13px; }
+        .step .field { margin-top: 5px; }
+        .lbl { font-size: 13px; margin-bottom: 3px; }
+        input[type="text"], input[type="url"], input[type="email"] {
+          font-size: 15px; min-height: 38px; padding: 7px 12px; border-radius: 10px;
+        }
+        .verify-row { gap: 8px; margin-top: 10px; }
+        .submit-btn { min-height: 42px; font-size: 15px; padding: 9px; }
+      }
+
+      /* Footer stacks with 44px touch circles; the support photos
+         and social buttons share size, gap, and left edge. */
+      .site-footer {
+        padding: 20px var(--pad) calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .foot-brand { font-size: 16px; }
+      .foot-about p { font-size: 13.5px; line-height: 1.55; margin-top: 8px; }
+      .foot-contact { margin-top: 16px; }
+      .foot-contact-label { font-size: 15px; margin-bottom: 10px; }
+      .foot-contact-list { gap: 12px; flex-wrap: nowrap; }
+      .foot-contact-list a, .tg-avatar { width: 46px; height: 46px; }
+      .foot-social { gap: 12px; margin-top: 14px; margin-bottom: 16px; }
+      .foot-social a { width: 46px; height: 46px; min-height: 46px; }
+      .foot-bottom { font-size: 12.5px; line-height: 1.6; padding-top: 14px; }
+      @media (min-width: 900px) {
+        .site-footer { padding-top: 14px; padding-bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .foot-brand { font-size: 15px; }
+        .foot-about p { font-size: 12.5px; line-height: 1.45; margin-top: 5px; }
+        .foot-contact { margin-top: 10px; }
+        .foot-contact-label { font-size: 14px; margin-bottom: 6px; }
+        .foot-contact-list { gap: 10px; }
+        .foot-contact-list a, .tg-avatar { width: 40px; height: 40px; }
+        .foot-social { gap: 10px; margin-top: 8px; margin-bottom: 10px; }
+        .foot-social a { width: 40px; height: 40px; min-height: 40px; }
+        .foot-bottom { font-size: 12px; padding-top: 9px; }
+      }
+
+      /* Detail pages read at phone size first. */
+      .page {
+        padding: 16px var(--pad) calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .back-btn { min-height: 46px; padding: 11px 18px; font-size: 14.5px; }
+      .page-kicker { margin-top: 22px; }
+      .page-title { font-size: clamp(30px, 8.5vw, 40px); }
+      .page-lede { font-size: 16.5px; line-height: 1.6; }
+      .page-body { margin-top: 22px; }
+      .page-body p, .page-body li { font-size: 16px; line-height: 1.68; }
+      .page-body h3 { font-size: 21px; }
+      .page-nav-links a { min-height: 46px; padding: 11px 18px; font-size: 14.5px; }
+      @media (min-width: 900px) {
+        .page { padding-top: 18px; }
+        .page-lede { font-size: 16.5px; }
+        .page-body p, .page-body li { font-size: 15.5px; }
+      }
+
+      /* Success page: same phone proportions, capped sizes so a
+         wider screen centres a readable column instead of
+         scaling the sentence up without limit. */
+      body.joined-mode #joinedPage { padding: 0; }
+      @media (min-width: 700px) and (pointer: fine) {
+        body.joined-mode #joinedPage { max-width: 640px; }
+      }
+      body.joined-mode .joined-band { padding: 20px var(--pad) 18px; }
+      body.joined-mode .joined-band img { width: min(300px, 72vw); }
+      body.joined-mode .joined-band .hero-for-everyone {
+        font-size: clamp(11px, 3.2vw, 13px); margin-top: 10px;
+      }
+      body.joined-mode .joined-main { padding: 24px var(--pad) 20px; }
+      body.joined-mode .joined-main .success-icon { width: 54px; height: 54px; margin-bottom: 16px; }
+      body.joined-mode .joined-main .success-icon svg { width: 28px; height: 28px; }
+      body.joined-mode .success h2.joined-title {
+        font-size: clamp(29px, 8vw, 38px); line-height: 1.18;
+      }
+      body.joined-mode .joined-actions { margin-top: 22px; }
+      body.joined-mode .joined-btn {
+        width: 100%; max-width: 480px; min-height: 56px;
+        padding: 15px 24px; border-radius: 14px; font-size: 16.5px;
+      }
+      body.joined-mode .joined-btn svg { width: 21px; height: 21px; }
+      body.joined-mode .success p.joined-note {
+        font-size: 14px; margin-top: 14px;
+      }
+      body.joined-mode .joined-foot {
+        gap: 14px 18px;
+        padding: 20px var(--pad) calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      body.joined-mode .joined-foot .foot-brand { font-size: 16px; gap: 11px; }
+      body.joined-mode .joined-foot .foot-brand img {
+        height: 26px; padding: 4px 5px; border-radius: 9px;
+      }
+      body.joined-mode .joined-foot .foot-about p { font-size: 13.5px; margin-top: 8px; }
+      body.joined-mode .joined-foot .foot-bottom { font-size: 12.5px; margin-top: 10px; }
+      body.joined-mode .joined-foot .foot-contact-label { font-size: 15px; margin-bottom: 10px; }
+      body.joined-mode .joined-foot .foot-contact-list { gap: 12px; }
+      body.joined-mode .joined-foot .foot-contact-list a,
+      body.joined-mode .joined-foot .tg-avatar { width: 46px; height: 46px; }
+      body.joined-mode .joined-foot .foot-social { gap: 12px; }
+      body.joined-mode .joined-foot .foot-social a {
+        width: 46px; height: 46px; min-height: 46px;
+      }
+      body.joined-mode .joined-foot .foot-social svg { width: 21px; height: 21px; }
     </style>
   </head>
   <body>
@@ -1855,6 +1953,7 @@ padding: 5px 12px; background: #ffffff;
                of its default "auto", which would follow a phone's
                dark mode and turn the widget dark on this page. */
             theme: 'light',
+            size: 'flexible',
             callback: function (proof) {
               tsProof = proof || '';
               if (tsProof) {
@@ -1939,47 +2038,24 @@ padding: 5px 12px; background: #ffffff;
           showJoined();
         });
 
-        /* ---------- Joined page (mobile mode only) ----------
-           Owner's instruction: the success page after submitting
-           is a phone layout, while home/detail stay on the locked
-           1280px desktop sheet. Showing it swaps the viewport
-           meta to device-width (the head script's desktop reset
-           skips while body.joined-mode is set) and the
-           body.joined-mode CSS sizes everything to fill the
-           phone screen; leaving it restores the exact desktop
-           fit the head script applies on load. */
+        /* ---------- Joined page ----------
+           The whole site is mobile-first with a device-width
+           viewport (see the meta tag in the head), so showing
+           the success page needs no viewport swap; the helper
+           below just re-asserts the same device-width viewport
+           in case a browser or webview rewrote it. The
+           body.joined-mode class still scopes the success
+           page's own layout. */
         var viewportMeta = byId('viewportMeta');
-        /* Replace the meta element itself instead of only changing
-           its content attribute: some phone browsers and in-app
-           webviews ignore an attribute change after load and keep
-           the old 1280px desktop viewport, which left the success
-           sentence tiny in a big empty area. A fresh element is
-           re-evaluated. (The joined-mode CSS is sized in cqw, so
-           the sentence stays large even if a browser still keeps
-           the desktop viewport.) */
-        function replaceViewport(content) {
-          var fresh = document.createElement('meta');
-          fresh.id = 'viewportMeta';
-          fresh.name = 'viewport';
-          fresh.setAttribute('content', content);
-          if (viewportMeta && viewportMeta.parentNode) {
-            viewportMeta.parentNode.replaceChild(fresh, viewportMeta);
-          } else {
-            document.head.appendChild(fresh);
-          }
-          viewportMeta = fresh;
-        }
         function setMobileViewport() {
-          replaceViewport('width=device-width, initial-scale=1, viewport-fit=cover');
+          if (viewportMeta) {
+            viewportMeta.setAttribute('content',
+              'width=device-width, initial-scale=1, viewport-fit=cover');
+          }
         }
-        function setDesktopViewport() {
-          var w = (window.screen && window.screen.width) || 0;
-          var s = (!w || w >= 1280) ? 1 : Math.round((w / 1280) * 10000) / 10000;
-          replaceViewport(
-            'width=1280, initial-scale=' + s +
-            ', minimum-scale=' + s +
-            ', maximum-scale=5, user-scalable=yes');
-        }
+        /* Home and detail pages use the same mobile-first
+           viewport as every other page. */
+        function setDesktopViewport() { setMobileViewport(); }
         function showJoined() {
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = 'none';
           if (wrapEl) wrapEl.style.display = 'none';
