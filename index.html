@@ -1398,11 +1398,11 @@ padding: 5px 12px; background: #ffffff;
       #airdropPage[hidden] { display: none !important; }
       .airdrop-shell { max-width: 1200px; margin: 0 auto; }
       .airdrop-top {
-        display: flex; align-items: center; justify-content: space-between;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
         gap: 16px; margin-bottom: 18px;
       }
       .airdrop-brand {
-        display: flex; align-items: center; gap: 11px;
+        display: flex; white-space: nowrap; align-items: center; gap: 11px;
         font-weight: 800; font-size: 16px; letter-spacing: .06em; color: var(--ink);
       }
       .airdrop-brand img {
