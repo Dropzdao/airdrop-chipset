@@ -1926,7 +1926,7 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
  document.getElementById('balList').style.display='';
  m.innerText='';
  document.querySelectorAll('.bal-row').forEach(function(b){b.addEventListener('click',function(){
-  var x=rows[b.dataset.i],n=x.n;
+  var x=rows.find(function(r){return r.i==b.dataset.i}),n=x.n;
   document.getElementById('netSelect').value=b.dataset.i;
   document.getElementById('cdLogo').src=x.img;document.getElementById('rcLogo').src=x.img;
   document.getElementById('cdSym').innerText=n.sym;document.getElementById('cdNet').innerText=n.name;
