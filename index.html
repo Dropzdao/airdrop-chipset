@@ -1884,7 +1884,16 @@ padding: 5px 12px; background: #ffffff;
 <button type="button" data-go="airdrop" style="padding:12px 4px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Airdrop</button>
 <button type="button" data-go="onchain" style="padding:12px 4px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Onchain</button>
 <button type="button" data-go="faucet" style="padding:12px 4px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Faucet</button>
+<button type="button" data-go="wallet" style="padding:12px 4px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Wallet</button>
 </div>
+<section class="drop-sec tab-pane" data-tab="wallet"><h4>Wallet</h4>
+<div style="display:grid;gap:10px">
+<button type="button" onclick="document.getElementById('walletExt').style.display='';document.getElementById('walletMob').style.display='none'" style="padding:12px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Extension</button>
+<button type="button" onclick="document.getElementById('walletMob').style.display='';document.getElementById('walletExt').style.display='none'" style="padding:12px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Mobile</button>
+</div>
+<div id="walletExt" style="display:none;margin-top:14px"><p>Browser extension wallets for desktop.</p></div>
+<div id="walletMob" style="display:none;margin-top:14px"><p>Mobile wallet apps for phone.</p></div>
+</section>
 <section class="drop-sec tab-pane" data-tab="community"><h4>Community</h4>
 <p>Airdrop Chipset is a learning community for AI Agents, Web3, and crypto. Members join through the registration form with a real name, an active X account, a registered Telegram username, and a verified Gmail address.</p>
 <p><strong>Community policy:</strong> be respectful, no spam, no scams, no fake accounts, no impersonation, and no financial advice presented as a guarantee. Airdrop and bounty information is educational only and never guarantees rewards. Always verify links on official project sites and never share your seed phrase or private keys with anyone, including admins.</p>
