@@ -44,6 +44,12 @@
           window.history.scrollRestoration = 'manual';
         }
         function resetToDesktopFit() {
+          /* Exception (owner's instruction): the joined/success
+             page runs in mobile mode (device-width viewport, set
+             by the main script when that page is shown), so the
+             desktop reset must never fight it — not on refresh
+             restore, not on rotation. */
+          if (document.body && document.body.classList.contains('joined-mode')) return;
           /* Clamping maximum-scale to the fit scale for a beat
              forces any zoom restored by the browser back out to
              the full desktop fit; then maximum-scale relaxes so
@@ -259,10 +265,12 @@
         width: 100%; min-width: 1280px; margin: 0; background: #ffffff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
-      /* Joined (success) page: same locked 1280px desktop sheet
-         as home, edge to edge, filling the full screen height —
-         logo band at the top, content centred in the space
-         between, support footer pinned to the bottom edge. */
+      /* Joined (success) page: mobile mode only (owner's
+         instruction) — see the body.joined-mode overrides near
+         the joined-page styles below. The home page stays on
+         the locked 1280px desktop sheet; only this page
+         switches to a device-width viewport and a phone layout
+         that fills the screen. */
       #joinedPage { padding: 0; }
       #joinedPage[hidden] { display: none !important; }
       #joinedPage:not([hidden]) { display: flex; flex-direction: column; }
@@ -887,7 +895,7 @@ padding: 5px 12px; background: #ffffff;
          A clean, professional confirmation sheet on the same
          locked desktop frame as home: navy logo band on top,
          thank-you headline, a tidy recap of the submitted
-         details, Telegram / Back actions, and the support
+         details, the Telegram action, and the support
          footer along the bottom edge. No emoji, no confetti,
          nothing floating — the middle section stretches so the
          page fills one full screen on every device. */
@@ -937,8 +945,6 @@ padding: 5px 12px; background: #ffffff;
       .joined-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       .joined-btn-primary { background: var(--navy); color: #ffffff; box-shadow: 0 14px 28px -14px rgba(16, 42, 92, .55); }
       .joined-btn-primary:hover { filter: brightness(1.15); }
-      .joined-btn-ghost { background: #ffffff; color: var(--ink); border: 1.5px solid var(--line-strong); }
-      .joined-btn-ghost:hover { background: var(--panel-2); }
       .success p.joined-note { font-size: 13.5px; color: var(--ink-faint); margin: 13px auto 0; max-width: 740px; line-height: 1.55; }
       /* Support footer: one compact row along the bottom edge —
          brand + copyright left, support contacts centre, social
@@ -953,6 +959,75 @@ padding: 5px 12px; background: #ffffff;
       .joined-foot .foot-contact { margin-top: 0; }
       .joined-foot .foot-social { margin: 0 0 0 auto; }
       .joined-foot .foot-bottom { border-top: 0; padding-top: 0; margin-top: 6px; }
+
+      /* ---------- Joined page: mobile mode only ----------
+         Owner's instruction: after the form is submitted, the
+         success page is a phone layout, not the desktop sheet
+         shrunk down. The main script swaps the viewport meta to
+         width=device-width and adds .joined-mode to <body> when
+         this page shows (and restores the locked 1280px desktop
+         viewport on the way back), so these overrides size the
+         headline, recap card, and button to fill a phone screen
+         edge to edge with real, readable type — no tiny content
+         floating in a big empty area. On a wide desktop screen
+         the same phone column is centred at 560px. The home and
+         detail pages are untouched: still desktop-locked. */
+      body.joined-mode #fitWrap,
+      body.joined-mode #fitStage { min-width: 0; width: 100%; }
+      body.joined-mode #joinedPage {
+        width: 100%; max-width: 560px; margin: 0 auto;
+        min-height: 100vh; min-height: 100svh;
+      }
+      body.joined-mode .joined-band {
+        flex: none; padding: 30px 24px 24px;
+      }
+      body.joined-mode .joined-band img { width: min(300px, 82vw); }
+      body.joined-mode .joined-band .hero-for-everyone {
+        max-width: 100%; margin-top: 12px;
+        font-size: 11px; letter-spacing: .32em; text-indent: .32em;
+      }
+      body.joined-mode .joined-main {
+        flex: 1 1 auto; justify-content: center;
+        padding: 36px 22px 32px;
+      }
+      body.joined-mode .joined-main .success { max-width: none; }
+      body.joined-mode .joined-main .success-icon {
+        width: 64px; height: 64px; margin: 0 auto 18px;
+      }
+      body.joined-mode .joined-main .success-icon svg { width: 34px; height: 34px; }
+      body.joined-mode .success h2.joined-title {
+        font-size: 31px; line-height: 1.18; max-width: none;
+      }
+      body.joined-mode .success p.joined-sub {
+        font-size: 15.5px; line-height: 1.6; margin-top: 14px; max-width: none;
+      }
+      body.joined-mode .joined-recap {
+        max-width: none; margin-top: 26px;
+        padding: 6px 18px; border-radius: 16px;
+      }
+      /* Label above value, left aligned: the long quote-post
+         link wraps inside the card instead of squeezing the
+         label column, and the card fills the screen width. */
+      body.joined-mode .joined-recap div {
+        flex-direction: column; gap: 2px;
+        padding: 12px 0; font-size: 14.5px;
+      }
+      body.joined-mode .joined-recap dd { text-align: left; overflow-wrap: anywhere; }
+      body.joined-mode .joined-actions { margin-top: 24px; }
+      body.joined-mode .joined-btn {
+        width: 100%; min-height: 54px; padding: 13px 24px;
+        border-radius: 14px; font-size: 16px;
+      }
+      body.joined-mode .success p.joined-note {
+        font-size: 13.5px; margin-top: 16px; max-width: none;
+      }
+      body.joined-mode .joined-foot {
+        flex-direction: column; align-items: flex-start; gap: 18px;
+        padding: 22px 22px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      body.joined-mode .joined-foot .foot-about { flex: none; min-width: 0; width: 100%; }
+      body.joined-mode .joined-foot .foot-social { margin: 0; }
+
       /* The success check pops in, then its tick draws itself. */
       .success.show .success-icon { animation: iconPop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
       @keyframes iconPop {
@@ -969,7 +1044,9 @@ padding: 5px 12px; background: #ffffff;
          every device by the fixed 1280px viewport, and the stage
          above is fluid full-width, so nothing restacks for small
          screens and nothing floats with empty space at the sides
-         or under the footer. */
+         or under the footer. The one exception is the joined
+         page's mobile mode above, switched by class + viewport
+         meta, not by screen size. */
     </style>
   </head>
   <body>
@@ -1340,7 +1417,7 @@ padding: 5px 12px; background: #ffffff;
 
     <!-- Joined page: the success page shown on its own after a
          successful join — logo band, thank-you headline, recap of
-         the submitted details, Telegram / Back actions, and the
+         the submitted details, the Telegram action, and the
          support footer, filling one full screen. -->
     <main class="page" id="joinedPage" hidden>
       <div class="joined-band">
@@ -1365,10 +1442,6 @@ padding: 5px 12px; background: #ffffff;
 
           <div class="joined-actions">
             <a class="joined-btn joined-btn-primary" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg><span>Open Telegram Channel</span></a>
-            <a class="joined-btn joined-btn-ghost" href="#" id="joinedBackBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
-              <span>Back to home</span>
-            </a>
           </div>
 
           <p class="joined-note">Stay subscribed to the Telegram channel so you do not miss new learning posts and community updates.</p>
@@ -1724,17 +1797,42 @@ padding: 5px 12px; background: #ffffff;
           showJoined();
         });
 
-        /* ---------- Joined page ---------- */
+        /* ---------- Joined page (mobile mode only) ----------
+           Owner's instruction: the success page after submitting
+           is a phone layout, while home/detail stay on the locked
+           1280px desktop sheet. Showing it swaps the viewport
+           meta to device-width (the head script's desktop reset
+           skips while body.joined-mode is set) and the
+           body.joined-mode CSS sizes everything to fill the
+           phone screen; leaving it restores the exact desktop
+           fit the head script applies on load. */
+        var viewportMeta = byId('viewportMeta');
+        function setMobileViewport() {
+          if (viewportMeta) {
+            viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1');
+          }
+        }
+        function setDesktopViewport() {
+          if (!viewportMeta) return;
+          var w = (window.screen && window.screen.width) || 0;
+          var s = (!w || w >= 1280) ? 1 : Math.round((w / 1280) * 10000) / 10000;
+          viewportMeta.setAttribute('content',
+            'width=1280, initial-scale=' + s +
+            ', minimum-scale=' + s +
+            ', maximum-scale=5, user-scalable=yes');
+        }
         function showJoined() {
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = 'none';
           if (wrapEl) wrapEl.style.display = 'none';
           topicPage.hidden = true;
           joinedPage.hidden = false;
-          /* Same locked desktop sheet as home — the success page
-             fills the full screen, footer at the bottom edge. */
           document.body.classList.add('joined-mode');
+          setMobileViewport();
           document.title = "Welcome to the community | Airdrop Chipset";
           window.scrollTo(0, 0);
+          /* The viewport swap reflows the page a beat later;
+             land at the top again once it has. */
+          window.setTimeout(function () { window.scrollTo(0, 0); }, 60);
         }
 
         /* ---------- Detail page content ---------- */
@@ -1920,6 +2018,7 @@ padding: 5px 12px; background: #ffffff;
           if (wrapEl) wrapEl.style.display = 'none';
           if (joinedPage) joinedPage.hidden = true;
           document.body.classList.remove('joined-mode');
+          setDesktopViewport();
           topicPage.hidden = false;
           document.title = topic.title + ' | Airdrop Chipset';
           window.scrollTo(0, 0);
@@ -1931,6 +2030,7 @@ padding: 5px 12px; background: #ffffff;
           topicPage.hidden = true;
           if (joinedPage) joinedPage.hidden = true;
           document.body.classList.remove('joined-mode');
+          setDesktopViewport();
           document.title = baseTitle;
         }
 
@@ -1967,13 +2067,6 @@ padding: 5px 12px; background: #ffffff;
           ev.preventDefault();
           if (window.history && window.history.length > 1) window.history.back();
           else { window.location.hash = ''; showHome(); }
-        });
-
-        byId('joinedBackBtn').addEventListener('click', function (ev) {
-          ev.preventDefault();
-          window.location.hash = '';
-          showHome();
-          window.scrollTo(0, 0);
         });
 
         route();
