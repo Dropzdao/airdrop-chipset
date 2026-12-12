@@ -1864,101 +1864,111 @@ padding: 5px 12px; background: #ffffff;
 <button type="button" data-go="wallet" style="padding:12px 4px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;color:#16233f;font-weight:700">Wallet</button>
 </div>
 <section class="drop-sec tab-pane" data-tab="wallet">
-<style>.bgw{background:#0b0e11;color:#eaecef;border-radius:20px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;margin:0 -4px;box-shadow:0 10px 34px rgba(2,12,27,.35)}
+<style>/* Chipset Wallet — identitas visual Airdrop Chipset (navy + emas), bukan tiruan aplikasi lain */
+.bgw{background:linear-gradient(165deg,#0a1428 0%,#0e1c38 55%,#12244a 100%);color:#eef2fb;border:1px solid rgba(240,199,94,.28);border-radius:24px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;margin:0 -4px;box-shadow:0 14px 38px rgba(4,12,30,.45)}
 .bgw *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .bgw button{font-family:inherit;cursor:pointer}
-.bgw .bgw-view{display:none;min-height:640px;padding:14px 16px 26px}
+.bgw .bgw-view{display:none;min-height:640px;padding:16px 16px 28px}
 .bgw .bgw-view.on{display:block}
-.bgw-head{display:flex;align-items:center;justify-content:space-between;min-height:40px}
-.bgw-head h3{margin:0;font-size:17px;font-weight:700;color:#fff;text-align:center;flex:1}
-.bgw-iconbtn{background:none;border:0;color:#eaecef;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;flex:none}
-.bgw-iconbtn:active{background:#1e2329}
-.bgw-total{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-top:10px;color:#fff;display:flex;align-items:center;gap:8px}
-.bgw-total .eye{background:none;border:0;color:#848e9c;display:grid;place-items:center;padding:4px}
-.bgw-change{font-size:13px;margin-top:2px}
-.bgw-acct{display:flex;align-items:center;gap:8px;margin-top:12px;background:#161a1e;border:1px solid #23282e;border-radius:999px;padding:7px 12px 7px 8px;color:#eaecef;max-width:100%}
-.bgw-acct .ava{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00e5d4,#0ecb81);display:grid;place-items:center;color:#06231f;font-weight:800;font-size:13px;flex:none}
+.bgw-head{display:flex;align-items:center;justify-content:space-between;min-height:42px;gap:8px}
+.bgw-head h3{margin:0;font-size:17px;font-weight:800;color:#fff;text-align:center;flex:1;letter-spacing:.01em}
+.bgw-brand{display:flex;align-items:center;gap:9px;flex:1;justify-content:center;min-width:0}
+.bgw-brand img{width:34px;height:34px;border-radius:10px;background:#16233f;object-fit:cover;flex:none;border:1px solid rgba(240,199,94,.45)}
+.bgw-brand span{font-weight:800;font-size:16px;color:#fff;letter-spacing:.02em;white-space:nowrap}
+.bgw-brand span small{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;color:#f0c75e;text-transform:uppercase;margin-top:1px}
+.bgw-iconbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#eef2fb;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;flex:none;font-size:16px}
+.bgw-iconbtn:active{background:rgba(240,199,94,.18)}
+.bgw-balance{margin-top:14px;border-radius:20px;padding:18px 18px 16px;background:linear-gradient(135deg,#16294f 0%,#1d3565 58%,#2a3f6e 100%);border:1px solid rgba(240,199,94,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 24px rgba(3,10,26,.35);position:relative;overflow:hidden}
+.bgw-balance::after{content:"";position:absolute;right:-46px;top:-46px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(240,199,94,.30),rgba(240,199,94,0) 68%)}
+.bgw-balance .lbl{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f0c75e}
+.bgw-total{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-top:6px;color:#fff;display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.bgw-total .eye{background:none;border:0;color:#b9c6e2;display:grid;place-items:center;padding:4px}
+.bgw-change{font-size:13px;margin-top:3px;color:#b9c6e2;position:relative;z-index:1}
+.bgw-acct{display:flex;align-items:center;gap:8px;margin-top:14px;background:rgba(6,14,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 12px 8px 8px;color:#eef2fb;max-width:100%;position:relative;z-index:1}
+.bgw-acct .ava{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#f6d47c,#d99a26);display:grid;place-items:center;color:#16233f;font-weight:800;font-size:12px;flex:none}
 .bgw-acct b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bgw-acct span{color:#848e9c;font-size:12px;white-space:nowrap}
-.bgw-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#12303d;color:#12d6df;white-space:nowrap}
-.bgw-badge.watch{background:#2a2113;color:#f0b90b}
-.bgw-badge.ext{background:#1d2b1a;color:#2ebd85}
-.bgw-actions{display:flex;gap:10px;margin:18px 0 8px}
-.bgw-pill{flex:1;border:0;border-radius:999px;padding:12px 6px;background:#1e2329;color:#eaecef;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
-.bgw-pill.teal{background:#00d9c5;color:#04211d}
+.bgw-acct span{color:#93a5c4;font-size:12px;white-space:nowrap}
+.bgw-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(240,199,94,.16);color:#f0c75e;white-space:nowrap}
+.bgw-badge.watch{background:rgba(147,165,196,.18);color:#b9c6e2}
+.bgw-badge.ext{background:rgba(88,214,141,.14);color:#58d68d}
+.bgw-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 6px}
+.bgw-pill{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px 6px;background:rgba(255,255,255,.06);color:#eef2fb;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.bgw-pill .ic{font-size:17px;line-height:1;color:#f0c75e}
+.bgw-pill.gold{background:linear-gradient(135deg,#f6d47c,#e0a832);border-color:transparent;color:#16233f}
+.bgw-pill.gold .ic{color:#16233f}
 .bgw-pill:active{opacity:.85}
-.bgw-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #171c21;color:#eaecef;padding:15px 2px;text-align:left}
-.bgw-row:active{background:#12161a}
+.bgw-row{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:16px;color:#eef2fb;padding:13px 14px;text-align:left;margin-top:10px}
+.bgw-row:active{background:rgba(240,199,94,.10)}
 .bgw-logo{position:relative;width:42px;height:42px;flex:none}
-.bgw-logo img.main{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover;display:block}
-.bgw-logo img.net{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #0b0e11;background:#fff;object-fit:cover}
+.bgw-logo img.main{width:42px;height:42px;border-radius:14px;background:#fff;object-fit:cover;display:block}
+.bgw-logo img.net{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;border:2px solid #0e1c38;background:#fff;object-fit:cover}
 .bgw-row .mid{flex:1;min-width:0}
 .bgw-row .sym{font-weight:700;font-size:16px;color:#fff}
-.bgw-row .sub{color:#848e9c;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgw-row .sub{color:#93a5c4;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bgw-row .right{text-align:right;flex:none}
 .bgw-row .val{font-weight:700;font-size:15px;color:#fff}
-.bgw-row .amt{color:#848e9c;font-size:12px;margin-top:2px}
-.up{color:#2ebd85!important}.down{color:#f6465d!important}
-.bgw-manage{display:block;margin:22px auto 4px;border:0;border-radius:999px;background:#0d2f33;color:#12d6df;font-weight:700;padding:11px 22px;font-size:14px}
-.bgw-search{display:flex;align-items:center;gap:8px;background:#1a1f24;border-radius:999px;padding:11px 14px;margin:12px 0}
+.bgw-row .amt{color:#93a5c4;font-size:12px;margin-top:2px}
+.up{color:#58d68d!important}.down{color:#ff7a8a!important}
+.bgw-manage{display:block;width:100%;margin:18px 0 4px;border:1px dashed rgba(240,199,94,.45);border-radius:16px;background:rgba(240,199,94,.07);color:#f0c75e;font-weight:700;padding:13px 22px;font-size:14px}
+.bgw-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:11px 14px;margin:14px 0 4px}
 .bgw-search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:15px;min-width:0}
-.bgw-search input::placeholder{color:#5e6673}
-.bgw-netrow{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;color:#eaecef;padding:15px 2px;text-align:left;font-size:16px;font-weight:600}
-.bgw-netrow img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.bgw-search input::placeholder{color:#7186ab}
+.bgw-netrow{display:flex;align-items:center;gap:14px;width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:16px;color:#eef2fb;padding:13px 14px;text-align:left;font-size:16px;font-weight:600;margin-top:10px}
+.bgw-netrow img{width:38px;height:38px;border-radius:12px;background:#fff;object-fit:cover;flex:none}
 .bgw-netrow .grow{flex:1;min-width:0}
-.bgw-netrow small{display:block;color:#848e9c;font-weight:400;font-size:12px;margin-top:2px}
-.bgw-check{color:#12d6df;font-weight:900;font-size:18px}
-.bgw-addnet{position:sticky;bottom:12px;width:100%;border:0;border-radius:999px;background:#fff;color:#0b0e11;font-weight:800;font-size:16px;padding:16px;margin-top:18px}
-.bgw-tabs{display:flex;gap:22px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
+.bgw-netrow small{display:block;color:#93a5c4;font-weight:400;font-size:12px;margin-top:2px}
+.bgw-check{color:#f0c75e;font-weight:900;font-size:18px}
+.bgw-addnet{position:sticky;bottom:12px;width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#f6d47c,#e0a832);color:#16233f;font-weight:800;font-size:16px;padding:16px;margin-top:18px;box-shadow:0 10px 22px rgba(3,10,26,.4)}
+.bgw-tabs{display:flex;gap:6px;overflow-x:auto;padding:5px;scrollbar-width:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-top:12px}
 .bgw-tabs::-webkit-scrollbar{display:none}
-.bgw-tabs button{background:none;border:0;color:#848e9c;font-weight:700;font-size:15px;padding:4px 0;white-space:nowrap;border-bottom:2px solid transparent}
-.bgw-tabs button.on{color:#fff;border-color:#fff}
-.bgw-plus{width:34px;height:34px;border-radius:50%;border:1.5px solid #3a4149;background:none;color:#eaecef;font-size:19px;display:grid;place-items:center;flex:none;line-height:1}
-.bgw-plus.added{border-color:#f6465d;color:#f6465d}
-.bgw-card{background:#161a1e;border-radius:16px;padding:16px;margin-top:14px}
+.bgw-tabs button{background:none;border:0;color:#93a5c4;font-weight:700;font-size:13.5px;padding:8px 13px;white-space:nowrap;border-radius:10px}
+.bgw-tabs button.on{color:#16233f;background:linear-gradient(135deg,#f6d47c,#e0a832)}
+.bgw-plus{width:34px;height:34px;border-radius:11px;border:1.5px solid rgba(240,199,94,.55);background:rgba(240,199,94,.08);color:#f0c75e;font-size:19px;display:grid;place-items:center;flex:none}
+.bgw-plus.added{border-color:rgba(255,122,138,.6);color:#ff7a8a;background:rgba(255,122,138,.08)}
+.bgw-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-top:14px}
 .bgw-card h5{margin:0 0 6px;font-size:15px;color:#fff}
-.bgw-card p{margin:0;color:#848e9c;font-size:13px;line-height:1.5}
-.bgw-detail-bal{font-size:36px;font-weight:800;color:#fff;margin-top:14px;letter-spacing:-.5px}
-.bgw-detail-idr{color:#848e9c;margin-top:2px;font-size:14px}
+.bgw-card p{margin:0;color:#93a5c4;font-size:13px;line-height:1.5}
+.bgw-detail-bal{font-size:36px;font-weight:800;color:#fff;margin-top:16px;letter-spacing:-.5px}
+.bgw-detail-idr{color:#93a5c4;margin-top:2px;font-size:14px}
 .bgw-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bgw-addr{display:flex;align-items:center;gap:10px}
-.bgw-addr code{flex:1;color:#eaecef;font-size:13px;word-break:break-all;font-family:inherit}
-.bgw-mini{background:#23282e;border:0;color:#eaecef;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
-.bgw-sheet-wrap{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9999;display:none;align-items:flex-end;justify-content:center}
+.bgw-addr code{flex:1;color:#eef2fb;font-size:13px;word-break:break-all;font-family:inherit}
+.bgw-mini{background:rgba(240,199,94,.12);border:1px solid rgba(240,199,94,.35);color:#f0c75e;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.bgw-sheet-wrap{position:fixed;inset:0;background:rgba(3,8,20,.68);z-index:9999;display:none;align-items:flex-end;justify-content:center}
 .bgw-sheet-wrap.on{display:flex}
-.bgw-sheet{background:#101418;color:#eaecef;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:0 18px 26px;animation:bgwUp .22s ease}
+.bgw-sheet{background:linear-gradient(170deg,#0d1a34,#101f3d);border-top:1px solid rgba(240,199,94,.35);color:#eef2fb;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:0 18px 26px;animation:bgwUp .22s ease}
 @keyframes bgwUp{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
-.bgw-receive-top{background:linear-gradient(180deg,#0a4d4a,#101418);margin:0 -18px;padding:22px 18px 8px;text-align:center;border-radius:22px 22px 0 0}
-.bgw-receive-top img{width:58px;height:58px;border-radius:50%;background:#fff;object-fit:cover}
+.bgw-receive-top{background:linear-gradient(150deg,#1d3565,#0d1a34 78%);margin:0 -18px;padding:24px 18px 10px;text-align:center;border-radius:24px 24px 0 0;border-bottom:1px solid rgba(240,199,94,.30)}
+.bgw-receive-top img{width:58px;height:58px;border-radius:17px;background:#fff;object-fit:cover;border:2px solid rgba(240,199,94,.55)}
 .bgw-receive-top h3{margin:10px 0 4px;color:#fff;font-size:20px}
-.bgw-receive-top p{margin:0;color:#a7b0ba;font-size:13px}
-.bgw-qr{background:#fff;border-radius:18px;padding:18px;width:fit-content;margin:18px auto 6px}
+.bgw-receive-top p{margin:0;color:#b9c6e2;font-size:13px}
+.bgw-qr{background:#fff;border-radius:18px;padding:18px;width:fit-content;margin:18px auto 6px;border:3px solid rgba(240,199,94,.65)}
 .bgw-qr img,.bgw-qr canvas{display:block}
-.bgw-share{width:100%;border:0;border-radius:999px;background:#00d9c5;color:#04211d;font-weight:800;font-size:16px;padding:16px;margin-top:16px}
+.bgw-share{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#f6d47c,#e0a832);color:#16233f;font-weight:800;font-size:16px;padding:16px;margin-top:16px}
 .bgw-field{margin-top:16px}
-.bgw-field label{display:block;color:#848e9c;font-size:13px;font-weight:700;margin-bottom:8px}
-.bgw-field input,.bgw-field textarea,.bgw-field select{width:100%;background:#1a1f24;border:1px solid #23282e;border-radius:14px;color:#fff;padding:14px;font-size:15px;outline:0;font-family:inherit}
-.bgw-field input:focus,.bgw-field textarea:focus{border-color:#00d9c5}
-.bgw-primary{width:100%;border:0;border-radius:999px;background:#00d9c5;color:#04211d;font-weight:800;font-size:16px;padding:16px;margin-top:20px}
+.bgw-field label{display:block;color:#93a5c4;font-size:13px;font-weight:700;margin-bottom:8px}
+.bgw-field input,.bgw-field textarea,.bgw-field select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#fff;padding:14px;font-size:15px;outline:0}
+.bgw-field input:focus,.bgw-field textarea:focus{border-color:#f0c75e}
+.bgw-primary{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#f6d47c,#e0a832);color:#16233f;font-weight:800;font-size:16px;padding:16px;margin-top:20px}
 .bgw-primary:disabled{opacity:.4}
-.bgw-ghost{width:100%;border:1px solid #2b3138;border-radius:999px;background:none;color:#eaecef;font-weight:700;font-size:15px;padding:15px;margin-top:12px}
-.bgw-warn{background:#2a2113;border:1px solid #4a3a17;color:#f5cf7a;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.55;margin-top:16px}
-.bgw-danger{background:#2c1418;border:1px solid #5a1f28;color:#ff9aa8;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.55;margin-top:16px}
-.bgw-msg{font-size:13px;line-height:1.55;margin-top:12px;color:#a7b0ba;word-break:break-word}
-.bgw-msg a{color:#12d6df}
+.bgw-ghost{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.04);color:#eef2fb;font-weight:700;font-size:15px;padding:15px;margin-top:12px}
+.bgw-warn{background:rgba(240,199,94,.10);border:1px solid rgba(240,199,94,.40);color:#f6d47c;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.55;margin-top:16px}
+.bgw-danger{background:rgba(255,122,138,.10);border:1px solid rgba(255,122,138,.42);color:#ffb3bc;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.55;margin-top:16px}
+.bgw-msg{font-size:13px;line-height:1.55;margin-top:12px;color:#b9c6e2;word-break:break-word}
+.bgw-msg a{color:#f0c75e}
 .bgw-seed{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:16px}
-.bgw-seed div{background:#1a1f24;border-radius:12px;padding:11px 8px;text-align:center;font-weight:700;color:#fff;font-size:14px}
-.bgw-seed div span{color:#5e6673;font-weight:400;font-size:11px;display:block}
-.bgw-switch{width:48px;height:28px;border-radius:999px;background:#2b3138;border:0;position:relative;flex:none}
-.bgw-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#848e9c;transition:.15s}
-.bgw-switch.on{background:#0d4d47}
-.bgw-switch.on::after{left:23px;background:#00d9c5}
-.bgw-empty{text-align:center;color:#5e6673;padding:34px 12px;font-size:14px;line-height:1.6}
-.bgw-hist-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #1c2127;align-items:center}
-.bgw-hist-ic{width:36px;height:36px;border-radius:50%;background:#1e2329;display:grid;place-items:center;color:#12d6df;flex:none}
+.bgw-seed div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:11px 8px;text-align:center;font-weight:700;color:#fff;font-size:14px}
+.bgw-seed div span{color:#7186ab;font-weight:400;font-size:11px;display:block}
+.bgw-switch{width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.14);border:0;position:relative;flex:none}
+.bgw-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#93a5c4;transition:.15s}
+.bgw-switch.on{background:rgba(240,199,94,.35)}
+.bgw-switch.on::after{left:23px;background:#f0c75e}
+.bgw-empty{text-align:center;color:#7186ab;padding:34px 12px;font-size:14px;line-height:1.6}
+.bgw-hist-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center}
+.bgw-hist-ic{width:36px;height:36px;border-radius:12px;background:rgba(240,199,94,.12);display:grid;place-items:center;color:#f0c75e;flex:none}
 .bgw-spark{width:100%;height:64px;display:block;margin-top:8px}
-.bgw-acctrow{display:flex;align-items:center;gap:12px;width:100%;background:#161a1e;border:1px solid #23282e;border-radius:16px;color:#eaecef;padding:14px;margin-top:10px;text-align:left}
-.bgw-acctrow .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00e5d4,#0ecb81);display:grid;place-items:center;color:#06231f;font-weight:800;flex:none}
+.bgw-acctrow{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;color:#eef2fb;padding:14px;margin-top:10px;text-align:left}
+.bgw-acctrow .ava{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#f6d47c,#d99a26);display:grid;place-items:center;color:#16233f;font-weight:800;flex:none}
 @media(max-width:420px){.bgw-total{font-size:30px}.bgw-detail-bal{font-size:31px}}
 </style>
 <div class="bgw" id="bgwApp">
@@ -1966,16 +1976,18 @@ padding: 5px 12px; background: #ffffff;
   <div class="bgw-view on" id="bgwHome">
     <div class="bgw-head">
       <button type="button" class="bgw-iconbtn" id="bgwAccountsBtn" aria-label="Accounts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
-      <h3>Crypto</h3>
+      <div class="bgw-brand"><img id="bgwBrandLogo" alt="Airdrop Chipset"><span>Chipset<small>Wallet</small></span></div>
       <button type="button" class="bgw-iconbtn" id="bgwNetBtn" aria-label="Select network"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></button>
     </div>
+    <div class="bgw-balance"><div class="lbl">Total value</div>
     <div class="bgw-total"><span id="bgwTotal">Rp0.00</span><button type="button" class="eye" id="bgwEye" aria-label="Hide balances"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="bgw-change" id="bgwTotalChange"></div>
     <button type="button" class="bgw-acct" id="bgwAcctChip"></button>
+    </div>
     <div class="bgw-actions">
-      <button type="button" class="bgw-pill" id="bgwAddFunds">↓ Add funds</button>
-      <button type="button" class="bgw-pill" id="bgwSendBtn">↑ Send</button>
-      <button type="button" class="bgw-pill" id="bgwTradeBtn">⇄ Trade</button>
+      <button type="button" class="bgw-pill gold" id="bgwAddFunds"><span class="ic">↓</span>Add funds</button>
+      <button type="button" class="bgw-pill" id="bgwSendBtn"><span class="ic">↑</span>Send</button>
+      <button type="button" class="bgw-pill" id="bgwTradeBtn"><span class="ic">⇄</span>Trade</button>
     </div>
     <div id="bgwTokenList"></div>
     <div class="bgw-msg" id="bgwHomeMsg"></div>
@@ -2008,11 +2020,11 @@ padding: 5px 12px; background: #ffffff;
     <div id="bgwCreateStep2" style="display:none">
       <div class="bgw-danger">Catat 12 kata ini di kertas, simpan offline. Jangan screenshot, jangan kirim ke siapa pun. Siapa pun yang punya kata-kata ini bisa mengambil semua dana wallet ini.</div>
       <div class="bgw-seed" id="bgwSeedGrid"></div>
-      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:#a7b0ba;font-size:14px;line-height:1.5"><input type="checkbox" id="bgwSeedSaved" style="margin-top:3px;width:18px;height:18px"> Saya sudah mencatat seed phrase ini offline.</label>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:#b9c6e2;font-size:14px;line-height:1.5"><input type="checkbox" id="bgwSeedSaved" style="margin-top:3px;width:18px;height:18px"> Saya sudah mencatat seed phrase ini offline.</label>
       <button type="button" class="bgw-primary" id="bgwSeedNext" disabled>Continue</button>
     </div>
     <div id="bgwCreateStep3" style="display:none">
-      <p style="color:#a7b0ba;line-height:1.6">Konfirmasi backup: ketik ulang kata yang diminta.</p>
+      <p style="color:#b9c6e2;line-height:1.6">Konfirmasi backup: ketik ulang kata yang diminta.</p>
       <div id="bgwSeedQuiz"></div>
       <button type="button" class="bgw-primary" id="bgwSeedConfirm">Confirm &amp; finish</button>
       <div class="bgw-msg" id="bgwSeedMsg"></div>
@@ -2094,9 +2106,9 @@ padding: 5px 12px; background: #ffffff;
     <div class="bgw-detail-idr" id="bgwDetailIdr"></div>
     <div class="bgw-change" id="bgwDetailChange"></div>
     <div class="bgw-actions">
-      <button type="button" class="bgw-pill" id="bgwDetailDeposit">Deposit</button>
-      <button type="button" class="bgw-pill" id="bgwDetailTransfer">Transfer</button>
-      <button type="button" class="bgw-pill teal" id="bgwDetailTrade">Trade</button>
+      <button type="button" class="bgw-pill gold" id="bgwDetailDeposit"><span class="ic">↓</span>Deposit</button>
+      <button type="button" class="bgw-pill" id="bgwDetailTransfer"><span class="ic">↑</span>Transfer</button>
+      <button type="button" class="bgw-pill" id="bgwDetailTrade"><span class="ic">⇄</span>Trade</button>
     </div>
     <div class="bgw-card">
       <p>Receiving address</p>
@@ -2105,10 +2117,7 @@ padding: 5px 12px; background: #ffffff;
         <button type="button" class="bgw-mini" id="bgwDetailQr" aria-label="Show QR">▦</button>
       </div>
     </div>
-    <div class="bgw-two">
-      <div class="bgw-card"><h5>Earn product</h5><p id="bgwEarnNote">Not available on this site.</p></div>
-      <div class="bgw-card"><h5 id="bgwPerpsTitle">Perps</h5><p>Not available on this site.</p></div>
-    </div>
+    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Trade / swap belum tersedia di situs ini. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
     <div class="bgw-card"><h5>Transaction history</h5><div id="bgwHistory"></div></div>
     <div class="bgw-card"><h5 id="bgwPriceTitle"></h5><div id="bgwPriceNow" style="color:#fff;font-weight:800;font-size:18px"></div><svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg></div>
   </div>
@@ -2142,7 +2151,7 @@ padding: 5px 12px; background: #ffffff;
       <p id="bgwReceiveNote"></p>
     </div>
     <div class="bgw-qr" id="bgwQrBox"></div>
-    <p style="color:#848e9c;font-size:12px;margin:14px 0 4px">Receiving address</p>
+    <p style="color:#93a5c4;font-size:12px;margin:14px 0 4px">Receiving address</p>
     <div class="bgw-addr"><code id="bgwReceiveAddr"></code><button type="button" class="bgw-mini" id="bgwReceiveCopy" aria-label="Copy address">⧉</button></div>
     <button type="button" class="bgw-share" id="bgwReceiveShare">Share with sender</button>
     <button type="button" class="bgw-ghost" data-bgw-close="bgwReceiveWrap">Close</button>
@@ -2253,6 +2262,7 @@ function shortAddr(a){return a?a.slice(0,6)+'…'+a.slice(-4):'';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmtRp(v){if(!isFinite(v))return 'Rp0.00';return 'Rp'+v.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function fmtAmt(v){if(!v)return '0.00';if(v>=1000)return v.toLocaleString('id-ID',{maximumFractionDigits:2});if(v>=1)return v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');return v.toFixed(8).replace(/0+$/,'').replace(/\.$/,'');}
+(function(){var m=document.querySelector('.mark img'),b=$('bgwBrandLogo');if(m&&b)b.src=m.src;})();
 function showView(id){document.querySelectorAll('#bgwApp .bgw-view').forEach(function(v){v.classList.toggle('on',v.id===id);});var app=$('bgwApp');if(app)app.scrollIntoView({block:'start'});}
 document.querySelectorAll('[data-bgw-back]').forEach(function(b){b.addEventListener('click',function(){showView(b.dataset.bgwBack);if(b.dataset.bgwBack==='bgwHome')refreshHome();});});
 document.querySelectorAll('[data-bgw-close]').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.bgwClose).classList.remove('on');});});
@@ -2404,7 +2414,7 @@ function renderAccounts(){
   var badge=a.type==='local'?'<span class="bgw-badge">Local</span>':a.type==='watch'?'<span class="bgw-badge watch">Watch-only</span>':'<span class="bgw-badge ext">Connected</span>';
   var lock=a.type==='local'?(state.unlocked&&state.unlocked.id===a.id?' 🔓':' 🔒'):'';
   return '<div class="bgw-acctrow"><span class="ava">'+esc((a.name||'W').slice(0,1).toUpperCase())+'</span>'
-   +'<span style="flex:1;min-width:0"><b style="color:#fff">'+esc(a.name)+lock+'</b> '+badge+'<br><small style="color:#848e9c">'+shortAddr(a.address)+'</small></span>'
+   +'<span style="flex:1;min-width:0"><b style="color:#fff">'+esc(a.name)+lock+'</b> '+badge+'<br><small style="color:#93a5c4">'+shortAddr(a.address)+'</small></span>'
    +(a.id===state.activeId?'<span class="bgw-check">✓</span>':'<button type="button" class="bgw-mini" data-use="'+a.id+'" style="width:auto;padding:0 12px;font-weight:700">Use</button>')
    +'<button type="button" class="bgw-mini" data-rename="'+a.id+'" aria-label="Rename">✎</button>'
    +'<button type="button" class="bgw-mini" data-del="'+a.id+'" aria-label="Delete">🗑</button></div>';
@@ -2753,12 +2763,11 @@ function openDetail(key){
  var t=tokenByKey(key);if(!t)return;
  state.detailKey=key;
  var net=netById(t.netId),acct=activeAccount(),bal=balOf(t),price=priceOf(t),ch=changeOf(t);
- $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="24" height="24" style="border-radius:50%;background:#fff;vertical-align:-6px"> '+esc(t.sym)+' <small style="color:#848e9c;font-weight:400">'+esc(net?net.name:'')+'</small>';
+ $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="24" height="24" style="border-radius:50%;background:#fff;vertical-align:-6px"> '+esc(t.sym)+' <small style="color:#93a5c4;font-weight:400">'+esc(net?net.name:'')+'</small>';
  $('bgwDetailBal').textContent=fmtAmt(bal);
  $('bgwDetailIdr').textContent=price?'≈ '+fmtRp(bal*price):'';
- $('bgwDetailChange').innerHTML=price?'<span style="color:#848e9c">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
+ $('bgwDetailChange').innerHTML=price?'<span style="color:#93a5c4">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
  $('bgwDetailAddr').textContent=acct?acct.address:'No wallet yet';
- $('bgwPerpsTitle').textContent=t.sym+' Perps';
  $('bgwPriceTitle').textContent=t.sym+' price';
  $('bgwPriceNow').innerHTML=price?fmtRp(price)+' <span class="'+(ch>=0?'up':'down')+'" style="font-size:13px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':'Price unavailable';
  renderHistory(t);
@@ -2770,8 +2779,8 @@ function renderHistory(t){
  var rows=state.history.filter(function(h){return acct&&h.from===acct.address&&h.netId===t.netId&&h.sym===t.sym;});
  $('bgwHistory').innerHTML=rows.length?rows.slice().reverse().map(function(h){
   var net=netById(h.netId);
-  var link=net&&net.explorer?'<a href="'+esc(net.explorer)+'/tx/'+esc(h.hash)+'" target="_blank" rel="noopener" style="color:#12d6df">View</a>':'';
-  return '<div class="bgw-hist-row"><span class="bgw-hist-ic">↑</span><span style="flex:1;min-width:0"><b style="color:#fff">Transfer</b><br><small style="color:#848e9c">To '+shortAddr(h.to)+' · '+esc(h.date)+'</small></span><span style="text-align:right"><span class="down">-'+esc(h.amount)+' '+esc(h.sym)+'</span><br>'+link+'</span></div>';
+  var link=net&&net.explorer?'<a href="'+esc(net.explorer)+'/tx/'+esc(h.hash)+'" target="_blank" rel="noopener" style="color:#f0c75e">View</a>':'';
+  return '<div class="bgw-hist-row"><span class="bgw-hist-ic">↑</span><span style="flex:1;min-width:0"><b style="color:#fff">Transfer</b><br><small style="color:#93a5c4">To '+shortAddr(h.to)+' · '+esc(h.date)+'</small></span><span style="text-align:right"><span class="down">-'+esc(h.amount)+' '+esc(h.sym)+'</span><br>'+link+'</span></div>';
  }).join(''):'<p style="color:#5e6673;font-size:13px">No transactions sent from this site yet. Full history lives in your wallet / block explorer.</p>';
 }
 function loadSpark(t){
@@ -2860,7 +2869,7 @@ $('bgwSendGo').addEventListener('click',function(){
  if(amt>balOf(t)){m.textContent='Amount exceeds your '+t.sym+' balance ('+fmtAmt(balOf(t))+').';return;}
  var net=netById(t.netId);
  pendingSend={t:t,to:ethers.getAddress(to),amtStr:amtStr,amt:amt,net:net,acct:acct};
- $('bgwConfirmBody').innerHTML='<p style="color:#eaecef;font-size:15px;line-height:1.7">Send <b style="color:#fff">'+esc(amtStr)+' '+esc(t.sym)+'</b><br>Network: <b style="color:#fff">'+esc(net.name)+'</b><br>From: '+shortAddr(acct.address)+'<br>To: '+esc(pendingSend.to)+'<br><span style="color:#848e9c">Network fee (gas) is paid in '+esc(net.sym)+' and shown by your wallet before signing.</span></p>';
+ $('bgwConfirmBody').innerHTML='<p style="color:#eef2fb;font-size:15px;line-height:1.7">Send <b style="color:#fff">'+esc(amtStr)+' '+esc(t.sym)+'</b><br>Network: <b style="color:#fff">'+esc(net.name)+'</b><br>From: '+shortAddr(acct.address)+'<br>To: '+esc(pendingSend.to)+'<br><span style="color:#93a5c4">Network fee (gas) is paid in '+esc(net.sym)+' and shown by your wallet before signing.</span></p>';
  $('bgwConfirmMsg').textContent='';
  $('bgwConfirmWrap').classList.add('on');
 });
