@@ -1,7 +1,7 @@
 export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).json({ok:false});
- const {fullname,xusername,telegram,gmail}=req.body||{};
- const text=`Pendaftar baru Airdrop Chipset\nNama: ${fullname||'-'}\nX: @${xusername||'-'}\nTelegram: @${telegram||'-'}\nGmail: ${gmail||'-'}`;
+ const {gmail}=req.body||{};
+ const text=`Pendaftar baru Airdrop Chipset\nGmail: ${gmail||'-'}`;
  let sent=false;
  if(process.env.TELEGRAM_BOT_TOKEN){
   const r=await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:process.env.TELEGRAM_CHAT_ID||'7187759985',text})});

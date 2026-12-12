@@ -629,11 +629,8 @@ padding: 5px 12px; background: #ffffff;
       .net-disc.green { background: #00b761; }
       .net-disc.green img { width: 27px; height: 27px; }
       /* ---------- Layout ----------
-         Tasks and form fields are merged per item in ONE compact
-         card: each step carries its own field directly below it
-         (step 1 -> Full Name, step 2 -> Gmail Address,
-         step 3 -> Telegram Username, step 4 -> Telegram group
-         with no field),
+         The sign up / log in step (email pill + Google pill)
+         sits in ONE compact card,
          stacked in a single column, one block per step: title,
          action button under it, then label and field. Human
          verification (full width) and the submit button (full
@@ -645,8 +642,7 @@ padding: 5px 12px; background: #ffffff;
         border: 0; border-top: 1px solid var(--hero-line); border-radius: 0;
         padding: 16px 40px 14px;
         box-shadow: none;
-        /* Shares leftover screen height with the hero (see .hero):
-           the extra space is spread over the four step rows. */
+        /* Shares leftover screen height with the hero (see .hero). */
         flex: 1.25 1 auto; display: flex; flex-direction: column;
       }
       #joinForm { flex: 1 1 auto; display: flex; flex-direction: column; }
@@ -657,10 +653,9 @@ padding: 5px 12px; background: #ffffff;
       /* ---------- Steps (each with its field below it) ---------- */
       .steps {
         display: grid; grid-template-columns: 1fr; gap: 0;
-        /* Rows share any leftover height evenly, but never shrink
-           below their own content. */
-        grid-template-rows: repeat(4, minmax(min-content, 1fr));
-        flex: 1 1 auto;
+        /* Single sign up / log in step: sized to its content. */
+        grid-template-rows: minmax(min-content, auto);
+        flex: 0 1 auto;
         border-top: 1px solid var(--line-strong); margin-top: 6px;
       }
       .step {
@@ -1566,49 +1561,12 @@ padding: 5px 12px; background: #ffffff;
 
       <section class="join-card" aria-labelledby="req-title">
         <h2 class="section-title" id="req-title">Before you join</h2>
-        <p class="section-sub" id="req-sub">Complete each step and fill in the fields below them. When all four are done, verify below and submit to join the community.</p>
+        <p class="section-sub" id="req-sub">Sign up or log in with your email or Google, complete the human verification below, then submit to join the community.</p>
 
         <form id="joinForm" novalidate>
           <div class="steps">
             <article class="step">
               <div class="step-num">1</div>
-              <div class="step-main">
-                                <div class="field">
-                  <label class="lbl" for="fullname"><span>Full Name</span> <span class="req">*</span></label>
-                  <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" spellcheck="false" />
-                  <div class="err" id="err-fullname">Please enter your real full name (at least 3 letters).</div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">2</div>
-              <div class="step-main">
-                <h3>Follow us on X (optional)</h3>
-                <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Open X</a>
-                <div class="field">
-                  <label class="lbl" for="xusername"><span>X Username (optional)</span></label>
-                  <input type="text" id="xusername" name="xusername" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" />
-                  <div class="err" id="err-xusername">Enter your real X username without @: 4–15 characters, only letters, numbers, and underscores.</div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">3</div>
-              <div class="step-main">
-                                <div class="field">
-                  <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
-                  <input type="text" id="telegram" name="telegram" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="err-telegram tg-status" />
-                  <div class="err" id="err-telegram">Enter your real Telegram username without @: 5–32 characters, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
-                  <div class="tg-status" id="tg-status" role="status" aria-live="polite">
-                    <span class="tg-check" id="tg-check" hidden aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    <span id="tg-status-text"></span>
-                    <button type="button" class="tg-retry" id="tg-retry" hidden>Try again</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step-num">4</div>
               <div class="step-main">
                                 <div class="field">
                   <h3>Sign up / log in</h3>
@@ -1637,14 +1595,6 @@ padding: 5px 12px; background: #ffffff;
                    (explicit rendering, Managed mode). -->
               <div class="cf-turnstile" id="turnstileWidget" data-sitekey="0x4AAAAAAGpH0MwLvooELH-g"></div>
               <div class="err" id="err-captcha">Please complete the verification above first: finish the Cloudflare verification to confirm you are human before submitting.</div>
-            </div>
-
-            <div class="field">
-              <label class="confirm-row" id="confirmRow" for="confirmOwn">
-                <input type="checkbox" id="confirmOwn" name="confirmOwn" />
-                <span>I confirm this Telegram username and Gmail address are mine and active. <span class="req">*</span></span>
-              </label>
-              <div class="err" id="err-confirm">Please tick the box to confirm this Telegram username and Gmail address are yours and active.</div>
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn" disabled>
@@ -2005,7 +1955,7 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
 </script>
 </section>
 <section class="drop-sec tab-pane" data-tab="community"><h4>Community</h4>
-<p>Airdrop Chipset is a learning community for AI Agents, Web3, and crypto. Members join through the registration form with a real name, an active X account, a registered Telegram username, and a verified Gmail address.</p>
+<p>Airdrop Chipset is a learning community for AI Agents, Web3, and crypto. Members join through the registration form with a verified Gmail address, by email code or Google sign-in.</p>
 <p><strong>Community policy:</strong> be respectful, no spam, no scams, no fake accounts, no impersonation, and no financial advice presented as a guarantee. Airdrop and bounty information is educational only and never guarantees rewards. Always verify links on official project sites and never share your seed phrase or private keys with anyone, including admins.</p>
 <p>Accounts that break these rules may be removed from the community. By joining, you agree to our <a href="#/terms">Terms &amp; Conditions</a> and <a href="#/privacy">Privacy Policy</a>.</p>
 <p><strong>What members get:</strong> early airdrop and bounty updates, December project data, onchain network explorers, testnet faucet links, and AI Agent learning posts, all in one place.</p>
@@ -2566,7 +2516,7 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
         }
 
 
-        var FIELD_IDS = ['fullname', 'xusername', 'gmail', 'telegram'];
+        var FIELD_IDS = ['gmail'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
@@ -2585,33 +2535,11 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
           var input = inputFor(key);
           if (input) input.classList.remove('invalid');
         }
-        /* Strict format validation (owner's instruction): a made-up
-           Gmail / Telegram username must be rejected here, before
+        /* Strict Gmail format validation (owner's instruction):
+           a made-up Gmail address must be rejected here, before
            the form can be submitted. This checks the real format
-           rules of each service plus obvious fake patterns. The
-           Telegram username is entered WITHOUT "@" (owner's
-           instruction): a leading "@" typed or pasted in is
-           stripped automatically, and whether the username is
-           actually registered on Telegram is checked against
-           /api/check-telegram below. Neither check proves
-           ownership (that would need a verification code), which
-           is why the confirmation checkbox below is also required. */
-        function normalizeTelegram(v) {
-          return String(v || '').trim().replace(/^@+/, '');
-        }
-        function isValidTelegram(v) {
-          var name = normalizeTelegram(v);
-          if (name.length < 5 || name.length > 32) return false;
-          if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) return false;
-          if (name.charAt(name.length - 1) === '_') return false;
-          if (name.indexOf('__') !== -1) return false;
-          return true;
-        }
-        function isValidX(v) { var n=String(v||'').trim().replace(/^@+/,''); return /^[A-Za-z0-9_]{4,15}$/.test(n); }
-        function isValidFullName(v) {
-          var letters = String(v || '').replace(/[^A-Za-z\u00C0-\u024F]/g, '');
-          return letters.length >= 3;
-        }
+           rules plus obvious fake patterns; ownership is proven
+           by the 6-digit code or Google sign-in below. */
         function isValidGmail(v) {
           var t = String(v || '').trim().toLowerCase();
           var m = /^([a-z0-9.]+)@gmail\.com$/.exec(t);
@@ -2630,118 +2558,6 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
           return true;
         }
 
-        /* ---------- Telegram registration check ----------
-           A username that is not registered on Telegram at all
-           must be rejected (owner's instruction — this is about
-           the username existing, not about joining the channel
-           or group). The check runs when the field is finished
-           (blur) and again on submit, against the serverless
-           endpoint GET /api/check-telegram?username=<username>
-           (username without "@"), which answers JSON
-           {registered: true/false}. Submit stays locked until
-           the current username is confirmed registered. If the
-           check itself fails (network, timeout, no API in a
-           preview environment), the form is not blocked for
-           good: "Could not verify, try again" is shown with a
-           retry button, and editing the field or leaving it
-           again re-runs the check — but submit stays locked
-           until a check succeeds. */
-        var tgStatusEl = byId('tg-status');
-        var tgStatusText = byId('tg-status-text');
-        var tgCheckIcon = byId('tg-check');
-        var tgRetryBtn = byId('tg-retry');
-        var tgCheck = { username: '', status: 'idle' }; /* idle | checking | registered | not-registered | error */
-        var tgCheckSeq = 0;
-        var tgCheckPromise = null;
-
-        function tgKey(v) { return normalizeTelegram(v).toLowerCase(); }
-        function tgIsRegistered() {
-          return tgCheck.status === 'registered' && tgCheck.username !== '' &&
-                 tgCheck.username === tgKey(inputs.telegram.value);
-        }
-        function renderTgStatus() {
-          if (!tgStatusEl || !tgStatusText) return;
-          var s = tgCheck.status;
-          if (s === 'idle') {
-            tgStatusEl.className = 'tg-status';
-            tgStatusText.textContent = '';
-            if (tgCheckIcon) tgCheckIcon.hidden = true;
-            if (tgRetryBtn) tgRetryBtn.hidden = true;
-            return;
-          }
-          tgStatusEl.className = 'tg-status show' +
-            (s === 'registered' ? ' ok' : s === 'checking' ? '' : ' bad');
-          if (tgCheckIcon) tgCheckIcon.hidden = s !== 'registered';
-          if (tgRetryBtn) tgRetryBtn.hidden = s !== 'error';
-          tgStatusText.textContent =
-            s === 'checking' ? 'Checking username…' :
-            s === 'registered' ? 'Registered' :
-            s === 'not-registered' ? 'This Telegram username is not registered.' :
-            'Could not verify, try again.';
-          if (s === 'not-registered' || s === 'error') inputs.telegram.classList.add('invalid');
-          else inputs.telegram.classList.remove('invalid');
-        }
-        function resetTgCheck() {
-          tgCheckSeq++;
-          tgCheck = { username: '', status: 'idle' };
-          tgCheckPromise = null;
-          renderTgStatus();
-        }
-        function checkTelegramRegistration(force) {
-          var username = normalizeTelegram(inputs.telegram.value);
-          var key = username.toLowerCase();
-          if (!isValidTelegram(username)) {
-            resetTgCheck();
-            updateSubmitState();
-            return Promise.resolve(false);
-          }
-          if (!force && tgCheck.username === key && tgCheck.status === 'registered') return Promise.resolve(true);
-          if (tgCheck.username === key && tgCheck.status === 'checking' && tgCheckPromise) return tgCheckPromise;
-          var seq = ++tgCheckSeq;
-          tgCheck = { username: key, status: 'checking' };
-          renderTgStatus();
-          updateSubmitState();
-          if (typeof fetch !== 'function') {
-            tgCheck = { username: key, status: 'error' };
-            renderTgStatus();
-            updateSubmitState();
-            return Promise.resolve(false);
-          }
-          var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-          var timer = controller ? window.setTimeout(function () { controller.abort(); }, 8000) : null;
-          tgCheckPromise = fetch('/api/check-telegram?username=' + encodeURIComponent(username), {
-              headers: { 'Accept': 'application/json' },
-              signal: controller ? controller.signal : undefined
-            })
-            .then(function (res) {
-              if (!res.ok) throw new Error('telegram check failed');
-              return res.json();
-            })
-            .then(function (data) {
-              if (!data || typeof data.registered !== 'boolean') throw new Error('telegram check failed');
-              if (seq !== tgCheckSeq || tgKey(inputs.telegram.value) !== key) return false;
-              tgCheck = { username: key, status: data.registered ? 'registered' : 'not-registered' };
-              renderTgStatus();
-              updateSubmitState();
-              return data.registered;
-            })
-            .catch(function () {
-              if (seq !== tgCheckSeq || tgKey(inputs.telegram.value) !== key) return false;
-              tgCheck = { username: key, status: 'error' };
-              renderTgStatus();
-              updateSubmitState();
-              return false;
-            })
-            .then(function (result) {
-              if (timer) window.clearTimeout(timer);
-              return result;
-            });
-          return tgCheckPromise;
-        }
-        if (tgRetryBtn) {
-          tgRetryBtn.addEventListener('click', function () { checkTelegramRegistration(); });
-        }
-
         /* ---------- Human verification — Cloudflare Turnstile ----------
            The real Cloudflare Turnstile widget: the API script in
            the head (challenges.cloudflare.com) renders it into
@@ -2755,9 +2571,6 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
         var turnstileEl  = byId('turnstileWidget');
         var captchaErr   = byId('err-captcha');
         var submitBtn    = byId('submitBtn');
-        var confirmOwn   = byId('confirmOwn');
-        var confirmRow   = byId('confirmRow');
-        var confirmErr   = byId('err-confirm');
         var emailVerified = false;
         var emailToken = '';
         var verifiedEmail = '';
@@ -2796,7 +2609,6 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
             emailVerified = true;
             verifiedEmail = email;
             googleVerified = true;
-            if (!inputs.fullname.value.trim() && payload.name) inputs.fullname.value = payload.name;
             hideErr('gmail');
             setGoogleStatus('Signed in with Google: ' + email, true);
           } catch (e) {
@@ -2865,19 +2677,15 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
           if (captchaErr) captchaErr.classList.remove('show');
           if (turnstileEl) turnstileEl.classList.remove('invalid');
         }
-        /* Submit stays locked until every field passes the strict
-           format checks, the Telegram username is confirmed
-           registered, the ownership confirmation is ticked, and
-           Turnstile has verified the visitor. */
+        /* Submit stays locked until the Gmail address is verified
+           (6-digit code or Google sign-in) and Turnstile has
+           verified the visitor. */
         function allFieldsValid() {
-          return isValidFullName(inputs.fullname.value) && (!inputs.xusername.value.trim() || isValidX(inputs.xusername.value)) &&
-                 isValidGmail(inputs.gmail.value) && emailVerified &&
-                 isValidTelegram(inputs.telegram.value) &&
-                 tgIsRegistered();
+          return isValidGmail(inputs.gmail.value) && emailVerified;
         }
         function updateSubmitState() {
           if (!submitBtn) return;
-          submitBtn.disabled = !(tsProof && confirmOwn && confirmOwn.checked && allFieldsValid());
+          submitBtn.disabled = !(tsProof && allFieldsValid());
         }
         function lockSubmit() {
           tsProof = '';
@@ -2886,60 +2694,17 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
         Object.keys(inputs).forEach(function (id) {
           inputs[id].addEventListener('input', function () {
             if (id === 'gmail' && inputs.gmail.value.trim().toLowerCase() !== verifiedEmail) { emailVerified = false; googleVerified = false; }
-            if (id === 'xusername') { inputs[id].value = inputs[id].value.replace(/^@+/, ''); }
-            if (id === 'telegram') {
-              /* No "@" in this field (owner's instruction): one
-                 typed or pasted at the start is removed right
-                 away, keeping the caret where it was. */
-              var stripped = inputs[id].value.replace(/^@+/, '');
-              if (stripped !== inputs[id].value) {
-                var caret = inputs[id].selectionStart;
-                var removed = inputs[id].value.length - stripped.length;
-                inputs[id].value = stripped;
-                if (caret !== null && caret !== undefined) {
-                  try { inputs[id].setSelectionRange(Math.max(0, caret - removed), Math.max(0, caret - removed)); } catch (e) { /* caret unavailable */ }
-                }
-              }
-              /* Any edit means the previous registration result
-                 no longer applies to what is in the field. */
-              if (tgCheck.username !== tgKey(inputs[id].value)) resetTgCheck();
-            }
             var err = byId('err-' + id);
-            if (err && err.classList.contains('show')) {
-              var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
-                     : id === 'gmail' ? isValidGmail(inputs[id].value)
-                     : id === 'xusername' ? isValidX(inputs[id].value)
-                     : isValidTelegram(inputs[id].value);
-              if (ok) hideErr(id);
-            }
+            if (err && err.classList.contains('show') && isValidGmail(inputs[id].value)) hideErr(id);
             updateSubmitState();
           });
           inputs[id].addEventListener('blur', function () {
-            if (id === 'telegram' && inputs[id].value.trim()) {
-              inputs[id].value = normalizeTelegram(inputs[id].value);
-            }
             if (inputs[id].value.trim()) {
-              var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
-                     : id === 'gmail' ? isValidGmail(inputs[id].value)
-                     : id === 'xusername' ? isValidX(inputs[id].value)
-                     : isValidTelegram(inputs[id].value);
-              if (ok) hideErr(id); else showErr(id);
-              /* Field finished and format is right: check the
-                 username is actually registered on Telegram. */
-              if (id === 'telegram' && ok) checkTelegramRegistration();
+              if (isValidGmail(inputs[id].value)) hideErr(id); else showErr(id);
             }
             updateSubmitState();
           });
         });
-        if (confirmOwn) {
-          confirmOwn.addEventListener('change', function () {
-            if (confirmOwn.checked) {
-              if (confirmErr) confirmErr.classList.remove('show');
-              if (confirmRow) confirmRow.classList.remove('invalid');
-            }
-            updateSubmitState();
-          });
-        }
         function resetTurnstile() {
           lockSubmit();
           if (window.turnstile && tsWidgetId !== null) {
@@ -2982,16 +2747,12 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
 
         /* ---------- Submit ---------- */
         var VALIDATORS = {
-          fullname:     isValidFullName,
-          xusername:    isValidX,
-          gmail:        isValidGmail,
-          telegram:     isValidTelegram
+          gmail:        isValidGmail
         };
 
         form.addEventListener('submit', async function (ev) {
           ev.preventDefault();
 
-          inputs.telegram.value = normalizeTelegram(inputs.telegram.value);
           var values = {};
           FIELD_IDS.forEach(function (id) { values[id] = inputs[id].value.trim(); });
 
@@ -3009,32 +2770,16 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
             if (!check(VALIDATORS[id](values[id]), id, inputs[id])) allOk = false;
           });
 
-          if (!confirmOwn || !confirmOwn.checked) {
-            if (confirmErr) confirmErr.classList.add('show');
-            if (confirmRow) confirmRow.classList.add('invalid');
-            if (!firstBad && confirmOwn) firstBad = confirmOwn;
-            allOk = false;
-          }
-
           if (!allOk) {
             updateSubmitState();
             if (firstBad) firstBad.focus();
             return;
           }
 
-          /* Registration gate: the username is checked against
-             Telegram again on submit (forced, even if the blur
-             check already passed). Not registered, or the check
-             could not be completed, and the submission stops
-             here with the message under the field. */
-          var registered = await checkTelegramRegistration(true);
-          if (!registered || !tgIsRegistered()) {
-            updateSubmitState();
-            inputs.telegram.focus();
-            return;
-          }
-          /* Nothing may have changed while the check was running. */
-          if (!confirmOwn || !confirmOwn.checked || !allFieldsValid()) {
+          /* The email must be verified (code or Google) before
+             the submission goes through. */
+          if (!allFieldsValid()) {
+            if (isValidGmail(values.gmail)) setCodeStatus('Verify your email first: press Submit for a code, or use Google.', false);
             updateSubmitState();
             return;
           }
@@ -3133,11 +2878,10 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
               '<p>Airdrop Chipset is a learning community on Telegram. We share guides and discussion about AI Agents, Web3, and crypto so everyone can understand the technology, follow new developments, and use it more smartly and safely. This website exists to invite people to join that channel and learn together.</p>' +
               '<h3>How to join</h3>' +
               '<ol>' +
-              '<li><b>Full Name.</b> Fill in your full name.</li>' +
-              '<li><b>Submit Gmail.</b> Submit your Gmail address so we can contact you about community updates.</li>' +
-              '<li><b>Join our Telegram channel.</b> Join the Airdrop Chipset Telegram channel and fill in your Telegram username.</li>' +
+              '<li><b>Sign up / log in.</b> Enter your Gmail address and press Submit to verify it with a 6-digit code, or use the Google button.</li>' +
+              '<li><b>Join our Telegram channel.</b> Join the Airdrop Chipset Telegram channel.</li>' +
               '<li><b>Join our Telegram group.</b> Join the Chipset Discussion Telegram group to discuss and learn together with other members.</li>' +
-              '<li><b>Submit the form.</b> Fill in your full name, Gmail address, and Telegram username, complete the human verification, then submit.</li>' +
+              '<li><b>Submit the form.</b> Complete the human verification, then submit.</li>' +
               '</ol>' +
               '<h3>What you will find in the channel</h3>' +
               '<ul>' +
@@ -3218,8 +2962,7 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
               '<h3>Common problems</h3>' +
               '<ul>' +
               '<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces.</li>' +
-              '<li><b>Telegram username rejected.</b> Enter it without <span class="mono">@</span>, using only letters, numbers, and single underscores, exactly as it appears on your Telegram profile. The username must be registered on Telegram — an unregistered username is rejected.</li>' +
-              '<li><b>Full name rejected.</b> Enter your full name.</li>' +
+              '<li><b>Code not arriving.</b> Check your Gmail inbox and spam folder, then press Submit again to request a new code.</li>' +
               '<li><b>Submit button locked.</b> Complete the human verification first; the button unlocks once verification succeeds.</li>' +
               '</ul>' +
               '<h3>Already submitted?</h3>' +
@@ -3237,9 +2980,9 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
               '<h3>2. Eligibility</h3>' +
               '<p>You may join only if taking part is lawful where you live, and you are responsible for complying with the laws that apply to you.</p>' +
               '<h3>3. Your details</h3>' +
-              '<p>You must submit accurate information, using only a Telegram account and a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
+              '<p>You must submit accurate information, using only a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
               '<h3>4. Checking the steps</h3>' +
-              '<p>Submissions may be checked against the steps listed on this site: your full name, a valid Gmail address, joining our Telegram channel, and joining our Telegram group. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
+              '<p>Submissions may be checked against the steps listed on this site: a verified Gmail address, joining our Telegram channel, and joining our Telegram group. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
               '<h3>5. No fees, no payments</h3>' +
               '<p>Joining the community is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with joining, and any payment requested by a third party using the project name is unauthorised.</p>' +
               '<h3>6. Acceptable use</h3>' +
@@ -3259,11 +3002,9 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
             lede: 'What the join form collects, why it is collected, and how long it is kept.',
             body:
               '<h3>What is collected</h3>' +
-              '<p>The join form collects exactly three things:</p>' +
+              '<p>The join form collects exactly one thing:</p>' +
               '<ul>' +
-              '<li>Your full name</li>' +
               '<li>Your Gmail address</li>' +
-              '<li>Your Telegram username</li>' +
               '</ul>' +
               '<p>No password, seed phrase, or private key is ever collected, and you should never enter one on any page saying it is part of this community.</p>' +
               '<h3>Why it is collected</h3>' +
