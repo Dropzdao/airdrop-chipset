@@ -746,6 +746,20 @@ padding: 5px 12px; background: #ffffff;
       .cf-turnstile iframe { max-width: 100%; }
       .cf-turnstile.invalid { outline: 2px solid var(--danger); outline-offset: 3px; border-radius: 4px; }
 
+      .confirm-row {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 11px 13px; border: 1.5px solid var(--line-strong);
+        border-radius: 10px; background: #f7faff; cursor: pointer;
+        font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink);
+        user-select: none; -webkit-user-select: none;
+      }
+      .confirm-row input[type="checkbox"] {
+        flex: none; width: 20px; height: 20px; margin: 1px 0 0;
+        accent-color: var(--accent); cursor: pointer;
+      }
+      .confirm-row.invalid { border-color: var(--danger); background: var(--danger-soft); }
+      .confirm-row:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
       .submit-btn {
         width: 100%; margin-top: 6px; border: 0; cursor: pointer;
         background: var(--navy);
@@ -1669,7 +1683,7 @@ padding: 5px 12px; background: #ffffff;
                 <div class="field">
                   <label class="lbl" for="fullname"><span>Full Name</span> <span class="req">*</span></label>
                   <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" spellcheck="false" />
-                  <div class="err" id="err-fullname">Please enter your full name.</div>
+                  <div class="err" id="err-fullname">Please enter your real full name (at least 3 letters).</div>
                 </div>
               </div>
             </article>
@@ -1680,7 +1694,7 @@ padding: 5px 12px; background: #ffffff;
                 <div class="field">
                   <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
                   <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
-                  <div class="err" id="err-gmail">Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.</div>
+                  <div class="err" id="err-gmail">Enter your real Gmail address: at least 6 characters before @gmail.com, only letters, numbers, and single dots — no leading, trailing, or double dots, and no fake patterns like qwerty or 123456.</div>
                 </div>
               </div>
             </article>
@@ -1692,7 +1706,7 @@ padding: 5px 12px; background: #ffffff;
                 <div class="field">
                   <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
                   <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
-                  <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and use only letters, numbers, and underscores.</div>
+                  <div class="err" id="err-telegram">Enter your real Telegram username: 5–32 characters after @, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
                 </div>
               </div>
             </article>
@@ -1713,6 +1727,14 @@ padding: 5px 12px; background: #ffffff;
                    (explicit rendering, Managed mode). -->
               <div class="cf-turnstile" id="turnstileWidget" data-sitekey="0x4AAAAAAGpH0MwLvooELH-g"></div>
               <div class="err" id="err-captcha">Please complete the verification above first: finish the Cloudflare verification to confirm you are human before submitting.</div>
+            </div>
+
+            <div class="field">
+              <label class="confirm-row" id="confirmRow" for="confirmOwn">
+                <input type="checkbox" id="confirmOwn" name="confirmOwn" />
+                <span>I confirm this Telegram username and Gmail address are mine and active. <span class="req">*</span></span>
+              </label>
+              <div class="err" id="err-confirm">Please tick the box to confirm this Telegram username and Gmail address are yours and active.</div>
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn" disabled>
@@ -2366,9 +2388,9 @@ padding: 5px 12px; background: #ffffff;
           goTelegram: 'Open Telegram', goTelegramGroup: 'Open Telegram Group',
           lblFullName: 'Full Name', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
           phFullName: 'Your full name', phHandle: '@username', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
-          errTelegram: 'Invalid Telegram username: it must start with @ and use only letters, numbers, and underscores.',
-          errFullName: 'Please enter your full name.',
-          errGmail: 'Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.',
+          errTelegram: 'Enter your real Telegram username: 5–32 characters after @, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.',
+          errFullName: 'Please enter your real full name (at least 3 letters).',
+          errGmail: 'Enter your real Gmail address: at least 6 characters before @gmail.com, only letters, numbers, and single dots — no leading, trailing, or double dots, and no fake patterns like qwerty or 123456.',
           submitBtn: 'Join the Community',
           formFoot: 'By submitting this form, you agree to have your details recorded to confirm the steps you completed.',
           successTitle: 'Thank you, join the telegram channel',
@@ -2403,13 +2425,47 @@ padding: 5px 12px; background: #ffffff;
           var input = inputFor(key);
           if (input) input.classList.remove('invalid');
         }
-        Object.keys(inputs).forEach(function (id) {
-          inputs[id].addEventListener('input', function () { hideErr(id); });
-        });
-
-        function isValidTelegram(v) { return /^@[A-Za-z0-9_]{1,32}$/.test(v.trim()); }
-        function isValidFullName(v) { var t = v.trim(); return t.length >= 3 && /[A-Za-z\u00C0-\u024F]/.test(t); }
-        function isValidGmail(v) { return /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(v.trim()); }
+        /* Strict format validation (owner's instruction): a made-up
+           Gmail / Telegram username must be rejected here, before
+           the form can be submitted. This checks the real format
+           rules of each service plus obvious fake patterns; it
+           cannot prove ownership (that would need a verification
+           code), which is why the confirmation checkbox below is
+           also required. */
+        function normalizeTelegram(v) {
+          var t = String(v || '').trim();
+          if (t && t.charAt(0) !== '@') t = '@' + t;
+          return t;
+        }
+        function isValidTelegram(v) {
+          var name = normalizeTelegram(v).slice(1);
+          if (name.length < 5 || name.length > 32) return false;
+          if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) return false;
+          if (name.charAt(name.length - 1) === '_') return false;
+          if (name.indexOf('__') !== -1) return false;
+          return true;
+        }
+        function isValidFullName(v) {
+          var letters = String(v || '').replace(/[^A-Za-z\u00C0-\u024F]/g, '');
+          return letters.length >= 3;
+        }
+        function isValidGmail(v) {
+          var t = String(v || '').trim().toLowerCase();
+          var m = /^([a-z0-9.]+)@gmail\.com$/.exec(t);
+          if (!m) return false;
+          var local = m[1];
+          if (local.length < 6 || local.length > 30) return false;
+          if (local.charAt(0) === '.' || local.charAt(local.length - 1) === '.') return false;
+          if (local.indexOf('..') !== -1) return false;
+          var bare = local.replace(/\./g, '');
+          if (/^[0-9]+$/.test(bare)) return false;
+          if (/^(.)\1+$/.test(bare)) return false;
+          var fake = ['qwerty', 'asdfgh', 'zxcvbn', 'qwertyuiop', 'asdfghjkl', '123456', '654321', 'abcdef', '111111', '000000'];
+          for (var i = 0; i < fake.length; i++) {
+            if (bare.indexOf(fake[i]) !== -1) return false;
+          }
+          return true;
+        }
 
         /* ---------- Human verification — Cloudflare Turnstile ----------
            The real Cloudflare Turnstile widget: the API script in
@@ -2424,6 +2480,9 @@ padding: 5px 12px; background: #ffffff;
         var turnstileEl  = byId('turnstileWidget');
         var captchaErr   = byId('err-captcha');
         var submitBtn    = byId('submitBtn');
+        var confirmOwn   = byId('confirmOwn');
+        var confirmRow   = byId('confirmRow');
+        var confirmErr   = byId('err-confirm');
         var tsProof      = '';
         var tsWidgetId   = null;
         var tsRendered   = false;
@@ -2436,9 +2495,54 @@ padding: 5px 12px; background: #ffffff;
           if (captchaErr) captchaErr.classList.remove('show');
           if (turnstileEl) turnstileEl.classList.remove('invalid');
         }
+        /* Submit stays locked until every field passes the strict
+           format checks, the ownership confirmation is ticked,
+           and Turnstile has verified the visitor. */
+        function allFieldsValid() {
+          return isValidFullName(inputs.fullname.value) &&
+                 isValidGmail(inputs.gmail.value) &&
+                 isValidTelegram(inputs.telegram.value);
+        }
+        function updateSubmitState() {
+          if (!submitBtn) return;
+          submitBtn.disabled = !(tsProof && confirmOwn && confirmOwn.checked && allFieldsValid());
+        }
         function lockSubmit() {
           tsProof = '';
-          if (submitBtn) submitBtn.disabled = true;
+          updateSubmitState();
+        }
+        Object.keys(inputs).forEach(function (id) {
+          inputs[id].addEventListener('input', function () {
+            var err = byId('err-' + id);
+            if (err && err.classList.contains('show')) {
+              var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
+                     : id === 'gmail' ? isValidGmail(inputs[id].value)
+                     : isValidTelegram(inputs[id].value);
+              if (ok) hideErr(id);
+            }
+            updateSubmitState();
+          });
+          inputs[id].addEventListener('blur', function () {
+            if (id === 'telegram' && inputs[id].value.trim()) {
+              inputs[id].value = normalizeTelegram(inputs[id].value);
+            }
+            if (inputs[id].value.trim()) {
+              var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
+                     : id === 'gmail' ? isValidGmail(inputs[id].value)
+                     : isValidTelegram(inputs[id].value);
+              if (ok) hideErr(id); else showErr(id);
+            }
+            updateSubmitState();
+          });
+        });
+        if (confirmOwn) {
+          confirmOwn.addEventListener('change', function () {
+            if (confirmOwn.checked) {
+              if (confirmErr) confirmErr.classList.remove('show');
+              if (confirmRow) confirmRow.classList.remove('invalid');
+            }
+            updateSubmitState();
+          });
         }
         function resetTurnstile() {
           lockSubmit();
@@ -2464,7 +2568,7 @@ padding: 5px 12px; background: #ffffff;
               tsProof = proof || '';
               if (tsProof) {
                 hideCaptchaErr();
-                if (submitBtn) submitBtn.disabled = false;
+                updateSubmitState();
               } else {
                 lockSubmit();
               }
@@ -2490,6 +2594,7 @@ padding: 5px 12px; background: #ffffff;
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
 
+          inputs.telegram.value = normalizeTelegram(inputs.telegram.value);
           var values = {};
           FIELD_IDS.forEach(function (id) { values[id] = inputs[id].value.trim(); });
 
@@ -2507,7 +2612,15 @@ padding: 5px 12px; background: #ffffff;
             if (!check(VALIDATORS[id](values[id]), id, inputs[id])) allOk = false;
           });
 
+          if (!confirmOwn || !confirmOwn.checked) {
+            if (confirmErr) confirmErr.classList.add('show');
+            if (confirmRow) confirmRow.classList.add('invalid');
+            if (!firstBad && confirmOwn) firstBad = confirmOwn;
+            allOk = false;
+          }
+
           if (!allOk) {
+            updateSubmitState();
             if (firstBad) firstBad.focus();
             return;
           }
