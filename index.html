@@ -2053,6 +2053,24 @@ body.wallet-open #tabBar button[data-go="wallet"]{background:#000000!important;c
 .bgw-sheet{box-shadow:none}
 .bgw-brand img{filter:none;background:#000000}
 body.wallet-open .airdrop-brand img{filter:none!important;background:#000000!important}
+/* Tanpa bingkai putih: saat tab Wallet terbuka seluruh layar hitam
+   penuh tepi-ke-tepi. Halaman, kartu menu, dan pembungkusnya tidak
+   lagi putih/terang membingkai Wallet, dan kartu Wallet sendiri
+   rata tanpa sudut membulat/border — jadi tidak terlihat melayang.
+   Header dan panel bawah menyatu dengan latar hitam. Tab situs
+   lain tidak berubah (kelas wallet-open hanya ada di tab Wallet). */
+html:has(>body.wallet-open){background:#000000}
+body.wallet-open{background:#000000!important}
+body.wallet-open #airdropPage{background:#000000!important;padding:0 0 calc(84px + env(safe-area-inset-bottom))!important}
+body.wallet-open .airdrop-shell{max-width:none;margin:0}
+body.wallet-open .airdrop-top{margin:0;padding:14px 16px 6px}
+body.wallet-open .airdrop-brand{color:#ffffff!important}
+body.wallet-open .back-btn{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important;color:#f5f5f5!important}
+body.wallet-open .back-btn:hover{border-color:rgba(255,255,255,.45)!important;color:#ffffff!important}
+body.wallet-open #airdropPage .menu-panel{background:#000000!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.wallet-open #airdropPage .menu-airdrop{padding:0!important}
+body.wallet-open .drop-sec[data-tab="wallet"]{margin-top:0}
+.bgw{border:0;border-radius:0;margin:0}
 </style>
 <div class="bgw" id="bgwApp">
   <!-- HOME -->
