@@ -4141,6 +4141,7 @@ document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display='none
 document.querySelectorAll('[data-bottom]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('menuBtn');if(m)m.click();var t=document.querySelector('[data-go="'+b.dataset.bottom+'"]');if(t)t.click();});});
 setInterval(function(){var p=document.getElementById('page2');var n=document.getElementById('bottomNav');if(p&&n)n.hidden=p.hidden;},500);
 </script>
+<script src="/site-admin.js" defer></script>
 </body>
 </html>
 

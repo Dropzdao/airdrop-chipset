@@ -1,0 +1,153 @@
+// Site content storage + admin writes for Airdrop Chipset.
+//
+// Storage: content.json in the public GitHub repo Dropzdao/airdrop-chipset.
+// - GET  /api/content  -> current content.json (read via GitHub API when a
+//   token is configured, else raw.githubusercontent). No auth: the content
+//   is public site data.
+// - POST /api/content  -> { idToken, content }. The Google ID token is
+//   verified server-side (signature via Google JWKS, aud, iss, exp,
+//   email_verified) and only the owner email may write. The write commits
+//   content.json through the GitHub Contents API using GITHUB_TOKEN
+//   (fine-grained PAT, Contents read/write on this repo only), set as a
+//   Vercel env var. Without GITHUB_TOKEN writes return not_configured and
+//   nothing is saved.
+import crypto from 'node:crypto';
+
+const CLIENT_ID = '244472557514-k241sjt3lhan2qkprv2af9onc8hf282v.apps.googleusercontent.com';
+const OWNER_EMAIL = 'dropzdao@gmail.com';
+const REPO = 'Dropzdao/airdrop-chipset';
+const PATH = 'content.json';
+const BRANCH = 'main';
+
+let jwksCache = { at: 0, keys: [] };
+
+async function googleKeys() {
+  if (Date.now() - jwksCache.at < 3600_000 && jwksCache.keys.length) return jwksCache.keys;
+  const r = await fetch('https://www.googleapis.com/oauth2/v3/certs');
+  if (!r.ok) throw new Error('jwks');
+  const j = await r.json();
+  jwksCache = { at: Date.now(), keys: j.keys || [] };
+  return jwksCache.keys;
+}
+
+function b64urlJson(part) {
+  return JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
+}
+
+async function verifyOwner(idToken) {
+  if (typeof idToken !== 'string' || idToken.length > 4096) return null;
+  const parts = idToken.split('.');
+  if (parts.length !== 3) return null;
+  let header, payload;
+  try { header = b64urlJson(parts[0]); payload = b64urlJson(parts[1]); } catch { return null; }
+  if (header.alg !== 'RS256' || !header.kid) return null;
+  const keys = await googleKeys();
+  const jwk = keys.find((k) => k.kid === header.kid);
+  if (!jwk) return null;
+  const key = crypto.createPublicKey({ key: jwk, format: 'jwk' });
+  const ok = crypto.verify('RSA-SHA256', Buffer.from(parts[0] + '.' + parts[1]), key, Buffer.from(parts[2], 'base64url'));
+  if (!ok) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (payload.aud !== CLIENT_ID) return null;
+  if (payload.iss !== 'accounts.google.com' && payload.iss !== 'https://accounts.google.com') return null;
+  if (!payload.exp || payload.exp < now) return null;
+  if (payload.email_verified !== true && payload.email_verified !== 'true') return null;
+  if (String(payload.email || '').toLowerCase() !== OWNER_EMAIL) return null;
+  return payload;
+}
+
+const isHttpsUrl = (v) => typeof v === 'string' && v.length <= 500 && /^https:\/\/[^\s"'<>]+$/.test(v);
+const cleanStr = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+
+function cleanItem(it) {
+  if (!it || typeof it !== 'object') return null;
+  const name = cleanStr(it.name, 80).trim();
+  const url = cleanStr(it.url, 500).trim();
+  if (!name || (url && !isHttpsUrl(url))) return null;
+  const logo = cleanStr(it.logo, 500).trim();
+  if (logo && !isHttpsUrl(logo)) return null;
+  const id = cleanStr(it.id, 80).replace(/[^a-z0-9-]/gi, '-').toLowerCase() ||
+    name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return { id, name, url, logo, meta: cleanStr(it.meta, 160), visible: it.visible !== false };
+}
+
+function cleanContent(c) {
+  if (!c || typeof c !== 'object') return null;
+  const sections = {};
+  for (const key of ['december', 'bounty', 'endingSoon', 'onchain', 'faucets']) {
+    const arr = Array.isArray(c.sections?.[key]) ? c.sections[key] : [];
+    if (arr.length > 300) return null;
+    sections[key] = arr.map(cleanItem).filter(Boolean);
+  }
+  const support = (Array.isArray(c.support) ? c.support : []).slice(0, 20).map(cleanItem).filter(Boolean);
+  const links = {};
+  for (const key of ['telegramChannel', 'telegramGroup', 'x', 'discord', 'github']) {
+    const v = cleanStr(c.links?.[key], 500).trim();
+    if (v && !isHttpsUrl(v)) return null;
+    links[key] = v;
+  }
+  const annUrl = cleanStr(c.announcement?.url, 500).trim();
+  if (annUrl && !isHttpsUrl(annUrl)) return null;
+  return {
+    version: 1,
+    announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
+    links,
+    support,
+    sections,
+  };
+}
+
+async function readContent() {
+  const token = process.env.GITHUB_TOKEN;
+  if (token) {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${PATH}?ref=${BRANCH}`, {
+      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'airdrop-chipset' },
+    });
+    if (r.ok) {
+      const j = await r.json();
+      return { content: JSON.parse(Buffer.from(j.content, 'base64').toString('utf8')), sha: j.sha };
+    }
+    if (r.status !== 404) throw new Error('github_read_' + r.status);
+    return { content: null, sha: null };
+  }
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${PATH}`);
+  if (!r.ok) return { content: null, sha: null };
+  return { content: await r.json(), sha: null };
+}
+
+export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    try {
+      const { content } = await readContent();
+      res.setHeader('cache-control', 'public, max-age=30, s-maxage=30');
+      return res.status(200).json({ ok: true, configured: Boolean(process.env.GITHUB_TOKEN), content });
+    } catch {
+      return res.status(200).json({ ok: true, configured: Boolean(process.env.GITHUB_TOKEN), content: null });
+    }
+  }
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, reason: 'method' });
+  const owner = await verifyOwner(req.body?.idToken).catch(() => null);
+  if (!owner) return res.status(403).json({ ok: false, reason: 'not_owner' });
+  const content = cleanContent(req.body?.content);
+  if (!content) return res.status(400).json({ ok: false, reason: 'invalid_content' });
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return res.status(503).json({ ok: false, reason: 'not_configured' });
+  try {
+    const { sha } = await readContent();
+    const body = {
+      message: 'Admin: update site content',
+      content: Buffer.from(JSON.stringify(content, null, 1) + '\n').toString('base64'),
+      branch: BRANCH,
+    };
+    if (sha) body.sha = sha;
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${PATH}`, {
+      method: 'PUT',
+      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'airdrop-chipset' },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) return res.status(502).json({ ok: false, reason: 'github_write_' + r.status });
+    return res.status(200).json({ ok: true });
+  } catch {
+    return res.status(502).json({ ok: false, reason: 'write_failed' });
+  }
+}

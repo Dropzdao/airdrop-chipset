@@ -1,0 +1,276 @@
+/* Airdrop Chipset site content + admin panel.
+   Public: loads /api/content and re-renders editable sections.
+   Admin: open /#/admin, sign in with the owner Gmail, edit, save.
+   Saves are verified server-side in api/content.js. */
+(function () {
+  'use strict';
+  var CLIENT_ID = '244472557514-k241sjt3lhan2qkprv2af9onc8hf282v.apps.googleusercontent.com';
+  var OWNER = 'dropzdao@gmail.com';
+  var SECTIONS = [
+    { key: 'december', label: 'December project data', sel: 'section[aria-label="December project data"]', list: 'ul.proj-grid', kind: 'tile' },
+    { key: 'bounty', label: 'Bug Bounty', sel: 'section[aria-label="Bug bounty platforms"]', list: 'ul.proj-grid', kind: 'tile' },
+    { key: 'endingSoon', label: 'Ending Soon', sel: null, list: 'ul.proj-grid', kind: 'tile' },
+    { key: 'onchain', label: 'Onchain Networks', sel: 'section[aria-label="Onchain networks"]', list: 'ul.chain-list', kind: 'chain' },
+    { key: 'faucets', label: 'Faucets', sel: 'section[aria-label="Testnet faucets"]', list: 'ul.drop-list', kind: 'faucet' }
+  ];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function slug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item'; }
+
+  /* ---- capture original logos so saved content can reference them by id ---- */
+  var origLogo = {};
+  function captureLogos() {
+    SECTIONS.forEach(function (sec) {
+      if (!sec.sel) return;
+      var root = document.querySelector(sec.sel);
+      if (!root) return;
+      root.querySelectorAll('li').forEach(function (li) {
+        var img = li.querySelector('img');
+        var nameEl = li.querySelector('.proj-name, .drop-name, span');
+        if (img && nameEl) origLogo[sec.key + ':' + slug(nameEl.textContent.trim())] = img.src;
+      });
+    });
+    document.querySelectorAll('.foot-contact-list a').forEach(function (a) {
+      var img = a.querySelector('img');
+      var m = /t\.me\/([A-Za-z0-9_]+)/.exec(a.href || '');
+      if (img && m) origLogo['support:' + slug(m[1])] = img.src;
+    });
+  }
+  function logoFor(secKey, item) {
+    if (item.logo) return item.logo;
+    return origLogo[secKey + ':' + item.id] || origLogo[secKey + ':' + slug(item.name)] || '';
+  }
+
+  function itemHtml(sec, item) {
+    var logo = logoFor(sec.key, item);
+    var img = logo ? '<img class="' + (sec.kind === 'chain' ? 'chain-logo' : sec.kind === 'faucet' ? 'drop-logo' : 'proj-logo') + '" src="' + esc(logo) + '" width="40" height="40" alt="' + esc(item.name) + ' logo" loading="lazy" />' : '';
+    if (sec.kind === 'faucet') {
+      return '<li class="drop-item drop-item-faucet">' + img + '<div class="drop-main"><div class="drop-name">' + esc(item.name) +
+        '</div>' + (item.meta ? '<div class="drop-meta">' + esc(item.meta) + '</div>' : '') + '</div>' +
+        (item.url ? '<a class="faucet-btn" href="' + esc(item.url) + '" target="_blank" rel="noopener" aria-label="' + esc(item.name) + ' faucet (opens in a new tab)"><svg class="faucet-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>' : '') + '</li>';
+    }
+    if (sec.kind === 'chain') {
+      return '<li><a class="chain-link" href="' + esc(item.url || '#') + '" target="_blank" rel="noopener" aria-label="' + esc(item.name) + ' explorer (opens in a new tab)">' + img +
+        '<span style="font-weight:700;color:#16233f">' + esc(item.name) + '</span></a></li>';
+    }
+    return '<li><a class="proj-tile" href="' + esc(item.url || '#') + '" target="_blank" rel="noopener" aria-label="' + esc(item.name) + ' official site (opens in a new tab)">' + img +
+      '<span class="proj-name">' + esc(item.name) + '</span></a></li>';
+  }
+
+  function applyContent(c) {
+    if (!c || !c.sections) return;
+    SECTIONS.forEach(function (sec) {
+      var items = (c.sections[sec.key] || []).filter(function (i) { return i.visible !== false; });
+      var root = sec.sel ? document.querySelector(sec.sel) : document.getElementById('endingSoonSec');
+      if (sec.key === 'endingSoon' && !root && items.length) {
+        var bounty = document.querySelector('section[aria-label="Bug bounty platforms"]');
+        if (!bounty) return;
+        root = document.createElement('section');
+        root.className = 'drop-sec tab-pane'; root.id = 'endingSoonSec';
+        root.setAttribute('data-tab', 'airdrop'); root.setAttribute('aria-label', 'Ending soon');
+        root.innerHTML = '<h4>Ending Soon <span class="count"></span></h4><ul class="proj-grid"></ul>';
+        bounty.parentNode.insertBefore(root, bounty.nextSibling);
+      }
+      if (!root) return;
+      if (sec.key === 'endingSoon') root.style.display = items.length ? '' : 'none';
+      var ul = root.querySelector(sec.list);
+      if (ul) ul.innerHTML = items.map(function (i) { return itemHtml(sec, i); }).join('');
+      var count = root.querySelector('h4 .count');
+      if (count) count.textContent = items.length;
+    });
+    if (Array.isArray(c.support)) {
+      document.querySelectorAll('.foot-contact-list').forEach(function (ul) {
+        ul.innerHTML = c.support.filter(function (i) { return i.visible !== false; }).map(function (i) {
+          var logo = logoFor('support', i);
+          return '<li><a href="' + esc(i.url || '#') + '" target="_blank" rel="noopener" aria-label="Contact ' + esc(i.name) + ' on Telegram" title="Telegram">' +
+            (logo ? '<img class="tg-avatar" src="' + esc(logo) + '" width="48" height="48" alt="" aria-hidden="true" />' : esc(i.name)) + '</a></li>';
+        }).join('');
+      });
+    }
+    if (c.links) {
+      var setHref = function (sel, url) { if (url) document.querySelectorAll(sel).forEach(function (a) { a.href = url; }); };
+      setHref('.foot-social a[title="X"]', c.links.x);
+      setHref('.foot-social a[title="GitHub"]', c.links.github);
+      setHref('.foot-social a[title="Discord"]', c.links.discord);
+      document.querySelectorAll('a').forEach(function (a) {
+        if (/Open Telegram Channel/.test(a.textContent) && c.links.telegramChannel) a.href = c.links.telegramChannel;
+      });
+    }
+    var ann = c.announcement;
+    var bar = document.getElementById('siteAnnouncement');
+    if (ann && ann.visible && ann.text) {
+      if (!bar) {
+        bar = document.createElement('div'); bar.id = 'siteAnnouncement';
+        bar.style.cssText = 'position:relative;z-index:60;background:#16233f;color:#fff;text-align:center;padding:10px 16px;font-weight:600;font-size:14px';
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+      bar.innerHTML = ann.url ? '<a href="' + esc(ann.url) + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">' + esc(ann.text) + '</a>' : esc(ann.text);
+      bar.style.display = '';
+    } else if (bar) bar.style.display = 'none';
+  }
+
+  /* ---- defaults from current DOM (fallback + admin starting point) ---- */
+  function defaultsFromDom() {
+    var c = { version: 1, announcement: { text: '', url: '', visible: false },
+      links: { telegramChannel: 'https://t.me/airdropchipset', telegramGroup: '', x: 'https://x.com/dzao_web3', discord: '', github: 'https://github.com/Dropzdao' },
+      support: [], sections: {} };
+    SECTIONS.forEach(function (sec) {
+      c.sections[sec.key] = [];
+      if (!sec.sel) return;
+      var root = document.querySelector(sec.sel);
+      if (!root) return;
+      root.querySelectorAll('li').forEach(function (li) {
+        var a = li.querySelector('a[href]');
+        var nameEl = li.querySelector('.proj-name, .drop-name, span');
+        var metaEl = li.querySelector('.drop-meta');
+        if (!nameEl) return;
+        var name = nameEl.textContent.trim();
+        c.sections[sec.key].push({ id: slug(name), name: name, url: a ? a.href : '', logo: '', meta: metaEl ? metaEl.textContent.trim() : '', visible: true });
+      });
+    });
+    var seen = {};
+    document.querySelectorAll('.foot-contact-list a').forEach(function (a) {
+      var m = /t\.me\/([A-Za-z0-9_]+)/.exec(a.href || '');
+      if (m && !seen[m[1]]) { seen[m[1]] = 1; c.support.push({ id: slug(m[1]), name: m[1], url: a.href, logo: '', meta: '', visible: true }); }
+    });
+    return c;
+  }
+
+  captureLogos();
+  var currentContent = null;
+  fetch('/api/content').then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.content) { currentContent = j.content; applyContent(j.content); }
+  }).catch(function () { /* fallback: static HTML stays */ });
+
+  /* ================= ADMIN PANEL ================= */
+  var idToken = null, draft = null, activeTab = 'december';
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+  function openAdmin() {
+    if (document.getElementById('adminPanel')) return;
+    draft = JSON.parse(JSON.stringify(currentContent || defaultsFromDom()));
+    var panel = el('<div id="adminPanel" style="position:fixed;inset:0;z-index:9999;background:#f4f7fc;overflow:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:#16233f">' +
+      '<style>#adminPanel input[type=text],#adminPanel input[type=url]{width:100%;padding:9px 11px;border:1px solid #d7e0ec;border-radius:10px;font-size:14px;box-sizing:border-box;background:#fff}' +
+      '#adminPanel button{cursor:pointer}#adminPanel .adm-tab{padding:9px 13px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700;font-size:13px;white-space:nowrap}' +
+      '#adminPanel .adm-tab.on{background:#16233f;color:#fff}#adminPanel .adm-item{background:#fff;border:1px solid #e2eaf4;border-radius:14px;padding:12px;margin:0 0 10px}' +
+      '#adminPanel label{font-size:11px;font-weight:700;color:#5b6b82;display:block;margin:8px 0 3px}</style>' +
+      '<div style="max-width:760px;margin:0 auto;padding:18px 14px 90px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:22px">Panel Admin</h2>' +
+      '<button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Tutup</button></div>' +
+      '<p style="color:#5b6b82;font-size:13.5px;line-height:1.55">Login pakai Gmail pemilik (<b>' + OWNER + '</b>), edit isi situs, tekan Simpan. Perubahan langsung tampil tanpa deploy ulang. Logo kosong = logo asli yang sudah ada; isi URL logo untuk item baru/ganti logo.</p>' +
+      '<div id="admLogin"></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
+      '<div id="admBody" style="display:none"></div></div>' +
+      '<div id="admSaveBar" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2eaf4;padding:12px 14px">' +
+      '<div style="max-width:760px;margin:0 auto"><button id="admSave" style="width:100%;padding:15px;border:0;border-radius:14px;background:#16233f;color:#fff;font-weight:800;font-size:16px">Simpan perubahan</button></div></div></div>');
+    document.body.appendChild(panel);
+    panel.querySelector('#admClose').onclick = function () { location.hash = ''; location.reload(); };
+    renderEditor();
+    loadGis();
+  }
+  function status(msg, ok) {
+    var s = document.getElementById('admStatus');
+    if (s) { s.textContent = msg; s.style.color = ok ? '#0a7d4f' : '#b3261e'; }
+  }
+  function loadGis() {
+    var start = function () {
+      if (!window.google || !window.google.accounts) { status('Script Google gagal dimuat. Cek koneksi lalu refresh.', false); return; }
+      window.google.accounts.id.initialize({ client_id: CLIENT_ID, callback: function (resp) {
+        idToken = resp.credential;
+        try {
+          var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          if (String(p.email || '').toLowerCase() !== OWNER) { status('Akun ' + (p.email || '') + ' bukan pemilik. Login pakai ' + OWNER + '.', false); idToken = null; return; }
+        } catch (e) { /* server tetap memverifikasi */ }
+        status('Login sebagai pemilik. Silakan edit, lalu Simpan.', true);
+        document.getElementById('admBody').style.display = '';
+        document.getElementById('admSaveBar').style.display = '';
+      } });
+      window.google.accounts.id.renderButton(document.getElementById('admLogin'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+    };
+    if (window.google && window.google.accounts) start();
+    else {
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = start;
+      s.onerror = function () { status('Script Google gagal dimuat. Cek koneksi lalu refresh.', false); };
+      document.head.appendChild(s);
+    }
+  }
+  function itemEditor(list, i, withMeta) {
+    var it = list[i];
+    var d = el('<div class="adm-item">' +
+      '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:15px">' + esc(it.name || '(baru)') + '</b>' +
+      '<button data-a="up" style="padding:6px 10px;border-radius:8px;border:1px solid #d7e0ec;background:#fff">↑</button>' +
+      '<button data-a="down" style="padding:6px 10px;border-radius:8px;border:1px solid #d7e0ec;background:#fff">↓</button>' +
+      '<button data-a="del" style="padding:6px 10px;border-radius:8px;border:1px solid #f0c9c9;background:#fff;color:#b3261e;font-weight:700">Hapus</button></div>' +
+      '<label>Nama</label><input type="text" data-f="name" value="' + esc(it.name) + '">' +
+      '<label>Link (https://…)</label><input type="url" data-f="url" value="' + esc(it.url) + '">' +
+      '<label>URL logo (kosong = logo asli)</label><input type="url" data-f="logo" value="' + esc(it.logo) + '" placeholder="https://…/logo.png">' +
+      (withMeta ? '<label>Keterangan</label><input type="text" data-f="meta" value="' + esc(it.meta) + '">' : '') +
+      '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (it.visible !== false ? 'checked' : '') + '> Tampil di situs</label></div>');
+    d.querySelectorAll('[data-f]').forEach(function (inp) {
+      inp.oninput = inp.onchange = function () {
+        it[inp.dataset.f] = inp.type === 'checkbox' ? inp.checked : inp.value;
+        if (inp.dataset.f === 'name') it.id = slug(inp.value);
+      };
+    });
+    d.querySelectorAll('[data-a]').forEach(function (b) {
+      b.onclick = function () {
+        if (b.dataset.a === 'del') list.splice(i, 1);
+        if (b.dataset.a === 'up' && i > 0) { var t = list[i - 1]; list[i - 1] = list[i]; list[i] = t; }
+        if (b.dataset.a === 'down' && i < list.length - 1) { var t2 = list[i + 1]; list[i + 1] = list[i]; list[i] = t2; }
+        renderEditor();
+      };
+    });
+    return d;
+  }
+  function renderEditor() {
+    var body = document.getElementById('admBody');
+    if (!body || !draft) return;
+    var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
+      .concat([{ key: 'support', label: 'Support contact' }, { key: 'links', label: 'Link komunitas' }, { key: 'announcement', label: 'Pengumuman' }]);
+    body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
+      return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
+    }).join('') + '</div><div id="admList"></div>';
+    body.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { activeTab = b.dataset.tab; renderEditor(); }; });
+    var list = body.querySelector('#admList');
+    if (activeTab === 'links') {
+      var fields = [['telegramChannel', 'Telegram channel'], ['telegramGroup', 'Telegram group'], ['x', 'X (Twitter)'], ['discord', 'Discord'], ['github', 'GitHub']];
+      fields.forEach(function (f) {
+        var d = el('<div class="adm-item"><label style="margin-top:0">' + f[1] + '</label><input type="url" value="' + esc(draft.links[f[0]] || '') + '" placeholder="https://…"></div>');
+        d.querySelector('input').oninput = function (e) { draft.links[f[0]] = e.target.value; };
+        list.appendChild(d);
+      });
+      return;
+    }
+    if (activeTab === 'announcement') {
+      var a = draft.announcement;
+      var d2 = el('<div class="adm-item"><label style="margin-top:0">Teks pengumuman (banner di atas situs)</label><input type="text" data-f="text" value="' + esc(a.text) + '">' +
+        '<label>Link (boleh kosong)</label><input type="url" data-f="url" value="' + esc(a.url) + '">' +
+        '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (a.visible ? 'checked' : '') + '> Tampilkan banner</label></div>');
+      d2.querySelectorAll('[data-f]').forEach(function (inp) {
+        inp.oninput = inp.onchange = function () { a[inp.dataset.f] = inp.type === 'checkbox' ? inp.checked : inp.value; };
+      });
+      list.appendChild(d2);
+      return;
+    }
+    var arr = activeTab === 'support' ? draft.support : draft.sections[activeTab];
+    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets')); });
+    var add = el('<button style="width:100%;padding:14px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Tambah item</button>');
+    add.onclick = function () { arr.push({ id: 'item-baru', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); };
+    list.appendChild(add);
+    var save = document.getElementById('admSave');
+    if (save) save.onclick = saveContent;
+  }
+  function saveContent() {
+    if (!idToken) { status('Login dulu pakai Gmail pemilik.', false); return; }
+    status('Menyimpan…', true);
+    fetch('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: idToken, content: draft }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (r) {
+        if (r.j && r.j.ok) { currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Tersimpan. Isi situs sudah berubah.', true); }
+        else if (r.j && r.j.reason === 'not_configured') status('Penyimpanan belum aktif: token GitHub belum dipasang di Vercel (env GITHUB_TOKEN). Perubahan BELUM tersimpan.', false);
+        else if (r.j && r.j.reason === 'not_owner') status('Ditolak server: akun bukan pemilik atau sesi Google kedaluwarsa. Login ulang.', false);
+        else status('Gagal simpan (' + ((r.j && r.j.reason) || r.s) + '). Perubahan belum tersimpan.', false);
+      }).catch(function () { status('Gagal simpan: koneksi bermasalah. Perubahan belum tersimpan.', false); });
+  }
+  function checkHash() { if (location.hash === '#/admin') openAdmin(); }
+  window.addEventListener('hashchange', checkHash);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkHash); else checkHash();
+})();

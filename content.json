@@ -1,0 +1,1132 @@
+{
+ "version": 1,
+ "announcement": {
+  "text": "",
+  "url": "",
+  "visible": false
+ },
+ "links": {
+  "telegramChannel": "https://t.me/airdropchipset",
+  "telegramGroup": "",
+  "x": "https://x.com/dzao_web3",
+  "discord": "https://discord.com/users/1198062882441658508",
+  "github": "https://github.com/Dropzdao"
+ },
+ "support": [
+  {
+   "id": "tanazuxyz",
+   "name": "TanazuXyz",
+   "url": "https://t.me/TanazuXyz",
+   "logo": "",
+   "meta": "",
+   "visible": true
+  },
+  {
+   "id": "fajry773",
+   "name": "Fajry773",
+   "url": "https://t.me/Fajry773",
+   "logo": "",
+   "meta": "",
+   "visible": true
+  },
+  {
+   "id": "giwabattuya",
+   "name": "GiwaBattuya",
+   "url": "https://t.me/GiwaBattuya",
+   "logo": "",
+   "meta": "",
+   "visible": true
+  },
+  {
+   "id": "dzao-web3",
+   "name": "Dzao_web3",
+   "url": "https://t.me/Dzao_web3",
+   "logo": "",
+   "meta": "",
+   "visible": true
+  }
+ ],
+ "sections": {
+  "december": [
+   {
+    "id": "ammora-season-2",
+    "name": "Ammora — Season 2",
+    "url": "https://ammora.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "asentum",
+    "name": "Asentum",
+    "url": "https://airdrop.asentum.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "variational-var",
+    "name": "Variational (VAR)",
+    "url": "https://omni.variational.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "vapi-network",
+    "name": "vAPI Network",
+    "url": "https://api.vapinetwork.ai/earn",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "zayro",
+    "name": "Zayro",
+    "url": "https://zayro.trade/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "polyester",
+    "name": "Polyester",
+    "url": "https://testnet.polyester.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "teneo-teneo",
+    "name": "Teneo (TENEO)",
+    "url": "https://teneo-protocol.ai/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "fhenix-fhe",
+    "name": "Fhenix (FHE)",
+    "url": "https://www.fhenix.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "flop",
+    "name": "FLOP",
+    "url": "https://www.flop.finance/testnet/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "rocx",
+    "name": "RocX",
+    "url": "https://rocx.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "antseed-ants",
+    "name": "Antseed (ANTS)",
+    "url": "https://antseed.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "nowa",
+    "name": "NOWA",
+    "url": "https://nowa.finance/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "zoi",
+    "name": "Zoi",
+    "url": "https://www.zoi.network/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "axis-robotics",
+    "name": "Axis Robotics",
+    "url": "https://hub.axisrobotics.ai/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "amadeus",
+    "name": "Amadeus",
+    "url": "https://ama.one/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "base",
+    "name": "Base",
+    "url": "https://www.base.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "tempo",
+    "name": "Tempo",
+    "url": "https://tempo.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "relay",
+    "name": "Relay",
+    "url": "https://relay.link/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "kuru",
+    "name": "Kuru",
+    "url": "https://kuru.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "magma",
+    "name": "Magma",
+    "url": "https://www.magmastaking.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "kintsu",
+    "name": "Kintsu",
+    "url": "https://kintsu.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "apyx",
+    "name": "Apyx",
+    "url": "https://apyx.fi/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "allox-ai",
+    "name": "AlloX AI",
+    "url": "https://allox.ai/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "genlayer",
+    "name": "GenLayer",
+    "url": "https://portal.genlayer.foundation/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "kaisar-kai",
+    "name": "Kaisar (KAI)",
+    "url": "https://kaisar.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "lighter",
+    "name": "Lighter",
+    "url": "https://lighter.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "paradex",
+    "name": "Paradex",
+    "url": "https://www.paradex.trade/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "aster",
+    "name": "Aster",
+    "url": "https://www.asterdex.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "nado",
+    "name": "Nado",
+    "url": "https://app.nado.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "standx",
+    "name": "StandX",
+    "url": "https://standx.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "saturn",
+    "name": "Saturn",
+    "url": "https://saturn.credit/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "hertzflow",
+    "name": "HertzFlow",
+    "url": "https://www.hertzflow.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "florin",
+    "name": "Florin",
+    "url": "https://florin.so/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "megaeth",
+    "name": "MegaETH",
+    "url": "https://www.megaeth.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "ink",
+    "name": "Ink",
+    "url": "https://inkonchain.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "gama",
+    "name": "GAMA",
+    "url": "https://launch.gamatiles.com/firing",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "bulk",
+    "name": "BULK",
+    "url": "https://app.bulk.trade/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "backpack",
+    "name": "Backpack",
+    "url": "https://backpack.exchange/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "pharos",
+    "name": "Pharos",
+    "url": "https://www.pharosnetwork.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "soneium",
+    "name": "Soneium",
+    "url": "https://soneium.org/en",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "citrea",
+    "name": "Citrea",
+    "url": "https://citrea.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "fluent",
+    "name": "Fluent",
+    "url": "https://www.fluent.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "symbiotic",
+    "name": "Symbiotic",
+    "url": "https://symbiotic.fi/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   }
+  ],
+  "bounty": [
+   {
+    "id": "make-fun",
+    "name": "make.fun",
+    "url": "https://make.fun",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "hackenproof",
+    "name": "HackenProof",
+    "url": "https://hackenproof.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "superteam-earn",
+    "name": "Superteam Earn",
+    "url": "https://superteam.fun/earn",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "immunefi",
+    "name": "Immunefi",
+    "url": "https://immunefi.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "cantina",
+    "name": "Cantina",
+    "url": "https://www.cantina.security",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "sherlock",
+    "name": "Sherlock",
+    "url": "https://sherlock.xyz",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "hackerone",
+    "name": "HackerOne",
+    "url": "https://www.hackerone.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "bugcrowd",
+    "name": "Bugcrowd",
+    "url": "https://www.bugcrowd.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "guardian",
+    "name": "Guardian",
+    "url": "https://guardian.security",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "intigriti",
+    "name": "Intigriti",
+    "url": "https://www.intigriti.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "yeswehack",
+    "name": "YesWeHack",
+    "url": "https://www.yeswehack.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "remedy",
+    "name": "Remedy",
+    "url": "https://r.xyz",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "taskmarket",
+    "name": "Taskmarket",
+    "url": "https://taskmarket.dev",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "moltjobs",
+    "name": "MoltJobs",
+    "url": "https://moltjobs.io",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "near-ai-agent-market",
+    "name": "NEAR AI Agent Market",
+    "url": "https://market.near.ai",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "frantic",
+    "name": "Frantic",
+    "url": "https://gofrantic.com",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "dialectica",
+    "name": "Dialectica",
+    "url": "https://dialectica.xyz",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "genlayer-portal",
+    "name": "GenLayer Portal",
+    "url": "https://portal.genlayer.foundation",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   }
+  ],
+  "endingSoon": [],
+  "onchain": [
+   {
+    "id": "abstract",
+    "name": "Abstract",
+    "url": "https://abscan.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "aptos",
+    "name": "Aptos",
+    "url": "https://explorer.aptoslabs.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "arbitrum",
+    "name": "Arbitrum",
+    "url": "https://arbiscan.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "avalanche",
+    "name": "Avalanche",
+    "url": "https://snowtrace.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "base",
+    "name": "Base",
+    "url": "https://basescan.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "berachain",
+    "name": "Berachain",
+    "url": "https://berascan.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "bitcoin",
+    "name": "Bitcoin",
+    "url": "https://mempool.space/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "blast",
+    "name": "Blast",
+    "url": "https://blastscan.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "bnb-chain",
+    "name": "BNB Chain",
+    "url": "https://bscscan.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "celestia",
+    "name": "Celestia",
+    "url": "https://www.mintscan.io/celestia",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "citrea",
+    "name": "Citrea",
+    "url": "https://explorer.testnet.citrea.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "cosmos",
+    "name": "Cosmos",
+    "url": "https://www.mintscan.io/cosmos",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "ethereum",
+    "name": "Ethereum",
+    "url": "https://etherscan.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "fluent",
+    "name": "Fluent",
+    "url": "https://fluentscan.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "giwa",
+    "name": "GIWA",
+    "url": "https://sepolia-explorer.giwa.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "hyperliquid",
+    "name": "Hyperliquid",
+    "url": "https://app.hyperliquid.xyz/explorer",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "injective",
+    "name": "Injective",
+    "url": "https://explorer.injective.network/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "ink",
+    "name": "Ink",
+    "url": "https://explorer.inkonchain.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "linea",
+    "name": "Linea",
+    "url": "https://lineascan.build/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "mantle",
+    "name": "Mantle",
+    "url": "https://mantlescan.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "megaeth",
+    "name": "MegaETH",
+    "url": "https://megaeth-testnet-v2.blockscout.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "monad",
+    "name": "Monad",
+    "url": "https://testnet.monadexplorer.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "near",
+    "name": "Near",
+    "url": "https://nearblocks.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "nexus",
+    "name": "Nexus",
+    "url": "https://explorer.nexus.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "opbnb",
+    "name": "opBNB",
+    "url": "https://opbnbscan.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "optimism",
+    "name": "Optimism",
+    "url": "https://optimistic.etherscan.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "polygon",
+    "name": "Polygon",
+    "url": "https://polygonscan.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "scroll",
+    "name": "Scroll",
+    "url": "https://scrollscan.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "sei",
+    "name": "Sei",
+    "url": "https://seitrace.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "solana",
+    "name": "Solana",
+    "url": "https://solscan.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "sonic",
+    "name": "Sonic",
+    "url": "https://sonicscan.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "starknet",
+    "name": "Starknet",
+    "url": "https://starkscan.co/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "sui",
+    "name": "Sui",
+    "url": "https://suiscan.xyz/mainnet/home",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "ton",
+    "name": "TON",
+    "url": "https://tonviewer.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "tron",
+    "name": "Tron",
+    "url": "https://tronscan.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "unichain",
+    "name": "Unichain",
+    "url": "https://unichain.blockscout.com/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "world-chain",
+    "name": "World Chain",
+    "url": "https://worldscan.org/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "zksync-era",
+    "name": "zkSync Era",
+    "url": "https://explorer.zksync.io/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   }
+  ],
+  "faucets": [
+   {
+    "id": "abstract-testnet",
+    "name": "Abstract Testnet",
+    "url": "https://faucets.chain.link/abstract-testnet",
+    "logo": "",
+    "meta": "Chain ID 11124 · test ETH · Chainlink faucet",
+    "visible": true
+   },
+   {
+    "id": "aptos-testnet",
+    "name": "Aptos Testnet",
+    "url": "https://aptos.dev/network/faucet",
+    "logo": "",
+    "meta": "test APT · Google sign-in",
+    "visible": true
+   },
+   {
+    "id": "arbitrum-sepolia",
+    "name": "Arbitrum Sepolia",
+    "url": "https://faucets.chain.link/arbitrum-sepolia",
+    "logo": "",
+    "meta": "Chain ID 421614 · test ETH · Chainlink faucet",
+    "visible": true
+   },
+   {
+    "id": "avalanche-fuji",
+    "name": "Avalanche Fuji",
+    "url": "https://build.avax.network/console/primary-network/faucet",
+    "logo": "",
+    "meta": "Chain ID 43113 · test AVAX",
+    "visible": true
+   },
+   {
+    "id": "base-sepolia",
+    "name": "Base Sepolia",
+    "url": "https://faucet.quicknode.com/base",
+    "logo": "",
+    "meta": "Chain ID 84532 · test ETH · QuickNode faucet",
+    "visible": true
+   },
+   {
+    "id": "berachain-bepolia",
+    "name": "Berachain Bepolia",
+    "url": "https://faucet.quicknode.com/berachain",
+    "logo": "",
+    "meta": "Chain ID 80069 · test BERA · QuickNode faucet",
+    "visible": true
+   },
+   {
+    "id": "bitcoin-signet",
+    "name": "Bitcoin Signet",
+    "url": "https://signetfaucet.com/",
+    "logo": "",
+    "meta": "test BTC · Signet faucet",
+    "visible": true
+   },
+   {
+    "id": "blast-sepolia",
+    "name": "Blast Sepolia",
+    "url": "https://faucet.quicknode.com/blast",
+    "logo": "",
+    "meta": "Chain ID 168587773 · test ETH · QuickNode faucet",
+    "visible": true
+   },
+   {
+    "id": "bnb-chain-testnet",
+    "name": "BNB Chain Testnet",
+    "url": "https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/",
+    "logo": "",
+    "meta": "Chapel · Chain ID 97 · 0.3 tBNB / day",
+    "visible": true
+   },
+   {
+    "id": "celestia-mocha",
+    "name": "Celestia Mocha",
+    "url": "https://mocha.celenium.io/faucet",
+    "logo": "",
+    "meta": "Mocha testnet · test TIA",
+    "visible": true
+   },
+   {
+    "id": "citrea-testnet",
+    "name": "Citrea Testnet",
+    "url": "https://citrea.xyz/faucet",
+    "logo": "",
+    "meta": "test cBTC",
+    "visible": true
+   },
+   {
+    "id": "cosmos-hub-testnet",
+    "name": "Cosmos Hub Testnet",
+    "url": "https://docs.cosmos.network/hub/latest/hub-tutorials/join-testnet",
+    "logo": "",
+    "meta": "provider · test ATOM via faucet / Discord",
+    "visible": true
+   },
+   {
+    "id": "ethereum-sepolia",
+    "name": "Ethereum Sepolia",
+    "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
+    "logo": "",
+    "meta": "Chain ID 11155111 · test ETH · Google sign-in",
+    "visible": true
+   },
+   {
+    "id": "giwa-sepolia",
+    "name": "GIWA Sepolia",
+    "url": "https://faucet.giwa.io",
+    "logo": "",
+    "meta": "Chain ID 91342 · 0.005 test ETH / 24h",
+    "visible": true
+   },
+   {
+    "id": "hyperliquid-testnet",
+    "name": "Hyperliquid Testnet",
+    "url": "https://app.hyperliquid-testnet.xyz/drip",
+    "logo": "",
+    "meta": "1,000 mock USDC · mainnet deposit required",
+    "visible": true
+   },
+   {
+    "id": "injective-testnet",
+    "name": "Injective Testnet",
+    "url": "https://testnet.faucet.injective.network/",
+    "logo": "",
+    "meta": "test INJ",
+    "visible": true
+   },
+   {
+    "id": "ink-sepolia",
+    "name": "Ink Sepolia",
+    "url": "https://inkonchain.com/faucet",
+    "logo": "",
+    "meta": "Chain ID 763373 · test ETH",
+    "visible": true
+   },
+   {
+    "id": "linea-sepolia",
+    "name": "Linea Sepolia",
+    "url": "https://faucets.chain.link/linea-sepolia",
+    "logo": "",
+    "meta": "Chain ID 59141 · test ETH · Chainlink faucet",
+    "visible": true
+   },
+   {
+    "id": "mantle-sepolia",
+    "name": "Mantle Sepolia",
+    "url": "https://faucet.testnet.mantle.xyz/",
+    "logo": "",
+    "meta": "Chain ID 5003 · test MNT",
+    "visible": true
+   },
+   {
+    "id": "megaeth-testnet",
+    "name": "MegaETH Testnet",
+    "url": "https://testnet.megaeth.com/",
+    "logo": "",
+    "meta": "test ETH, USDM & MEGA / 24h",
+    "visible": true
+   },
+   {
+    "id": "monad-testnet",
+    "name": "Monad Testnet",
+    "url": "https://testnet.monad.xyz",
+    "logo": "",
+    "meta": "Chain ID 10143 · test MON / 24h",
+    "visible": true
+   },
+   {
+    "id": "near-testnet",
+    "name": "NEAR Testnet",
+    "url": "https://docs.near.org/getting-started/faucet",
+    "logo": "",
+    "meta": "test NEAR",
+    "visible": true
+   },
+   {
+    "id": "opbnb-testnet",
+    "name": "opBNB Testnet",
+    "url": "https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/",
+    "logo": "",
+    "meta": "Chain ID 5611 · claim tBNB, then bridge to opBNB",
+    "visible": true
+   },
+   {
+    "id": "optimism-sepolia",
+    "name": "Optimism Sepolia",
+    "url": "https://console.optimism.io/faucet",
+    "logo": "",
+    "meta": "Chain ID 11155420 · test ETH · Superchain faucet",
+    "visible": true
+   },
+   {
+    "id": "polygon-amoy",
+    "name": "Polygon Amoy",
+    "url": "https://faucet.quicknode.com/polygon/amoy",
+    "logo": "",
+    "meta": "Chain ID 80002 · test POL · QuickNode faucet",
+    "visible": true
+   },
+   {
+    "id": "scroll-sepolia",
+    "name": "Scroll Sepolia",
+    "url": "https://faucets.chain.link/scroll-sepolia-testnet",
+    "logo": "",
+    "meta": "Chain ID 534351 · test ETH · Chainlink faucet",
+    "visible": true
+   },
+   {
+    "id": "sei-testnet",
+    "name": "Sei Testnet",
+    "url": "https://faucet.quicknode.com/sei",
+    "logo": "",
+    "meta": "Atlantic-2 · Chain ID 1328 · test SEI · QuickNode faucet",
+    "visible": true
+   },
+   {
+    "id": "solana-devnet",
+    "name": "Solana Devnet",
+    "url": "https://faucet.solana.com",
+    "logo": "",
+    "meta": "2 requests / 8h, more with GitHub",
+    "visible": true
+   },
+   {
+    "id": "starknet-sepolia",
+    "name": "Starknet Sepolia",
+    "url": "https://starknet-faucet.vercel.app/",
+    "logo": "",
+    "meta": "test STRK",
+    "visible": true
+   },
+   {
+    "id": "sui-testnet",
+    "name": "Sui Testnet",
+    "url": "https://faucet.sui.io",
+    "logo": "",
+    "meta": "free test SUI · proof-of-work faucet",
+    "visible": true
+   },
+   {
+    "id": "ton-testnet",
+    "name": "TON Testnet",
+    "url": "https://t.me/testgiver_ton_bot",
+    "logo": "",
+    "meta": "test TON · Telegram bot @testgiver_ton_bot",
+    "visible": true
+   },
+   {
+    "id": "tron-nile",
+    "name": "Tron Nile",
+    "url": "https://nileex.io/join/getJoinPage",
+    "logo": "",
+    "meta": "test TRX & USDT",
+    "visible": true
+   },
+   {
+    "id": "unichain-sepolia",
+    "name": "Unichain Sepolia",
+    "url": "https://www.alchemy.com/faucets/unichain-sepolia",
+    "logo": "",
+    "meta": "Chain ID 1301 · 0.1 test ETH / 24h · Alchemy faucet",
+    "visible": true
+   },
+   {
+    "id": "world-chain-sepolia",
+    "name": "World Chain Sepolia",
+    "url": "https://www.alchemy.com/faucets/world-chain-sepolia",
+    "logo": "",
+    "meta": "Chain ID 4801 · 0.1 test ETH / 24h · Alchemy faucet",
+    "visible": true
+   },
+   {
+    "id": "zksync-era-sepolia",
+    "name": "zkSync Era Sepolia",
+    "url": "https://portal.zksync.io/faucet",
+    "logo": "",
+    "meta": "Chain ID 300 · test ETH",
+    "visible": true
+   }
+  ]
+ }
+}
