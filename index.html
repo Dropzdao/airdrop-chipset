@@ -1622,7 +1622,9 @@ padding: 5px 12px; background: #ffffff;
         </form>
 
       </section>
+      <button type="button" class="code-btn" id="nextBtn" style="margin:16px">Next page</button>
 
+      <div id="page2" hidden>
       <header class="hero">
         <div class="hero-top">
           <span class="hero-eyebrow" id="heroEyebrow"><span class="tick"></span><span>Welcome to our official website</span></span>
@@ -1830,6 +1832,8 @@ padding: 5px 12px; background: #ffffff;
         </div>
         <div class="foot-bottom">© 2026 Airdrop Chipset. All rights reserved. By accessing and using this website, you agree to be bound by our Terms &amp; Conditions and Privacy Policy. Nothing on this website constitutes financial advice.</div>
       </footer>
+      <button type="button" class="code-btn" id="backBtn" style="margin:16px">Back</button>
+      </div>
     </div>
 
     <!-- Airdrop page: clicking the three-line button leaves the
@@ -3212,5 +3216,9 @@ padding: 5px 12px; background: #ffffff;
         route();
       })();
     </script>
-  </body>
+  <script>
+document.getElementById('nextBtn').addEventListener('click',function(){document.querySelector('.join-card').hidden=true;this.hidden=true;document.getElementById('page2').hidden=false;window.scrollTo(0,0);});
+document.getElementById('backBtn').addEventListener('click',function(){document.getElementById('page2').hidden=true;document.querySelector('.join-card').hidden=false;document.getElementById('nextBtn').hidden=false;window.scrollTo(0,0);});
+</script>
+</body>
 </html>
