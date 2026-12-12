@@ -1717,13 +1717,17 @@ padding: 5px 12px; background: #ffffff;
               <div class="step-main">
                 <h3>Follow us on X</h3>
                 <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Open X</a>
+                <div class="field">
+                  <label class="lbl" for="xusername"><span>X Username</span> <span class="req">*</span></label>
+                  <input type="text" id="xusername" name="xusername" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                  <div class="err" id="err-xusername">Enter your real X username without @: 4–15 characters, only letters, numbers, and underscores.</div>
+                </div>
               </div>
             </article>
             <article class="step">
               <div class="step-num">3</div>
               <div class="step-main">
-                <h3>Submit Telegram Username</h3>
-                <div class="field">
+                                <div class="field">
                   <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
                   <input type="text" id="telegram" name="telegram" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="err-telegram tg-status" />
                   <div class="err" id="err-telegram">Enter your real Telegram username without @: 5–32 characters, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
@@ -1738,8 +1742,7 @@ padding: 5px 12px; background: #ffffff;
             <article class="step">
               <div class="step-num">4</div>
               <div class="step-main">
-                <h3>Submit Gmail</h3>
-                <div class="field">
+                                <div class="field">
                   <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
                   <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
                   <div class="code-row"><button type="button" class="code-btn" id="sendCodeBtn">Send code</button><input type="text" id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" /></div><div class="code-status" id="codeStatus" role="status" aria-live="polite"></div>
@@ -2430,7 +2433,7 @@ padding: 5px 12px; background: #ffffff;
         }
 
 
-        var FIELD_IDS = ['fullname', 'gmail', 'telegram'];
+        var FIELD_IDS = ['fullname', 'xusername', 'gmail', 'telegram'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
@@ -2471,6 +2474,7 @@ padding: 5px 12px; background: #ffffff;
           if (name.indexOf('__') !== -1) return false;
           return true;
         }
+        function isValidX(v) { var n=String(v||'').trim().replace(/^@+/,''); return /^[A-Za-z0-9_]{4,15}$/.test(n); }
         function isValidFullName(v) {
           var letters = String(v || '').replace(/[^A-Za-z\u00C0-\u024F]/g, '');
           return letters.length >= 3;
@@ -2670,7 +2674,7 @@ padding: 5px 12px; background: #ffffff;
            registered, the ownership confirmation is ticked, and
            Turnstile has verified the visitor. */
         function allFieldsValid() {
-          return isValidFullName(inputs.fullname.value) &&
+          return isValidFullName(inputs.fullname.value) && isValidX(inputs.xusername.value) &&
                  isValidGmail(inputs.gmail.value) && emailVerified &&
                  isValidTelegram(inputs.telegram.value) &&
                  tgIsRegistered();
@@ -2686,6 +2690,7 @@ padding: 5px 12px; background: #ffffff;
         Object.keys(inputs).forEach(function (id) {
           inputs[id].addEventListener('input', function () {
             if (id === 'gmail' && inputs.gmail.value.trim().toLowerCase() !== verifiedEmail) { emailVerified = false; }
+            if (id === 'xusername') { inputs[id].value = inputs[id].value.replace(/^@+/, ''); }
             if (id === 'telegram') {
               /* No "@" in this field (owner's instruction): one
                  typed or pasted at the start is removed right
@@ -2707,6 +2712,7 @@ padding: 5px 12px; background: #ffffff;
             if (err && err.classList.contains('show')) {
               var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
                      : id === 'gmail' ? isValidGmail(inputs[id].value)
+                     : id === 'xusername' ? isValidX(inputs[id].value)
                      : isValidTelegram(inputs[id].value);
               if (ok) hideErr(id);
             }
@@ -2719,6 +2725,7 @@ padding: 5px 12px; background: #ffffff;
             if (inputs[id].value.trim()) {
               var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
                      : id === 'gmail' ? isValidGmail(inputs[id].value)
+                     : id === 'xusername' ? isValidX(inputs[id].value)
                      : isValidTelegram(inputs[id].value);
               if (ok) hideErr(id); else showErr(id);
               /* Field finished and format is right: check the
@@ -2780,6 +2787,7 @@ padding: 5px 12px; background: #ffffff;
         /* ---------- Submit ---------- */
         var VALIDATORS = {
           fullname:     isValidFullName,
+          xusername:    isValidX,
           gmail:        isValidGmail,
           telegram:     isValidTelegram
         };
