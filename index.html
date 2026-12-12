@@ -150,7 +150,14 @@
       }
 
       .wrap {
-        width: 100%; max-width: none; margin: 0; padding: 0; background: #ffffff;
+        width: 100%; max-width: none; margin: 0; padding: 0;
+        /* Footer tint, not white: every section paints its own
+           background edge to edge, so this only shows in any
+           leftover screen height below the compact footer on a
+           phone, where it continues the footer tint seamlessly
+           to the bottom edge instead of leaving a white void
+           under a floating sheet. */
+        background: #f7faff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
       img { max-width: 100%; }
@@ -264,17 +271,22 @@ padding: 7px 14px; background: #ffffff;
          sits under the logo inside the band, centred between two
          fading gold hairlines. */
       .hero-emblem {
-        margin: 22px -40px 0;
+        margin: 26px -40px 0;
         background: linear-gradient(150deg, #16233f, #0a1120);
-        padding: 34px 40px 30px;
+        padding: 72px 40px 64px;
         pointer-events: none;
       }
-      .hero-emblem-inner { max-width: 440px; margin: 0 auto; }
+      /* The big logo runs much wider now (owner's instruction):
+         at 960px the emblem + wordmark fill most of the band's
+         width and the taller band fills more of the page, so the
+         scaled-down desktop layout on a phone leaves far less
+         empty space in the footer below. */
+      .hero-emblem-inner { max-width: 960px; margin: 0 auto; }
       .hero-emblem img { display: block; width: 100%; height: auto; box-shadow: none; filter: none; }
       .hero-for-everyone {
         display: flex; align-items: center; gap: 16px;
-        margin-top: 13px;
-        font-size: 13.5px; font-weight: 700; letter-spacing: .38em;
+        margin-top: 20px;
+        font-size: 16px; font-weight: 700; letter-spacing: .38em;
         text-indent: .38em; white-space: nowrap;
         color: #ffffff;
       }
@@ -712,19 +724,21 @@ padding: 7px 14px; background: #ffffff;
         border: 0; border-top: 1px solid var(--hero-line);
         border-radius: 0;
         box-shadow: none;
-        padding: 30px 40px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        /* Grows to fill any leftover screen height (the scaled
-           desktop layout is shorter than a phone screen), so the
-           footer tint runs right down to the bottom edge instead
-           of ending mid-screen over blank white. The copyright
-           line anchors to the very bottom via margin-top: auto
-           on .foot-bottom. */
-        flex: 1 0 auto; display: flex; flex-direction: column;
+        padding: 28px 40px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        /* Compact natural height (owner's instruction): the
+           footer no longer stretches to fill leftover screen
+           height, which left a wide empty gap between the
+           social logos and the copyright line on a phone. The
+           copyright now sits right under the social row, and
+           any leftover height below the footer is painted the
+           same footer tint by .wrap, so the sheet still runs
+           flush to the bottom edge and never floats. */
+        flex: none; display: flex; flex-direction: column;
       }
       .foot-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 16px; letter-spacing: .06em; }
       .foot-brand img { display: block; height: 32px; width: auto; border-radius: 9px; flex: none; background: linear-gradient(150deg, #16233f, #0a1120); padding: 4px 5px; box-sizing: content-box; box-shadow: none; filter: none; }
       .foot-about p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--hero-soft); }
-      .foot-social { display: flex; align-items: center; gap: 12px; margin-top: 12px; margin-bottom: 20px; }
+      .foot-social { display: flex; align-items: center; gap: 12px; margin-top: 12px; margin-bottom: 16px; }
       .foot-social a {
         width: 48px; height: 48px; min-height: 48px; flex: none; border-radius: 50%;
         border: 1px solid var(--gold-line); background: #ffffff;
@@ -765,10 +779,11 @@ padding: 7px 14px; background: #ffffff;
         border: 1px solid var(--gold-line); box-shadow: none;
       }
       .foot-bottom {
-        /* auto top margin anchors the copyright line to the
-           bottom edge when the footer stretches (see above);
-           the 20px minimum gap comes from .foot-social. */
-        margin-top: auto; padding-top: 14px; border-top: 1px solid var(--hero-line);
+        /* Directly under the social row (16px gap from
+           .foot-social) — no auto margin pushing it to the
+           bottom of a stretched footer, so no wide empty
+           space opens up below Support contact. */
+        margin-top: 0; padding-top: 14px; border-top: 1px solid var(--hero-line);
         font-size: 13px; color: var(--hero-soft); line-height: 1.6;
       }
 
