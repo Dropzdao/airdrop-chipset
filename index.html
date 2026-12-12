@@ -4158,6 +4158,7 @@ body.wallet-open #bottomNav button:focus-visible{outline-color:#ffffff}
 #bottomNav button{color:#43536e}
 #bottomNav button svg{stroke-width:2.1}
 </style>
+<style>#airdropBackBtn,.back-btn{transition:none!important;animation:none!important;transform:none!important}</style>
 <style>body.menu-open #bottomNav{display:none!important}</style>
 <style>html:not(.joined-restored) #page2,html:not(.joined-restored) #bottomNav{display:none!important}</style>
 <style>#bottomNav button span{font-size:10px;white-space:nowrap}#bottomNav button{padding-left:1px;padding-right:1px}</style>
@@ -4166,7 +4167,7 @@ body.wallet-open #bottomNav button:focus-visible{outline-color:#ffffff}
 function setBottomActive(name){document.querySelectorAll('[data-bottom]').forEach(function(b){var on=b.dataset.bottom===name;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
 document.querySelectorAll('[data-bottom]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.bottom==='home'){document.body.classList.remove('wallet-open');document.body.classList.remove('menu-open');document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display='none';});document.querySelectorAll('#tabBar button').forEach(function(y){y.style.display='';y.style.background='#fff';y.style.color='#16233f';});setBottomActive('home');window.scrollTo(0,0);return;}document.body.classList.remove('menu-open');window.__fromBottom=true;var m=document.getElementById('menuBtn');if(m)m.click();window.__fromBottom=false;var t=document.querySelector('[data-go="'+b.dataset.bottom+'"]');if(t)t.click();setBottomActive(b.dataset.bottom);});});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){setBottomActive(b.dataset.go);});});
-var mb=document.getElementById('menuBtn');if(mb)mb.addEventListener('click',function(){setBottomActive(null);if(!window.__fromBottom)document.body.classList.add('menu-open');});var ab=document.getElementById('airdropBackBtn');if(ab)ab.addEventListener('click',function(){document.body.classList.remove('menu-open');});
+var mb=document.getElementById('menuBtn');if(mb)mb.addEventListener('click',function(){setBottomActive(null);if(!window.__fromBottom)document.body.classList.add('menu-open');});var ab=document.getElementById('airdropBackBtn');if(ab)ab.addEventListener('click',function(){document.body.classList.remove('menu-open');document.documentElement.style.scrollBehavior='auto';});
 setInterval(function(){var p=document.getElementById('page2');var n=document.getElementById('bottomNav');if(p&&n)n.hidden=p.hidden;},500);
 </script>
 <script src="/site-admin.js" defer></script>
