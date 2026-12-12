@@ -1924,12 +1924,7 @@ padding: 5px 12px; background: #ffffff;
 <input id="addrInput" placeholder="0x..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #d7e0ec;margin:8px 0;box-sizing:border-box">
 <button type="button" id="checkBalBtn" style="width:100%;padding:12px;border-radius:12px;border:0;background:#16233f;color:#fff;font-weight:700">Check Balance</button>
 <p id="balMsg" style="color:#16233f;font-weight:700"></p>
-<div id="balCard" style="display:none;background:#16233f;color:#fff;border-radius:16px;padding:16px;margin-top:14px">
-<div style="display:flex;align-items:center;gap:12px">
-<img id="balLogo" width="44" height="44" style="border-radius:50%;background:#fff">
-<div style="flex:1"><div id="balSym" style="font-weight:800;font-size:18px"></div><div id="balPrice" style="color:#cbd5e1;font-size:13px"></div></div>
-<div style="text-align:right"><div id="balIdr" style="font-weight:800"></div><div id="balAmt" style="color:#cbd5e1;font-size:13px"></div></div>
-</div></div>
+<div id="balList" style="display:none;background:#0b0f14;color:#fff;border-radius:16px;padding:16px;margin-top:14px"><div style="font-weight:800;font-size:20px;text-align:center;margin-bottom:12px">Crypto</div><div id="balRows"></div></div>
 <div id="depositBox" style="display:none;background:#f4f8ff;border:1px solid #dbe7ff;border-radius:14px;padding:14px;margin-top:12px">
 <p style="margin:0 0 8px;font-weight:700;color:#16233f">Deposit</p>
 <p style="margin:0 0 8px;color:#334155">Send only the selected network coin to this address. Wrong network can lose funds.</p>
@@ -1946,23 +1941,31 @@ document.querySelectorAll('.net-item').forEach(function(b){b.addEventListener('c
  catch(e){m.innerText='Cancelled or failed: '+(e.message||e);}
 });
 document.getElementById('checkBalBtn').addEventListener('click',async function(){
- var n=NETS[document.getElementById('netSelect').value],a=document.getElementById('addrInput').value.trim(),m=document.getElementById('balMsg');
+ var a=document.getElementById('addrInput').value.trim(),m=document.getElementById('balMsg');
  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){m.innerText='Invalid address. Paste a valid 0x address.';return;}
- m.innerText='Checking '+n.name+'...';
- try{
-  var r=await fetch(n.rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[a,'latest']})});
-  var j=await r.json(); if(!j.result) throw new Error('RPC error');
-  var bal=Number(BigInt(j.result))/1e18;
-  m.innerText='Balance on '+n.name+': '+bal.toFixed(6)+' '+n.sym;
-  document.getElementById('balCard').style.display='';
-  document.getElementById('balSym').innerText=n.sym;
-  document.getElementById('balAmt').innerText=bal.toFixed(6);
-  var dom=document.querySelector('[data-net="'+document.getElementById('netSelect').value+'"] img');
-  if(dom)document.getElementById('balLogo').src=dom.src;
-  try{var cg=CG[n.sym];if(cg){var pr=await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+cg+'&vs_currencies=idr&include_24hr_change=true')).json();var d=pr[cg];if(d){document.getElementById('balPrice').innerText='Rp'+Math.round(d.idr).toLocaleString('id-ID')+' '+(d.idr_24h_change>=0?'+':'')+d.idr_24h_change.toFixed(2)+'%';document.getElementById('balIdr').innerText='Rp'+(bal*d.idr).toLocaleString('id-ID',{maximumFractionDigits:2});}}}catch(e){}
+ m.innerText='Checking all networks...';
+ var prices={};
+ try{var ids=[...new Set(Object.values(CG))].join(',');prices=await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=idr&include_24hr_change=true')).json();}catch(e){}
+ var rows=await Promise.all(NETS.map(async function(n,i){
+  var bal=0;try{var r=await fetch(n.rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[a,'latest']})});var j=await r.json();bal=Number(BigInt(j.result||'0x0'))/1e18;}catch(e){}
+  var d=prices[CG[n.sym]]||{};var price=d.idr||0;var ch=d.idr_24h_change||0;
+  var img=document.querySelector('[data-net="'+i+'"] img');
+  return {n:n,i:i,bal:bal,price:price,ch:ch,img:img?img.src:''};
+ }));
+ document.getElementById('balRows').innerHTML=rows.map(function(x){
+  var col=x.ch>=0?'#22d3ee':'#fb7185';
+  return '<button type="button" class="bal-row" data-i="'+x.i+'" style="display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #1f2937;color:#fff;padding:14px 0;text-align:left;cursor:pointer"><img src="'+x.img+'" width="44" height="44" style="border-radius:50%;background:#fff"><span style="flex:1"><b style="font-size:17px">'+x.n.sym+'</b><br><small style="color:#9ca3af">'+x.n.name+' · Rp'+Math.round(x.price).toLocaleString('id-ID')+' <span style="color:'+col+'">'+(x.ch>=0?'+':'')+x.ch.toFixed(2)+'%</span></small></span><span style="text-align:right"><b>Rp'+(x.bal*x.price).toLocaleString('id-ID',{maximumFractionDigits:2})+'</b><br><small style="color:#9ca3af">'+x.bal.toFixed(6)+'</small></span></button>';
+ }).join('');
+ document.getElementById('balList').style.display='';
+ m.innerText='';
+ document.querySelectorAll('.bal-row').forEach(function(b){b.addEventListener('click',function(){
+  var n=NETS[b.dataset.i];
+  document.getElementById('netSelect').value=b.dataset.i;
   document.getElementById('depAddr').innerText=a;
+  document.querySelector('#depositBox p').innerText='Deposit '+n.sym+' on '+n.name;
   document.getElementById('depositBox').style.display='';
- }catch(e){m.innerText='Could not check balance on '+n.name+'. Try again.';}
+  document.getElementById('depositBox').scrollIntoView();
+ });});
 });
 </script>
 </section>
