@@ -735,6 +735,30 @@ padding: 5px 12px; background: #ffffff;
       input.invalid { border-color: var(--danger); }
       .err { display: none; font-size: 13px; color: var(--danger); margin-top: 6px; font-weight: 600; }
       .err.show { display: block; }
+      /* Telegram registration check status, under the username
+         field: neutral while checking, green once the username
+         is confirmed registered, red when it is not registered
+         or the check could not be completed. */
+      .tg-status {
+        display: none; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+        font-size: 13px; font-weight: 600; line-height: 1.45; margin-top: 6px;
+        color: var(--ink-soft);
+      }
+      .tg-status.show { display: flex; }
+      .tg-status.ok { color: #146c43; }
+      .tg-status.bad { color: var(--danger); }
+      .tg-status .tg-check {
+        flex: none; display: grid; place-items: center;
+        width: 18px; height: 18px; border-radius: 50%;
+        background: rgba(29, 164, 99, .16); color: #146c43;
+      }
+      .tg-retry {
+        border: 0; background: none; padding: 2px 0; cursor: pointer;
+        font: inherit; font-size: 13px; font-weight: 700;
+        color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px;
+      }
+      .tg-retry[hidden] { display: none; }
+      .tg-retry:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; border-radius: 4px; }
 
       /* ---------- Human verification — Cloudflare Turnstile ----------
          The real Turnstile widget renders its own iframe inside
@@ -1705,8 +1729,13 @@ padding: 5px 12px; background: #ffffff;
                 <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram</a>
                 <div class="field">
                   <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
-                  <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
-                  <div class="err" id="err-telegram">Enter your real Telegram username: 5–32 characters after @, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
+                  <input type="text" id="telegram" name="telegram" placeholder="dzao_web3" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="err-telegram tg-status" />
+                  <div class="err" id="err-telegram">Enter your real Telegram username without @: 5–32 characters, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.</div>
+                  <div class="tg-status" id="tg-status" role="status" aria-live="polite">
+                    <span class="tg-check" id="tg-check" hidden aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span id="tg-status-text"></span>
+                    <button type="button" class="tg-retry" id="tg-retry" hidden>Try again</button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -2387,8 +2416,8 @@ padding: 5px 12px; background: #ffffff;
           step4Title: 'Join our Telegram group',
           goTelegram: 'Open Telegram', goTelegramGroup: 'Open Telegram Group',
           lblFullName: 'Full Name', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
-          phFullName: 'Your full name', phHandle: '@username', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
-          errTelegram: 'Enter your real Telegram username: 5–32 characters after @, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.',
+          phFullName: 'Your full name', phHandle: 'dzao_web3', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
+          errTelegram: 'Enter your real Telegram username without @: 5–32 characters, starting with a letter, only letters, numbers, and single underscores — no leading, trailing, or double underscores.',
           errFullName: 'Please enter your real full name (at least 3 letters).',
           errGmail: 'Enter your real Gmail address: at least 6 characters before @gmail.com, only letters, numbers, and single dots — no leading, trailing, or double dots, and no fake patterns like qwerty or 123456.',
           submitBtn: 'Join the Community',
@@ -2428,17 +2457,19 @@ padding: 5px 12px; background: #ffffff;
         /* Strict format validation (owner's instruction): a made-up
            Gmail / Telegram username must be rejected here, before
            the form can be submitted. This checks the real format
-           rules of each service plus obvious fake patterns; it
-           cannot prove ownership (that would need a verification
-           code), which is why the confirmation checkbox below is
-           also required. */
+           rules of each service plus obvious fake patterns. The
+           Telegram username is entered WITHOUT "@" (owner's
+           instruction): a leading "@" typed or pasted in is
+           stripped automatically, and whether the username is
+           actually registered on Telegram is checked against
+           /api/check-telegram below. Neither check proves
+           ownership (that would need a verification code), which
+           is why the confirmation checkbox below is also required. */
         function normalizeTelegram(v) {
-          var t = String(v || '').trim();
-          if (t && t.charAt(0) !== '@') t = '@' + t;
-          return t;
+          return String(v || '').trim().replace(/^@+/, '');
         }
         function isValidTelegram(v) {
-          var name = normalizeTelegram(v).slice(1);
+          var name = normalizeTelegram(v);
           if (name.length < 5 || name.length > 32) return false;
           if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) return false;
           if (name.charAt(name.length - 1) === '_') return false;
@@ -2465,6 +2496,118 @@ padding: 5px 12px; background: #ffffff;
             if (bare.indexOf(fake[i]) !== -1) return false;
           }
           return true;
+        }
+
+        /* ---------- Telegram registration check ----------
+           A username that is not registered on Telegram at all
+           must be rejected (owner's instruction — this is about
+           the username existing, not about joining the channel
+           or group). The check runs when the field is finished
+           (blur) and again on submit, against the serverless
+           endpoint GET /api/check-telegram?username=<username>
+           (username without "@"), which answers JSON
+           {registered: true/false}. Submit stays locked until
+           the current username is confirmed registered. If the
+           check itself fails (network, timeout, no API in a
+           preview environment), the form is not blocked for
+           good: "Could not verify, try again" is shown with a
+           retry button, and editing the field or leaving it
+           again re-runs the check — but submit stays locked
+           until a check succeeds. */
+        var tgStatusEl = byId('tg-status');
+        var tgStatusText = byId('tg-status-text');
+        var tgCheckIcon = byId('tg-check');
+        var tgRetryBtn = byId('tg-retry');
+        var tgCheck = { username: '', status: 'idle' }; /* idle | checking | registered | not-registered | error */
+        var tgCheckSeq = 0;
+        var tgCheckPromise = null;
+
+        function tgKey(v) { return normalizeTelegram(v).toLowerCase(); }
+        function tgIsRegistered() {
+          return tgCheck.status === 'registered' && tgCheck.username !== '' &&
+                 tgCheck.username === tgKey(inputs.telegram.value);
+        }
+        function renderTgStatus() {
+          if (!tgStatusEl || !tgStatusText) return;
+          var s = tgCheck.status;
+          if (s === 'idle') {
+            tgStatusEl.className = 'tg-status';
+            tgStatusText.textContent = '';
+            if (tgCheckIcon) tgCheckIcon.hidden = true;
+            if (tgRetryBtn) tgRetryBtn.hidden = true;
+            return;
+          }
+          tgStatusEl.className = 'tg-status show' +
+            (s === 'registered' ? ' ok' : s === 'checking' ? '' : ' bad');
+          if (tgCheckIcon) tgCheckIcon.hidden = s !== 'registered';
+          if (tgRetryBtn) tgRetryBtn.hidden = s !== 'error';
+          tgStatusText.textContent =
+            s === 'checking' ? 'Checking username…' :
+            s === 'registered' ? 'Registered' :
+            s === 'not-registered' ? 'This Telegram username is not registered.' :
+            'Could not verify, try again.';
+          if (s === 'not-registered' || s === 'error') inputs.telegram.classList.add('invalid');
+          else inputs.telegram.classList.remove('invalid');
+        }
+        function resetTgCheck() {
+          tgCheckSeq++;
+          tgCheck = { username: '', status: 'idle' };
+          tgCheckPromise = null;
+          renderTgStatus();
+        }
+        function checkTelegramRegistration(force) {
+          var username = normalizeTelegram(inputs.telegram.value);
+          var key = username.toLowerCase();
+          if (!isValidTelegram(username)) {
+            resetTgCheck();
+            updateSubmitState();
+            return Promise.resolve(false);
+          }
+          if (!force && tgCheck.username === key && tgCheck.status === 'registered') return Promise.resolve(true);
+          if (tgCheck.username === key && tgCheck.status === 'checking' && tgCheckPromise) return tgCheckPromise;
+          var seq = ++tgCheckSeq;
+          tgCheck = { username: key, status: 'checking' };
+          renderTgStatus();
+          updateSubmitState();
+          if (typeof fetch !== 'function') {
+            tgCheck = { username: key, status: 'error' };
+            renderTgStatus();
+            updateSubmitState();
+            return Promise.resolve(false);
+          }
+          var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var timer = controller ? window.setTimeout(function () { controller.abort(); }, 8000) : null;
+          tgCheckPromise = fetch('/api/check-telegram?username=' + encodeURIComponent(username), {
+              headers: { 'Accept': 'application/json' },
+              signal: controller ? controller.signal : undefined
+            })
+            .then(function (res) {
+              if (!res.ok) throw new Error('telegram check failed');
+              return res.json();
+            })
+            .then(function (data) {
+              if (!data || typeof data.registered !== 'boolean') throw new Error('telegram check failed');
+              if (seq !== tgCheckSeq || tgKey(inputs.telegram.value) !== key) return false;
+              tgCheck = { username: key, status: data.registered ? 'registered' : 'not-registered' };
+              renderTgStatus();
+              updateSubmitState();
+              return data.registered;
+            })
+            .catch(function () {
+              if (seq !== tgCheckSeq || tgKey(inputs.telegram.value) !== key) return false;
+              tgCheck = { username: key, status: 'error' };
+              renderTgStatus();
+              updateSubmitState();
+              return false;
+            })
+            .then(function (result) {
+              if (timer) window.clearTimeout(timer);
+              return result;
+            });
+          return tgCheckPromise;
+        }
+        if (tgRetryBtn) {
+          tgRetryBtn.addEventListener('click', function () { checkTelegramRegistration(); });
         }
 
         /* ---------- Human verification — Cloudflare Turnstile ----------
@@ -2496,12 +2639,14 @@ padding: 5px 12px; background: #ffffff;
           if (turnstileEl) turnstileEl.classList.remove('invalid');
         }
         /* Submit stays locked until every field passes the strict
-           format checks, the ownership confirmation is ticked,
-           and Turnstile has verified the visitor. */
+           format checks, the Telegram username is confirmed
+           registered, the ownership confirmation is ticked, and
+           Turnstile has verified the visitor. */
         function allFieldsValid() {
           return isValidFullName(inputs.fullname.value) &&
                  isValidGmail(inputs.gmail.value) &&
-                 isValidTelegram(inputs.telegram.value);
+                 isValidTelegram(inputs.telegram.value) &&
+                 tgIsRegistered();
         }
         function updateSubmitState() {
           if (!submitBtn) return;
@@ -2513,6 +2658,23 @@ padding: 5px 12px; background: #ffffff;
         }
         Object.keys(inputs).forEach(function (id) {
           inputs[id].addEventListener('input', function () {
+            if (id === 'telegram') {
+              /* No "@" in this field (owner's instruction): one
+                 typed or pasted at the start is removed right
+                 away, keeping the caret where it was. */
+              var stripped = inputs[id].value.replace(/^@+/, '');
+              if (stripped !== inputs[id].value) {
+                var caret = inputs[id].selectionStart;
+                var removed = inputs[id].value.length - stripped.length;
+                inputs[id].value = stripped;
+                if (caret !== null && caret !== undefined) {
+                  try { inputs[id].setSelectionRange(Math.max(0, caret - removed), Math.max(0, caret - removed)); } catch (e) { /* caret unavailable */ }
+                }
+              }
+              /* Any edit means the previous registration result
+                 no longer applies to what is in the field. */
+              if (tgCheck.username !== tgKey(inputs[id].value)) resetTgCheck();
+            }
             var err = byId('err-' + id);
             if (err && err.classList.contains('show')) {
               var ok = id === 'fullname' ? isValidFullName(inputs[id].value)
@@ -2531,6 +2693,9 @@ padding: 5px 12px; background: #ffffff;
                      : id === 'gmail' ? isValidGmail(inputs[id].value)
                      : isValidTelegram(inputs[id].value);
               if (ok) hideErr(id); else showErr(id);
+              /* Field finished and format is right: check the
+                 username is actually registered on Telegram. */
+              if (id === 'telegram' && ok) checkTelegramRegistration();
             }
             updateSubmitState();
           });
@@ -2591,7 +2756,7 @@ padding: 5px 12px; background: #ffffff;
           telegram:     isValidTelegram
         };
 
-        form.addEventListener('submit', function (ev) {
+        form.addEventListener('submit', async function (ev) {
           ev.preventDefault();
 
           inputs.telegram.value = normalizeTelegram(inputs.telegram.value);
@@ -2622,6 +2787,23 @@ padding: 5px 12px; background: #ffffff;
           if (!allOk) {
             updateSubmitState();
             if (firstBad) firstBad.focus();
+            return;
+          }
+
+          /* Registration gate: the username is checked against
+             Telegram again on submit (forced, even if the blur
+             check already passed). Not registered, or the check
+             could not be completed, and the submission stops
+             here with the message under the field. */
+          var registered = await checkTelegramRegistration(true);
+          if (!registered || !tgIsRegistered()) {
+            updateSubmitState();
+            inputs.telegram.focus();
+            return;
+          }
+          /* Nothing may have changed while the check was running. */
+          if (!confirmOwn || !confirmOwn.checked || !allFieldsValid()) {
+            updateSubmitState();
             return;
           }
 
@@ -2818,7 +3000,7 @@ padding: 5px 12px; background: #ffffff;
               '<h3>Common problems</h3>' +
               '<ul>' +
               '<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces.</li>' +
-              '<li><b>Telegram username rejected.</b> It must start with <span class="mono">@</span> and use only letters, numbers, and underscores, exactly as it appears on your Telegram profile.</li>' +
+              '<li><b>Telegram username rejected.</b> Enter it without <span class="mono">@</span>, using only letters, numbers, and single underscores, exactly as it appears on your Telegram profile. The username must be registered on Telegram — an unregistered username is rejected.</li>' +
               '<li><b>Full name rejected.</b> Enter your full name.</li>' +
               '<li><b>Submit button locked.</b> Complete the human verification first; the button unlocks once verification succeeds.</li>' +
               '</ul>' +
