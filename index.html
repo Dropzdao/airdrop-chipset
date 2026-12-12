@@ -30,7 +30,10 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      /* Safe-area bottom spacing lives inside the footer / detail
+         page padding (see .site-footer and .page), not on body:
+         body padding would leave a white strip below the footer,
+         so the page would end floating above the screen edge. */
 
       :root {
         /* Permanent light: "only light" also keeps form controls,
@@ -81,14 +84,29 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; background-color: var(--bg); color-scheme: only light; }
+      /* The page is glued to the screen edges: no sideways drift
+         while scrolling vertically (overflow-x clip + vertical-only
+         touch panning, pinch-zoom still allowed) and no overscroll
+         bounce/stretch at the top or bottom, so the sheet never
+         feels like it is floating loose when scrolled. */
+      html {
+        scroll-behavior: smooth; background-color: var(--bg); color-scheme: only light;
+        overflow-x: clip; overscroll-behavior: none;
+      }
       body {
         margin: 0;
         font-family: var(--font-sans);
         background: var(--bg);
         color: var(--ink);
+        /* Flex column at least one viewport tall, so the stage
+           below can stretch and the footer always reaches the
+           bottom edge of the screen (see .site-footer). 100vh —
+           not dvh — so the height stays stable while the mobile
+           browser chrome shows/hides during scrolling. */
         min-height: 100vh;
-        min-width: 1280px;
+        display: flex; flex-direction: column;
+        overflow-x: clip; overscroll-behavior: none;
+        touch-action: pan-y pinch-zoom;
         line-height: 1.55;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
@@ -97,27 +115,44 @@
       ::selection { background: var(--accent); color: var(--accent-ink); }
       a { color: var(--link); }
 
-      /* ---------- Fixed desktop stage ----------
-         Desktop mode is locked: all page content lives on a
-         full-width 1280px stage inside a fixed 1280px frame,
-         exactly as on a desktop browser. The stage never shrinks
-         or reflows for narrower screens — on a phone the 1280px
-         viewport (see the meta tag in the head) is scaled down
-         to fit the screen whole, and the reader can pinch-zoom
-         in; on a narrow desktop window the page scrolls sideways
-         instead of restacking. */
-      /* Flush full-bleed stage (owner's instruction): the page
-         background is the same white as every section, and no
-         section carries side margins, gaps, rounded corners, or
-         shadows — top bar, hero, join form, and footer stack
-         edge to edge as one continuous sheet, so scrolling down
-         never shows a card floating over empty space. Internal
-         padding (40px sides) is what keeps text off the edges. */
-      #fitWrap { position: relative; width: 1280px; margin: 0 auto; overflow-x: clip; background: #ffffff; }
-      #fitStage { width: 1280px; margin: 0 auto; background: #ffffff; }
-      body.joined-mode #joinedPage { width: 100%; max-width: 1280px; padding: 16px 40px 36px; }
+      /* ---------- Full-width desktop stage ----------
+         Desktop mode is locked by the 1280px viewport (see the
+         meta tag in the head): on a phone the whole desktop
+         layout is scaled down to fit the screen width whole,
+         and the reader can pinch-zoom in. The stage itself is
+         fluid full-width — never a fixed 1280px box centred
+         with empty space at the sides — so on any screen wider
+         than the layout width the sections still run edge to
+         edge, and on a narrow desktop window the sheet simply
+         narrows instead of scrolling sideways. */
+      /* Flush full-bleed sheet (owner's instruction): no section
+         carries side margins, gaps, rounded corners, or shadows
+         — top bar, hero, join form, and footer stack edge to
+         edge as one continuous sheet, so scrolling never shows
+         a card floating over empty space at the sides. The flex
+         column chain (body -> stage -> wrap -> footer) also
+         stretches the sheet to at least the full screen height:
+         on a phone the scaled-down content is shorter than the
+         screen, and without the stretch the footer stopped
+         mid-screen with a blank white void under it. Internal
+         padding (40px sides) keeps text off the edges. */
+      #fitWrap {
+        position: relative; width: 100%; margin: 0; overflow-x: clip; background: #ffffff;
+        flex: 1 0 auto; display: flex; flex-direction: column;
+      }
+      #fitStage {
+        width: 100%; margin: 0; background: #ffffff;
+        flex: 1 0 auto; display: flex; flex-direction: column;
+      }
+      body.joined-mode #joinedPage {
+        width: 100%; max-width: none;
+        padding: 16px 40px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
 
-      .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0; background: #ffffff; }
+      .wrap {
+        width: 100%; max-width: none; margin: 0; padding: 0; background: #ffffff;
+        flex: 1 0 auto; display: flex; flex-direction: column;
+      }
       img { max-width: 100%; }
       p, h1, h2, h3, li, .section-sub, .lede { overflow-wrap: break-word; }
 
@@ -148,7 +183,7 @@
       .menu-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       .menu-panel {
         position: absolute; top: calc(100% + 12px); right: 0; z-index: 60;
-        width: 520px;
+        width: 520px; max-width: calc(100vw - 32px);
         background:
           radial-gradient(420px 220px at 92% -20%, rgba(23, 92, 211, .1), rgba(23, 92, 211, 0) 65%),
           linear-gradient(150deg, #ffffff, var(--hero-bg-2) 130%);
@@ -677,12 +712,19 @@ padding: 7px 14px; background: #ffffff;
         border: 0; border-top: 1px solid var(--hero-line);
         border-radius: 0;
         box-shadow: none;
-        padding: 30px 40px 40px;
+        padding: 30px 40px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        /* Grows to fill any leftover screen height (the scaled
+           desktop layout is shorter than a phone screen), so the
+           footer tint runs right down to the bottom edge instead
+           of ending mid-screen over blank white. The copyright
+           line anchors to the very bottom via margin-top: auto
+           on .foot-bottom. */
+        flex: 1 0 auto; display: flex; flex-direction: column;
       }
       .foot-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 16px; letter-spacing: .06em; }
       .foot-brand img { display: block; height: 32px; width: auto; border-radius: 9px; flex: none; background: linear-gradient(150deg, #16233f, #0a1120); padding: 4px 5px; box-sizing: content-box; box-shadow: none; filter: none; }
       .foot-about p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--hero-soft); }
-      .foot-social { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+      .foot-social { display: flex; align-items: center; gap: 12px; margin-top: 12px; margin-bottom: 20px; }
       .foot-social a {
         width: 48px; height: 48px; min-height: 48px; flex: none; border-radius: 50%;
         border: 1px solid var(--gold-line); background: #ffffff;
@@ -723,7 +765,10 @@ padding: 7px 14px; background: #ffffff;
         border: 1px solid var(--gold-line); box-shadow: none;
       }
       .foot-bottom {
-        margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hero-line);
+        /* auto top margin anchors the copyright line to the
+           bottom edge when the footer stretches (see above);
+           the 20px minimum gap comes from .foot-social. */
+        margin-top: auto; padding-top: 14px; border-top: 1px solid var(--hero-line);
         font-size: 13px; color: var(--hero-soft); line-height: 1.6;
       }
 
@@ -731,7 +776,14 @@ padding: 7px 14px; background: #ffffff;
       /* Same outer frame as .wrap, so a detail page starts at exactly
          the same offsets as the home page (the home .wrap is hidden
          entirely while a detail page is shown). */
-      .page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 40px 44px; background: #ffffff; }
+      .page {
+        width: 100%; max-width: none; margin: 0; background: #ffffff;
+        padding: 18px 40px calc(44px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        /* Stretches to the bottom edge like the home sheet, so a
+           short detail/joined page never ends mid-screen with a
+           scrollable blank void under it. */
+        flex: 1 0 auto;
+      }
       /* Detail and joined pages ease in when they are shown, instead
          of snapping in. */
       .page:not([hidden]) { animation: pageIn .38s ease both; }
@@ -825,8 +877,10 @@ padding: 7px 14px; background: #ffffff;
       .joined-card .success p { max-width: 520px; }
 
       /* No tablet/phone media queries: desktop mode is locked on
-         every device (fixed 1280px viewport + fixed 1280px stage
-         above), so nothing restacks or shrinks for small screens. */
+         every device by the fixed 1280px viewport, and the stage
+         above is fluid full-width, so nothing restacks for small
+         screens and nothing floats with empty space at the sides
+         or under the footer. */
     </style>
   </head>
   <body>
