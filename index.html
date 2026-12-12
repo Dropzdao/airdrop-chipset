@@ -412,15 +412,19 @@
         gap: 10px; list-style: none; margin: 10px 0 0; padding: 0;
       }
       .proj-grid li { min-width: 0; }
+      /* Project tiles frameless (owner's instruction): no tile
+         frame/box, no card background — logo, name and status
+         pill sit directly on the panel in a uniform grid cell,
+         same as the onchain logos below. Hover only tints. */
       .proj-tile {
         display: flex; flex-direction: column; align-items: center; text-align: center;
         gap: 7px; height: 100%; min-height: 132px;
         padding: 14px 8px 12px;
-        background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+        background: transparent; border: 0; border-radius: 16px;
         color: var(--ink); text-decoration: none;
-        transition: border-color .15s ease, background .15s ease, transform .12s ease;
+        transition: background .15s ease, transform .12s ease;
       }
-      .proj-tile:hover { border-color: var(--accent); background: #f4f8ff; }
+      .proj-tile:hover { background: #f4f8ff; }
       .proj-tile:active { transform: scale(.97); }
       .proj-tile:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
       /* Logo as-is (owner's instruction): no circle mask, no
