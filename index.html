@@ -739,6 +739,7 @@ padding: 5px 12px; background: #ffffff;
          field: neutral while checking, green once the username
          is confirmed registered, red when it is not registered
          or the check could not be completed. */
+      .code-row{display:flex;gap:8px;margin-top:8px}.code-row input{flex:1}.code-btn{padding:10px 14px;border-radius:10px;border:1px solid #1b4fd8;background:#1b4fd8;color:#fff;font-weight:600;cursor:pointer}.code-btn:disabled{opacity:.5}.code-status{margin-top:6px;font-size:13px}.code-status.ok{color:#146c43}.code-status.bad{color:var(--danger)}
       .tg-status {
         display: none; align-items: center; flex-wrap: wrap; gap: 4px 10px;
         font-size: 13px; font-weight: 600; line-height: 1.45; margin-top: 6px;
@@ -1718,6 +1719,7 @@ padding: 5px 12px; background: #ffffff;
                 <div class="field">
                   <label class="lbl" for="gmail"><span>Gmail Address</span> <span class="req">*</span></label>
                   <input type="email" id="gmail" name="gmail" placeholder="yourname@gmail.com" autocomplete="email" spellcheck="false" />
+                  <div class="code-row"><button type="button" class="code-btn" id="sendCodeBtn">Send code</button><input type="text" id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" /></div><div class="code-status" id="codeStatus" role="status" aria-live="polite"></div>
                   <div class="err" id="err-gmail">Enter your real Gmail address: at least 6 characters before @gmail.com, only letters, numbers, and single dots — no leading, trailing, or double dots, and no fake patterns like qwerty or 123456.</div>
                 </div>
               </div>
@@ -2620,6 +2622,38 @@ padding: 5px 12px; background: #ffffff;
         var confirmOwn   = byId('confirmOwn');
         var confirmRow   = byId('confirmRow');
         var confirmErr   = byId('err-confirm');
+        var emailVerified = false;
+        var emailToken = '';
+        var verifiedEmail = '';
+        var sendCodeBtn = byId('sendCodeBtn');
+        var emailCodeInput = byId('emailCode');
+        var codeStatus = byId('codeStatus');
+        function setCodeStatus(msg, ok) { if (codeStatus) { codeStatus.textContent = msg; codeStatus.className = 'code-status ' + (ok ? 'ok' : 'bad'); } }
+        if (sendCodeBtn) sendCodeBtn.addEventListener('click', async function () {
+          var email = inputs.gmail.value.trim().toLowerCase();
+          if (!isValidGmail(email)) { showErr('gmail'); inputs.gmail.focus(); return; }
+          sendCodeBtn.disabled = true; setCodeStatus('Sending code...', true);
+          try {
+            var r = await fetch('/api/send-email-code', { method: 'POST', headers: {'content-type':'application/json'}, body: JSON.stringify({ email: email }) });
+            var d = await r.json();
+            if (d.ok) { emailToken = d.token; setCodeStatus('Code sent. Check your Gmail inbox.', true); if (emailCodeInput) emailCodeInput.focus(); }
+            else setCodeStatus(d.reason === 'cooldown' ? 'Wait 60 seconds before requesting another code.' : 'Could not send the code. Check the Gmail address and try again.', false);
+          } catch (e) { setCodeStatus('Could not send the code. Try again.', false); }
+          sendCodeBtn.disabled = false;
+        });
+        if (emailCodeInput) emailCodeInput.addEventListener('input', async function () {
+          var code = emailCodeInput.value.replace(/\D/g, '').slice(0, 6);
+          emailCodeInput.value = code;
+          if (code.length !== 6 || !emailToken) return;
+          var email = inputs.gmail.value.trim().toLowerCase();
+          try {
+            var r = await fetch('/api/verify-email-code', { method: 'POST', headers: {'content-type':'application/json'}, body: JSON.stringify({ email: email, code: code, token: emailToken }) });
+            var d = await r.json();
+            if (d.ok) { emailVerified = true; verifiedEmail = email; setCodeStatus('Gmail verified.', true); }
+            else { emailVerified = false; setCodeStatus('Wrong or expired code. Request a new code.', false); }
+          } catch (e) { emailVerified = false; setCodeStatus('Could not verify the code. Try again.', false); }
+          updateSubmitState();
+        });
         var tsProof      = '';
         var tsWidgetId   = null;
         var tsRendered   = false;
@@ -2638,7 +2672,7 @@ padding: 5px 12px; background: #ffffff;
            Turnstile has verified the visitor. */
         function allFieldsValid() {
           return isValidFullName(inputs.fullname.value) &&
-                 isValidGmail(inputs.gmail.value) &&
+                 isValidGmail(inputs.gmail.value) && emailVerified &&
                  isValidTelegram(inputs.telegram.value) &&
                  tgIsRegistered();
         }
@@ -2652,6 +2686,7 @@ padding: 5px 12px; background: #ffffff;
         }
         Object.keys(inputs).forEach(function (id) {
           inputs[id].addEventListener('input', function () {
+            if (id === 'gmail' && inputs.gmail.value.trim().toLowerCase() !== verifiedEmail) { emailVerified = false; }
             if (id === 'telegram') {
               /* No "@" in this field (owner's instruction): one
                  typed or pasted at the start is removed right
