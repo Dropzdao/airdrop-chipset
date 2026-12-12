@@ -1983,9 +1983,54 @@ body.wallet-open .back-btn:hover{border-color:#000000!important;color:#000000!im
 body.wallet-open #airdropPage .menu-panel{background:#ffffff!important;border:1px solid #e5e5e5!important;box-shadow:0 18px 44px -24px rgba(0,0,0,.35)!important}
 body.wallet-open #tabBar button{background:#ffffff!important;color:#000000!important;border-color:#d4d4d4!important}
 body.wallet-open #tabBar button[data-go="wallet"]{background:#000000!important;color:#ffffff!important;border-color:#000000!important}
-body.wallet-open #bottomNav{background:#ffffff!important;border-top-color:#e5e5e5!important}
-body.wallet-open #bottomNav button{color:#000000!important}
-body.wallet-open #bottomNav svg{stroke:#000000!important}
+
+/* Polesan Wallet: hierarki, spasi, detail — tetap hitam/putih/abu */
+.bgw{border-color:rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.bgw .bgw-view{padding:18px 16px 30px}
+.bgw-head{min-height:44px}
+.bgw-head h3{font-size:16.5px;letter-spacing:.015em}
+.bgw-iconbtn{width:42px;height:42px;border-radius:14px;transition:background .15s,transform .1s}
+.bgw-iconbtn:active{transform:scale(.96)}
+.bgw-balance{margin-top:16px;padding:20px 18px 18px;border-color:rgba(255,255,255,.16)}
+.bgw-balance .lbl{color:#a3a3a3;font-size:10.5px}
+.bgw-total{font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-top:8px}
+.bgw-change{min-height:18px;font-variant-numeric:tabular-nums}
+.bgw-acct{margin-top:16px;padding:9px 12px 9px 9px;border-radius:15px;width:100%}
+.bgw-actions{gap:9px;margin:14px 0 4px}
+.bgw-pill{padding:14px 6px 12px;border-radius:17px;font-size:13px;gap:6px;transition:transform .1s,opacity .15s}
+.bgw-pill:active{transform:scale(.97)}
+.bgw-pill .ic{font-size:16px;font-weight:800}
+#bgwTokenList{margin-top:8px}
+.bgw-row{padding:14px;border-radius:17px;margin-top:9px;transition:background .15s,transform .1s}
+.bgw-row:active{transform:scale(.99)}
+.bgw-row .sym{font-size:15.5px;letter-spacing:.01em}
+.bgw-row .val{font-variant-numeric:tabular-nums}
+.bgw-row .amt,.bgw-row .sub{font-variant-numeric:tabular-nums}
+.bgw-logo img.main{border-radius:13px}
+.bgw-manage{margin-top:16px;padding:14px 22px;border-style:solid;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.bgw-manage:active{background:rgba(255,255,255,.12)}
+.bgw-search{border-radius:15px;padding:12px 14px}
+.bgw-search:focus-within{border-color:rgba(255,255,255,.45)}
+.bgw-netrow{padding:14px;border-radius:17px;margin-top:9px}
+.bgw-netrow:active{background:rgba(255,255,255,.10)}
+.bgw-tabs{border-radius:15px;padding:4px}
+.bgw-tabs button{padding:9px 14px;border-radius:11px}
+.bgw-card{border-radius:19px;padding:18px}
+.bgw-detail-bal{font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.bgw-sheet{border-radius:26px 26px 0 0;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.bgw-qr{border-width:1px;border-color:#e5e5e5;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.bgw-field input,.bgw-field textarea,.bgw-field select{border-radius:15px;padding:15px 14px}
+.bgw-field input:focus,.bgw-field textarea:focus,.bgw-field select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.bgw-primary,.bgw-share,.bgw-addnet{border-radius:17px;padding:16px;transition:transform .1s,opacity .15s}
+.bgw-primary:active,.bgw-share:active,.bgw-addnet:active{transform:scale(.985)}
+.bgw-ghost{border-radius:17px;padding:15px}
+.bgw-ghost:active{background:rgba(255,255,255,.10)}
+.bgw-seed div{border-radius:13px;padding:12px 8px}
+.bgw-empty{color:#8a8a8a}
+.bgw-acctrow{border-radius:17px;padding:15px 14px;margin-top:9px}
+.bgw-acctrow:active{background:rgba(255,255,255,.10)}
+.bgw-hist-row{padding:14px 0}
+.bgw :focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <div class="bgw" id="bgwApp">
   <!-- HOME -->
@@ -4161,10 +4206,29 @@ document.querySelectorAll('#tabBar button').forEach(function(b){b.addEventListen
 });});
 document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display='none';});
 </script>
-<nav id="bottomNav" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:#fff;border-top:1px solid #d7e0ec;padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
-<button type="button" data-bottom="community" style="flex:1;background:none;border:0;color:#16233f;font-weight:700;font-size:12px;padding:8px 2px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16233f" stroke-width="2" style="display:block;margin:0 auto 2px"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 2 5 5"/></svg>Community</button><button type="button" data-bottom="airdrop" style="flex:1;background:none;border:0;color:#16233f;font-weight:700;font-size:12px;padding:8px 2px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16233f" stroke-width="2" style="display:block;margin:0 auto 2px"><path d="M12 3a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z"/><path d="M4 11l5 6M20 11l-5 6M12 11v6"/><rect x="9" y="17" width="6" height="4" rx="1"/></svg>Airdrop</button><button type="button" data-bottom="onchain" style="flex:1;background:none;border:0;color:#16233f;font-weight:700;font-size:11px;white-space:nowrap;padding:8px 2px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16233f" stroke-width="2" style="display:block;margin:0 auto 2px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>Block Explorer</button><button type="button" data-bottom="faucet" style="flex:1;background:none;border:0;color:#16233f;font-weight:700;font-size:12px;padding:8px 2px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16233f" stroke-width="2" style="display:block;margin:0 auto 2px"><path d="M12 3c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z"/></svg>Faucet</button><button type="button" data-bottom="wallet" style="flex:1;background:none;border:0;color:#16233f;font-weight:700;font-size:12px;padding:8px 2px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16233f" stroke-width="2" style="display:block;margin:0 auto 2px"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="15" r="1" fill="#16233f"/></svg>Wallet</button></nav>
+<style>
+/* Panel menu bawah: melayang, ikon garis satu gaya, tab aktif tegas.
+   Tab situs = navy identitas Airdrop Chipset; tab Wallet aktif =
+   hitam-putih mengikuti tema Wallet. */
+#page2{padding-bottom:118px}
+#bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:2px;width:min(480px,calc(100% - 20px));padding:6px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #d7e0ec;border-radius:22px;box-shadow:0 16px 38px -12px rgba(22,35,63,.35),0 2px 8px rgba(22,35,63,.10);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+#bottomNav[hidden]{display:none}
+#bottomNav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 2px 6px;background:none;border:0;border-radius:16px;color:#7c8aa5;font-size:10.5px;font-weight:700;letter-spacing:.01em;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s,color .18s,transform .1s}
+#bottomNav button svg{width:23px;height:23px;flex:none}
+#bottomNav button:active{transform:scale(.95)}
+#bottomNav button.on{background:#16233f;color:#ffffff;box-shadow:0 8px 18px -8px rgba(22,35,63,.65)}
+#bottomNav button:focus-visible{outline:2px solid #16233f;outline-offset:2px}
+body.wallet-open #bottomNav{background:rgba(10,10,10,.94);border-color:rgba(255,255,255,.18);box-shadow:0 16px 38px -12px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.4)}
+body.wallet-open #bottomNav button{color:#8a8a8a}
+body.wallet-open #bottomNav button.on{background:#ffffff;color:#000000;box-shadow:0 8px 18px -8px rgba(255,255,255,.45)}
+body.wallet-open #bottomNav button:focus-visible{outline-color:#ffffff}
+</style>
+<nav id="bottomNav" hidden aria-label="Menu utama"><button type="button" data-bottom="community" aria-label="Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.3 4.3"/></svg><span>Community</span></button><button type="button" data-bottom="airdrop" aria-label="Airdrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.3 8.3 0 0 1 8.3 8.3H3.7A8.3 8.3 0 0 1 12 3.2z"/><path d="M12 3.2v8.3M7.6 4.6c1.2 1.9 1.9 4.2 2 6.9M16.4 4.6c-1.2 1.9-1.9 4.2-2 6.9"/><path d="M5.2 11.5 9.4 17M18.8 11.5 14.6 17M12 11.5V17"/><rect x="9.3" y="17" width="5.4" height="4" rx="1.2"/></svg><span>Airdrop</span></button><button type="button" data-bottom="onchain" aria-label="Block Explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 20 7.6v8.8L12 20.6 4 16.4V7.6z"/><path d="M4 7.6 12 11.8l8-4.2M12 11.8v8.8"/></svg><span>Block Explorer</span></button><button type="button" data-bottom="faucet" aria-label="Faucet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c2.9 3.9 5.8 7 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 10.4 9.1 7.3 12 3.4z"/><path d="M9.4 14.2a2.7 2.7 0 0 0 2 3"/></svg><span>Faucet</span></button><button type="button" data-bottom="wallet" aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="13" rx="3.2"/><path d="M3.2 9.8h17.6"/><circle cx="16.9" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Wallet</span></button></nav>
 <script>
-document.querySelectorAll('[data-bottom]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('menuBtn');if(m)m.click();var t=document.querySelector('[data-go="'+b.dataset.bottom+'"]');if(t)t.click();});});
+function setBottomActive(name){document.querySelectorAll('[data-bottom]').forEach(function(b){var on=b.dataset.bottom===name;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+document.querySelectorAll('[data-bottom]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('menuBtn');if(m)m.click();var t=document.querySelector('[data-go="'+b.dataset.bottom+'"]');if(t)t.click();setBottomActive(b.dataset.bottom);});});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){setBottomActive(b.dataset.go);});});
+var mb=document.getElementById('menuBtn');if(mb)mb.addEventListener('click',function(){setBottomActive(null);});
 setInterval(function(){var p=document.getElementById('page2');var n=document.getElementById('bottomNav');if(p&&n)n.hidden=p.hidden;},500);
 </script>
 <script src="/site-admin.js" defer></script>
