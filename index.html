@@ -93,23 +93,58 @@
          gets the overscroll gesture it turns into a refresh),
          so only the x axis is locked here. */
       html {
-        scroll-behavior: smooth; background-color: var(--bg); color-scheme: only light;
+        /* No smooth scrolling: every programmatic scroll (route
+           changes, back to top) lands instantly in one step, so
+           the sheet never glides or overshoots on its own while
+           the reader is also scrolling — one motion at a time,
+           no double-layer ghosting. The background is the footer
+           tint, so if the phone's address bar hides and the
+           visible screen grows taller than the document, the
+           strip revealed under the footer continues the footer
+           colour seamlessly instead of flashing white. */
+        background-color: #f7faff; color-scheme: only light;
+        /* The one and only horizontal clip, on the root. Body and
+           the stage wrappers deliberately do not clip again:
+           stacked overflow clips each become their own compositor
+           layer on this scaled-down desktop sheet, and repainting
+           several full-page layers while scrolling is what made
+           the page shake with a doubled, ghosted copy of itself
+           on phone Chrome. One layer, one repaint. */
         overflow-x: clip;
         overscroll-behavior-x: none; overscroll-behavior-y: auto;
+        /* No text autosizing: Chrome's font boosting on a
+           non-mobile viewport inflates some text and reflows the
+           sheet; locked at 100% the layout the reader scrolls is
+           exactly the layout that was painted. */
+        -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
       }
       body {
         margin: 0;
         font-family: var(--font-sans);
         background: var(--bg);
         color: var(--ink);
-        /* Flex column at least one viewport tall, so the stage
+        /* Flex column at least one screen tall, so the stage
            below can stretch and the footer always reaches the
-           bottom edge of the screen (see .site-footer). 100vh —
-           not dvh — so the height stays stable while the mobile
-           browser chrome shows/hides during scrolling. */
+           bottom edge of the screen (see .site-footer).
+           100svh — the SMALL viewport height, address bar shown —
+           never 100vh/100dvh: vh/dvh track the address bar as it
+           hides and reappears during scrolling, so the document
+           height kept changing mid-scroll; when it shrank below
+           the current scroll position the browser clamped the
+           scroll, the bar came back, the height grew again, and
+           the page oscillated up and down with a ghosted double
+           image. svh is fixed for the whole session, so the
+           document height never changes while scrolling and
+           nothing can clamp, jump, or shake. The 100vh line
+           before it is only a fallback for browsers without svh. */
         min-height: 100vh;
+        min-height: 100svh;
         display: flex; flex-direction: column;
-        overflow-x: clip;
+        /* No scroll anchoring: Chrome must never adjust the
+           scroll position on its own to compensate for layout
+           shifts (late images, the verification widget) — that
+           adjustment is another source of mid-scroll jumps. */
+        overflow-anchor: none;
         /* Same split as html: horizontal overscroll locked,
            vertical overscroll auto so pull-to-refresh works.
            No touch-action restriction either — the default
@@ -155,8 +190,14 @@
          of reflowing into a phone layout. On screens wider than
          1280px the stage is still fluid full-width, so sections
          run edge to edge with no empty space at the sides. */
+      /* No overflow clip here either (see the html rule): the
+         root clip alone keeps the sheet glued sideways, and a
+         second full-page clip layer only adds repaint ghosting
+         while scrolling. Nothing inside overflows horizontally
+         anyway — the stage is exactly the locked 1280px layout
+         width or wider. */
       #fitWrap {
-        position: relative; width: 100%; min-width: 1280px; margin: 0; overflow-x: clip; background: #ffffff;
+        position: relative; width: 100%; min-width: 1280px; margin: 0; background: #ffffff;
         flex: 1 0 auto; display: flex; flex-direction: column;
       }
       #fitStage {
@@ -251,7 +292,12 @@
         border-radius: 0;
         box-shadow: none;
         padding: 34px 40px 36px;
-        position: relative; overflow: hidden;
+        /* No overflow clip here either: nothing in the hero
+           extends past its box (the logo band's negative side
+           margins land exactly flush with the hero edges), and
+           another large clip layer only adds scroll repaint
+           ghosting on phones. The root clip is the only one. */
+        position: relative;
       }
       .hero > * { position: relative; }
       .hero-eyebrow {
@@ -292,15 +338,18 @@ padding: 7px 14px; background: #ffffff;
       .hero-emblem {
         margin: 26px -40px 0;
         background: linear-gradient(150deg, #16233f, #0a1120);
-        padding: 72px 40px 64px;
+        padding: 84px 40px 76px;
         pointer-events: none;
       }
-      /* The big logo runs much wider now (owner's instruction):
-         at 960px the emblem + wordmark fill most of the band's
-         width and the taller band fills more of the page, so the
-         scaled-down desktop layout on a phone leaves far less
-         empty space in the footer below. */
-      .hero-emblem-inner { max-width: 960px; margin: 0 auto; }
+      /* The big logo is maximised (owner's instruction): at
+         1100px the emblem + wordmark fill nearly the whole
+         band width (1200px inside the hero padding) and the
+         taller band fills more of the page, so the scaled-down
+         desktop layout on a phone fills the screen, leaves far
+         less empty space below, and the page is comfortably
+         taller than one screen — scrolling always has real
+         travel instead of teetering at the address-bar edge. */
+      .hero-emblem-inner { max-width: 1100px; margin: 0 auto; }
       .hero-emblem img { display: block; width: 100%; height: auto; box-shadow: none; filter: none; }
       .hero-for-everyone {
         display: flex; align-items: center; gap: 16px;
@@ -649,12 +698,20 @@ padding: 7px 14px; background: #ffffff;
          so no piece ever crosses them, behind or in front. After
          5 seconds the confetti layer removes itself, leaving the
          wording and the clean success page. */
+      /* display: none until the celebration actually runs: an
+         always-rendered full-screen fixed layer, even empty and
+         fully transparent, is a second full-page compositor
+         layer the phone must repaint on every scroll frame —
+         exactly the doubled ghost image seen while scrolling.
+         The script adds .show for the 5 seconds of confetti and
+         removes it after, so the layer exists only then. */
       .celebration {
+        display: none;
         position: fixed; inset: 0; z-index: 1;
         pointer-events: none; overflow: hidden;
         opacity: 0; transition: opacity .4s ease;
       }
-      .celebration.show { opacity: 1; }
+      .celebration.show { display: block; opacity: 1; }
       .celebration.out { opacity: 0; }
       /* The joined page paints above the confetti layer, so falling
          pieces can never cover its content. */
