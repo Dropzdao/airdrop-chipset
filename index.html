@@ -1622,7 +1622,6 @@ padding: 5px 12px; background: #ffffff;
         </form>
 
       </section>
-      <button type="button" class="code-btn" id="nextBtn" style="margin:16px">Next page</button>
 
       <div id="page2" hidden>
       <header class="hero">
@@ -1832,7 +1831,6 @@ padding: 5px 12px; background: #ffffff;
         </div>
         <div class="foot-bottom">© 2026 Airdrop Chipset. All rights reserved. By accessing and using this website, you agree to be bound by our Terms &amp; Conditions and Privacy Policy. Nothing on this website constitutes financial advice.</div>
       </footer>
-      <button type="button" class="code-btn" id="backBtn" style="margin:16px">Back</button>
       </div>
     </div>
 
@@ -2871,8 +2869,7 @@ padding: 5px 12px; background: #ffffff;
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the success page on
              its own. */
-          successState.classList.add('show');
-          showJoined();
+          document.querySelector('.join-card').hidden=true;document.getElementById('page2').hidden=false;window.scrollTo(0,0);
         });
 
         /* ---------- Joined page ----------
@@ -3216,9 +3213,5 @@ padding: 5px 12px; background: #ffffff;
         route();
       })();
     </script>
-  <script>
-document.getElementById('nextBtn').addEventListener('click',function(){document.querySelector('.join-card').hidden=true;this.hidden=true;document.getElementById('page2').hidden=false;window.scrollTo(0,0);});
-document.getElementById('backBtn').addEventListener('click',function(){document.getElementById('page2').hidden=true;document.querySelector('.join-card').hidden=false;document.getElementById('nextBtn').hidden=false;window.scrollTo(0,0);});
-</script>
-</body>
+  </body>
 </html>
