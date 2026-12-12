@@ -2867,6 +2867,7 @@ padding: 5px 12px; background: #ffffff;
              so refreshing from here — or coming back later —
              lands on the success page again instead of the
              form. Only the flag is stored, no form data. */
+          try{await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(values)});}catch(e){}
           rememberJoined();
 
           /* Separate page after joining: hide the whole home page
