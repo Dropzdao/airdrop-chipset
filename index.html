@@ -21,6 +21,24 @@
     <script>
       (function () {
         var DESKTOP_WIDTH = 1280;
+        /* Joined status (owner's instruction): once the form has
+           been submitted successfully, a plain "joined" flag is
+           kept in this browser's localStorage (the flag only —
+           none of the submitted form data is stored), so a
+           refresh or a later visit in the same browser goes
+           straight back to the mobile success page instead of
+           starting the form over. It is read here, before first
+           paint, so the success page gets its mobile viewport
+           from the very start and the form never flashes up
+           first. Keep this key in sync with the main script. */
+        var JOINED_KEY = 'airdrop-chipset-joined';
+        var joinedRestored = false;
+        try {
+          joinedRestored = window.localStorage.getItem(JOINED_KEY) === '1';
+        } catch (e) { joinedRestored = false; }
+        if (joinedRestored) {
+          document.documentElement.classList.add('joined-restored');
+        }
         function fitScale() {
           var w = (window.screen && window.screen.width) || 0;
           if (!w || w >= DESKTOP_WIDTH) return 1;
@@ -43,12 +61,36 @@
         if ('scrollRestoration' in window.history) {
           window.history.scrollRestoration = 'manual';
         }
+        function applyMobileViewport() {
+          var meta = document.getElementById('viewportMeta');
+          if (!meta) return;
+          meta.setAttribute('content',
+            'width=device-width, initial-scale=1, viewport-fit=cover');
+        }
         function resetToDesktopFit() {
           /* Exception (owner's instruction): the joined/success
              page runs in mobile mode (device-width viewport, set
              by the main script when that page is shown), so the
              desktop reset must never fight it — not on refresh
-             restore, not on rotation. */
+             restore, not on rotation. The same goes for a
+             refresh after joining: the restored success page
+             stays in mobile mode, never reset to the desktop
+             form sheet. (If a detail page is open instead, the
+             main script has already put the desktop viewport
+             back, and skipping here leaves it as it is.) */
+          /* Re-read the flag too: a page restored from the
+             back/forward cache may predate joining (submitted
+             in another tab since), and its cached copy of the
+             flag would still say not joined. */
+          if (!joinedRestored) {
+            try {
+              joinedRestored = window.localStorage.getItem(JOINED_KEY) === '1';
+            } catch (e) { /* storage unavailable */ }
+            if (joinedRestored) {
+              document.documentElement.classList.add('joined-restored');
+            }
+          }
+          if (joinedRestored) return;
           if (document.body && document.body.classList.contains('joined-mode')) return;
           /* Clamping maximum-scale to the fit scale for a beat
              forces any zoom restored by the browser back out to
@@ -57,11 +99,20 @@
           applyViewport(true);
           window.scrollTo(0, 0);
           window.setTimeout(function () {
+            /* The success page may have taken over in the
+               meantime (joined flag synced in by the main
+               script) — never pull its mobile viewport back
+               to the desktop fit. */
+            if (joinedRestored) return;
+            if (document.body && document.body.classList.contains('joined-mode')) return;
             applyViewport(false);
             window.scrollTo(0, 0);
           }, 350);
         }
-        applyViewport(true);
+        /* Already joined in this browser: start in the success
+           page's mobile mode right away, not the desktop fit. */
+        if (joinedRestored) applyMobileViewport();
+        else applyViewport(true);
         document.addEventListener('DOMContentLoaded', function () { window.scrollTo(0, 0); });
         window.addEventListener('load', function () { window.scrollTo(0, 0); });
         /* pageshow covers first load, refresh, and bfcache
@@ -273,6 +324,12 @@
          that fills the screen. */
       #joinedPage { padding: 0; }
       #joinedPage[hidden] { display: none !important; }
+      /* Already joined in this browser (flag read by the head
+         script before first paint): the home sheet with the
+         form is never painted on refresh — the main script
+         reveals the mobile success page instead. Detail pages
+         are unaffected; the home sheet is hidden there anyway. */
+      html.joined-restored .wrap { display: none !important; }
       #joinedPage:not([hidden]) { display: flex; flex-direction: column; }
 
       .wrap {
@@ -1540,6 +1597,31 @@ padding: 5px 12px; background: #ffffff;
         var homeBlocks   = document.querySelectorAll('.wrap > *');
         var wrapEl       = document.querySelector('.wrap');
         var baseTitle    = document.title;
+
+        /* ---------- Joined status (remembered on this device) ----------
+           Owner's instruction: after a successful submit, a
+           refresh must not send the visitor back to fill the
+           form in again. Only a plain joined flag is kept in
+           this browser's localStorage — none of the submitted
+           form data is stored or shown back. On a later load in
+           the same browser the flag sends the visitor straight
+           to the mobile success page (see showHome / route
+           below); the head script has already set the mobile
+           viewport and hidden the form sheet before first
+           paint. Storage can be unavailable (private mode,
+           blocked cookies), so every access is guarded and the
+           page still works without it. Keep this key in sync
+           with the head script. */
+        var JOINED_KEY = 'airdrop-chipset-joined';
+        var hasJoined = false;
+        try {
+          hasJoined = window.localStorage.getItem(JOINED_KEY) === '1';
+        } catch (e) { hasJoined = false; }
+        function rememberJoined() {
+          hasJoined = true;
+          document.documentElement.classList.add('joined-restored');
+          try { window.localStorage.setItem(JOINED_KEY, '1'); } catch (e) { /* storage unavailable */ }
+        }
         /* ---------- Page copy ---------- */
         var STRINGS = {
           brandSub: 'Telegram Community · Learn AI, Web3 & Crypto',
@@ -1617,7 +1699,7 @@ padding: 5px 12px; background: #ffffff;
           heroEyebrow.innerHTML = '<span class="tick"></span> ' + t('heroEyebrowClosed');
           cdTitle.textContent = t('cdTitleClosed');
           cdUnits.style.display = 'none';
-          if (!successState.classList.contains('show')) {
+          if (!successState.classList.contains('show') && !hasJoined) {
             form.style.display = 'none';
             var reqSub = byId('req-sub');
             if (reqSub) reqSub.style.display = 'none';
@@ -1754,6 +1836,10 @@ padding: 5px 12px; background: #ffffff;
           }
         }
         function renderTurnstile() {
+          /* Already joined in this browser: the form never
+             comes back, so its verification widget is not
+             needed either. */
+          if (hasJoined) return;
           if (tsRendered || !window.turnstile || !turnstileEl) return;
           tsRendered = true;
           tsWidgetId = window.turnstile.render(turnstileEl, {
@@ -1832,6 +1918,12 @@ padding: 5px 12px; background: #ffffff;
              no recap card, just the thank-you and the
              Telegram action. */
 
+          /* Remember the joined status in this browser first,
+             so refreshing from here — or coming back later —
+             lands on the success page again instead of the
+             form. Only the flag is stored, no form data. */
+          rememberJoined();
+
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the success page on
              its own. */
@@ -1903,6 +1995,29 @@ padding: 5px 12px; background: #ffffff;
           window.setTimeout(function () { window.scrollTo(0, 0); }, 60);
           window.setTimeout(function () { window.scrollTo(0, 0); }, 350);
         }
+
+        /* If the joined flag appears while this page is open —
+           the form was submitted in another tab of the same
+           browser, or this page is restored from the back/forward
+           cache as it was before joining — swap the form for
+           the success page instead of leaving a stale form to
+           fill in again. A detail page being read is left alone:
+           only the home sheet is swapped. */
+        function syncJoinedFromStorage() {
+          if (hasJoined) return;
+          var joined = false;
+          try {
+            joined = window.localStorage.getItem(JOINED_KEY) === '1';
+          } catch (e) { joined = false; }
+          if (!joined) return;
+          hasJoined = true;
+          document.documentElement.classList.add('joined-restored');
+          if (wrapEl && wrapEl.style.display !== 'none') showJoined();
+        }
+        window.addEventListener('storage', function (ev) {
+          if (ev.key === JOINED_KEY && ev.newValue === '1') syncJoinedFromStorage();
+        });
+        window.addEventListener('pageshow', syncJoinedFromStorage);
 
         /* ---------- Detail page content ---------- */
         var TOPICS = {
@@ -2094,6 +2209,13 @@ padding: 5px 12px; background: #ffffff;
         }
 
         function showHome() {
+          /* Already joined in this browser (submitted earlier,
+             then refreshed or came back): home is the mobile
+             success page now — the form is never shown again
+             to be filled in over. Detail pages above stay
+             reachable by their links, and their back button
+             lands here, on the success page. */
+          if (hasJoined) { showJoined(); return; }
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = '';
           if (wrapEl) wrapEl.style.display = '';
           topicPage.hidden = true;
