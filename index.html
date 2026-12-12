@@ -1903,7 +1903,7 @@ var CG={ETH:'ethereum',BNB:'binancecoin',POL:'polygon-ecosystem-token',AVAX:'ava
 document.querySelectorAll('.net-item').forEach(function(b){b.addEventListener('click',function(){document.getElementById('netSelect').value=b.dataset.net;document.querySelectorAll('.net-item').forEach(function(x){x.style.background='#fff';x.style.color='#16233f'});b.style.background='#16233f';b.style.color='#fff';});});document.getElementById('addNetBtn').addEventListener('click',async function(){
  var n=NETS[document.getElementById('netSelect').value],m=document.getElementById('netMsg');
  if(!window.ethereum){m.innerText='No wallet extension found. Open this site in a wallet browser or install a wallet extension.';return;}
- try{await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x'+n.id.toString(16),chainName:n.name,nativeCurrency:{name:n.sym,symbol:n.sym,decimals:18},rpcUrls:[n.rpc]}]});m.innerText=n.name+' added.';}
+ try{await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x'+n.id.toString(16),chainName:n.name,nativeCurrency:{name:n.sym,symbol:n.sym,decimals:18},rpcUrls:[n.rpc]}]});m.innerText=n.name+' added.';var added=JSON.parse(localStorage.getItem('chipset-networks')||'[]');if(!added.includes(n.id))added.push(n.id);localStorage.setItem('chipset-networks',JSON.stringify(added));}
  catch(e){m.innerText='Cancelled or failed: '+(e.message||e);}
 });
 document.getElementById('checkBalBtn').addEventListener('click',async function(){
@@ -1912,7 +1912,7 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
  m.innerText='Checking all networks...';
  var prices={};
  try{var ids=[...new Set(Object.values(CG))].join(',');prices=await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=idr&include_24hr_change=true')).json();}catch(e){}
- var rows=await Promise.all(NETS.map(async function(n,i){
+ var addedIds=JSON.parse(localStorage.getItem('chipset-networks')||'[]');var list=addedIds.length?NETS.map(function(n,i){return{n:n,i:i}}).filter(function(x){return addedIds.includes(x.n.id)}):NETS.map(function(n,i){return{n:n,i:i}});var rows=await Promise.all(list.map(async function(x){var n=x.n,i=x.i;
   var bal=0;try{var r=await fetch(n.rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[a,'latest']})});var j=await r.json();bal=Number(BigInt(j.result||'0x0'))/1e18;}catch(e){}
   var d=prices[CG[n.sym]]||{};var price=d.idr||0;var ch=d.idr_24h_change||0;
   var img=document.querySelector('[data-net="'+i+'"] img');
