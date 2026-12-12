@@ -4279,6 +4279,24 @@ body.wallet-open #bottomNav button svg{stroke-width:2.1}
 body.wallet-open #bottomNav button.on{background:#ffffff;color:#000000;box-shadow:none}
 body.wallet-open #bottomNav button:focus-visible{outline-color:#ffffff}
 </style>
+<style>
+/* Logo di luar Wallet: warna penuh, tajam, tidak pudar (instruksi
+   pemilik). Perlakuan sama seperti Wallet: saturasi+kontras ringan,
+   opacity penuh, ukuran sedikit naik, tampil apa adanya tanpa
+   lingkaran/bingkai paksa dan tanpa tile putih yang mencuci warna
+   logo transparan. Wallet (.bgw) tidak disentuh aturan ini. */
+.proj-logo,.chain-logo{width:46px;height:46px;opacity:1;filter:saturate(1.28) contrast(1.09)}
+.drop-item{grid-template-columns:44px minmax(0,1fr) auto}
+.drop-logo{width:44px;height:44px;border-radius:0;object-fit:contain;background:transparent;border:0;box-shadow:none;opacity:1;filter:saturate(1.28) contrast(1.09)}
+.drop-logo-link{width:44px;height:44px;border-radius:0}
+.net-row img.net-logo{width:44px;height:44px;border-radius:0;object-fit:contain;border:0;background:transparent;box-shadow:none;opacity:1;filter:saturate(1.28) contrast(1.09)}
+.tg-avatar{opacity:1;filter:saturate(1.18) contrast(1.06)}
+.mark img,.airdrop-brand img,.foot-brand img{opacity:1;filter:saturate(1.18) contrast(1.06)}
+.foot-social a{color:#0a1120}
+.foot-social svg{opacity:1}
+#bottomNav button{color:#43536e}
+#bottomNav button svg{stroke-width:2.1}
+</style>
 <nav id="bottomNav" hidden aria-label="Menu utama"><button type="button" data-bottom="community" aria-label="Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.3 4.3"/></svg><span>Community</span></button><button type="button" data-bottom="airdrop" aria-label="Airdrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.3 8.3 0 0 1 8.3 8.3H3.7A8.3 8.3 0 0 1 12 3.2z"/><path d="M12 3.2v8.3M7.6 4.6c1.2 1.9 1.9 4.2 2 6.9M16.4 4.6c-1.2 1.9-1.9 4.2-2 6.9"/><path d="M5.2 11.5 9.4 17M18.8 11.5 14.6 17M12 11.5V17"/><rect x="9.3" y="17" width="5.4" height="4" rx="1.2"/></svg><span>Airdrop</span></button><button type="button" data-bottom="onchain" aria-label="Block Explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 20 7.6v8.8L12 20.6 4 16.4V7.6z"/><path d="M4 7.6 12 11.8l8-4.2M12 11.8v8.8"/></svg><span>Block Explorer</span></button><button type="button" data-bottom="faucet" aria-label="Faucet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c2.9 3.9 5.8 7 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 10.4 9.1 7.3 12 3.4z"/><path d="M9.4 14.2a2.7 2.7 0 0 0 2 3"/></svg><span>Faucet</span></button><button type="button" data-bottom="wallet" aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="13" rx="3.2"/><path d="M3.2 9.8h17.6"/><circle cx="16.9" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Wallet</span></button></nav>
 <script>
 function setBottomActive(name){document.querySelectorAll('[data-bottom]').forEach(function(b){var on=b.dataset.bottom===name;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
