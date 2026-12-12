@@ -738,12 +738,6 @@ padding: 5px 12px; background: #ffffff;
       }
       .success h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 600; margin: 0 0 8px; }
       .success p { color: var(--ink-soft); line-height: 1.55; margin: 0 auto 14px; max-width: 364px; font-size: 15px; }
-      .recap { text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; margin-bottom: 14px; }
-      .recap div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-      .recap div:last-child { border-bottom: 0; }
-      .recap dt { color: var(--ink-faint); font-weight: 600; flex: none; }
-      .recap dd { margin: 0; font-weight: 600; text-align: right; word-break: break-all; }
-      .recap dd.mono { font-family: var(--font-mono); font-size: 12.5px; }
       .final-note {
         display: flex; align-items: center; justify-content: center; gap: 7px;
         font-size: 13px; font-weight: 600; color: var(--ink-soft);
@@ -894,8 +888,7 @@ padding: 5px 12px; background: #ffffff;
       /* ---------- Joined page (success page after joining) ----------
          A clean, professional confirmation sheet on the same
          locked desktop frame as home: navy logo band on top,
-         thank-you headline, a tidy recap of the submitted
-         details, the Telegram action, and the support
+         thank-you headline, the Telegram action, and the support
          footer along the bottom edge. No emoji, no confetti,
          nothing floating — the middle section stretches so the
          page fills one full screen on every device. */
@@ -924,16 +917,6 @@ padding: 5px 12px; background: #ffffff;
         color: var(--ink); margin: 0 auto; max-width: 820px; text-wrap: balance;
       }
       .success p.joined-sub { font-size: 16px; line-height: 1.55; color: var(--ink-soft); margin: 11px auto 0; max-width: 740px; }
-      .joined-recap {
-        width: 100%; max-width: 720px; text-align: left;
-        border: 1px solid var(--line); border-radius: 14px;
-        padding: 4px 22px; margin: 22px auto 0; background: #ffffff;
-        box-shadow: 0 16px 36px -26px rgba(16, 26, 46, .35);
-      }
-      .joined-recap div { display: flex; justify-content: space-between; gap: 24px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-      .joined-recap div:last-child { border-bottom: 0; }
-      .joined-recap dt { color: var(--ink-faint); font-weight: 600; flex: none; }
-      .joined-recap dd { margin: 0; font-weight: 600; text-align: right; word-break: break-all; }
       .joined-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
       .joined-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -963,7 +946,7 @@ padding: 5px 12px; background: #ffffff;
       /* ---------- Joined page: mobile mode only ----------
          Owner's instruction: after the form is submitted, the
          success page is a phone layout, not the desktop sheet
-         shrunk down, and the thank-you sentence, recap, and
+         shrunk down, and the thank-you sentence and
          Telegram button fill the marked area of the phone screen
          in one view — large, edge to edge, nothing tiny floating
          in a big empty area and nothing pushed below the fold by
@@ -1005,14 +988,13 @@ padding: 5px 12px; background: #ffffff;
         font-size: 11px; font-size: 2.8cqw;
         letter-spacing: .32em; text-indent: .32em;
       }
-      /* The marked area: check, sentence, recap, and button
+      /* The marked area: check, sentence, and button
          together fill the rest of the first screen. */
       body.joined-mode .joined-main {
         flex: 1 1 auto; justify-content: center;
         padding: 18px 22px 14px; padding: 4.6cqw 5.6cqw 3.6cqw;
-        /* No horizontal divider lines above or below the recap
-           card (owner's instruction: the yellow lines are gone)
-           — the card's own light outline is the only frame. */
+        /* No horizontal divider lines in this area
+           (owner's instruction: the yellow lines are gone). */
         border: 0;
       }
       body.joined-mode .joined-actions { border: 0; }
@@ -1030,23 +1012,6 @@ padding: 5px 12px; background: #ffffff;
       body.joined-mode .success p.joined-sub {
         font-size: 15px; font-size: 3.85cqw; line-height: 1.5;
         margin-top: 10px; margin-top: 2.6cqw; max-width: none;
-      }
-      body.joined-mode .joined-recap {
-        max-width: none; margin-top: 18px; margin-top: 4.6cqw;
-        padding: 2px 18px; padding: .5cqw 4.6cqw; border-radius: 16px; border-radius: 4cqw;
-      }
-      /* Label left, value right on one row each, so all four
-         rows plus the button stay inside the first screen; the
-         long quote-post link wraps inside its own column. */
-      body.joined-mode .joined-recap div {
-        flex-direction: row; align-items: baseline;
-        gap: 14px; gap: 3.6cqw;
-        padding: 8px 0; padding: 2cqw 0;
-        font-size: 14px; font-size: 3.6cqw; line-height: 1.4;
-      }
-      body.joined-mode .joined-recap dt { width: 104px; width: 26.5cqw; }
-      body.joined-mode .joined-recap dd {
-        flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere;
       }
       body.joined-mode .joined-actions { margin-top: 18px; margin-top: 4.6cqw; }
       body.joined-mode .joined-btn {
@@ -1500,8 +1465,8 @@ padding: 5px 12px; background: #ffffff;
     </main>
 
     <!-- Joined page: the success page shown on its own after a
-         successful join — logo band, thank-you headline, recap of
-         the submitted details, the Telegram action, and the
+         successful join — logo band, thank-you headline, the
+         Telegram action, and the
          support footer, filling one full screen. -->
     <main class="page" id="joinedPage" hidden>
       <div class="joined-band">
@@ -1516,13 +1481,6 @@ padding: 5px 12px; background: #ffffff;
           </div>
           <h2 class="joined-title">Thank you for joining &amp; supporting our community</h2>
           <p class="joined-sub">Your details have been recorded. Say hello in the Telegram channel, follow the learning posts, and keep an eye on the official X account for updates.</p>
-
-          <dl class="joined-recap">
-            <div><dt>Gmail Address</dt><dd id="recapGmail">…</dd></div>
-            <div><dt>X Username</dt><dd id="recapX">…</dd></div>
-            <div><dt>Quote Post Link</dt><dd id="recapQuote">…</dd></div>
-            <div><dt>Telegram Username</dt><dd id="recapTelegram">…</dd></div>
-          </dl>
 
           <div class="joined-actions">
             <a class="joined-btn joined-btn-primary" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg><span>Open Telegram Channel</span></a>
@@ -1869,10 +1827,10 @@ padding: 5px 12px; background: #ffffff;
             return;
           }
 
-          byId('recapX').textContent = values.x;
-          byId('recapTelegram').textContent = values.telegram;
-          byId('recapGmail').textContent = values.gmail;
-          byId('recapQuote').textContent = values.quote;
+          /* The submitted form data is deliberately NOT shown
+             back on the success page (owner's instruction):
+             no recap card, just the thank-you and the
+             Telegram action. */
 
           /* Separate page after joining: hide the whole home page
              (hero, steps and form) and show the success page on
