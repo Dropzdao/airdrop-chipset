@@ -1925,7 +1925,26 @@ padding: 5px 12px; background: #ffffff;
 <button type="button" id="checkBalBtn" style="width:100%;padding:12px;border-radius:12px;border:0;background:#16233f;color:#fff;font-weight:700">Check Balance</button>
 <p id="balMsg" style="color:#16233f;font-weight:700"></p>
 <div id="balList" style="display:none;background:#0b0f14;color:#fff;border-radius:16px;padding:16px;margin-top:14px"><div style="font-weight:800;font-size:20px;text-align:center;margin-bottom:12px">Crypto</div><div id="balRows"></div></div>
-<div id="depositBox" style="display:none;background:#f4f8ff;border:1px solid #dbe7ff;border-radius:14px;padding:14px;margin-top:12px">
+<div id="coinDetail" style="display:none;background:#0b0f14;color:#fff;border-radius:16px;padding:18px;margin-top:14px">
+<div style="display:flex;align-items:center;gap:10px;justify-content:center"><img id="cdLogo" width="36" height="36" style="border-radius:50%;background:#fff"><div><b id="cdSym"></b><br><small id="cdNet" style="color:#9ca3af"></small></div></div>
+<div id="cdBal" style="font-size:34px;font-weight:800;margin-top:14px"></div>
+<div id="cdIdr" style="color:#9ca3af"></div>
+<div style="display:flex;gap:10px;margin:16px 0">
+<button type="button" id="cdDeposit" style="flex:1;padding:12px;border-radius:999px;border:0;background:#12303d;color:#7dd3fc;font-weight:700">Deposit</button>
+<button type="button" onclick="alert('Transfer needs wallet connection')" style="flex:1;padding:12px;border-radius:999px;border:0;background:#12303d;color:#7dd3fc;font-weight:700">Transfer</button>
+<button type="button" onclick="alert('Trade is not available here')" style="flex:1;padding:12px;border-radius:999px;border:0;background:#0891b2;color:#fff;font-weight:700">Trade</button>
+</div>
+<div style="background:#151c24;border-radius:14px;padding:14px"><small style="color:#9ca3af">Receiving address</small><div id="cdAddr" style="word-break:break-all;font-weight:700"></div></div>
+<div id="receiveBox" style="display:none;background:#082f3d;border-radius:16px;padding:18px;margin-top:14px;text-align:center">
+<img id="rcLogo" width="56" height="56" style="border-radius:50%;background:#fff">
+<h3 id="rcTitle" style="margin:8px 0"></h3>
+<p id="rcNote" style="color:#cbd5e1"></p>
+<img id="rcQr" width="220" height="220" style="background:#fff;border-radius:12px;padding:8px">
+<div style="text-align:left;margin-top:12px"><small style="color:#9ca3af">Receiving address</small><div id="rcAddr" style="word-break:break-all;font-weight:700"></div></div>
+<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('rcAddr').innerText);this.innerText='Copied'" style="width:100%;padding:14px;border-radius:999px;border:0;background:#22d3ee;color:#082f3d;font-weight:800;margin-top:14px">Copy Address</button>
+<button type="button" onclick="if(navigator.share)navigator.share({text:document.getElementById('rcAddr').innerText})" style="width:100%;padding:14px;border-radius:999px;border:0;background:#0e7490;color:#fff;font-weight:800;margin-top:10px">Share with sender</button>
+</div></div>
+<div id="depositBox" style="display:none" style="display:none;background:#f4f8ff;border:1px solid #dbe7ff;border-radius:14px;padding:14px;margin-top:12px">
 <p style="margin:0 0 8px;font-weight:700;color:#16233f">Deposit</p>
 <p style="margin:0 0 8px;color:#334155">Send only the selected network coin to this address. Wrong network can lose funds.</p>
 <p id="depAddr" style="word-break:break-all;font-weight:700"></p>
@@ -1959,13 +1978,21 @@ document.getElementById('checkBalBtn').addEventListener('click',async function()
  document.getElementById('balList').style.display='';
  m.innerText='';
  document.querySelectorAll('.bal-row').forEach(function(b){b.addEventListener('click',function(){
-  var n=NETS[b.dataset.i];
+  var x=rows[b.dataset.i],n=x.n;
   document.getElementById('netSelect').value=b.dataset.i;
-  document.getElementById('depAddr').innerText=a;
-  document.querySelector('#depositBox p').innerText='Deposit '+n.sym+' on '+n.name;
-  document.getElementById('depositBox').style.display='';
-  document.getElementById('depositBox').scrollIntoView();
+  document.getElementById('cdLogo').src=x.img;document.getElementById('rcLogo').src=x.img;
+  document.getElementById('cdSym').innerText=n.sym;document.getElementById('cdNet').innerText=n.name;
+  document.getElementById('cdBal').innerText=x.bal.toFixed(8);
+  document.getElementById('cdIdr').innerText='≈ Rp'+(x.bal*x.price).toLocaleString('id-ID',{maximumFractionDigits:2});
+  document.getElementById('cdAddr').innerText=a;document.getElementById('rcAddr').innerText=a;
+  document.getElementById('rcTitle').innerText='Receive '+n.sym;
+  document.getElementById('rcNote').innerText='Only supports receiving '+n.name+' network assets';
+  document.getElementById('rcQr').src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(a);
+  document.getElementById('receiveBox').style.display='none';
+  document.getElementById('coinDetail').style.display='';
+  document.getElementById('coinDetail').scrollIntoView();
  });});
+ document.getElementById('cdDeposit').onclick=function(){document.getElementById('receiveBox').style.display='';document.getElementById('receiveBox').scrollIntoView();};
 });
 </script>
 </section>
