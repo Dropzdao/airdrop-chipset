@@ -1010,7 +1010,12 @@ padding: 5px 12px; background: #ffffff;
       body.joined-mode .joined-main {
         flex: 1 1 auto; justify-content: center;
         padding: 18px 22px 14px; padding: 4.6cqw 5.6cqw 3.6cqw;
+        /* No horizontal divider lines above or below the recap
+           card (owner's instruction: the yellow lines are gone)
+           — the card's own light outline is the only frame. */
+        border: 0;
       }
+      body.joined-mode .joined-actions { border: 0; }
       body.joined-mode .joined-main .success { max-width: none; width: 100%; }
       body.joined-mode .joined-main .success-icon {
         width: 46px; height: 46px; width: 11.8cqw; height: 11.8cqw;
@@ -1057,15 +1062,22 @@ padding: 5px 12px; background: #ffffff;
         font-size: 13px; font-size: 3.4cqw; line-height: 1.5;
         margin-top: 12px; margin-top: 3cqw; max-width: none;
       }
-      /* Compact footer under the marked area: brand, support
-         contacts, and social buttons on shared rows, copyright
-         beneath — it never covers or crowds out the sentence. */
+      /* Compact footer under the marked area: brand and copyright
+         first, then the support-contact photos and the social
+         buttons as two full-width rows sharing the exact same
+         left edge, circle size, and gap, so the two rows line
+         up column for column on a phone instead of the social
+         row wrapping underneath pushed to the right. Generous
+         bottom padding (plus the safe-area inset) keeps the
+         social row clear of the phone's bottom bar — never
+         clipped at the foot of the screen. */
       body.joined-mode .joined-foot {
         flex-direction: row; align-items: center; flex-wrap: wrap;
-        gap: 10px 18px; gap: 2.6cqw 4.6cqw;
-        padding: 16px 22px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        padding: 4cqw 5.6cqw calc(4cqw + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        gap: 12px 18px; gap: 3cqw 4.6cqw;
+        padding: 16px 22px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding: 4cqw 5.6cqw calc(6cqw + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
+      body.joined-mode .joined-foot .foot-contact { flex: 1 1 100%; width: 100%; }
       body.joined-mode .joined-foot .foot-about { flex: 1 1 100%; min-width: 0; width: 100%; }
       body.joined-mode .joined-foot .foot-brand {
         font-size: 15px; font-size: 3.9cqw; gap: 10px; gap: 2.6cqw;
@@ -1084,12 +1096,20 @@ padding: 5px 12px; background: #ffffff;
       body.joined-mode .joined-foot .foot-contact-label {
         font-size: 14px; font-size: 3.6cqw; margin-bottom: 6px; margin-bottom: 1.5cqw;
       }
-      body.joined-mode .joined-foot .foot-contact-list { gap: 10px; gap: 2.6cqw; }
+      body.joined-mode .joined-foot .foot-contact-list {
+        gap: 10px; gap: 2.6cqw; flex-wrap: nowrap; justify-content: flex-start;
+      }
       body.joined-mode .joined-foot .foot-contact-list a,
       body.joined-mode .joined-foot .tg-avatar {
         width: 40px; height: 40px; width: 10.3cqw; height: 10.3cqw;
       }
-      body.joined-mode .joined-foot .foot-social { margin: 0 0 0 auto; gap: 10px; gap: 2.6cqw; }
+      /* Same left edge, size, and gap as the contact photos
+         above — no auto margin shoving this row to the right. */
+      body.joined-mode .joined-foot .foot-social {
+        flex: 1 1 100%; width: 100%;
+        margin: 0; gap: 10px; gap: 2.6cqw;
+        flex-wrap: nowrap; justify-content: flex-start;
+      }
       body.joined-mode .joined-foot .foot-social a {
         width: 40px; height: 40px; min-height: 40px;
         width: 10.3cqw; height: 10.3cqw; min-height: 10.3cqw;
