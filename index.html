@@ -330,7 +330,7 @@
       .drop-item-faucet { align-items: center; }
       .drop-logo {
         display: block; width: 40px; height: 40px; flex: none;
-        border-radius: 50%; object-fit: cover; background: #ffffff;
+        border-radius: 50%; object-fit: cover; background: #ffffff; aspect-ratio: 1 / 1;
         border: 1px solid rgba(16, 26, 46, .16);
       }
       .drop-initial {
@@ -420,7 +420,7 @@
       .chain-link:hover .chain-name { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
       .chain-link:hover .chain-logo { border-color: var(--accent); }
       .chain-logo {
-        display: block; width: 28px; height: 28px; flex: none;
+        display: block; width: 28px; height: 28px; flex: none; aspect-ratio: 1 / 1;
         border-radius: 50%; object-fit: cover; background: #ffffff;
         border: 1px solid rgba(16, 26, 46, .16);
       }
@@ -1216,7 +1216,7 @@ padding: 5px 12px; background: #ffffff;
       .menu-cols { padding: 18px 18px 12px; gap: 8px 24px; }
       .menu-col a { font-size: 15.5px; min-height: 44px; padding: 10px 0; }
       .drop-item { gap: 10px; }
-      .faucet-btn { min-height: 44px; padding: 9px 13px; }
+      .faucet-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; aspect-ratio: 1 / 1; padding: 0; border-radius: 50%; }
       @media (min-width: 720px) {
         .menu-airdrop { padding: 22px 28px 20px; }
         .menu-cols { padding: 20px 28px 16px; gap: 10px 36px; }
@@ -1426,11 +1426,10 @@ padding: 5px 12px; background: #ffffff;
 
       /* ---------- Airdrop page (desktop mode) ----------
          Owner's instruction: clicking the three-line button
-         moves to a separate full page (not a dropdown panel),
-         and that page runs in desktop mode — the script swaps
-         in a locked 1280px desktop viewport, so on a phone the
-         wide desktop layout below is scaled to fit the screen
-         like a desktop site, while the home page stays mobile.
+         moves to a separate full page (not a dropdown panel).
+         Phones get a one-column phone layout (see the phone
+         block at the end of this stylesheet); wider screens
+         expand to the two-column board below.
          The board itself is unchanged: ongoing airdrops,
          ending soon, onchain networks with logos, faucets
          below the onchain list, Protocol / Support underneath. */
@@ -1469,8 +1468,7 @@ padding: 5px 12px; background: #ffffff;
       #airdropPage .drop-sec > h4 { font-size: 17px; }
       #airdropPage .menu-cols { padding: 24px 40px 20px; gap: 10px 48px; }
       #airdropPage .menu-col a { font-size: 17px; }
-      /* Wide desktop arrangement (the 1280px viewport makes
-         this match on phones too): ongoing and ending-soon
+      /* Wide arrangement on larger screens: ongoing and ending-soon
          side by side, onchain and faucets full width below. */
       @media (min-width: 900px) {
         #airdropPage .menu-airdrop {
@@ -1489,6 +1487,75 @@ padding: 5px 12px; background: #ffffff;
       }
       @media (prefers-reduced-motion: reduce) {
         #airdropPage .menu-panel { animation: none; }
+      }
+
+      /* ---------- Airdrop page on phones ----------
+         Normal phone layout (no forced desktop viewport): one
+         column, slim page padding so the text gets the width,
+         logo disc beside the title, and the deadline/status as
+         a small pill under the description instead of a wide
+         box squeezing the text column. Onchain stays an even
+         two-column grid with uniform logo discs; the faucet
+         arrow is a true 44px circle centred on its row. */
+      @media (max-width: 719px) {
+        #airdropPage { padding: 14px 12px calc(32px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .airdrop-top { gap: 10px; margin-bottom: 12px; }
+        .airdrop-brand { font-size: 14px; gap: 8px; min-width: 0; }
+        .airdrop-brand img { height: 26px; }
+        #airdropPage .menu-panel { border-radius: 16px; }
+        #airdropPage .menu-airdrop { padding: 18px 16px 16px; }
+        #airdropPage .drop-head h3 { font-size: 30px; }
+        #airdropPage .drop-intro { font-size: 13.5px; line-height: 1.55; }
+        #airdropPage .drop-sec { margin-top: 22px; }
+        #airdropPage .drop-sec > h4 { font-size: 16px; margin-bottom: 2px; }
+        #airdropPage .drop-item {
+          grid-template-columns: 40px minmax(0, 1fr);
+          grid-template-areas: "logo main" ". status";
+          column-gap: 12px; row-gap: 8px;
+          padding: 13px 0;
+        }
+        #airdropPage .drop-item > .drop-logo-link,
+        #airdropPage .drop-item > .drop-initial { grid-area: logo; }
+        #airdropPage .drop-main { grid-area: main; }
+        #airdropPage .drop-logo,
+        #airdropPage .drop-initial,
+        #airdropPage .drop-logo-link { width: 40px; height: 40px; aspect-ratio: 1 / 1; }
+        #airdropPage .drop-name { font-size: 15.5px; }
+        #airdropPage .drop-meta { font-size: 11.5px; }
+        #airdropPage .drop-desc { font-size: 13.5px; line-height: 1.55; margin-top: 4px; }
+        /* Status pill under the text: date + note on one line,
+           never pressing the description sideways. */
+        #airdropPage .drop-deadline {
+          grid-area: status; justify-self: start;
+          display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px;
+          width: auto; max-width: 100%; text-align: left;
+          border-radius: 999px; padding: 4px 11px;
+        }
+        #airdropPage .drop-deadline .d { display: inline; font-size: 12.5px; }
+        #airdropPage .drop-deadline .t { display: inline; font-size: 11px; margin-top: 0; }
+        /* Faucets: logo, name, round arrow — one centred row. */
+        #airdropPage .drop-item-faucet {
+          grid-template-columns: 40px minmax(0, 1fr) 44px;
+          grid-template-areas: "logo main btn";
+          align-items: center; row-gap: 0;
+        }
+        #airdropPage .faucet-btn {
+          grid-area: btn; justify-self: end; align-self: center;
+          width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+          aspect-ratio: 1 / 1; padding: 0; border-radius: 50%;
+          font-size: 20px;
+        }
+        /* Onchain: even two columns, uniform 30px discs,
+           name left and ticker pinned right on every row. */
+        #airdropPage .chain-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+        #airdropPage .chain-link { gap: 8px; padding: 8px 0; min-height: 46px; }
+        #airdropPage .chain-logo { width: 30px; height: 30px; aspect-ratio: 1 / 1; }
+        #airdropPage .chain-list li { font-size: 13px; }
+        #airdropPage .chain-name { overflow-wrap: normal; }
+        #airdropPage .chain-ticker { font-size: 10.5px; }
+        #airdropPage .menu-cols { padding: 18px 16px 14px; gap: 8px 20px; }
+        #airdropPage .menu-col a { font-size: 15.5px; }
+        #airdropPage .drop-note { font-size: 12.5px; }
       }
     </style>
   </head>
@@ -1821,13 +1888,11 @@ padding: 5px 12px; background: #ffffff;
     </div>
 
     <!-- Airdrop page: clicking the three-line button leaves the
-         (mobile) home page and opens this full page on its own in
-         desktop mode — a locked 1280px desktop viewport (see
-         showAirdrop in the script) with a wide desktop layout:
-         ongoing + ending-soon side by side, the onchain network
-         list in four columns, faucets below it in two columns,
-         then the Protocol / Support menu underneath. The back
-         button returns home, which restores the mobile viewport. -->
+         home page and opens this full page on its own. Phones get
+         a one-column layout; wider screens get ongoing +
+         ending-soon side by side, the onchain network list in
+         four columns, faucets below it in two columns, then the
+         Protocol / Support menu underneath. -->
     <main class="page" id="airdropPage" hidden>
       <div class="airdrop-shell">
         <div class="airdrop-top">
@@ -2665,18 +2730,12 @@ padding: 5px 12px; background: #ffffff;
               'width=device-width, initial-scale=1, viewport-fit=cover');
           }
         }
-        /* Desktop mode, only for the airdrop page (owner's
-           instruction): a locked 1280px desktop viewport, so
-           on a phone the wide desktop layout is scaled down to
-           fit the screen like a desktop site. Home, detail and
-           joined pages all use the mobile device-width
-           viewport above; leaving the airdrop page restores it. */
-        function setDesktopViewport() {
-          if (viewportMeta) {
-            viewportMeta.setAttribute('content',
-              'width=1280, viewport-fit=cover');
-          }
-        }
+        /* The airdrop page uses the same device-width viewport
+           as every other page: phones get its one-column phone
+           layout, wider screens expand to the two-column board.
+           (It used to force a locked 1280px desktop viewport,
+           which squeezed the project text into a narrow column
+           on phones.) */
         function showJoined() {
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = 'none';
           if (wrapEl) wrapEl.style.display = 'none';
@@ -2938,11 +2997,10 @@ padding: 5px 12px; background: #ffffff;
 
         /* ---------- Airdrop page (three-line button) ----------
            Clicking the three-line button moves to a separate
-           full page in desktop mode (owner's instruction) —
-           no dropdown panel. The hash route (#/airdrop) makes
-           the browser/phone back button return home, which
-           restores the mobile viewport; the page's own back
-           button does the same. */
+           full page — no dropdown panel. The hash route
+           (#/airdrop) makes the browser/phone back button
+           return home; the page's own back button does the
+           same. */
         function showAirdrop() {
           for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = 'none';
           if (wrapEl) wrapEl.style.display = 'none';
@@ -2950,7 +3008,7 @@ padding: 5px 12px; background: #ffffff;
           if (joinedPage) joinedPage.hidden = true;
           document.body.classList.remove('joined-mode');
           document.body.classList.add('airdrop-mode');
-          setDesktopViewport();
+          setMobileViewport();
           airdropPage.hidden = false;
           document.title = 'Airdrop | Airdrop Chipset';
           window.scrollTo(0, 0);
