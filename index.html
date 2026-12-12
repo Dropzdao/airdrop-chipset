@@ -1562,10 +1562,10 @@ padding: 5px 12px; background: #ffffff;
             <article class="step">
               <div class="step-num">2</div>
               <div class="step-main">
-                <h3>Follow us on X</h3>
+                <h3>Follow us on X (optional)</h3>
                 <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Open X</a>
                 <div class="field">
-                  <label class="lbl" for="xusername"><span>X Username</span> <span class="req">*</span></label>
+                  <label class="lbl" for="xusername"><span>X Username (optional)</span></label>
                   <input type="text" id="xusername" name="xusername" placeholder="your_username" autocomplete="off" autocapitalize="none" spellcheck="false" />
                   <div class="err" id="err-xusername">Enter your real X username without @: 4–15 characters, only letters, numbers, and underscores.</div>
                 </div>
@@ -2688,7 +2688,7 @@ padding: 5px 12px; background: #ffffff;
            registered, the ownership confirmation is ticked, and
            Turnstile has verified the visitor. */
         function allFieldsValid() {
-          return isValidFullName(inputs.fullname.value) && isValidX(inputs.xusername.value) &&
+          return isValidFullName(inputs.fullname.value) && (!inputs.xusername.value.trim() || isValidX(inputs.xusername.value)) &&
                  isValidGmail(inputs.gmail.value) && emailVerified &&
                  isValidTelegram(inputs.telegram.value) &&
                  tgIsRegistered();
