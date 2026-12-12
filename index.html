@@ -652,8 +652,9 @@ padding: 5px 12px; background: #ffffff;
       /* ---------- Layout ----------
          Tasks and form fields are merged per item in ONE compact
          card: each step carries its own field directly below it
-         (step 1 -> Gmail Address, step 2 -> X Username,
-         step 3 -> Quote Post Link, step 4 -> Telegram Username),
+         (step 1 -> Full Name, step 2 -> Gmail Address,
+         step 3 -> X Username, step 4 -> Quote Post Link,
+         step 5 -> GitHub Username),
          stacked in a single column, one block per step: title,
          action button under it, then label and field. Human
          verification (full width) and the submit button (full
@@ -666,7 +667,7 @@ padding: 5px 12px; background: #ffffff;
         padding: 16px 40px 14px;
         box-shadow: none;
         /* Shares leftover screen height with the hero (see .hero):
-           the extra space is spread over the four step rows. */
+           the extra space is spread over the five step rows. */
         flex: 1.25 1 auto; display: flex; flex-direction: column;
       }
       #joinForm { flex: 1 1 auto; display: flex; flex-direction: column; }
@@ -679,7 +680,7 @@ padding: 5px 12px; background: #ffffff;
         display: grid; grid-template-columns: 1fr; gap: 0;
         /* Rows share any leftover height evenly, but never shrink
            below their own content. */
-        grid-template-rows: repeat(4, minmax(min-content, 1fr));
+        grid-template-rows: repeat(5, minmax(min-content, 1fr));
         flex: 1 1 auto;
         border-top: 1px solid var(--line-strong); margin-top: 6px;
       }
@@ -1364,12 +1365,23 @@ padding: 5px 12px; background: #ffffff;
            step carries its own field directly below it -->
       <section class="join-card" aria-labelledby="req-title">
         <h2 class="section-title" id="req-title">Before you join</h2>
-        <p class="section-sub" id="req-sub">Complete each step and fill in the field right below it. When all four are done, verify below and submit to join the community.</p>
+        <p class="section-sub" id="req-sub">Complete each step and fill in the field right below it. When all five are done, verify below and submit to join the community.</p>
 
         <form id="joinForm" novalidate>
           <div class="steps">
             <article class="step">
               <div class="step-num">1</div>
+              <div class="step-main">
+                <h3>Full Name</h3>
+                <div class="field">
+                  <label class="lbl" for="fullname"><span>Full Name</span> <span class="req">*</span></label>
+                  <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" spellcheck="false" />
+                  <div class="err" id="err-fullname">Please enter your full name.</div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">2</div>
               <div class="step-main">
                 <h3>Submit Gmail</h3>
                 <div class="field">
@@ -1380,7 +1392,7 @@ padding: 5px 12px; background: #ffffff;
               </div>
             </article>
             <article class="step">
-              <div class="step-num">2</div>
+              <div class="step-num">3</div>
               <div class="step-main">
                 <h3>Follow the owner X</h3>
                 <a class="go" href="https://x.com/dzao_web3" target="_blank" rel="noopener">Follow on X</a>
@@ -1392,7 +1404,7 @@ padding: 5px 12px; background: #ffffff;
               </div>
             </article>
             <article class="step">
-              <div class="step-num">3</div>
+              <div class="step-num">4</div>
               <div class="step-main">
                 <h3>Like, repost &amp; quote the post</h3>
                 <a class="go" href="https://x.com/Panurotto/status/2066553051226534352" target="_blank" rel="noopener">Open X</a>
@@ -1404,14 +1416,14 @@ padding: 5px 12px; background: #ffffff;
               </div>
             </article>
             <article class="step">
-              <div class="step-num">4</div>
+              <div class="step-num">5</div>
               <div class="step-main">
-                <h3>Join our Telegram channel</h3>
-                <a class="go" href="https://t.me/airdropchipset/6340" target="_blank" rel="noopener">Open Telegram</a>
+                <h3>Follow GitHub &amp; give a star</h3>
+                <a class="go" href="https://github.com/Dropzdao" target="_blank" rel="noopener">Open GitHub</a>
                 <div class="field">
-                  <label class="lbl" for="telegram"><span>Telegram Username</span> <span class="req">*</span></label>
-                  <input type="text" id="telegram" name="telegram" placeholder="@username" autocomplete="off" spellcheck="false" />
-                  <div class="err" id="err-telegram">Invalid Telegram username: it must start with @ and be at least 5 characters long.</div>
+                  <label class="lbl" for="github"><span>GitHub Username</span> <span class="req">*</span></label>
+                  <input type="text" id="github" name="github" placeholder="username" autocomplete="off" spellcheck="false" />
+                  <div class="err" id="err-github">Invalid GitHub username: use only letters, numbers, and hyphens.</div>
                 </div>
               </div>
             </article>
@@ -1631,17 +1643,19 @@ padding: 5px 12px; background: #ffffff;
           cdTitleClosed: 'The join form closed on March 12, 2027 at 10:05 AM WIB',
           netLabel: 'Platforms currently supported',
           reqTitle: 'Before you join',
-          reqSub: 'Complete each step and fill in the field right below it. When all four are done, verify below and submit to join the community.',
-          step1Title: 'Submit Gmail',
-          step2Title: 'Follow the owner X',
-          step3Title: 'Like, repost & quote the post',
-          step4Title: 'Join our Telegram channel',
-          goX: 'Open X', goTelegram: 'Open Telegram',
-          lblX: 'X Username', lblQuote: 'Quote Post Link', lblTelegram: 'Telegram Username', lblGmail: 'Gmail Address',
-          phHandle: '@username', phQuote: 'https://x.com/username/status/…', phGmail: 'yourname@gmail.com', phAnswer: 'Your answer',
+          reqSub: 'Complete each step and fill in the field right below it. When all five are done, verify below and submit to join the community.',
+          step1Title: 'Full Name',
+          step2Title: 'Submit Gmail',
+          step3Title: 'Follow the owner X',
+          step4Title: 'Like, repost & quote the post',
+          step5Title: 'Follow GitHub & give a star',
+          goX: 'Open X', goGithub: 'Open GitHub',
+          lblFullName: 'Full Name', lblX: 'X Username', lblQuote: 'Quote Post Link', lblGithub: 'GitHub Username', lblGmail: 'Gmail Address',
+          phFullName: 'Your full name', phHandle: '@username', phQuote: 'https://x.com/username/status/…', phGmail: 'yourname@gmail.com', phGithub: 'username', phAnswer: 'Your answer',
           errX: 'Invalid X username: it must start with @ and use only letters, numbers, and underscores.',
           errQuote: 'Invalid quote post link: paste the full link to your quote post on X (it contains /status/).',
-          errTelegram: 'Invalid Telegram username: it must start with @ and be at least 5 characters long.',
+          errFullName: 'Please enter your full name.',
+          errGithub: 'Invalid GitHub username: use only letters, numbers, and hyphens.',
           errGmail: 'Invalid Gmail address: enter a valid Gmail address ending in @gmail.com.',
           submitBtn: 'Join the Community',
           formFoot: 'By submitting this form, you agree to have your details recorded to confirm the steps you completed.',
@@ -1661,7 +1675,7 @@ padding: 5px 12px; background: #ffffff;
         }
 
 
-        var FIELD_IDS = ['gmail', 'x', 'quote', 'telegram'];
+        var FIELD_IDS = ['fullname', 'gmail', 'x', 'quote', 'github'];
         var inputs = {};
         FIELD_IDS.forEach(function (id) { inputs[id] = byId(id); });
 
@@ -1789,7 +1803,8 @@ padding: 5px 12px; background: #ffffff;
 
         function isValidX(v) { return /^@[A-Za-z0-9_]{1,15}$/.test(v.trim()); }
         function isValidQuote(v) { return /^https:\/\/(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+/.test(v.trim()); }
-        function isValidTelegram(v) { return /^@[A-Za-z0-9_]{5,32}$/.test(v.trim()); }
+        function isValidFullName(v) { var t = v.trim(); return t.length >= 3 && /[A-Za-z\u00C0-\u024F]/.test(t); }
+        function isValidGithub(v) { return /^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(v.trim()); }
         function isValidGmail(v) { return /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(v.trim()); }
 
         /* ---------- Human verification — Cloudflare Turnstile ----------
@@ -1862,10 +1877,11 @@ padding: 5px 12px; background: #ffffff;
 
         /* ---------- Submit ---------- */
         var VALIDATORS = {
+          fullname:     isValidFullName,
+          gmail:        isValidGmail,
           x:            isValidX,
           quote:        isValidQuote,
-          telegram:     isValidTelegram,
-          gmail:        isValidGmail
+          github:       isValidGithub
         };
 
         form.addEventListener('submit', function (ev) {
@@ -2022,11 +2038,12 @@ padding: 5px 12px; background: #ffffff;
               '<p>Airdrop Chipset is a learning community on Telegram. We share guides and discussion about AI Agents, Web3, and crypto so everyone can understand the technology, follow new developments, and use it more smartly and safely. This website exists to invite people to join that channel and learn together.</p>' +
               '<h3>How to join</h3>' +
               '<ol>' +
+              '<li><b>Full Name.</b> Fill in your full name.</li>' +
               '<li><b>Submit Gmail.</b> Submit your Gmail address so we can contact you about community updates.</li>' +
               '<li><b>Follow the official X account.</b> Community announcements and new learning posts are shared there as well.</li>' +
               '<li><b>Like, repost, and quote the announcement post.</b> Like and repost the official announcement post on X, then quote it with your own comment and copy the link to your quote post.</li>' +
-              '<li><b>Join our Telegram channel.</b> Join the official Airdrop Chipset Telegram channel, stay subscribed, and fill in your Telegram username.</li>' +
-              '<li><b>Submit the form.</b> Fill in your Gmail address, X username, the link to your quote post, and your Telegram username, complete the human verification, then submit. A confirmation page shows the details you sent.</li>' +
+              '<li><b>Follow GitHub &amp; give a star.</b> Follow the owner on GitHub, give a star, and fill in your GitHub username.</li>' +
+              '<li><b>Submit the form.</b> Fill in your full name, Gmail address, X username, the link to your quote post, and your GitHub username, complete the human verification, then submit.</li>' +
               '</ol>' +
               '<h3>What you will find in the channel</h3>' +
               '<ul>' +
@@ -2109,7 +2126,8 @@ padding: 5px 12px; background: #ffffff;
               '<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces.</li>' +
               '<li><b>X username rejected.</b> It must start with <span class="mono">@</span> and use only letters, numbers, and underscores (15 characters at most), exactly as it appears on your X profile.</li>' +
               '<li><b>Quote post link rejected.</b> Paste the full link to your quote post: it starts with <span class="mono">https://x.com/</span> and contains <span class="mono">/status/</span>. Open your quote post, copy the address from the share menu, and paste that.</li>' +
-              '<li><b>Telegram username rejected.</b> It must start with <span class="mono">@</span> and be at least 5 characters long, using only letters, numbers, and underscores.</li>' +
+              '<li><b>Full name rejected.</b> Enter your full name.</li>' +
+              '<li><b>GitHub username rejected.</b> Use only letters, numbers, and hyphens, exactly as it appears on your GitHub profile.</li>' +
               '<li><b>Submit button locked.</b> Complete the human verification first; the button unlocks once verification succeeds.</li>' +
               '</ul>' +
               '<h3>Already submitted?</h3>' +
@@ -2129,9 +2147,9 @@ padding: 5px 12px; background: #ffffff;
               '<h3>2. Eligibility</h3>' +
               '<p>You may join only if taking part is lawful where you live, and you are responsible for complying with the laws that apply to you.</p>' +
               '<h3>3. Your details</h3>' +
-              '<p>You must submit accurate information, using only X and Telegram accounts and a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
+              '<p>You must submit accurate information, using only X and GitHub accounts and a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
               '<h3>4. Checking the steps</h3>' +
-              '<p>Submissions may be checked against the steps listed on this site: a valid Gmail address, following the official X account, liking, reposting, and quoting the announcement post, and membership of the Telegram channel. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
+              '<p>Submissions may be checked against the steps listed on this site: your full name, a valid Gmail address, following the official X account, liking, reposting, and quoting the announcement post, and following the owner on GitHub and giving a star. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
               '<h3>5. No fees, no payments</h3>' +
               '<p>Joining the community is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with joining, and any payment requested by a third party using the project name is unauthorised.</p>' +
               '<h3>6. Acceptable use</h3>' +
@@ -2151,12 +2169,13 @@ padding: 5px 12px; background: #ffffff;
             lede: 'What the join form collects, why it is collected, and how long it is kept.',
             body:
               '<h3>What is collected</h3>' +
-              '<p>The join form collects exactly four things:</p>' +
+              '<p>The join form collects exactly five things:</p>' +
               '<ul>' +
+              '<li>Your full name</li>' +
               '<li>Your Gmail address</li>' +
               '<li>Your X username</li>' +
               '<li>The link to your quote post on X</li>' +
-              '<li>Your Telegram username</li>' +
+              '<li>Your GitHub username</li>' +
               '</ul>' +
               '<p>No password, seed phrase, or private key is ever collected, and you should never enter one on any page saying it is part of this community.</p>' +
               '<h3>Why it is collected</h3>' +
