@@ -2899,6 +2899,11 @@ padding: 5px 12px; background: #ffffff;
            which squeezed the project text into a narrow column
            on phones.) */
         function showJoined() {
+          for (var i = 0; i < homeBlocks.length; i++) homeBlocks[i].style.display = '';
+          if (wrapEl) wrapEl.style.display = '';
+          topicPage.hidden = true;
+          if (airdropPage) airdropPage.hidden = true;
+          document.body.classList.remove('airdrop-mode');
           document.querySelector('.join-card').hidden = true;
           document.getElementById('page2').hidden = false;
           document.getElementById('menuBtn').hidden = false;
