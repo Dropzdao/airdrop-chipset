@@ -2012,7 +2012,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-actions">
       <button type="button" class="bgw-pill main" id="bgwAddFunds"><span class="ic">↓</span>Add funds</button>
       <button type="button" class="bgw-pill" id="bgwSendBtn"><span class="ic">↑</span>Send</button>
-      <button type="button" class="bgw-pill" id="bgwTradeBtn"><span class="ic">⇄</span>Trade</button>
+      
     </div>
     <div id="bgwTokenList"></div>
     <div class="bgw-msg" id="bgwHomeMsg"></div>
@@ -2417,7 +2417,6 @@ $('bgwAcctChip').addEventListener('click',function(){renderAccounts();showView('
 $('bgwAccountsBtn').addEventListener('click',function(){renderAccounts();showView('bgwAccounts');});
 $('bgwNetBtn').addEventListener('click',function(){renderSelectNet();showView('bgwSelectNet');});
 $('bgwManageBtn').addEventListener('click',function(){renderManage();showView('bgwManage');});
-$('bgwTradeBtn').addEventListener('click',function(){openSwap();});
 $('bgwAddFunds').addEventListener('click',function(){renderPick('deposit');showView('bgwPick');});
 $('bgwSendBtn').addEventListener('click',function(){openSend(null);});
 
