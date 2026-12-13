@@ -2170,7 +2170,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
 <!-- SWAP -->
   <div class="bgw-view" id="bgwSwap">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Swap</h3><span style="width:40px"></span></div>
-    <div class="bgw-field"><label>Network</label><select id="bgwSwapNet"></select></div>
+    <div class="bgw-field"><label>Network</label><div id="bgwSwapNetGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div class="bgw-field"><label>From</label><div id="bgwSwapFromGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div id="bgwSwapPct" style="display:flex;gap:8px;margin:0 0 14px"><button type="button" data-pct="10" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">10%</button><button type="button" data-pct="25" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">25%</button><button type="button" data-pct="50" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">50%</button><button type="button" data-pct="100" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">MAX</button></div>
     <div class="bgw-field"><label>Amount</label><input id="bgwSwapAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
@@ -2978,9 +2978,10 @@ function swapChip(t,sel,side){
  return '<button type="button" data-swap-'+side+'="'+esc(t.sym)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="22" height="22" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(state.balances[t.key]||0)+'</span></button>';
 }
 function renderSwap(){
- var nets=Object.keys(SWAP_DEX).map(Number).filter(function(id){return netById(id);});
- $('bgwSwapNet').innerHTML=nets.map(function(id){var n=netById(id);return '<option value="'+id+'">'+esc(n.name)+' · '+SWAP_DEX[id].name+'</option>';}).join('');
- $('bgwSwapNet').value=String(swapState.netId);
+ var nets=state.addedNets.filter(function(id){return netById(id);});
+ $('bgwSwapNetGrid').innerHTML=nets.map(function(id){var n=netById(id);var sel=id===swapState.netId;var sup=!!SWAP_DEX[id];
+  return '<button type="button" data-swap-net="'+id+'" title="'+esc(n.name)+(sup?' · '+SWAP_DEX[id].name:'')+'" aria-label="'+esc(n.name)+'" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';opacity:'+(sup?'1':'.45')+';cursor:pointer"><img src="'+esc(n.logo)+'" width="30" height="30" style="border-radius:50%" alt="'+esc(n.name)+'"></button>';}).join('');
+ document.querySelectorAll('[data-swap-net]').forEach(function(b){b.addEventListener('click',function(){swapState.netId=+b.dataset.swapNet;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});});
  var toks=swapTokensFor(swapState.netId);
  if(!toks.find(function(t){return t.sym===swapState.fromSym;}))swapState.fromSym=toks[0].sym;
  if(!toks.find(function(t){return t.sym===swapState.toSym;})||swapState.toSym===swapState.fromSym)swapState.toSym=(toks.find(function(t){return t.sym!==swapState.fromSym;})||toks[0]).sym;
@@ -3003,7 +3004,8 @@ function swapPair(){
 function updateSwapQuote(){
  var q=$('bgwSwapQuote'),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim();
  swapState.quoteOut=null;
- if(!pair.f||!pair.t||!pair.dex)return;
+ if(!pair.dex){q.textContent='Jaringan ini belum ada DEX swap-nya di situs. Pilih jaringan berlogo terang.';return;}
+ if(!pair.f||!pair.t)return;
  if(pair.f.sym===pair.t.sym){q.textContent='Pilih token tujuan yang berbeda.';return;}
  var amt=parseFloat(amtStr);
  if(!(amt>0)){q.textContent='Pilih jaringan, token, lalu masukkan jumlah. Biaya pool '+pair.dex.name+' '+pair.dex.fee+', situs 0%.';return;}
@@ -3018,7 +3020,6 @@ function updateSwapQuote(){
   q.textContent='Quote '+pair.dex.name+': '+amtStr+' '+pair.f.sym+' ≈ '+ethers.formatUnits(swapState.quoteOut,pair.t.dec)+' '+pair.t.sym+' di '+pair.net.name+' (sudah termasuk biaya pool '+pair.dex.fee+'). Minimum diterima (slippage 1%): '+ethers.formatUnits(swapState.quoteOut*99n/100n,pair.t.dec)+' '+pair.t.sym+'.';
  }).catch(function(e){q.textContent='Quote gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
 }
-$('bgwSwapNet').addEventListener('change',function(){swapState.netId=+$('bgwSwapNet').value;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});
 $('bgwSwapAmt').addEventListener('input',updateSwapQuote);
 
 document.querySelectorAll('#bgwSwapPct [data-pct]').forEach(function(b){b.addEventListener('click',function(){
