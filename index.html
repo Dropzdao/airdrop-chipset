@@ -2168,7 +2168,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
 </div>
 
 <!-- SWAP -->
-  <div class="bgw-view" id="bgwSwap">
+  <div class="bgw-view" id="bgwSwap" style="display:none">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Swap</h3><span style="width:40px"></span></div>
     <div class="bgw-field"><label>Network</label><div id="bgwSwapNetGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div class="bgw-field"><label>From</label><div id="bgwSwapFromGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
@@ -2302,7 +2302,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function fmtRp(v){if(!isFinite(v))return 'Rp0.00';return 'Rp'+v.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function fmtAmt(v){if(!v)return '0.00';if(v>=1000)return v.toLocaleString('id-ID',{maximumFractionDigits:2});if(v>=1)return v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');return v.toFixed(8).replace(/0+$/,'').replace(/\.$/,'');}
 (function(){var m=document.querySelector('.mark img'),b=$('bgwBrandLogo');if(m&&b)b.src=m.src;})();
-function showView(id){document.querySelectorAll('#bgwApp .bgw-view').forEach(function(v){v.classList.toggle('on',v.id===id);});var app=$('bgwApp');if(app)app.scrollIntoView({block:'start'});}
+function showView(id){document.querySelectorAll('#bgwApp .bgw-view').forEach(function(v){v.classList.toggle('on',v.id===id);v.style.display=v.id===id?'block':'none';});var app=$('bgwApp');if(app)app.scrollIntoView({block:'start'});}
 document.querySelectorAll('[data-bgw-back]').forEach(function(b){b.addEventListener('click',function(){showView(b.dataset.bgwBack);if(b.dataset.bgwBack==='bgwHome')refreshHome();});});
 document.querySelectorAll('[data-bgw-close]').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.bgwClose).classList.remove('on');});});
 document.querySelectorAll('.bgw-sheet-wrap').forEach(function(w){w.addEventListener('click',function(e){if(e.target===w)w.classList.remove('on');});});
