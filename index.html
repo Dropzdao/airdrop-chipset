@@ -3870,167 +3870,194 @@ document.addEventListener('click',function(e){
 
         /* ---------- Detail page content ---------- */
         var TOPICS = {
-          how: {
-            group: 'Protocol',
-            title: 'How it works',
-            lede: 'How the Airdrop Chipset Web App works: the Airdrop list, Bug Bounty, Block Explorer, Faucet, Wallet, and how to join the community.',
-            body:
-              '<h3>What Airdrop Chipset is</h3>' +
-              '<p>Airdrop Chipset is a learning community on Telegram. We share guides and discussion about AI Agents, Web3, and crypto so everyone can understand the technology, follow new developments, and use it more smartly and safely. This website exists to invite people to join that channel and learn together.</p>' +
-              '<h3>How to join</h3>' +
-              '<ol>' +
-              '<li><b>Sign up / log in.</b> Enter your Gmail address and press Submit to verify it with a 6-digit code, or use the Google button.</li>' +
-              '<li><b>Join our Telegram channel.</b> Join the Airdrop Chipset Telegram channel.</li>' +
-              '<li><b>Join our Telegram group.</b> Join the Chipset Discussion Telegram group to discuss and learn together with other members.</li>' +
-              '<li><b>Submit the form.</b> Complete the human verification, then submit.</li>' +
-              '</ol>' +
-              '<h3>What you will find in the Web App</h3>' +
+how: {
+group: 'Protocol',
+title: 'How it works',
+lede: 'How the Airdrop Chipset Web App works, what each feature is for, and how to join the community step by step.',
+body:
+'<h3>What Airdrop Chipset is</h3>' +
+'<p>Airdrop Chipset is a learning community built around a Telegram channel, a discussion group, and this Web App. We follow AI Agents, Web3, and crypto together, in plain language, so that anyone — including complete beginners — can understand the technology, follow new developments, and use it more smartly and safely. This site is the home base: it gathers the projects we track, the tools we use every day, and the guides that explain them, all in one place that works from a phone.</p>' +
+'<h3>The features of the Web App</h3>' +
 '<ul>' +
-'<li><b>Airdrop list</b> — projects our community is tracking, logo and name only. Tap one to open its official site.</li>' +
-'<li><b>Bug Bounty</b> — platforms like make.fun, HackenProof, and Superteam Earn where you can earn by finding bugs or completing bounties.</li>' +
-'<li><b>Block Explorer</b> — onchain networks we follow; tap one to check addresses, transactions, and contracts.</li>' +
-'<li><b>Faucet</b> — free testnet tokens for trying networks without real money. Testnet tokens have no real value.</li>' +
-'<li><b>Wallet</b> — create, import, connect, or watch a wallet, manage tokens and networks, receive by QR, and send. You always sign in your own wallet.</li>' +
+"<li><b>Airdrop list</b> — the projects our community is currently tracking, shown as logo and name only so the list stays clean and easy to scan. Tap any project to open its official site and start its tasks. A project appearing on the list means the community is following it; it is never a guarantee of rewards, and you should always read the project's own rules before spending time or money on it.</li>" +
+'<li><b>Bug Bounty</b> — platforms where you can earn by finding bugs, writing, building, or completing bounties, such as make.fun, HackenProof, and Superteam Earn. Each platform has its own rules and payouts; tap one to open it and read how it works before you start.</li>' +
+'<li><b>Block Explorer</b> — the onchain networks we follow. Tap a network to open its explorer, where you can check any wallet address, transaction, or contract for yourself instead of trusting screenshots.</li>' +
+'<li><b>Faucet</b> — free testnet tokens for trying networks without real money. Tap Claim, paste your wallet address on the faucet site, and the test tokens arrive in your wallet. Testnet tokens have no real value; they exist so you can practise safely.</li>' +
+'<li><b>Wallet</b> — your Chipset Wallet. Create a new wallet, import one you already have, connect your own wallet app, or paste an address to watch its balance. You can add networks, manage tokens, receive with the QR barcode, and send tokens. Every transaction is signed by you in your own wallet — never share your seed phrase with anyone, including us.</li>' +
+'<li><b>Guide</b> — the Guide column in the hamburger menu explains how to use every feature above, in order, so a new member can learn the whole Web App in a few minutes.</li>' +
 '</ul>' +
+'<h3>How to join</h3>' +
+'<ol>' +
+'<li><b>Sign up / log in.</b> Enter your Gmail address and press Submit to verify it with a 6-digit code, or use the Google button.</li>' +
+'<li><b>Join our Telegram channel.</b> Join the Airdrop Chipset Telegram channel, where announcements and learning posts are published.</li>' +
+'<li><b>Join our Telegram group.</b> Join the Chipset Discussion group to ask questions and learn together with other members.</li>' +
+'<li><b>Submit the form.</b> Complete the human verification, then submit. After that the full Web App opens for you.</li>' +
+'</ol>' +
 '<h3>What you will find in the channel</h3>' +
-              '<ul>' +
-              '<li><b>AI Agent basics</b> — what AI Agents are, what they can do, and which tools to try first.</li>' +
-              '<li><b>Web3 and crypto education</b> — wallets, networks, and on-chain activity explained in plain language.</li>' +
-              '<li><b>Safety first</b> — how to recognise scams and impersonators, and how to protect your accounts.</li>' +
-              '<li><b>Community discussion</b> — questions, shared experience, and learning together.</li>' +
-              '</ul>' +
-              '<h3>What happens next</h3>' +
-              '<p>After submitting, stay subscribed to the Telegram channel, stay in the Telegram group, and follow the learning posts. New material and community updates are announced in the channel. Joining is about learning together — take your time, ask questions, and explore at your own pace.</p>'
-          },
-          costs: {
-            group: 'Protocol',
-            title: 'Costs',
-            lede: 'What it costs to join the Airdrop Chipset community and read its learning material, and how to recognise anyone trying to charge you.',
-            body:
-              '<h3>Joining is free</h3>' +
-              '<p>Joining the Telegram channel, joining the Telegram group, submitting the form on this site, and reading the learning material in the channel all cost nothing. There is no membership fee and no purchase of any kind required to be part of the community.</p>' +
-              '<div class="page-callout"><b>Never pay to join.</b> The team will never ask you to send crypto to a wallet address or pay a fee in order to join the channel or read its material. Anyone who asks you to do so is not acting for Airdrop Chipset, even if they use the project name or logo.</div>' +
-              '<h3>Costs outside the community</h3>' +
-              '<p>Learning sometimes leads people to try tools and networks on their own. Those are separate from this community, and some of them can involve costs:</p>' +
-              '<ul>' +
-              '<li><b>Network fees (gas).</b> Transactions on networks such as Ethereum or BNB Chain carry a fee that is paid to the network, not to Airdrop Chipset. The amount depends on the network and how busy it is, and your wallet displays it before you confirm a transaction.</li>' +
-              '<li><b>Third-party tools.</b> Some AI or Web3 tools charge for their own plans or usage. Always check the price on the official site of that tool before you pay for anything.</li>' +
-              '</ul>' +
-              '<h3>No hidden charges</h3>' +
-              '<p>Airdrop Chipset does not charge for joining, for the form on this site, or for reading the docs, the help center, and channel announcements. If that ever changes, it will be announced clearly in the Telegram channel and group first.</p>'
-          },
-          house: {
-            group: 'Protocol',
-            title: 'Community',
-            lede: 'Our community: the Telegram channel and group where members gather, the admins who look after it, and how we look after each other.',
-            body:
-              '<h3>Our community</h3>' +
-              '<p>The community gathers in the official Airdrop Chipset Telegram channel and the Chipset Discussion group. It is where learning posts are published, announcements are made, and members discuss AI Agents, Web3, and crypto. The channel admins also help look after this Web App.</p>' +
-              '<h3>What happens in the community</h3>' +
-              '<ul>' +
-              '<li><b>Learning posts</b> — guides and explanations about AI, Web3, and crypto, written for everyone.</li>' +
-              '<li><b>Announcements</b> — community updates, always posted in the channel.</li>' +
-              '<li><b>Discussion</b> — members ask questions, share experience, and help each other understand new topics.</li>' +
-              '</ul>' +
-              '<h3>Community rules</h3>' +
-              '<ul>' +
-              '<li>Be respectful: no spam, no insults, and no flooding the channel.</li>' +
-              '<li>Never share your seed phrase, private key, or password with anyone — support will never ask for them.</li>' +
-              '<li>Only trust links posted in the official Telegram channel and group. Anyone contacting you first by direct message saying they are the team is an impersonator.</li>' +
-              '<li>Learning material is educational only and is not financial advice. Always do your own research before making decisions.</li>' +
-              '</ul>' +
-              '<h3>Come in</h3>' +
-              '<p>Join the channel and the Telegram group through the form on the home page, say hello, and start with the pinned learning posts. Everyone is welcome, whether you are just starting out or already experienced.</p>'
-          },
-          docs: {
-            group: 'Protocol',
-            title: 'Docs',
-            lede: 'Guides for the Airdrop Chipset Web App: how each feature works, where to find the learning material, and how it relates to the other pages on this site.',
-            body:
-              '<h3>What the material covers</h3>' +
-              '<ul>' +
-              '<li><b>Getting started</b> — joining the channel and finding your way around the Web App</li>' +
-'<li><b>Web App guide</b> — the Guide column in the hamburger menu explains the Airdrop list, Bug Bounty, Block Explorer, Faucet, and Wallet</li>' +
-              '<li><b>AI Agents</b> — what they are, how they work, and the platform build tools that support them</li>' +
-              '<li><b>Web3 basics</b> — wallets, networks, and on-chain activity explained step by step</li>' +
-              '<li><b>Crypto education</b> — key concepts in plain language, without hype</li>' +
-              '<li><b>Costs</b> — what is free in the community and what third-party tools or networks may charge</li>' +
-              '<li><b>Security</b> — how to recognise the official channels and avoid impersonators and scams</li>' +
-              '</ul>' +
-              '<h3>Where to find it</h3>' +
-              '<p>Learning material is published in the official Telegram channel, with discussion in the Telegram group. Everything you need to join is already on this site: the <b>How it works</b> page covers the steps, the <b>Help Center</b> covers common form problems, and the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b> pages set out the rules that apply.</p>' +
-              '<h3>Keeping information consistent</h3>' +
-              '<p>Material is updated as AI and Web3 develop. Announcements in the Telegram channel summarise updates, but the pages on this site are the reference version. If anything appears to conflict with the Terms &amp; Conditions, the Terms &amp; Conditions apply.</p>'
-          },
-          help: {
-            group: 'Support',
-            title: 'Help Center',
-            lede: 'Answers to the most common form problems, how to get help, and how to recognise genuine support.',
-            body:
-              '<h3>Before you ask for help</h3>' +
-              '<p>Most failed submissions are caused by one of the checks below. Work through them first, because support will ask about the same points.</p>' +
-              '<h3>Common problems</h3>' +
-              '<ul>' +
-              '<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces.</li>' +
-              '<li><b>Code not arriving.</b> Check your Gmail inbox and spam folder, then press Submit again to request a new code.</li>' +
-              '<li><b>Submit button locked.</b> Complete the human verification first; the button unlocks once verification succeeds.</li>' +
-'<li><b>Wallet will not connect.</b> Make sure your wallet app is installed and unlocked, then try Connect again — or paste an address to watch its balance without connecting.</li>' +
-'<li><b>Faucet tokens not arriving.</b> Check you pasted the right address and selected the right network in your wallet; testnet tokens only show on their own network.</li>' +
-              '</ul>' +
-              '<h3>Already submitted?</h3>' +
-              '<p>After a successful submission you will see a confirmation page with the details you sent. There is nothing else you need to do — just stay subscribed to the Telegram channel, stay in the Telegram group, and follow the learning posts.</p>' +
-              '<h3>Getting help safely</h3>' +
-              '<p>Ask in the Airdrop Chipset Telegram channel, and describe what you entered and the exact error you saw. Support is only provided through the official channels linked from this site. The team will never contact you first by direct message, and will never ask for your seed phrase, private key, password, or a payment. Anyone who does is impersonating the team.</p>'
-          },
-          terms: {
-            group: 'Support',
-            title: 'Terms & Conditions',
-            lede: 'The rules that apply to joining the Airdrop Chipset community and to the use of this website. By submitting the form, you agree to these terms.',
-            body:
-              '<h3>1. About the community</h3>' +
-              '<p>Airdrop Chipset is a learning community on Telegram, and this website exists to invite people to join its channel. The material shared in the channel is educational, covering AI Agents, Web3, and crypto. Joining the community is not a purchase and creates no entitlement to any product or financial return.</p>' +
-              '<h3>2. Eligibility</h3>' +
-              '<p>You may join only if taking part is lawful where you live, and you are responsible for complying with the laws that apply to you.</p>' +
-              '<h3>3. Your details</h3>' +
-              '<p>You must submit accurate information, using only a Gmail address that you control. Please check your details carefully before submitting the form.</p>' +
-              '<h3>4. Checking the steps</h3>' +
-              '<p>Submissions may be checked against the steps listed on this site: a verified Gmail address, joining our Telegram channel, and joining our Telegram group. Submissions that cannot be checked, that duplicate an earlier submission, or that appear to be automated or abusive may be removed.</p>' +
-              '<h3>5. No fees, no payments</h3>' +
-              '<p>Joining the community is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with joining, and any payment requested by a third party using the project name is unauthorised.</p>' +
-              '<h3>6. Acceptable use</h3>' +
-              '<p>You agree not to submit automated or bulk submissions, not to impersonate another person or account, not to spam the channel, and not to attempt to disrupt this website or the community.</p>' +
-              '<h3>7. No financial advice</h3>' +
-              '<p>Nothing on this website or in the channel is financial, investment, legal, or tax advice. Crypto assets are volatile and can lose value. Learning material is provided on an "as is" basis, and you take part at your own risk.</p>' +
-              '<h3>8. Changes to these terms</h3>' +
-              '<p>These terms may be updated as the community develops. The current version is always the one published on this page, and changes apply from the time they are published.</p>' +
-              '<h3>9. Liability</h3>' +
-              '<p>To the extent permitted by law, Airdrop Chipset is not liable for losses arising from the use of this website or from participation in the community, including losses caused by submitting incorrect details or by relying on unofficial channels.</p>' +
-              '<h3>10. Wallet</h3>' +
-'<p>The Chipset Wallet runs in your browser; you are responsible for your seed phrase, private key, and every transaction you sign.</p>' +
-'<h3>11. Contact</h3>' +
-              '<p>Questions about these terms can be raised in the official Telegram channel linked from this site.</p>'
-          },
-          privacy: {
-            group: 'Support',
-            title: 'Privacy Policy',
-            lede: 'What the join form collects, why it is collected, and how long it is kept.',
-            body:
-              '<h3>What is collected</h3>' +
-              '<p>The join form collects exactly one thing:</p>' +
-              '<ul>' +
-              '<li>Your Gmail address</li>' +
-              '</ul>' +
-              '<p>No password, seed phrase, or private key is ever collected by this site, and you should never enter one on any page saying it is part of this community. If you create a Chipset Wallet, its seed is encrypted and stored only in your own browser — it is never sent to our server or seen by admins.</p>' +
-              '<h3>Why it is collected</h3>' +
-              '<p>Your details are used only to check that you completed the joining steps, to prevent duplicate and automated submissions, and to contact you about community updates. They are not sold, and they are not used for unrelated marketing.</p>' +
-              '<h3>How long it is kept</h3>' +
-              '<p>Submission records are kept for as long as the community runs, so that joining steps can be checked and members can be contacted about updates.</p>' +
-              '<h3>Check before you submit</h3>' +
-              '<p>Please check your details carefully before sending the form, and only submit accounts and an address that you control.</p>' +
-              '<h3>Questions</h3>' +
-              '<p>Questions about your data can be raised in the official Telegram channel. Never share a seed phrase or private key when asking; support will never ask for one.</p>'
-          }
-        };
+'<ul>' +
+'<li><b>AI Agent basics</b> — what AI Agents are, what they can do, and which tools to try first.</li>' +
+'<li><b>Web3 and crypto education</b> — wallets, networks, faucets, and on-chain activity explained step by step.</li>' +
+'<li><b>Project tracking</b> — updates on the projects listed in the Web App, so you know what is still running and what has finished.</li>' +
+'<li><b>Safety first</b> — how to recognise scams and impersonators, and how to protect your accounts and wallet.</li>' +
+'<li><b>Community discussion</b> — questions, shared experience, and learning together instead of alone.</li>' +
+'</ul>' +
+'<h3>What happens next</h3>' +
+'<p>After submitting, stay subscribed to the Telegram channel, stay in the group, and follow the learning posts. New material and community updates are announced in the channel first, and the Web App lists are kept up to date by the admins. Joining is about learning together at your own pace — there is no pressure to buy anything, and nothing here is financial advice.</p>'
+},
+costs: {
+group: 'Protocol',
+title: 'Costs',
+lede: 'What it costs to join the Airdrop Chipset community and use the Web App, what can cost money outside it, and how to recognise anyone trying to charge you.',
+body:
+'<h3>Joining and using the Web App is free</h3>' +
+'<p>Joining the Telegram channel, joining the discussion group, submitting the form on this site, reading the guides and learning material, browsing the Airdrop list, opening the Block Explorer and Faucet pages, and using the Chipset Wallet all cost nothing. There is no membership fee, no subscription, and no purchase of any kind required to be part of this community.</p>' +
+'<div class="page-callout"><b>Never pay to join.</b> The team will never ask you to send crypto to a wallet address or pay a fee in order to join the channel, unlock the Web App, or read its material. Anyone who asks you to do so is not acting for Airdrop Chipset, no matter what name or photo they use.</div>' +
+'<h3>Costs outside the community</h3>' +
+'<p>Learning sometimes leads people to try networks and tools on their own. Those are separate from this community, and some of them can involve costs that you should understand before you start:</p>' +
+'<ul>' +
+'<li><b>Network fees (gas).</b> Transactions on real networks such as Ethereum or BNB Chain carry a fee paid to the network, not to Airdrop Chipset. The amount depends on the network and how busy it is, and your wallet always shows it before you confirm. Testnet transactions use free faucet tokens instead.</li>' +
+'<li><b>Third-party tools and platforms.</b> Some AI or Web3 tools charge for their own plans or usage, and some bounty platforms have their own rules. Always check the price and terms on the official site of that tool before you pay for anything.</li>' +
+'<li><b>Your own choices.</b> If you ever decide to buy crypto or pay for a service, that is your personal decision. Nothing in this community requires it, and no one here will pressure you to spend.</li>' +
+'</ul>' +
+'<h3>No hidden charges</h3>' +
+'<p>Airdrop Chipset does not charge for joining, for the form on this site, for the guides, the help center, or channel announcements. If that ever changes, it will be announced clearly in the Telegram channel first — never through a surprise message asking for payment.</p>' +
+'<h3>How to protect yourself</h3>' +
+'<p>Only trust links posted in the official Telegram channel, the discussion group, and this site. Admins will never message you first asking for money, your seed phrase, or your password. If someone does, block them and report it in the group so other members stay safe.</p>'
+},
+house: {
+group: 'Protocol',
+title: 'Community',
+lede: 'Our community: the Telegram channel and discussion group where members gather, the admins who look after it, and the rules that keep it safe.',
+body:
+'<h3>Our community</h3>' +
+'<p>The community gathers in two places: the official Airdrop Chipset Telegram channel, where announcements and learning posts are published, and the Chipset Discussion group, where members talk, ask questions, and help each other. This Web App is the third home — the lists, tools, and guides the community uses every day, kept up to date by the admins.</p>' +
+'<h3>What happens in the community</h3>' +
+'<ul>' +
+'<li><b>Learning posts</b> — guides and explanations about AI Agents, Web3, and crypto, written for everyone, including beginners.</li>' +
+'<li><b>Announcements</b> — community updates, new material, and changes to the Web App, always posted in the channel.</li>' +
+'<li><b>Project tracking</b> — discussion about the projects on the Airdrop list: what is running, what changed, and what finished.</li>' +
+'<li><b>Discussion and support</b> — members ask questions, share experience, and help each other understand new topics instead of struggling alone.</li>' +
+'</ul>' +
+'<h3>The admins</h3>' +
+'<p>The channel is looked after by its admins, who publish posts, moderate the group, and help maintain this Web App — updating the project lists, guides, and community information. Support contacts are listed on this site with their Telegram profiles. Admins will never ask for your seed phrase, private key, password, or payment; anyone who does is an impersonator.</p>' +
+'<h3>Community rules</h3>' +
+'<ul>' +
+'<li>Be respectful: no spam, no insults, no flooding the channel or group, and no advertising without permission.</li>' +
+'<li>Never share your seed phrase, private key, or password with anyone — support will never ask for them.</li>' +
+'<li>Only trust links posted in the official channel, group, and this site. Anyone contacting you first by direct message saying they are the team is an impersonator.</li>' +
+'<li>Learning material is educational only and is not financial advice. Always do your own research before making decisions or spending money.</li>' +
+'<li>Help new members the way you were helped: answer patiently, share official links, and warn others about scams you spot.</li>' +
+'</ul>' +
+'<h3>Come in</h3>' +
+'<p>Join the channel and the group through the form on the home page, say hello, and start with the pinned learning posts and the Guide column in the Web App. Everyone is welcome, whether you are just starting out or already experienced — the community grows because members learn together and look after each other.</p>'
+},
+docs: {
+group: 'Protocol',
+title: 'Docs',
+lede: 'Guides and learning material for the Airdrop Chipset Web App: what is covered, where to find it, and how it stays up to date.',
+body:
+'<h3>What the material covers</h3>' +
+'<ul>' +
+'<li><b>Getting started</b> — joining the channel and group, and finding your way around the Web App for the first time.</li>' +
+'<li><b>Web App guide</b> — the Guide column in the hamburger menu explains the bottom panel, the Airdrop list, Bug Bounty, Block Explorer, Faucet, and Wallet, feature by feature.</li>' +
+'<li><b>AI Agents</b> — what they are, how they work, and the tools that support them, explained without hype.</li>' +
+'<li><b>Web3 basics</b> — wallets, seed phrases, networks, gas fees, faucets, and on-chain activity, step by step.</li>' +
+'<li><b>Crypto education</b> — key concepts in plain language, so you understand what you are doing before you do it.</li>' +
+'<li><b>Costs</b> — what is free in the community and what third-party tools or networks may charge.</li>' +
+'<li><b>Security</b> — how to recognise the official channels, avoid impersonators and scams, and protect your wallet.</li>' +
+'</ul>' +
+'<h3>Where to find it</h3>' +
+'<p>The quickest reference is inside the Web App itself: open the hamburger menu and read the Guide column for how every feature works. Deeper learning material is published in the official Telegram channel, with discussion and questions in the group. The pages on this site — How it works, Costs, Community, Help Center, Terms, and Privacy — are the reference version of how the community runs.</p>' +
+'<h3>How the material is maintained</h3>' +
+'<p>AI and Web3 move fast, so the admins update the project lists, guides, and pages as things change: finished projects are removed, new ones are added, and explanations are corrected when a platform changes its rules. Announcements in the Telegram channel summarise important updates. If anything ever appears to conflict, the Terms &amp; Conditions and Privacy Policy on this site are the version that applies.</p>' +
+'<h3>Reading tip for new members</h3>' +
+'<p>Start with How it works and the Guide column, then browse the Airdrop list and try a faucet with testnet tokens — practising with free test tokens is the safest way to learn how wallets and networks behave before touching real funds.</p>'
+},
+help: {
+group: 'Support',
+title: 'Help Center',
+lede: 'Answers to the most common problems with the form, the Wallet, and faucets — and how to get help safely.',
+body:
+'<h3>Before you ask for help</h3>' +
+'<p>Most problems are caused by one of the checks below. Work through them first, because support will ask about the same points — and many issues fix themselves once you spot which step went wrong.</p>' +
+'<h3>Form and login problems</h3>' +
+'<ul>' +
+'<li><b>Gmail address rejected.</b> Enter a valid Gmail address ending in <span class="mono">@gmail.com</span>, with no spaces before or after it.</li>' +
+'<li><b>Code not arriving.</b> Check your Gmail inbox and spam folder, wait a minute, then press Submit again to request a new 6-digit code. Codes expire, so always use the newest one.</li>' +
+'<li><b>Google button not working.</b> Make sure pop-ups are allowed for this site, or use the email code option instead — both open the same Web App.</li>' +
+'<li><b>Submit button locked.</b> Complete the human verification first; the button unlocks once verification succeeds and your email is verified.</li>' +
+'<li><b>Already submitted?</b> After a successful submission the Web App stays open in your browser. If you cleared your browser data, simply sign in again with the same Gmail.</li>' +
+'</ul>' +
+'<h3>Wallet problems</h3>' +
+'<ul>' +
+'<li><b>Wallet will not connect.</b> Make sure your wallet app is installed and unlocked, then try Connect again. If your wallet is not listed, paste your address to watch its balance without connecting.</li>' +
+'<li><b>Balance shows zero.</b> Check you selected the right network — tokens only appear on the network they live on. Testnet tokens only show on their testnet.</li>' +
+"<li><b>Token not in the list.</b> Use Manage tokens to search for it, or add it by its contract address from the project's official site. Never trust a contract address sent by a stranger.</li>" +
+'<li><b>Forgot your wallet password.</b> The Chipset Wallet password only unlocks the copy stored in your browser. Your seed phrase is the real backup — import it again to restore access. Nobody, including admins, can recover a lost seed phrase.</li>' +
+'</ul>' +
+'<h3>Faucet problems</h3>' +
+'<ul>' +
+'<li><b>Tokens not arriving.</b> Check you pasted the right address, selected the matching network in your wallet, and waited a few minutes — some faucets are slow or have daily limits.</li>' +
+'<li><b>Faucet asks for payment.</b> Real testnet faucets are free. If a site asks you to pay for testnet tokens, leave it and use a faucet from our list instead.</li>' +
+'</ul>' +
+'<h3>Getting help safely</h3>' +
+'<p>Ask in the Chipset Discussion group or contact a support admin listed on this site, and describe what you did and the exact error you saw — a screenshot helps. Support is only provided through the official channels linked from this site. The team will never contact you first by direct message, and will never ask for your seed phrase, private key, password, or payment. Anyone who does is an impersonator: block them and warn the group.</p>'
+},
+terms: {
+group: 'Support',
+title: 'Terms & Conditions',
+lede: 'The rules that apply to joining the Airdrop Chipset community and using this Web App. By submitting the form, you agree to these terms.',
+body:
+'<h3>1. About the community</h3>' +
+'<p>Airdrop Chipset is a learning community on Telegram, and this Web App exists to invite people to join its channel and group and to use its lists, tools, and guides. The material shared is educational, covering AI Agents, Web3, and crypto. Joining the community does not create any employment, partnership, or investment relationship.</p>' +
+'<h3>2. Eligibility</h3>' +
+'<p>You may join only if taking part is lawful where you live, and you are responsible for complying with the laws that apply to you, including any rules about crypto assets in your country.</p>' +
+'<h3>3. Your details</h3>' +
+'<p>You must submit accurate information, using only a Gmail address that you control. Please check your details carefully before submitting the form, and keep your accounts secure — activity from your accounts is your responsibility.</p>' +
+'<h3>4. Checking the steps</h3>' +
+'<p>Submissions may be checked against the steps listed on this site: a verified Gmail address, joining our Telegram channel, and joining our Telegram group. Submissions that cannot be checked, that duplicate an earlier submission, or that break these terms may be removed.</p>' +
+'<h3>5. No fees, no payments</h3>' +
+'<p>Joining the community and using the Web App is free. Airdrop Chipset never asks for payment, deposits, or transfers in connection with joining, and any payment requested by a third party using the project name is unauthorised.</p>' +
+'<h3>6. Acceptable use</h3>' +
+'<p>You agree not to submit automated or bulk submissions, not to impersonate another person or account, not to spam the channel or group, not to advertise without permission, and not to attempt to disrupt this website or the community.</p>' +
+'<h3>7. Third-party projects and platforms</h3>' +
+"<p>The Web App links to third-party projects, bounty platforms, explorers, and faucets for learning convenience. Those services have their own rules and risks, and listing a project is not an endorsement or a guarantee of rewards. Always verify links and contract addresses on the project's official channels before interacting.</p>" +
+'<h3>8. Wallet responsibility</h3>' +
+'<p>The Chipset Wallet runs in your browser. You alone are responsible for your seed phrase, private key, password, and every transaction you sign. Lost seed phrases cannot be recovered by the community or its admins.</p>' +
+'<h3>9. No financial advice</h3>' +
+'<p>Nothing on this website or in the channel is financial, investment, legal, or tax advice. Crypto assets are volatile and can lose value. Learning material is provided on an "as is" basis, and you take part at your own risk.</p>' +
+'<h3>10. Changes to these terms</h3>' +
+'<p>These terms may be updated as the community develops. The current version is always the one published on this page, and changes apply from the time they are published. Important changes are announced in the Telegram channel.</p>' +
+'<h3>11. Liability</h3>' +
+'<p>To the extent permitted by law, Airdrop Chipset is not liable for losses arising from the use of this website or from participation in the community, including losses caused by submitting incorrect details, by third-party services, or by relying on learning material.</p>' +
+'<h3>12. Contact</h3>' +
+'<p>Questions about these terms can be raised in the official Telegram channel or discussion group linked from this site.</p>'
+},
+privacy: {
+group: 'Support',
+title: 'Privacy Policy',
+lede: 'What the join form collects, why it is collected, how the Wallet handles your keys, and how long records are kept.',
+body:
+'<h3>What is collected</h3>' +
+'<p>The join form collects exactly one thing:</p>' +
+'<ul>' +
+'<li>Your Gmail address, verified by a 6-digit code or Google sign-in.</li>' +
+'</ul>' +
+'<p>That is all. The form does not ask for your name, phone number, wallet address, or documents, and no password, seed phrase, or private key is ever collected by this site. You should never enter one on any page claiming to be part of this community.</p>' +
+'<h3>Why it is collected</h3>' +
+'<p>Your Gmail address is used only to check that you completed the joining steps, to prevent duplicate and automated submissions, and to contact you about community updates. It is not sold, not rented, and not used for unrelated marketing.</p>' +
+'<h3>The Chipset Wallet and your keys</h3>' +
+'<p>If you create or import a wallet in the Chipset Wallet, your seed phrase or private key is encrypted with your password and stored only in your own browser on your own device. It is never sent to our server, never visible to admins, and never leaves your device except when you sign a transaction yourself. If you clear your browser data, that stored copy is gone — your seed phrase backup is how you restore it.</p>' +
+'<h3>Third-party services</h3>' +
+'<p>Some features rely on outside services: Google for sign-in, our email provider for verification codes, and public network endpoints for wallet balances and prices. Those services process only what they need to work, under their own privacy policies. Links to third-party projects and platforms take you to their sites, where their rules apply.</p>' +
+'<h3>How long it is kept</h3>' +
+'<p>Submission records are kept for as long as the community runs, so that joining steps can be checked and members can be contacted about updates. You can ask in the official channel if you want your record removed.</p>' +
+'<h3>Check before you submit</h3>' +
+'<p>Please check your details carefully before sending the form, and only submit an address that you control. Keep your Gmail and Telegram accounts protected with strong passwords and two-step verification.</p>' +
+'<h3>Questions</h3>' +
+'<p>Questions about your data can be raised in the official Telegram channel or discussion group. Never share a seed phrase or private key when asking; support will never ask for one.</p>'
+}
+};
 
         var TOPIC_ORDER = ['how', 'costs', 'house', 'docs', 'help', 'terms', 'privacy'];
 
