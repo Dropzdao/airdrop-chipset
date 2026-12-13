@@ -2049,7 +2049,20 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <button type="button" class="bgw-ghost" id="bgwConnectBtn">Connect wallet</button>
     <button type="button" class="bgw-ghost" id="bgwWatchBtn">Add watch-only address</button>
     <button type="button" class="bgw-ghost" id="wcConnectBtn">WalletConnect — connect to a project</button>
-    <div id="wcBox" style="display:none;margin-top:10px"><button type="button" class="bgw-ghost" id="wcScanBtn">Scan QR — Camera</button><label class="bgw-ghost" style="display:block;text-align:center;cursor:pointer">Scan QR — Album<input type="file" id="wcAlbum" accept="image/*" style="display:none"></label><video id="wcVideo" playsinline style="display:none;width:100%;border-radius:12px;margin:10px 0"></video><textarea id="wcUri" style="display:none"></textarea><button type="button" class="bgw-ghost" id="wcPairBtn">Connect</button><p id="wcMsg"></p></div>
+    <div id="wcBox" style="display:none;margin-top:10px;background:#10202b;border-radius:20px;padding:22px 16px;text-align:center">
+<div style="position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto 18px">
+<video id="wcVideo" playsinline style="display:none;width:100%;height:100%;object-fit:cover;border-radius:18px"></video>
+<div id="wcFrame" style="position:absolute;inset:0;border-radius:18px;background:#2b7cd3"></div>
+<span style="position:absolute;top:-4px;left:-4px;width:52px;height:52px;border-top:7px solid #19d7e6;border-left:7px solid #19d7e6;border-top-left-radius:22px"></span>
+<span style="position:absolute;top:-4px;right:-4px;width:52px;height:52px;border-top:7px solid #19d7e6;border-right:7px solid #19d7e6;border-top-right-radius:22px"></span>
+<span style="position:absolute;bottom:-4px;left:-4px;width:52px;height:52px;border-bottom:7px solid #19d7e6;border-left:7px solid #19d7e6;border-bottom-left-radius:22px"></span>
+<span style="position:absolute;bottom:-4px;right:-4px;width:52px;height:52px;border-bottom:7px solid #19d7e6;border-right:7px solid #19d7e6;border-bottom-right-radius:22px"></span>
+</div>
+<p style="color:#c7d3de;margin:0 0 20px">Scan to connect to a DApp project</p>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px">
+<button type="button" id="wcScanBtn" aria-label="Camera" style="width:58px;height:58px;border-radius:50%;border:0;background:#46525c;color:#fff;font-size:24px;cursor:pointer">🔦</button>
+<label aria-label="Album" style="width:58px;height:58px;border-radius:50%;background:#46525c;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer">🖼️<input type="file" id="wcAlbum" accept="image/*" style="display:none"></label>
+</div><textarea id="wcUri" style="display:none"></textarea><button type="button" class="bgw-ghost" id="wcPairBtn">Connect</button><p id="wcMsg"></p></div>
     <div class="bgw-msg" id="bgwAcctMsg"></div>
   </div>
 
@@ -4648,7 +4661,7 @@ if(btn){
   const msg=document.getElementById('wcMsg');const video=document.getElementById('wcVideo');
   try{
    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-   video.srcObject=stream;video.style.display='block';await video.play();
+   video.srcObject=stream;video.style.display='block';document.getElementById('wcFrame').style.display='none';await video.play();
    const detector=new BarcodeDetector({formats:['qr_code']});
    const tick=async()=>{
      try{const codes=await detector.detect(video);
