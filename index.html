@@ -2142,7 +2142,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
         <button type="button" class="bgw-mini" id="bgwDetailQr" aria-label="Show QR">▦</button>
       </div>
     </div>
-    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Trade / swap belum tersedia di situs ini. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
+    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Swap tersedia khusus wallet terdaftar (create/import) di semua jaringan yang didukung. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
     <div class="bgw-card"><h5>Transaction history</h5><div id="bgwHistory"></div></div>
     <div class="bgw-card"><h5 id="bgwPriceTitle"></h5><div id="bgwPriceNow" style="color:#fff;font-weight:800;font-size:18px"></div><svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg></div>
   </div>
@@ -2167,7 +2167,20 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   </div>
 </div>
 
-<!-- RECEIVE SHEET -->
+<!-- SWAP -->
+  <div class="bgw-view" id="bgwSwap">
+    <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Swap</h3><span style="width:40px"></span></div>
+    <div class="bgw-field"><label>Network</label><select id="bgwSwapNet"></select></div>
+    <div class="bgw-field"><label>From</label><div id="bgwSwapFromGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div class="bgw-field"><label>Amount</label><input id="bgwSwapAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
+    <div class="bgw-field"><label>To</label><div id="bgwSwapToGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div class="bgw-msg" id="bgwSwapQuote"></div>
+    <button type="button" class="bgw-primary" id="bgwSwapGo">Review &amp; swap</button>
+    <div class="bgw-msg" id="bgwSwapMsg"></div>
+    <div class="bgw-card"><h5>Swap info</h5><p>Pilih jaringan dan token yang mau di-swap. Swap berjalan lewat DEX resmi tiap jaringan (PancakeSwap, Uniswap, QuickSwap, SushiSwap, BaseSwap, Trader Joe). Biaya pool DEX sudah termasuk di quote, ditambah gas jaringan. Situs ini tidak mengambil potongan. Khusus wallet terdaftar (create/import lokal) — watch-only tidak bisa swap. Slippage maksimum 1%.</p></div>
+  </div>
+
+  <!-- RECEIVE SHEET -->
 <div class="bgw-sheet-wrap" id="bgwReceiveWrap">
   <div class="bgw-sheet">
     <div class="bgw-receive-top">
@@ -2403,7 +2416,7 @@ $('bgwAcctChip').addEventListener('click',function(){renderAccounts();showView('
 $('bgwAccountsBtn').addEventListener('click',function(){renderAccounts();showView('bgwAccounts');});
 $('bgwNetBtn').addEventListener('click',function(){renderSelectNet();showView('bgwSelectNet');});
 $('bgwManageBtn').addEventListener('click',function(){renderManage();showView('bgwManage');});
-$('bgwTradeBtn').addEventListener('click',function(){$('bgwHomeMsg').textContent='Trade / swap is not available on this site. You can deposit (Add funds) and send from your wallet.';});
+$('bgwTradeBtn').addEventListener('click',function(){openSwap();});
 $('bgwAddFunds').addEventListener('click',function(){renderPick('deposit');showView('bgwPick');});
 $('bgwSendBtn').addEventListener('click',function(){openSend(null);});
 
@@ -2838,7 +2851,7 @@ function openReceive(key){
 $('bgwDetailDeposit').addEventListener('click',function(){openReceive(state.detailKey);});
 $('bgwDetailQr').addEventListener('click',function(){openReceive(state.detailKey);});
 $('bgwDetailTransfer').addEventListener('click',function(){openSend(state.detailKey);});
-$('bgwDetailTrade').addEventListener('click',function(){alert('Trade / swap is not available on this site.');});
+$('bgwDetailTrade').addEventListener('click',function(){openSwap(state.detailKey);});
 $('bgwDetailCopy').addEventListener('click',function(){var a=activeAccount();if(a)copyText(a.address,this);});
 $('bgwReceiveCopy').addEventListener('click',function(){copyText($('bgwReceiveAddr').textContent,this);});
 $('bgwReceiveShare').addEventListener('click',function(){
@@ -2940,6 +2953,113 @@ $('bgwConfirmGo').addEventListener('click',function(){
    return window.ethereum.request({method:'eth_sendTransaction',params:[tx]});
   }).then(record).catch(fail);
  }
+});
+
+
+/* ---------- SWAP (all supported networks, local/registered wallet only) ---------- */
+var SWAP_DEX={
+ 56:{name:'PancakeSwap',router:'0x10ED43C718714eb63d5aA57B78B54704E256024E',wrapped:'0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c',fee:'0,25%'},
+ 1:{name:'Uniswap',router:'0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D',wrapped:'0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2',fee:'0,30%'},
+ 137:{name:'QuickSwap',router:'0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff',wrapped:'0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270',fee:'0,30%'},
+ 42161:{name:'SushiSwap',router:'0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506',wrapped:'0x82aF49447D8a07e3bd95BD0d56f35241523fBab1',fee:'0,30%'},
+ 8453:{name:'BaseSwap',router:'0x327Df1EF87ECB47c3e46d6C02dD1FdcdB4639945',wrapped:'0x4200000000000000000000000000000000000006',fee:'0,30%'},
+ 43114:{name:'Trader Joe',router:'0x60aE616a2155Ee4d9A682fC4D60810AAf58A53E9',wrapped:'0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7',fee:'0,30%'}
+};
+var swapState={netId:56,fromSym:null,toSym:null,quoteOut:null};
+function swapTokensFor(netId){
+ var net=netById(netId);if(!net)return[];
+ var out=[{sym:net.sym,addr:null,dec:18,logo:net.logo,key:netId+':native'}];
+ (BGW_STABLES[netId]||[]).forEach(function(x){out.push({sym:x[0],addr:x[1],dec:x[2],logo:x[3],key:netId+':'+x[1].toLowerCase()});});
+ state.customTokens.forEach(function(t){if(t.netId===netId)out.push({sym:t.sym,addr:t.addr,dec:t.dec,logo:net.logo,key:netId+':'+t.addr.toLowerCase()});});
+ return out;
+}
+function swapChip(t,sel,side){
+ return '<button type="button" data-swap-'+side+'="'+esc(t.sym)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="22" height="22" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(state.balances[t.key]||0)+'</span></button>';
+}
+function renderSwap(){
+ var nets=Object.keys(SWAP_DEX).map(Number).filter(function(id){return netById(id);});
+ $('bgwSwapNet').innerHTML=nets.map(function(id){var n=netById(id);return '<option value="'+id+'">'+esc(n.name)+' · '+SWAP_DEX[id].name+'</option>';}).join('');
+ $('bgwSwapNet').value=String(swapState.netId);
+ var toks=swapTokensFor(swapState.netId);
+ if(!toks.find(function(t){return t.sym===swapState.fromSym;}))swapState.fromSym=toks[0].sym;
+ if(!toks.find(function(t){return t.sym===swapState.toSym;})||swapState.toSym===swapState.fromSym)swapState.toSym=(toks.find(function(t){return t.sym!==swapState.fromSym;})||toks[0]).sym;
+ $('bgwSwapFromGrid').innerHTML=toks.map(function(t){return swapChip(t,t.sym===swapState.fromSym,'from');}).join('');
+ $('bgwSwapToGrid').innerHTML=toks.map(function(t){return swapChip(t,t.sym===swapState.toSym,'to');}).join('');
+ document.querySelectorAll('[data-swap-from]').forEach(function(b){b.addEventListener('click',function(){swapState.fromSym=b.dataset.swapFrom;renderSwap();updateSwapQuote();});});
+ document.querySelectorAll('[data-swap-to]').forEach(function(b){b.addEventListener('click',function(){swapState.toSym=b.dataset.swapTo;renderSwap();updateSwapQuote();});});
+}
+function openSwap(detailKey){
+ var acct=activeAccount();
+ if(!acct){renderAccounts();showView('bgwAccounts');$('bgwAcctMsg').textContent='Create or import a wallet before swapping.';return;}
+ if(acct.type!=='local'){$('bgwHomeMsg').textContent='Swap khusus wallet terdaftar (create/import lokal). Watch-only tidak bisa swap.';showView('bgwHome');return;}
+ if(detailKey){var t=tokenByKey(detailKey);if(t&&SWAP_DEX[t.netId]){swapState.netId=t.netId;swapState.fromSym=t.sym;swapState.toSym=null;}}
+ $('bgwSwapMsg').textContent='';renderSwap();updateSwapQuote();showView('bgwSwap');
+}
+function swapPair(){
+ var toks=swapTokensFor(swapState.netId);
+ return {f:toks.find(function(t){return t.sym===swapState.fromSym;}),t:toks.find(function(t){return t.sym===swapState.toSym;}),dex:SWAP_DEX[swapState.netId],net:netById(swapState.netId)};
+}
+function updateSwapQuote(){
+ var q=$('bgwSwapQuote'),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim();
+ swapState.quoteOut=null;
+ if(!pair.f||!pair.t||!pair.dex)return;
+ if(pair.f.sym===pair.t.sym){q.textContent='Pilih token tujuan yang berbeda.';return;}
+ var amt=parseFloat(amtStr);
+ if(!(amt>0)){q.textContent='Pilih jaringan, token, lalu masukkan jumlah. Biaya pool '+pair.dex.name+' '+pair.dex.fee+', situs 0%.';return;}
+ q.textContent='Mengambil quote dari '+pair.dex.name+'…';
+ var path=[pair.f.addr||pair.dex.wrapped,pair.t.addr||pair.dex.wrapped];
+ var units;try{units=ethers.parseUnits(amtStr,pair.f.dec);}catch(e){q.textContent='Jumlah tidak valid.';return;}
+ function quoteWith(url){var provider=new ethers.JsonRpcProvider(url,swapState.netId);var router=new ethers.Contract(pair.dex.router,['function getAmountsOut(uint amountIn,address[] path) view returns (uint[] amounts)'],provider);return router.getAmountsOut(units,path);}
+ var urls=pair.net.rpc.slice();
+ function attempt(){if(!urls.length)return Promise.reject(new Error('RPC unreachable'));return quoteWith(urls.shift()).catch(attempt);}
+ attempt().then(function(amounts){
+  swapState.quoteOut=amounts[amounts.length-1];
+  q.textContent='Quote '+pair.dex.name+': '+amtStr+' '+pair.f.sym+' ≈ '+ethers.formatUnits(swapState.quoteOut,pair.t.dec)+' '+pair.t.sym+' di '+pair.net.name+' (sudah termasuk biaya pool '+pair.dex.fee+'). Minimum diterima (slippage 1%): '+ethers.formatUnits(swapState.quoteOut*99n/100n,pair.t.dec)+' '+pair.t.sym+'.';
+ }).catch(function(e){q.textContent='Quote gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
+}
+$('bgwSwapNet').addEventListener('change',function(){swapState.netId=+$('bgwSwapNet').value;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});
+$('bgwSwapAmt').addEventListener('input',updateSwapQuote);
+$('bgwSwapGo').addEventListener('click',function(){
+ var acct=activeAccount(),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim(),m=$('bgwSwapMsg');
+ m.textContent='';
+ if(!acct||acct.type!=='local'){m.textContent='Swap khusus wallet terdaftar (create/import lokal).';return;}
+ if(!pair.f||!pair.t||pair.f.sym===pair.t.sym){m.textContent='Pilih token yang berbeda.';return;}
+ var amt=parseFloat(amtStr);if(!(amt>0)){m.textContent='Masukkan jumlah lebih dari 0.';return;}
+ if(amt>(state.balances[pair.f.key]||0)){m.textContent='Jumlah melebihi saldo '+pair.f.sym+'.';return;}
+ if(!swapState.quoteOut){m.textContent='Tunggu quote dulu.';return;}
+ if(!confirm('Swap '+amtStr+' '+pair.f.sym+' → ±'+ethers.formatUnits(swapState.quoteOut,pair.t.dec)+' '+pair.t.sym+' di '+pair.net.name+' lewat '+pair.dex.name+'? Biaya pool '+pair.dex.fee+' + gas.'))return;
+ var units=ethers.parseUnits(amtStr,pair.f.dec),minOut=swapState.quoteOut*99n/100n;
+ var path=[pair.f.addr||pair.dex.wrapped,pair.t.addr||pair.dex.wrapped];
+ var deadline=Math.floor(Date.now()/1000)+1200;
+ m.textContent='Unlock wallet…';
+ requestUnlock(acct,'Unlock to swap').then(function(wallet){
+  var provider=new ethers.JsonRpcProvider(pair.net.rpc[0],swapState.netId);
+  var signer=wallet.connect(provider);
+  var router=new ethers.Contract(pair.dex.router,[
+   'function swapExactETHForTokens(uint amountOutMin,address[] path,address to,uint deadline) payable returns (uint[] amounts)',
+   'function swapExactTokensForETH(uint amountIn,uint amountOutMin,address[] path,address to,uint deadline) returns (uint[] amounts)',
+   'function swapExactTokensForTokens(uint amountIn,uint amountOutMin,address[] path,address to,uint deadline) returns (uint[] amounts)'],signer);
+  function doSwap(){
+   m.textContent='Mengirim swap…';
+   if(!pair.f.addr)return router.swapExactETHForTokens(minOut,path,acct.address,deadline,{value:units});
+   if(!pair.t.addr)return router.swapExactTokensForETH(units,minOut,path,acct.address,deadline);
+   return router.swapExactTokensForTokens(units,minOut,path,acct.address,deadline);
+  }
+  if(pair.f.addr){
+   var token=new ethers.Contract(pair.f.addr,['function allowance(address owner,address spender) view returns (uint256)','function approve(address spender,uint256 amount) returns (bool)'],signer);
+   return token.allowance(acct.address,pair.dex.router).then(function(al){
+    if(al<units){m.textContent='Approve token dulu…';return token.approve(pair.dex.router,units).then(function(tx){return tx.wait();}).then(doSwap);}
+    return doSwap();
+   });
+  }
+  return doSwap();
+ }).then(function(tx){
+  var link=pair.net.explorer?' <a href="'+esc(pair.net.explorer)+'/tx/'+esc(tx.hash)+'" target="_blank" rel="noopener">View on explorer</a>':'';
+  m.innerHTML='Swap terkirim. Tx: '+esc(tx.hash)+link;
+  state.history.push({from:acct.address,to:pair.dex.router,amount:amtStr,sym:pair.f.sym+'→'+pair.t.sym,netId:swapState.netId,hash:tx.hash,date:new Date().toLocaleString('id-ID')});
+  LS.set('bgw-history',state.history);
+  setTimeout(refreshHome,5000);
+ }).catch(function(e){m.textContent='Dibatalkan atau gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
 });
 
 /* ---------- INIT ---------- */
