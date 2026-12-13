@@ -4656,7 +4656,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 <script type="module">
 const btn=document.getElementById('wcConnectBtn');
 if(btn){
- btn.onclick=()=>{const b=document.getElementById('wcBox');b.style.display=b.style.display==='none'?'block':'none';};
+ btn.onclick=()=>{const b=document.getElementById('wcBox');const open=b.style.display==='none';b.style.display=open?'block':'none';if(open)document.getElementById('wcScanBtn').click();};
  document.getElementById('wcScanBtn').onclick=async()=>{
   const msg=document.getElementById('wcMsg');const video=document.getElementById('wcVideo');
   try{
