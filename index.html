@@ -2981,7 +2981,7 @@ function updateSendInfo(){
 }
 var pendingSend=null;
 $('bgwSendGo').addEventListener('click',function(){
- var acct=activeAccount(),t=tokenByKey(state.sendKey),to=$('bgwSendTo').value.trim(),amtStr=$('bgwSendAmt').value.trim(),m=$('bgwSendMsg');
+ var acct=activeAccount(),t=tokenByKey(state.sendKey),to=$('bgwSendTo').value.trim(),amtStr=$('bgwSendAmt').value.trim().replace(',','.'),m=$('bgwSendMsg');
  m.textContent='';
  if(!acct||!t)return;
  if(acct.type==='watch'){m.textContent='Watch-only address cannot send.';return;}
