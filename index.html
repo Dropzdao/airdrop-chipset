@@ -4520,7 +4520,8 @@ window.addEventListener('hashchange',menuHash);menuHash();
 }catch(e){}})();
 
 var ab=document.getElementById('airdropBackBtn');if(ab)ab.addEventListener('click',function(){document.body.classList.remove('menu-open');document.documentElement.style.scrollBehavior='auto';});
-setInterval(function(){var p=document.getElementById('page2');var n=document.getElementById('bottomNav');if(p&&n)n.hidden=p.hidden;},500);
+function syncBottomNav(){var n=document.getElementById('bottomNav');if(!n)return;var joined=false;try{joined=!!localStorage.getItem('airdrop-chipset-joined');}catch(e){}if(joined)document.documentElement.classList.add('joined-restored');n.hidden=!joined;}
+syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setInterval(syncBottomNav,300);
 </script>
 <script src="/site-admin.js" defer></script>
 
