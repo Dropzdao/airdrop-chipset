@@ -4665,7 +4665,7 @@ if(btn){
    let value='';
    if('BarcodeDetector' in window){const codes=await new BarcodeDetector({formats:['qr_code']}).detect(bmp);if(codes.length)value=codes[0].rawValue;}
    if(!value){
-     await new Promise((res,rej)=>{if(window.jsQR)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});const jsQR=window.jsQR;
+     await new Promise((res,rej)=>{if(window.jsQR)return res();const sc=document.createElement('script');sc.src='jsqr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});const jsQR=window.jsQR;
      const canvas=document.createElement('canvas');canvas.width=bmp.width;canvas.height=bmp.height;
      const cx=canvas.getContext('2d');cx.drawImage(bmp,0,0);
      const img=cx.getImageData(0,0,canvas.width,canvas.height);
