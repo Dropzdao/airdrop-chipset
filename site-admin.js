@@ -200,7 +200,7 @@
         document.getElementById('admBody').style.display = '';
         document.getElementById('admSaveBar').style.display = '';
       } });
-      window.google.accounts.id.renderButton(document.getElementById('admLogin'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+      var admLogin=document.getElementById('admLogin');admLogin.style.position='relative';admLogin.style.zIndex='99999';window.google.accounts.id.renderButton(admLogin, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', width: 320 });
     };
     if (window.google && window.google.accounts) start();
     else {
