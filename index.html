@@ -2051,7 +2051,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <button type="button" class="bgw-ghost" id="bgwConnectBtn">Connect wallet</button>
     <button type="button" class="bgw-ghost" id="bgwWatchBtn">Add watch-only address</button>
     <button type="button" class="bgw-ghost" id="wcConnectBtn">WalletConnect — connect to a project</button>
-    <div id="wcBox" style="display:none;margin-top:10px"><button type="button" class="bgw-ghost" id="wcScanBtn">Scan QR WalletConnect</button><video id="wcVideo" playsinline style="display:none;width:100%;border-radius:12px;margin:10px 0"></video><textarea id="wcUri" style="display:none"></textarea><button type="button" class="bgw-ghost" id="wcPairBtn">Connect</button><p id="wcMsg"></p></div>
+    <div id="wcBox" style="display:none;margin-top:10px"><button type="button" class="bgw-ghost" id="wcScanBtn">Scan QR — Camera</button><label class="bgw-ghost" style="display:block;text-align:center;cursor:pointer">Scan QR — Album<input type="file" id="wcAlbum" accept="image/*" style="display:none"></label><video id="wcVideo" playsinline style="display:none;width:100%;border-radius:12px;margin:10px 0"></video><textarea id="wcUri" style="display:none"></textarea><button type="button" class="bgw-ghost" id="wcPairBtn">Connect</button><p id="wcMsg"></p></div>
     <div class="bgw-msg" id="bgwAcctMsg"></div>
   </div>
 
@@ -4659,6 +4659,16 @@ if(btn){
      requestAnimationFrame(tick);
    };tick();
   }catch(e){msg.textContent='Kamera tidak bisa dibuka. Tempel URI manual saja.';}
+ };
+ document.getElementById('wcAlbum').onchange=async(e)=>{
+  const msg=document.getElementById('wcMsg');const file=e.target.files[0];if(!file)return;
+  try{
+   const bmp=await createImageBitmap(file);
+   const detector=new BarcodeDetector({formats:['qr_code']});
+   const codes=await detector.detect(bmp);
+   if(codes.length){document.getElementById('wcUri').value=codes[0].rawValue;msg.textContent='QR dari album terbaca. Klik Connect.';}
+   else msg.textContent='QR tidak terbaca dari foto itu. Coba foto yang lebih jelas.';
+  }catch(err){msg.textContent='Gagal membaca QR dari album.';}
  };
  document.getElementById('wcPairBtn').onclick=async()=>{
   const msg=document.getElementById('wcMsg');const uri=document.getElementById('wcUri').value.trim();
