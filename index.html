@@ -2130,9 +2130,10 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-detail-idr" id="bgwDetailIdr"></div>
     <div class="bgw-change" id="bgwDetailChange"></div>
     <div class="bgw-actions">
-      <button type="button" class="bgw-pill main" id="bgwDetailDeposit"><span class="ic">↓</span>Deposit</button>
+      <button type="button" class="bgw-pill" id="bgwDetailDeposit"><span class="ic">↓</span>Deposit</button>
       <button type="button" class="bgw-pill" id="bgwDetailTransfer"><span class="ic">↑</span>Transfer</button>
       <button type="button" class="bgw-pill" id="bgwDetailTrade"><span class="ic">⇄</span>Trade</button>
+      <button type="button" class="bgw-pill" id="bgwDetailHistory"><span class="ic">↺</span>History</button>
     </div>
     <div class="bgw-card">
       <p>Receiving address</p>
@@ -2143,14 +2144,14 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     </div>
     <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Swap tersedia khusus wallet terdaftar (create/import) di semua jaringan yang didukung. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
     <div class="bgw-card"><h5>Transaction history</h5><div id="bgwHistory"></div></div>
-    <div class="bgw-card"><h5 id="bgwPriceTitle"></h5><div id="bgwPriceNow" style="color:#fff;font-weight:800;font-size:18px"></div><svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg></div>
+    <div class="bgw-card" id="bgwPriceCard" role="button" tabindex="0" style="cursor:pointer"><h5 id="bgwPriceTitle"></h5><div id="bgwPriceNow" style="color:#fff;font-weight:800;font-size:18px"></div><svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg></div>
   </div>
 
   <!-- SEND -->
   <div class="bgw-view" id="bgwSend">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Send</h3><span style="width:40px"></span></div>
     <div id="bgwSendBody">
-      <div class="bgw-field"><label>Token</label><select id="bgwSendToken"></select></div>
+      <div class="bgw-field"><label>Token</label><div id="bgwSendTokenGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
       <div class="bgw-field"><label>Recipient address</label><input id="bgwSendTo" placeholder="0x..." autocomplete="off" autocapitalize="none" spellcheck="false"></div>
       <div class="bgw-field"><label>Amount</label><input id="bgwSendAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
       <div class="bgw-msg" id="bgwSendInfo"></div>
@@ -2881,6 +2882,9 @@ function openReceive(key){
  new QRCode(box,{text:acct.address,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
  $('bgwReceiveWrap').classList.add('on');
 }
+
+$('bgwDetailHistory').addEventListener('click',function(){var h=$('bgwHistory');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});});
+var pc=$('bgwPriceCard');if(pc)pc.addEventListener('click',function(){loadPrices().then(function(){if(state.detailKey)openDetail(state.detailKey);});});
 $('bgwDetailDeposit').addEventListener('click',function(){openReceive(state.detailKey);});
 $('bgwDetailQr').addEventListener('click',function(){openReceive(state.detailKey);});
 $('bgwDetailTransfer').addEventListener('click',function(){openSend(state.detailKey);});
@@ -2909,17 +2913,20 @@ function openSend(key){
  var acct=activeAccount();
  if(!acct){renderAccounts();showView('bgwAccounts');$('bgwAcctMsg').textContent='Create, import, or connect a wallet before sending.';return;}
  var toks=visibleTokens();
- $('bgwSendToken').innerHTML=toks.map(function(t){
-  var net=netById(t.netId);
-  return '<option value="'+esc(t.key)+'">'+esc(t.sym)+' · '+esc(net?net.name:'')+' · '+fmtAmt(balOf(t))+'</option>';
- }).join('');
- if(key&&tokenByKey(key))$('bgwSendToken').value=key;
- state.sendKey=$('bgwSendToken').value;
+ state.sendKey=(key&&tokenByKey(key))?key:(toks[0]&&toks[0].key);
+ renderSendTokens();
  updateSendInfo();
  showView('bgwSend');
 }
+
+function renderSendTokens(){
+ var toks=visibleTokens();
+ $('bgwSendTokenGrid').innerHTML=toks.map(function(t){var sel=t.key===state.sendKey;
+  return '<button type="button" data-send-token="'+esc(t.key)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="24" height="24" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(balOf(t))+'</span></button>';}).join('');
+ document.querySelectorAll('[data-send-token]').forEach(function(b){b.addEventListener('click',function(){state.sendKey=b.dataset.sendToken;renderSendTokens();updateSendInfo();});});
+}
 function updateSendInfo(){
- var acct=activeAccount(),t=tokenByKey($('bgwSendToken').value),net=t?netById(t.netId):null;
+ var acct=activeAccount(),t=tokenByKey(state.sendKey),net=t?netById(t.netId):null;
  state.sendKey=t?t.key:null;
  var info='';
  if(acct&&acct.type==='watch')info='Watch-only address cannot send. Switch to a local or connected wallet in Wallets.';
@@ -2927,10 +2934,9 @@ function updateSendInfo(){
  $('bgwSendInfo').textContent=info;
  $('bgwSendGo').disabled=!!(acct&&acct.type==='watch');
 }
-$('bgwSendToken').addEventListener('change',updateSendInfo);
 var pendingSend=null;
 $('bgwSendGo').addEventListener('click',function(){
- var acct=activeAccount(),t=tokenByKey($('bgwSendToken').value),to=$('bgwSendTo').value.trim(),amtStr=$('bgwSendAmt').value.trim(),m=$('bgwSendMsg');
+ var acct=activeAccount(),t=tokenByKey(state.sendKey),to=$('bgwSendTo').value.trim(),amtStr=$('bgwSendAmt').value.trim(),m=$('bgwSendMsg');
  m.textContent='';
  if(!acct||!t)return;
  if(acct.type==='watch'){m.textContent='Watch-only address cannot send.';return;}
