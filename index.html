@@ -2049,7 +2049,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <button type="button" class="bgw-ghost" id="bgwConnectBtn">Connect wallet</button>
     <button type="button" class="bgw-ghost" id="bgwWatchBtn">Add watch-only address</button>
     <button type="button" class="bgw-ghost" id="wcConnectBtn">WalletConnect — connect to a project</button>
-    <div id="wcBox" style="display:none;margin-top:10px"><textarea id="wcUri" placeholder="Paste WalletConnect URI (wc:...)" style="width:100%;min-height:70px;border-radius:12px;padding:12px"></textarea><button type="button" class="bgw-ghost" id="wcPairBtn">Connect</button><p id="wcMsg"></p></div>
+    <div id="wcBox" style="display:none;margin-top:10px"><button type="button" class="bgw-ghost" id="wcScanBtn">Scan QR WalletConnect</button><video id="wcVideo" playsinline style="display:none;width:100%;border-radius:12px;margin:10px 0"></video><textarea id="wcUri" placeholder="Paste WalletConnect URI (wc:...)" style="width:100%;min-height:70px;border-radius:12px;padding:12px"></textarea><button type="button" class="bgw-ghost" id="wcPairBtn">Connect</button><p id="wcMsg"></p></div>
     <div class="bgw-msg" id="bgwAcctMsg"></div>
   </div>
 
@@ -4644,6 +4644,20 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 const btn=document.getElementById('wcConnectBtn');
 if(btn){
  btn.onclick=()=>{const b=document.getElementById('wcBox');b.style.display=b.style.display==='none'?'block':'none';};
+ document.getElementById('wcScanBtn').onclick=async()=>{
+  const msg=document.getElementById('wcMsg');const video=document.getElementById('wcVideo');
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+   video.srcObject=stream;video.style.display='block';await video.play();
+   const detector=new BarcodeDetector({formats:['qr_code']});
+   const tick=async()=>{
+     try{const codes=await detector.detect(video);
+       if(codes.length){document.getElementById('wcUri').value=codes[0].rawValue;stream.getTracks().forEach(t=>t.stop());video.style.display='none';msg.textContent='QR terbaca. Klik Connect.';return;}
+     }catch(e){}
+     requestAnimationFrame(tick);
+   };tick();
+  }catch(e){msg.textContent='Kamera tidak bisa dibuka. Tempel URI manual saja.';}
+ };
  document.getElementById('wcPairBtn').onclick=async()=>{
   const msg=document.getElementById('wcMsg');const uri=document.getElementById('wcUri').value.trim();
   if(!uri.startsWith('wc:')){msg.textContent='Paste URI WalletConnect yang benar (diawali wc:)';return;}
