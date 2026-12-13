@@ -2977,7 +2977,7 @@ function swapChip(t,sel,side){
  return '<button type="button" data-swap-'+side+'="'+esc(t.sym)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="22" height="22" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(state.balances[t.key]||0)+'</span></button>';
 }
 function renderSwap(){
- var nets=state.addedNets.filter(function(id){return netById(id);});
+ var nets=allNets().filter(function(n){return !n.testnet;}).map(function(n){return n.id;});
  $('bgwSwapNetGrid').innerHTML=nets.map(function(id){var n=netById(id);var sel=id===swapState.netId;var sup=!!SWAP_DEX[id];
   return '<button type="button" data-swap-net="'+id+'" title="'+esc(n.name)+(sup?' · '+SWAP_DEX[id].name:'')+'" aria-label="'+esc(n.name)+'" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';opacity:'+(sup?'1':'.45')+';cursor:pointer"><img src="'+esc(n.logo)+'" width="30" height="30" style="border-radius:50%" alt="'+esc(n.name)+'"></button>';}).join('');
  document.querySelectorAll('[data-swap-net]').forEach(function(b){b.addEventListener('click',function(){swapState.netId=+b.dataset.swapNet;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});});
