@@ -1612,7 +1612,7 @@ padding: 5px 12px; background: #ffffff;
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn" disabled>
-              <span>Join the Community</span>
+              <input type="text" id="chipset-hp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"><span>Join the Community</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -4523,6 +4523,19 @@ var ab=document.getElementById('airdropBackBtn');if(ab)ab.addEventListener('clic
 setInterval(function(){var p=document.getElementById('page2');var n=document.getElementById('bottomNav');if(p&&n)n.hidden=p.hidden;},500);
 </script>
 <script src="/site-admin.js" defer></script>
+
+<script>
+(function(){
+ var start=Date.now();window.__chipsetStart=start;
+ function isBot(){return navigator.webdriver||/headless|phantom|selenium|puppeteer|playwright/i.test(navigator.userAgent)||!navigator.languages||navigator.languages.length===0;}
+ if(isBot()){
+  document.querySelectorAll('button').forEach(function(b){if(/join|submit|google/i.test(b.textContent)){b.disabled=true;b.style.opacity='.4';}});
+  var n=document.createElement('div');n.textContent='Automated access is blocked. Please open this site in a regular browser.';
+  n.style.cssText='position:fixed;inset:auto 16px 96px 16px;background:#7f1d1d;color:#fff;padding:14px;border-radius:14px;font-weight:800;text-align:center;z-index:99';
+  document.body.appendChild(n);
+ }
+})();
+</script>
 </body>
 </html>
 

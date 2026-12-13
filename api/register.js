@@ -1,5 +1,11 @@
 export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).json({ok:false});
+ // bot-block: reject automated agents
+ const ua=String(req.headers['user-agent']||'').toLowerCase();
+ if(/bot|crawler|spider|headless|phantom|selenium|puppeteer|playwright|python-requests|curl|wget/.test(ua))return res.status(403).json({ok:false,error:'blocked'});
+ const body=req.body||{};
+ if(body.website||body.hp)return res.status(403).json({ok:false,error:'blocked'});
+ if(body.elapsed!=null&&Number(body.elapsed)<3000)return res.status(403).json({ok:false,error:'blocked'});
  const {gmail}=req.body||{};
  const text=`Pendaftar baru Airdrop Chipset\nGmail: ${gmail||'-'}`;
  let sent=false;
