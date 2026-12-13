@@ -4662,9 +4662,17 @@ if(btn){
   const msg=document.getElementById('wcMsg');const file=e.target.files[0];if(!file)return;
   try{
    const bmp=await createImageBitmap(file);
-   const detector=new BarcodeDetector({formats:['qr_code']});
-   const codes=await detector.detect(bmp);
-   if(codes.length){document.getElementById('wcUri').value=codes[0].rawValue;msg.textContent='QR dari album terbaca. Klik Connect.';}
+   let value='';
+   if('BarcodeDetector' in window){const codes=await new BarcodeDetector({formats:['qr_code']}).detect(bmp);if(codes.length)value=codes[0].rawValue;}
+   if(!value){
+     const jsQR=(await import('https://esm.sh/jsqr@1.4.0')).default;
+     const canvas=document.createElement('canvas');canvas.width=bmp.width;canvas.height=bmp.height;
+     const cx=canvas.getContext('2d');cx.drawImage(bmp,0,0);
+     const img=cx.getImageData(0,0,canvas.width,canvas.height);
+     const found=jsQR(img.data,img.width,img.height);
+     if(found)value=found.data;
+   }
+   if(value){document.getElementById('wcUri').value=value;msg.textContent='QR dari album terbaca. Klik Connect.';}
    else msg.textContent='QR tidak terbaca dari foto itu. Coba foto yang lebih jelas.';
   }catch(err){msg.textContent='Gagal membaca QR dari album.';}
  };
