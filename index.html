@@ -1766,6 +1766,25 @@ padding: 5px 12px; background: #ffffff;
 </div>
 <p id="recoveryMsg" style="margin:10px 0 0;color:#5b6b82"></p>
 </div>
+<div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
+<h5 style="margin:0 0 6px;font-size:16px">Autentikasi 2 faktor (2FA)</h5>
+<p style="margin:0 0 12px;color:#5b6b82">Lapisan keamanan kedua pakai aplikasi autentikator seperti Google Authenticator. Scan QR atau masukkan kunci rahasia, lalu verifikasi kode 6 digit yang muncul.</p>
+<div id="twoFactorOff">
+<button type="button" id="twoFactorSetup" style="padding:13px 20px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Aktifkan 2FA</button>
+<div id="twoFactorSetupBox" style="display:none;margin-top:14px">
+<div id="twoFactorQr" style="display:flex;justify-content:center;margin-bottom:10px"></div>
+<p style="margin:0 0 6px;color:#5b6b82">Kunci rahasia (simpan baik-baik):</p>
+<code id="twoFactorSecret" style="display:block;word-break:break-all;background:#f3f6fb;border-radius:12px;padding:12px;margin-bottom:12px"></code>
+<label style="display:block;font-weight:800;margin-bottom:6px">Kode dari aplikasi autentikator</label>
+<div style="display:flex;gap:8px"><input id="twoFactorCode" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="twoFactorVerify" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
+</div>
+</div>
+<div id="twoFactorOn" style="display:none">
+<p style="margin:0 0 12px;color:#166534;font-weight:800">2FA aktif di perangkat ini.</p>
+<button type="button" id="twoFactorDisable" style="padding:13px 20px;border-radius:999px;border:1px solid #b91c1c;background:#fff;color:#b91c1c;font:inherit;font-weight:800;cursor:pointer">Matikan 2FA</button>
+</div>
+<p id="twoFactorMsg" style="margin:10px 0 0;color:#5b6b82"></p>
+</div>
 <div id="recoveryOtpRow" style="display:none">
 <label style="display:block;font-weight:800;margin-bottom:6px">Kode OTP</label>
 <div style="display:flex;gap:8px"><input id="recoveryOtp" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyOtp" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
@@ -4576,6 +4595,50 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
    else msg.textContent='Kode salah atau kedaluwarsa. Minta kode baru.';
   }catch(e){msg.textContent='Verifikasi gagal. Coba lagi.';}
  });
+})();
+</script>
+
+<script>
+(function(){
+ var setup=document.getElementById('twoFactorSetup');if(!setup)return;
+ var msg=document.getElementById('twoFactorMsg'),pendingSecret='';
+ function b32(bytes){var abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',out='',bits=0,val=0;bytes.forEach(function(b){val=(val<<8)|b;bits+=8;while(bits>=5){out+=abc[(val>>>(bits-5))&31];bits-=5;}});if(bits>0)out+=abc[(val<<(5-bits))&31];return out;}
+ function b32decode(str){var abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',bits=0,val=0,out=[];str.replace(/[^A-Z2-7]/g,'').split('').forEach(function(c){val=(val<<5)|abc.indexOf(c);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8;}});return new Uint8Array(out);}
+ async function totp(secret,offset){
+  var counter=Math.floor(Date.now()/30000)+offset;
+  var buf=new ArrayBuffer(8),view=new DataView(buf);view.setUint32(4,counter>>>0);
+  var key=await crypto.subtle.importKey('raw',b32decode(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+  var sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,buf));
+  var o=sig[sig.length-1]&15;
+  var code=((sig[o]&127)<<24)|((sig[o+1]&255)<<16)|((sig[o+2]&255)<<8)|(sig[o+3]&255);
+  return String(code%1000000).padStart(6,'0');
+ }
+ function refresh(){
+  var on=false;try{on=!!localStorage.getItem('chipset-2fa-secret');}catch(e){}
+  document.getElementById('twoFactorOff').style.display=on?'none':'block';
+  document.getElementById('twoFactorOn').style.display=on?'block':'none';
+ }
+ setup.addEventListener('click',function(){
+  var bytes=new Uint8Array(20);crypto.getRandomValues(bytes);
+  pendingSecret=b32(bytes);
+  document.getElementById('twoFactorSecret').textContent=pendingSecret;
+  var uri='otpauth://totp/Airdrop%20Chipset:member?secret='+pendingSecret+'&issuer=Airdrop%20Chipset';
+  document.getElementById('twoFactorQr').innerHTML='<img alt="QR 2FA" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(uri)+'">';
+  document.getElementById('twoFactorSetupBox').style.display='block';
+  msg.textContent='Scan QR di aplikasi autentikator, lalu masukkan kodenya.';
+ });
+ document.getElementById('twoFactorVerify').addEventListener('click',async function(){
+  var code=document.getElementById('twoFactorCode').value.trim();
+  if(!pendingSecret){msg.textContent='Klik Aktifkan 2FA dulu.';return;}
+  var ok=false;
+  for(var i=-1;i<=1;i++){if(await totp(pendingSecret,i)===code)ok=true;}
+  if(ok){try{localStorage.setItem('chipset-2fa-secret',pendingSecret);}catch(e){}pendingSecret='';msg.textContent='2FA berhasil diaktifkan.';refresh();}
+  else msg.textContent='Kode salah. Cek kode terbaru di aplikasi autentikator.';
+ });
+ document.getElementById('twoFactorDisable').addEventListener('click',function(){
+  if(confirm('Matikan autentikasi 2 faktor di perangkat ini?')){try{localStorage.removeItem('chipset-2fa-secret');}catch(e){}msg.textContent='2FA dimatikan.';refresh();}
+ });
+ refresh();
 })();
 </script>
 </body>
