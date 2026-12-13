@@ -1756,14 +1756,16 @@ padding: 5px 12px; background: #ffffff;
 <p><strong>Wallet</strong> — your Chipset Wallet. Create a new wallet, import one you already have, connect your own wallet app, or paste an address to watch its balance. Add networks, manage tokens, receive with the QR barcode, and send tokens — you always sign in your own wallet. Never share your seed phrase with anyone, including us.</p>
 </section>
 <section class="drop-sec tab-pane" data-tab="settings"><button type="button" class="page-back" data-back="settings">&#8592; Back</button><h4><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Settings — Security &amp; Privacy</h4><div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
-<h5 style="margin:0 0 6px;font-size:16px">Keamanan — Nomor ponsel pemulihan</h5>
-<p style="margin:0 0 12px;color:#5b6b82">Tambahkan nomor ponsel buat pemulihan akun. Pilih negara tempat kamu tinggal, isi nomor telepon, lalu verifikasi dengan kode OTP.</p>
-<label style="display:block;font-weight:800;margin-bottom:6px">Negara</label>
-<select id="recoveryCountry" style="width:100%;padding:13px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;margin-bottom:12px">
-<option value="+62">🇮🇩 Indonesia (+62)</option><option value="+60">🇲🇾 Malaysia (+60)</option><option value="+65">🇸🇬 Singapura (+65)</option><option value="+63">🇵🇭 Filipina (+63)</option><option value="+66">🇹🇭 Thailand (+66)</option><option value="+84">🇻🇳 Vietnam (+84)</option><option value="+91">🇮🇳 India (+91)</option><option value="+880">🇧🇩 Bangladesh (+880)</option><option value="+92">🇵🇰 Pakistan (+92)</option><option value="+234">🇳🇬 Nigeria (+234)</option><option value="+1">🇺🇸 Amerika Serikat (+1)</option><option value="+44">🇬🇧 Inggris (+44)</option>
-</select>
-<label style="display:block;font-weight:800;margin-bottom:6px">Nomor telepon</label>
-<div style="display:flex;gap:8px;margin-bottom:12px"><input id="recoveryPhone" inputmode="tel" placeholder="81234567890" autocomplete="tel" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit"><button type="button" id="recoverySendOtp" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Kirim OTP</button></div>
+<h5 style="margin:0 0 6px;font-size:16px">Keamanan — Autentikasi Gmail pemulihan</h5>
+<p style="margin:0 0 12px;color:#5b6b82">Tambahkan Gmail pemulihan buat autentikasi akun. Kami kirim kode 6 digit ke Gmail itu, masukkan kodenya buat verifikasi.</p>
+<label style="display:block;font-weight:800;margin-bottom:6px">Gmail pemulihan</label>
+<div style="display:flex;gap:8px;margin-bottom:12px"><input id="recoveryGmail" type="email" placeholder="nama@gmail.com" autocomplete="email" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit"><button type="button" id="recoverySendCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Kirim kode</button></div>
+<div id="recoveryCodeRow" style="display:none">
+<label style="display:block;font-weight:800;margin-bottom:6px">Kode verifikasi</label>
+<div style="display:flex;gap:8px"><input id="recoveryCode" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
+</div>
+<p id="recoveryMsg" style="margin:10px 0 0;color:#5b6b82"></p>
+</div>
 <div id="recoveryOtpRow" style="display:none">
 <label style="display:block;font-weight:800;margin-bottom:6px">Kode OTP</label>
 <div style="display:flex;gap:8px"><input id="recoveryOtp" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyOtp" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
@@ -4547,21 +4549,32 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 
 <script>
 (function(){
- var send=document.getElementById('recoverySendOtp');if(!send)return;
- var saved=null;try{saved=localStorage.getItem('chipset-recovery-phone');}catch(e){}
- var msg=document.getElementById('recoveryMsg');
- if(saved)msg.textContent='Nomor pemulihan terverifikasi: '+saved;
- send.addEventListener('click',function(){
-  var cc=document.getElementById('recoveryCountry').value;
-  var num=document.getElementById('recoveryPhone').value.replace(/[^0-9]/g,'').replace(/^0+/,'');
-  if(num.length<8){msg.textContent='Isi nomor telepon yang benar dulu.';return;}
-  document.getElementById('recoveryOtpRow').style.display='block';
-  msg.textContent='Kode OTP dikirim ke '+cc+num+'. Masukkan 6 digit kodenya.';
+ var send=document.getElementById('recoverySendCode');if(!send)return;
+ var msg=document.getElementById('recoveryMsg'),token='';
+ var saved=null;try{saved=localStorage.getItem('chipset-recovery-gmail');}catch(e){}
+ if(saved)msg.textContent='Gmail pemulihan terverifikasi: '+saved;
+ send.addEventListener('click',async function(){
+  var email=document.getElementById('recoveryGmail').value.trim().toLowerCase();
+  if(!/^[a-z0-9](?:[a-z0-9.]{4,}[a-z0-9])@gmail\.com$/.test(email)||email.indexOf('..')>=0){msg.textContent='Isi alamat Gmail yang benar dulu.';return;}
+  send.disabled=true;msg.textContent='Mengirim kode...';
+  try{
+   var r=await fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email})});
+   var d=await r.json();
+   if(d.ok){token=d.token;document.getElementById('recoveryCodeRow').style.display='block';msg.textContent='Kode dikirim ke '+email+'. Cek inbox Gmail kamu.';}
+   else msg.textContent=d.reason==='cooldown'?'Tunggu 60 detik sebelum minta kode lagi.':'Kode gagal dikirim. Cek alamat Gmail-nya.';
+  }catch(e){msg.textContent='Kode gagal dikirim. Coba lagi.';}
+  send.disabled=false;
  });
- document.getElementById('recoveryVerifyOtp').addEventListener('click',function(){
-  var code=document.getElementById('recoveryOtp').value.trim();
-  if(!/^[0-9]{6}$/.test(code)){msg.textContent='Kode OTP harus 6 digit angka.';return;}
-  msg.textContent='Verifikasi OTP lewat SMS belum aktif di server. Nomor belum tersimpan.';
+ document.getElementById('recoveryVerifyCode').addEventListener('click',async function(){
+  var email=document.getElementById('recoveryGmail').value.trim().toLowerCase();
+  var code=document.getElementById('recoveryCode').value.trim();
+  if(!/^[0-9]{6}$/.test(code)){msg.textContent='Kode harus 6 digit angka.';return;}
+  try{
+   var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
+   var d=await r.json();
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);}catch(e){}msg.textContent='Gmail pemulihan terverifikasi: '+email;}
+   else msg.textContent='Kode salah atau kedaluwarsa. Minta kode baru.';
+  }catch(e){msg.textContent='Verifikasi gagal. Coba lagi.';}
  });
 })();
 </script>
