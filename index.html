@@ -1701,6 +1701,7 @@ padding: 5px 12px; background: #ffffff;
                 <a href="#/help">Help Center</a>
                 <a href="#/terms">Terms &amp; Conditions</a>
                 <a href="#/privacy">Privacy Policy</a>
+                <a href="#/about" id="aboutLink">About</a>
               </div>
             </div>
         <div class="foot-bottom">© 2026 Airdrop Chipset. All rights reserved. By accessing and using this website, you agree to be bound by our Terms &amp; Conditions and Privacy Policy. Nothing on this website constitutes financial advice.</div>
@@ -4098,10 +4099,33 @@ body:
 '<p>Leave the channel and group any time. Clear site data any time. Your wallet and funds are always yours.</p>' +
 '<h3>Questions</h3>' +
 '<p>Ask in the official channel or group. Never share a seed phrase or private key when asking.</p>'
+},
+about: {
+group: 'Support',
+title: 'About',
+lede: 'About Airdrop Chipset: who we are, what we do, our principles, and our legal standing.',
+body:
+'<h3>About Airdrop Chipset</h3>' +
+'<p>Airdrop Chipset is an independent learning community for AI Agents, Web3, and crypto. We exist for one reason: to help ordinary people understand this technology clearly, follow new developments honestly, and take part more smartly and safely. Our home is a Telegram channel and discussion group, and this Web App gathers the tools the community uses every day — the Airdrop list, Bug Bounty platforms, Block Explorer networks, testnet Faucets, guides, and the Chipset Wallet.</p>' +
+'<h3>What we do</h3>' +
+'<ul>' +
+'<li><b>We learn in public.</b> Guides and posts explain airdrops, transactions, NFTs, wallets, and crypto concepts in plain language, step by step, without hype.</li>' +
+'<li><b>We track projects carefully.</b> The lists show what the community is following, kept up to date by the admins, with finished projects removed.</li>' +
+'<li><b>We practise safely.</b> Testnet faucets and free mints come first, so members learn how transactions work before any real money is involved.</li>' +
+'<li><b>We look after each other.</b> Members share official links, verify claims in block explorers, and warn each other about scams and impersonators.</li>' +
+'</ul>' +
+'<h3>Our principles</h3>' +
+'<p>Education before speculation. Honesty before hype. Safety before speed. We would rather explain how something works — including its risks — than promise results nobody can guarantee. Airdrop eligibility, NFT value, and crypto prices are decided by third-party projects and markets; no community can promise them, and we never do.</p>' +
+'<h3>Legal standing</h3>' +
+'<p>Airdrop Chipset is a community and education project. It is not a bank, exchange, broker, investment adviser, or financial institution, and nothing on this site or in the channel is financial, investment, legal, or tax advice. We do not custody member funds, we do not sell securities or tokens, and joining is free. The Chipset Wallet runs in your own browser; your keys stay on your device and every transaction is signed by you. Third-party projects and platforms linked from this site operate under their own terms and the laws that apply to them, and members are responsible for complying with the laws of their own country, including any rules about crypto assets. Where the law requires it, we cooperate with lawful requests through the proper channels.</p>' +
+'<h3>Ownership and administration</h3>' +
+'<p>This Web App and community are owned and led by their founder, who holds final responsibility for the site, its content, and its direction. Channel admins help moderate the community and maintain the lists and guides. Admins will never ask for your seed phrase, private key, password, or payment — anyone who does is an impersonator, and should be reported immediately.</p>' +
+'<h3>Contact</h3>' +
+'<p>Questions about the community, this site, or these pages can be raised in the official Telegram channel and discussion group linked from this site. We read member feedback and use it to improve the lists, guides, and features — the community gets better because its members speak up.</p>'
 }
 };
 
-        var TOPIC_ORDER = ['how', 'costs', 'house', 'docs', 'help', 'terms', 'privacy'];
+        var TOPIC_ORDER = ['how', 'costs', 'house', 'docs', 'help', 'terms', 'privacy', 'about'];
 
         /* ---------- Detail pages (hash routing) ---------- */
         function showPage(key) {
