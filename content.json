@@ -49,6 +49,14 @@
  "sections": {
   "december": [
    {
+    "id": "genlayer",
+    "name": "GenLayer",
+    "url": "https://portal.genlayer.foundation/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
     "id": "ammora-season-2",
     "name": "Ammora — Season 2",
     "url": "https://ammora.org/",
@@ -228,14 +236,6 @@
     "id": "allox-ai",
     "name": "AlloX AI",
     "url": "https://allox.ai/",
-    "logo": "",
-    "meta": "",
-    "visible": true
-   },
-   {
-    "id": "genlayer",
-    "name": "GenLayer",
-    "url": "https://portal.genlayer.foundation/",
     "logo": "",
     "meta": "",
     "visible": true
