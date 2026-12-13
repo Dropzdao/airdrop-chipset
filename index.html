@@ -2172,6 +2172,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Swap</h3><span style="width:40px"></span></div>
     <div class="bgw-field"><label>Network</label><select id="bgwSwapNet"></select></div>
     <div class="bgw-field"><label>From</label><div id="bgwSwapFromGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div id="bgwSwapPct" style="display:flex;gap:8px;margin:0 0 14px"><button type="button" data-pct="10" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">10%</button><button type="button" data-pct="25" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">25%</button><button type="button" data-pct="50" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">50%</button><button type="button" data-pct="100" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">MAX</button></div>
     <div class="bgw-field"><label>Amount</label><input id="bgwSwapAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
     <div class="bgw-field"><label>To</label><div id="bgwSwapToGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div class="bgw-msg" id="bgwSwapQuote"></div>
@@ -3019,6 +3020,15 @@ function updateSwapQuote(){
 }
 $('bgwSwapNet').addEventListener('change',function(){swapState.netId=+$('bgwSwapNet').value;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});
 $('bgwSwapAmt').addEventListener('input',updateSwapQuote);
+
+document.querySelectorAll('#bgwSwapPct [data-pct]').forEach(function(b){b.addEventListener('click',function(){
+ var pair=swapPair();if(!pair.f)return;
+ var bal=state.balances[pair.f.key]||0;
+ var amt=bal*(+b.dataset.pct)/100;
+ if(+b.dataset.pct===100&&!pair.f.addr)amt=Math.max(0,bal-0.0005);
+ $('bgwSwapAmt').value=amt>0?String(Math.floor(amt*1e8)/1e8):'0';
+ updateSwapQuote();
+});});
 $('bgwSwapGo').addEventListener('click',function(){
  var acct=activeAccount(),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim(),m=$('bgwSwapMsg');
  m.textContent='';
