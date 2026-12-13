@@ -2152,7 +2152,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Send</h3><span style="width:40px"></span></div>
     <div id="bgwSendBody">
       <div class="bgw-field"><label>Network</label><div id="bgwSendNetGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
-      <div class="bgw-field"><label>Token</label><div id="bgwSendTokenGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+      <div class="bgw-field"><label>Token</label><div id="bgwSendTokenGrid" style="display:flex;flex-direction:column"></div></div>
       <div class="bgw-field"><label>Recipient address</label><input id="bgwSendTo" placeholder="0x..." autocomplete="off" autocapitalize="none" spellcheck="false"></div>
       <div class="bgw-field"><label>Amount</label><input id="bgwSendAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
       <div class="bgw-msg" id="bgwSendInfo"></div>
@@ -2931,7 +2931,7 @@ function renderSendTokens(){
   if(same)state.sendKey=same.key;renderSendTokens();updateSendInfo();});});
  var toks=cur?all.filter(function(t){return t.netId===cur.netId;}):all;
  $('bgwSendTokenGrid').innerHTML=toks.map(function(t){var sel=t.key===state.sendKey;
-  return '<button type="button" data-send-token="'+esc(t.key)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="24" height="24" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(balOf(t))+'</span></button>';}).join('');
+  return '<button type="button" data-send-token="'+esc(t.key)+'" style="width:100%;display:flex;align-items:center;gap:14px;background:'+(sel?'#1c1c1c':'none')+';border:0;border-bottom:1px solid #222;border-radius:14px;color:#fff;padding:14px 10px;font:inherit;cursor:pointer;text-align:left"><img src="'+esc(t.logo)+'" width="42" height="42" style="border-radius:50%" alt=""><span style="flex:1"><b style="font-size:17px">'+esc(t.sym)+'</b></span><span style="text-align:right"><b>'+fmtAmt(balOf(t))+'</b><br><span style="color:#888">Rp'+fmtRp(balOf(t)*priceOf(t))+'</span></span>'+(sel?'<span style="font-weight:900">✓</span>':'')+'</button>';}).join('');
  document.querySelectorAll('[data-send-token]').forEach(function(b){b.addEventListener('click',function(){state.sendKey=b.dataset.sendToken;renderSendTokens();updateSendInfo();});});
 }
 function updateSendInfo(){
