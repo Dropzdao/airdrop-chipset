@@ -2151,6 +2151,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   <div class="bgw-view" id="bgwSend">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Send</h3><span style="width:40px"></span></div>
     <div id="bgwSendBody">
+      <div class="bgw-field"><label>Network</label><div id="bgwSendNetGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
       <div class="bgw-field"><label>Token</label><div id="bgwSendTokenGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
       <div class="bgw-field"><label>Recipient address</label><input id="bgwSendTo" placeholder="0x..." autocomplete="off" autocapitalize="none" spellcheck="false"></div>
       <div class="bgw-field"><label>Amount</label><input id="bgwSendAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
@@ -2920,7 +2921,15 @@ function openSend(key){
 }
 
 function renderSendTokens(){
- var toks=visibleTokens();
+ var all=visibleTokens();
+ var cur=tokenByKey(state.sendKey);
+ var netIds=[];all.forEach(function(t){if(netIds.indexOf(t.netId)<0)netIds.push(t.netId);});
+ $('bgwSendNetGrid').innerHTML=netIds.map(function(id){var n=netById(id);var sel=cur&&cur.netId===id;
+  return '<button type="button" data-send-net="'+id+'" aria-label="'+esc(n?n.name:id)+'" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;border:1.5px solid '+(sel?'#fff':'#333')+';background:'+(sel?'#fff':'#141414')+';cursor:pointer"><img src="'+esc(n?n.logo:'')+'" width="30" height="30" style="border-radius:50%" alt=""></button>';}).join('');
+ document.querySelectorAll('[data-send-net]').forEach(function(b){b.addEventListener('click',function(){
+  var id=+b.dataset.sendNet;var same=all.find(function(t){return t.netId===id&&cur&&t.sym===cur.sym;})||all.find(function(t){return t.netId===id;});
+  if(same)state.sendKey=same.key;renderSendTokens();updateSendInfo();});});
+ var toks=cur?all.filter(function(t){return t.netId===cur.netId;}):all;
  $('bgwSendTokenGrid').innerHTML=toks.map(function(t){var sel=t.key===state.sendKey;
   return '<button type="button" data-send-token="'+esc(t.key)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="24" height="24" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(balOf(t))+'</span></button>';}).join('');
  document.querySelectorAll('[data-send-token]').forEach(function(b){b.addEventListener('click',function(){state.sendKey=b.dataset.sendToken;renderSendTokens();updateSendInfo();});});
