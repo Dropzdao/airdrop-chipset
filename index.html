@@ -2170,15 +2170,29 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
 <!-- SWAP -->
   <div class="bgw-view" id="bgwSwap" style="display:none">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Swap</h3><span style="width:40px"></span></div>
-    <div class="bgw-field"><label>Network</label><div id="bgwSwapNetGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
-    <div class="bgw-field"><label>From</label><div id="bgwSwapFromGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
-    <div id="bgwSwapPct" style="display:flex;gap:8px;margin:0 0 14px"><button type="button" data-pct="10" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">10%</button><button type="button" data-pct="25" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">25%</button><button type="button" data-pct="50" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">50%</button><button type="button" data-pct="100" style="flex:1;padding:10px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#141414;color:#fff;font:inherit;font-weight:800;cursor:pointer">MAX</button></div>
-    <div class="bgw-field"><label>Amount</label><input id="bgwSwapAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
-    <div class="bgw-field"><label>To</label><div id="bgwSwapToGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
-    <div class="bgw-msg" id="bgwSwapQuote"></div>
-    <button type="button" class="bgw-primary" id="bgwSwapGo">Review &amp; swap</button>
+    <div style="background:#141414;border:1px solid #2a2a2a;border-radius:20px;padding:16px">
+      <button type="button" id="bgwSwapFromBtn" style="display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 16px 8px 8px;font:inherit;font-weight:900;cursor:pointer"></button>
+      <div style="text-align:right;font-size:13px;color:#aaa;margin-top:8px"><span id="bgwSwapBal"></span> <button type="button" id="bgwSwapMax" style="background:none;border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer">Max</button></div>
+      <input id="bgwSwapAmt" inputmode="decimal" placeholder="0" autocomplete="off" style="width:100%;box-sizing:border-box;background:none;border:0;color:#fff;font-size:44px;font-weight:900;text-align:center;outline:none;margin:6px 0">
+      <div id="bgwSwapPct" style="display:flex;gap:8px"><button type="button" data-pct="10" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">10%</button><button type="button" data-pct="25" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">25%</button><button type="button" data-pct="50" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">50%</button><button type="button" data-pct="100" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">MAX</button></div>
+    </div>
+    <div style="text-align:center;margin:-14px 0;position:relative;z-index:2"><button type="button" id="bgwSwapFlip" aria-label="Flip" style="width:44px;height:44px;border-radius:14px;border:1px solid #333;background:#fff;color:#000;font-size:20px;font-weight:900;cursor:pointer">⇅</button></div>
+    <div style="background:#141414;border:1px solid #2a2a2a;border-radius:20px;padding:16px">
+      <button type="button" id="bgwSwapToBtn" style="display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 16px 8px 8px;font:inherit;font-weight:900;cursor:pointer"></button>
+      <div id="bgwSwapOut" style="font-size:30px;font-weight:900;text-align:center;margin:14px 0 4px;color:#fff">--</div>
+    </div>
+    <div class="bgw-msg" id="bgwSwapQuote" style="margin-top:12px"></div>
+    <button type="button" class="bgw-primary" id="bgwSwapGo" style="margin-top:10px">Trade</button>
     <div class="bgw-msg" id="bgwSwapMsg"></div>
-    <div class="bgw-card"><h5>Swap info</h5><p>Pilih jaringan dan token yang mau di-swap. Swap berjalan lewat DEX resmi tiap jaringan (PancakeSwap, Uniswap, QuickSwap, SushiSwap, BaseSwap, Trader Joe). Biaya pool DEX sudah termasuk di quote, ditambah gas jaringan. Situs ini tidak mengambil potongan. Khusus wallet terdaftar (create/import lokal) — watch-only tidak bisa swap. Slippage maksimum 1%.</p></div>
+    <div class="bgw-card"><h5>Swap info</h5><p>Ketuk token buat memilih jaringan dan token yang mau di-swap. Swap berjalan lewat DEX resmi tiap jaringan (PancakeSwap, Uniswap, QuickSwap, SushiSwap, BaseSwap, Trader Joe). Biaya pool DEX sudah termasuk di quote, ditambah gas jaringan. Situs ini tidak mengambil potongan. Khusus wallet terdaftar (create/import lokal) — watch-only tidak bisa swap. Slippage maksimum 1%.</p></div>
+    <div id="bgwSwapPicker" style="display:none;position:fixed;inset:auto 0 0 0;max-height:82vh;overflow:auto;background:#0d0d0d;border-top:1px solid #333;border-radius:24px 24px 0 0;padding:16px;z-index:60">
+      <div style="width:44px;height:5px;border-radius:99px;background:#444;margin:0 auto 14px"></div>
+      <input id="bgwSwapSearch" placeholder="Token name or contract" autocomplete="off" style="width:100%;box-sizing:border-box;background:#1a1a1a;border:1px solid #333;border-radius:999px;color:#fff;padding:14px 18px;font:inherit;outline:none">
+      <div id="bgwSwapNetGrid" style="display:flex;gap:10px;overflow-x:auto;padding:14px 2px"></div>
+      <div style="display:flex;justify-content:space-between;color:#888;font-size:13px;padding:4px 2px"><span>Token</span><span>Balance</span></div>
+      <div id="bgwSwapTokenList"></div>
+      <button type="button" id="bgwSwapPickerClose" style="width:100%;margin-top:14px;padding:14px;border-radius:999px;border:1px solid #333;background:#1a1a1a;color:#fff;font:inherit;font-weight:800;cursor:pointer">Close</button>
+    </div>
   </div>
 
   <!-- RECEIVE SHEET -->
@@ -2982,21 +2996,32 @@ function swapTokensFor(netId){
  state.customTokens.forEach(function(t){if(t.netId===netId)out.push({sym:t.sym,addr:t.addr,dec:t.dec,logo:net.logo,key:netId+':'+t.addr.toLowerCase()});});
  return out;
 }
-function swapChip(t,sel,side){
- return '<button type="button" data-swap-'+side+'="'+esc(t.sym)+'" style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:800;cursor:pointer"><img src="'+esc(t.logo)+'" width="22" height="22" style="border-radius:50%" alt="">'+esc(t.sym)+'<span style="font-weight:500;opacity:.65">'+fmtAmt(state.balances[t.key]||0)+'</span></button>';
+var swapPickerSide='from';
+function swapTokenBtn(t,net){
+ return '<img src="'+esc(t.logo)+'" width="34" height="34" style="border-radius:50%" alt=""><span>'+esc(t.sym)+'</span><span style="color:#888">▾</span>';
 }
 function renderSwap(){
- var nets=allNets().filter(function(n){return !n.testnet;}).map(function(n){return n.id;});
- $('bgwSwapNetGrid').innerHTML=nets.map(function(id){var n=netById(id);var sel=id===swapState.netId;var sup=!!SWAP_DEX[id];
-  return '<button type="button" data-swap-net="'+id+'" title="'+esc(n.name)+(sup?' · '+SWAP_DEX[id].name:'')+'" aria-label="'+esc(n.name)+'" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;border:1.5px solid '+(sel?'#fff':'#3a3a3a')+';background:'+(sel?'#fff':'#141414')+';cursor:pointer"><img src="'+esc(n.logo)+'" width="30" height="30" style="border-radius:50%" alt="'+esc(n.name)+'"></button>';}).join('');
- document.querySelectorAll('[data-swap-net]').forEach(function(b){b.addEventListener('click',function(){swapState.netId=+b.dataset.swapNet;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});});
  var toks=swapTokensFor(swapState.netId);
  if(!toks.find(function(t){return t.sym===swapState.fromSym;}))swapState.fromSym=toks[0].sym;
  if(!toks.find(function(t){return t.sym===swapState.toSym;})||swapState.toSym===swapState.fromSym)swapState.toSym=(toks.find(function(t){return t.sym!==swapState.fromSym;})||toks[0]).sym;
- $('bgwSwapFromGrid').innerHTML=toks.map(function(t){return swapChip(t,t.sym===swapState.fromSym,'from');}).join('');
- $('bgwSwapToGrid').innerHTML=toks.map(function(t){return swapChip(t,t.sym===swapState.toSym,'to');}).join('');
- document.querySelectorAll('[data-swap-from]').forEach(function(b){b.addEventListener('click',function(){swapState.fromSym=b.dataset.swapFrom;renderSwap();updateSwapQuote();});});
- document.querySelectorAll('[data-swap-to]').forEach(function(b){b.addEventListener('click',function(){swapState.toSym=b.dataset.swapTo;renderSwap();updateSwapQuote();});});
+ var pair=swapPair();
+ if(pair.f)$('bgwSwapFromBtn').innerHTML=swapTokenBtn(pair.f,pair.net);
+ if(pair.t)$('bgwSwapToBtn').innerHTML=swapTokenBtn(pair.t,pair.net);
+ $('bgwSwapBal').textContent=pair.f?fmtAmt(state.balances[pair.f.key]||0):'';
+ renderSwapPicker();
+}
+function renderSwapPicker(){
+ var nets=allNets().filter(function(n){return !n.testnet;});
+ $('bgwSwapNetGrid').innerHTML=nets.map(function(n){var sel=n.id===swapState.netId;
+  return '<button type="button" data-swap-net="'+n.id+'" aria-label="'+esc(n.name)+'" style="flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:'+(sel?'8px 16px 8px 8px':'8px')+';border-radius:999px;border:1.5px solid '+(sel?'#fff':'#333')+';background:'+(sel?'#fff':'#141414')+';color:'+(sel?'#000':'#fff')+';font:inherit;font-weight:900;cursor:pointer"><img src="'+esc(n.logo)+'" width="30" height="30" style="border-radius:50%" alt="">'+(sel?esc(n.name):'')+'</button>';}).join('');
+ document.querySelectorAll('[data-swap-net]').forEach(function(b){b.addEventListener('click',function(){swapState.netId=+b.dataset.swapNet;swapState.fromSym=null;swapState.toSym=null;renderSwap();updateSwapQuote();});});
+ var q=($('bgwSwapSearch').value||'').toLowerCase(),net=netById(swapState.netId);
+ var toks=swapTokensFor(swapState.netId).filter(function(t){return !q||t.sym.toLowerCase().indexOf(q)>-1||(t.addr&&t.addr.toLowerCase().indexOf(q)>-1);});
+ $('bgwSwapTokenList').innerHTML=toks.map(function(t){
+  return '<button type="button" data-swap-pick="'+esc(t.sym)+'" style="width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid #222;color:#fff;padding:14px 2px;font:inherit;cursor:pointer;text-align:left"><span style="position:relative;flex:0 0 auto"><img src="'+esc(t.logo)+'" width="44" height="44" style="border-radius:50%" alt=""><img src="'+esc(net.logo)+'" width="18" height="18" style="border-radius:50%;position:absolute;right:-4px;bottom:-2px;border:2px solid #0d0d0d" alt=""></span><span style="flex:1"><b style="font-size:18px">'+esc(t.sym)+'</b><br><span style="color:#888">'+esc(t.sym==='USDT'?'Tether':t.sym==='USDC'?'USD Coin':net.name)+'</span></span><span style="text-align:right"><b>'+fmtAmt(state.balances[t.key]||0)+'</b><br><span style="color:#888">Rp'+fmtRp((state.balances[t.key]||0)*(state.prices[t.key]||0))+'</span></span></button>';}).join('')||'<p style="color:#888">Token tidak ditemukan.</p>';
+ document.querySelectorAll('[data-swap-pick]').forEach(function(b){b.addEventListener('click',function(){
+  if(swapPickerSide==='from')swapState.fromSym=b.dataset.swapPick;else swapState.toSym=b.dataset.swapPick;
+  $('bgwSwapPicker').style.display='none';renderSwap();updateSwapQuote();});});
 }
 function openSwap(detailKey){
  var acct=activeAccount();
@@ -3011,7 +3036,7 @@ function swapPair(){
 }
 function updateSwapQuote(){
  var q=$('bgwSwapQuote'),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim();
- swapState.quoteOut=null;
+ swapState.quoteOut=null;$('bgwSwapOut').textContent='--';
  if(!pair.dex){q.textContent='Jaringan ini belum ada DEX swap-nya di situs. Pilih jaringan berlogo terang.';return;}
  if(!pair.f||!pair.t)return;
  if(pair.f.sym===pair.t.sym){q.textContent='Pilih token tujuan yang berbeda.';return;}
@@ -3024,7 +3049,7 @@ function updateSwapQuote(){
  var urls=pair.net.rpc.slice();
  function attempt(){if(!urls.length)return Promise.reject(new Error('RPC unreachable'));return quoteWith(urls.shift()).catch(attempt);}
  attempt().then(function(amounts){
-  swapState.quoteOut=amounts[amounts.length-1];
+  swapState.quoteOut=amounts[amounts.length-1];$('bgwSwapOut').textContent=ethers.formatUnits(swapState.quoteOut,pair.t.dec);
   q.textContent='Quote '+pair.dex.name+': '+amtStr+' '+pair.f.sym+' ≈ '+ethers.formatUnits(swapState.quoteOut,pair.t.dec)+' '+pair.t.sym+' di '+pair.net.name+' (sudah termasuk biaya pool '+pair.dex.fee+'). Minimum diterima (slippage 1%): '+ethers.formatUnits(swapState.quoteOut*99n/100n,pair.t.dec)+' '+pair.t.sym+'.';
  }).catch(function(e){q.textContent='Quote gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
 }
@@ -3038,6 +3063,13 @@ document.querySelectorAll('#bgwSwapPct [data-pct]').forEach(function(b){b.addEve
  $('bgwSwapAmt').value=amt>0?String(Math.floor(amt*1e8)/1e8):'0';
  updateSwapQuote();
 });});
+
+$('bgwSwapFromBtn').addEventListener('click',function(){swapPickerSide='from';$('bgwSwapPicker').style.display='block';renderSwapPicker();});
+$('bgwSwapToBtn').addEventListener('click',function(){swapPickerSide='to';$('bgwSwapPicker').style.display='block';renderSwapPicker();});
+$('bgwSwapPickerClose').addEventListener('click',function(){$('bgwSwapPicker').style.display='none';});
+$('bgwSwapSearch').addEventListener('input',renderSwapPicker);
+$('bgwSwapFlip').addEventListener('click',function(){var a=swapState.fromSym;swapState.fromSym=swapState.toSym;swapState.toSym=a;renderSwap();updateSwapQuote();});
+$('bgwSwapMax').addEventListener('click',function(){document.querySelector('#bgwSwapPct [data-pct="100"]').click();});
 $('bgwSwapGo').addEventListener('click',function(){
  var acct=activeAccount(),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim(),m=$('bgwSwapMsg');
  m.textContent='';
