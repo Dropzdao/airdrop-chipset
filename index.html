@@ -2142,7 +2142,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
         <button type="button" class="bgw-mini" id="bgwDetailQr" aria-label="Show QR">▦</button>
       </div>
     </div>
-    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Trade / swap belum tersedia di situs ini. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
+    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Swap tersedia khusus wallet create/import di BNB Chain lewat PancakeSwap (biaya pool 0,25%, situs tidak mengambil potongan). Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
     <div class="bgw-card"><h5>Transaction history</h5><div id="bgwHistory"></div></div>
     <div class="bgw-card"><h5 id="bgwPriceTitle"></h5><div id="bgwPriceNow" style="color:#fff;font-weight:800;font-size:18px"></div><svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg></div>
   </div>
@@ -2167,7 +2167,19 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   </div>
 </div>
 
-<!-- RECEIVE SHEET -->
+<!-- SWAP -->
+  <div class="bgw-view" id="bgwSwap">
+    <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Swap</h3><span style="width:40px"></span></div>
+    <div class="bgw-field"><label>From (BNB Chain)</label><select id="bgwSwapFrom"></select></div>
+    <div class="bgw-field"><label>Amount</label><input id="bgwSwapAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
+    <div class="bgw-field"><label>To</label><select id="bgwSwapTo"></select></div>
+    <div class="bgw-msg" id="bgwSwapQuote"></div>
+    <button type="button" class="bgw-primary" id="bgwSwapGo">Review &amp; swap</button>
+    <div class="bgw-msg" id="bgwSwapMsg"></div>
+    <div class="bgw-card"><h5>Swap info</h5><p>Swap berjalan lewat PancakeSwap di BNB Chain. Biaya pool 0,25% sudah termasuk di harga quote, ditambah gas jaringan. Situs ini tidak mengambil potongan. Khusus wallet create/import (lokal) — watch-only tidak bisa swap. Slippage maksimum 1%.</p></div>
+  </div>
+
+  <!-- RECEIVE SHEET -->
 <div class="bgw-sheet-wrap" id="bgwReceiveWrap">
   <div class="bgw-sheet">
     <div class="bgw-receive-top">
@@ -2403,7 +2415,7 @@ $('bgwAcctChip').addEventListener('click',function(){renderAccounts();showView('
 $('bgwAccountsBtn').addEventListener('click',function(){renderAccounts();showView('bgwAccounts');});
 $('bgwNetBtn').addEventListener('click',function(){renderSelectNet();showView('bgwSelectNet');});
 $('bgwManageBtn').addEventListener('click',function(){renderManage();showView('bgwManage');});
-$('bgwTradeBtn').addEventListener('click',function(){$('bgwHomeMsg').textContent='Trade / swap is not available on this site. You can deposit (Add funds) and send from your wallet.';});
+$('bgwTradeBtn').addEventListener('click',function(){openSwap();});
 $('bgwAddFunds').addEventListener('click',function(){renderPick('deposit');showView('bgwPick');});
 $('bgwSendBtn').addEventListener('click',function(){openSend(null);});
 
@@ -2838,7 +2850,7 @@ function openReceive(key){
 $('bgwDetailDeposit').addEventListener('click',function(){openReceive(state.detailKey);});
 $('bgwDetailQr').addEventListener('click',function(){openReceive(state.detailKey);});
 $('bgwDetailTransfer').addEventListener('click',function(){openSend(state.detailKey);});
-$('bgwDetailTrade').addEventListener('click',function(){alert('Trade / swap is not available on this site.');});
+$('bgwDetailTrade').addEventListener('click',function(){openSwap();});
 $('bgwDetailCopy').addEventListener('click',function(){var a=activeAccount();if(a)copyText(a.address,this);});
 $('bgwReceiveCopy').addEventListener('click',function(){copyText($('bgwReceiveAddr').textContent,this);});
 $('bgwReceiveShare').addEventListener('click',function(){
@@ -2940,6 +2952,93 @@ $('bgwConfirmGo').addEventListener('click',function(){
    return window.ethereum.request({method:'eth_sendTransaction',params:[tx]});
   }).then(record).catch(fail);
  }
+});
+
+
+/* ---------- SWAP (BNB Chain, PancakeSwap, local wallet only) ---------- */
+var PCS_ROUTER='0x10ED43C718714eb63d5aA57B78B54704E256024E';
+var WBNB='0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
+function swapTokens(){
+ var out=[{sym:'BNB',addr:null,dec:18,key:'56:native'}];
+ (BGW_STABLES[56]||[]).forEach(function(x){out.push({sym:x[0],addr:x[1],dec:x[2],key:'56:'+x[1].toLowerCase()});});
+ state.customTokens.forEach(function(t){if(t.netId===56)out.push({sym:t.sym,addr:t.addr,dec:t.dec,key:'56:'+t.addr.toLowerCase()});});
+ return out;
+}
+function openSwap(){
+ var acct=activeAccount();
+ if(!acct){renderAccounts();showView('bgwAccounts');$('bgwAcctMsg').textContent='Create or import a wallet before swapping.';return;}
+ if(acct.type!=='local'){$('bgwHomeMsg').textContent='Swap khusus wallet create/import (lokal). Watch-only dan wallet connect tidak bisa swap di situs ini.';showView('bgwHome');return;}
+ var toks=swapTokens();
+ var opts=toks.map(function(t){return '<option value="'+esc(t.sym)+'">'+esc(t.sym)+' · '+fmtAmt(state.balances[t.key]||0)+'</option>';}).join('');
+ $('bgwSwapFrom').innerHTML=opts;$('bgwSwapTo').innerHTML=opts;
+ $('bgwSwapFrom').value='BNB';$('bgwSwapTo').value=toks.length>1?toks[1].sym:'BNB';
+ $('bgwSwapMsg').textContent='';updateSwapQuote();showView('bgwSwap');
+}
+function swapPair(){
+ var toks=swapTokens();
+ var f=toks.find(function(t){return t.sym===$('bgwSwapFrom').value;});
+ var t=toks.find(function(x){return x.sym===$('bgwSwapTo').value;});
+ return {f:f,t:t};
+}
+var swapQuoteOut=null;
+function updateSwapQuote(){
+ var q=$('bgwSwapQuote'),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim();
+ swapQuoteOut=null;
+ if(!pair.f||!pair.t)return;
+ if(pair.f.sym===pair.t.sym){q.textContent='Pilih token tujuan yang berbeda.';return;}
+ var amt=parseFloat(amtStr);if(!(amt>0)){q.textContent='Masukkan jumlah untuk melihat quote. Biaya pool PancakeSwap 0,25%, situs 0%.';return;}
+ q.textContent='Mengambil quote…';
+ var net=netById(56);
+ function quoteWith(url){var provider=new ethers.JsonRpcProvider(url,56);var router=new ethers.Contract(PCS_ROUTER,['function getAmountsOut(uint amountIn,address[] path) view returns (uint[] amounts)'],provider);return router.getAmountsOut(units,path);}
+ var path=[pair.f.addr||WBNB,pair.t.addr||WBNB];
+ var units;try{units=ethers.parseUnits(amtStr,pair.f.dec);}catch(e){q.textContent='Jumlah tidak valid.';return;}
+ quoteWith(net.rpc[0]).catch(function(){return quoteWith(net.rpc[1]);}).then(function(amounts){
+  swapQuoteOut=amounts[1];
+  q.textContent='Quote: '+amtStr+' '+pair.f.sym+' ≈ '+ethers.formatUnits(amounts[1],pair.t.dec)+' '+pair.t.sym+' (sudah termasuk biaya pool 0,25%). Minimum diterima (slippage 1%): '+ethers.formatUnits(amounts[1]*99n/100n,pair.t.dec)+' '+pair.t.sym+'.';
+ }).catch(function(e){q.textContent='Quote gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
+}
+['bgwSwapFrom','bgwSwapTo','bgwSwapAmt'].forEach(function(id){var el=$(id);if(el){el.addEventListener('change',updateSwapQuote);el.addEventListener('input',updateSwapQuote);}});
+$('bgwSwapGo').addEventListener('click',function(){
+ var acct=activeAccount(),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim(),m=$('bgwSwapMsg');
+ m.textContent='';
+ if(!acct||acct.type!=='local'){m.textContent='Swap khusus wallet create/import (lokal).';return;}
+ if(!pair.f||!pair.t||pair.f.sym===pair.t.sym){m.textContent='Pilih token yang berbeda.';return;}
+ var amt=parseFloat(amtStr);if(!(amt>0)){m.textContent='Masukkan jumlah lebih dari 0.';return;}
+ if(amt>(state.balances[pair.f.key]||0)){m.textContent='Jumlah melebihi saldo '+pair.f.sym+'.';return;}
+ if(!swapQuoteOut){m.textContent='Tunggu quote dulu.';return;}
+ if(!confirm('Swap '+amtStr+' '+pair.f.sym+' → ±'+ethers.formatUnits(swapQuoteOut,pair.t.dec)+' '+pair.t.sym+' di BNB Chain lewat PancakeSwap? Biaya pool 0,25% + gas.'))return;
+ var net=netById(56),units=ethers.parseUnits(amtStr,pair.f.dec),minOut=swapQuoteOut*99n/100n;
+ var path=[pair.f.addr||WBNB,pair.t.addr||WBNB];
+ var deadline=Math.floor(Date.now()/1000)+1200;
+ m.textContent='Unlock wallet…';
+ requestUnlock(acct,'Unlock to swap').then(function(wallet){
+  var provider=new ethers.JsonRpcProvider(net.rpc[0],56);
+  var signer=wallet.connect(provider);
+  var router=new ethers.Contract(PCS_ROUTER,[
+   'function swapExactETHForTokens(uint amountOutMin,address[] path,address to,uint deadline) payable returns (uint[] amounts)',
+   'function swapExactTokensForETH(uint amountIn,uint amountOutMin,address[] path,address to,uint deadline) returns (uint[] amounts)',
+   'function swapExactTokensForTokens(uint amountIn,uint amountOutMin,address[] path,address to,uint deadline) returns (uint[] amounts)'],signer);
+  function doSwap(){
+   m.textContent='Mengirim swap…';
+   if(!pair.f.addr)return router.swapExactETHForTokens(minOut,path,acct.address,deadline,{value:units});
+   if(!pair.t.addr)return router.swapExactTokensForETH(units,minOut,path,acct.address,deadline);
+   return router.swapExactTokensForTokens(units,minOut,path,acct.address,deadline);
+  }
+  if(pair.f.addr){
+   var token=new ethers.Contract(pair.f.addr,['function allowance(address owner,address spender) view returns (uint256)','function approve(address spender,uint256 amount) returns (bool)'],signer);
+   return token.allowance(acct.address,PCS_ROUTER).then(function(al){
+    if(al<units){m.textContent='Approve token dulu…';return token.approve(PCS_ROUTER,units).then(function(tx){return tx.wait();}).then(doSwap);}
+    return doSwap();
+   });
+  }
+  return doSwap();
+ }).then(function(tx){
+  var link=net.explorer?' <a href="'+esc(net.explorer)+'/tx/'+esc(tx.hash)+'" target="_blank" rel="noopener">View on explorer</a>':'';
+  m.innerHTML='Swap terkirim. Tx: '+esc(tx.hash)+link;
+  state.history.push({from:acct.address,to:PCS_ROUTER,amount:amtStr,sym:pair.f.sym+'→'+pair.t.sym,netId:56,hash:tx.hash,date:new Date().toLocaleString('id-ID')});
+  LS.set('bgw-history',state.history);
+  setTimeout(refreshHome,5000);
+ }).catch(function(e){m.textContent='Dibatalkan atau gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
 });
 
 /* ---------- INIT ---------- */
