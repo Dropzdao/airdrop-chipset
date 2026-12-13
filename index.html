@@ -2004,10 +2004,9 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       <div class="bgw-brand"><img id="bgwBrandLogo" alt="Airdrop Chipset"><span>Chipset<small>Wallet</small></span></div>
       <button type="button" class="bgw-iconbtn" id="bgwNetBtn" aria-label="Select network"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></button>
     </div>
-    <div class="bgw-balance"><div class="lbl">Total value</div>
+    <div class="bgw-balance"><div style="display:flex;gap:8px;align-items:stretch;margin-bottom:16px"><button type="button" class="bgw-acct" id="bgwAcctChip" style="flex:1;margin:0"></button><button type="button" id="bgwCopyAddr" aria-label="Copy address" style="flex:0 0 auto;padding:0 16px;border-radius:999px;border:1px solid #333;background:#000;color:#fff;font:inherit;font-weight:900;cursor:pointer">⧉ Copy</button></div><div class="lbl">Total value</div>
     <div class="bgw-total"><span id="bgwTotal">Rp0.00</span><button type="button" class="eye" id="bgwEye" aria-label="Hide balances"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="bgw-change" id="bgwTotalChange"></div>
-    <button type="button" class="bgw-acct" id="bgwAcctChip"></button>
     </div>
     <div class="bgw-actions">
       <button type="button" class="bgw-pill main" id="bgwAddFunds"><span class="ic">↓</span>Add funds</button>
@@ -2436,6 +2435,15 @@ function refreshHome(){
  renderHome();
  return Promise.all([loadPrices(),loadBalances()]).then(renderHome);
 }
+
+$('bgwCopyAddr').addEventListener('click',function(){
+ var acct=activeAccount();if(!acct)return;
+ var btn=this;
+ function done(){btn.textContent='✓ Copied';setTimeout(function(){btn.textContent='⧉ Copy';},1600);}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(acct.address).then(done).catch(function(){fallback();});
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=acct.address;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+});
 $('bgwEye').addEventListener('click',function(){state.hideBal=!state.hideBal;renderHome();});
 $('bgwAcctChip').addEventListener('click',function(){renderAccounts();showView('bgwAccounts');});
 $('bgwAccountsBtn').addEventListener('click',function(){renderAccounts();showView('bgwAccounts');});
