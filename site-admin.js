@@ -95,6 +95,24 @@
         if (/Open Telegram Channel/.test(a.textContent) && c.links.telegramChannel) a.href = c.links.telegramChannel;
       });
     }
+    if (Array.isArray(c.menuColumns)) {
+      var mc = document.getElementById('menuColumns');
+      if (mc) {
+        mc.innerHTML = c.menuColumns.filter(function (i) { return i.visible !== false && i.name; }).map(function (i) {
+          return '<button type="button" data-menucol="' + esc(i.id || slug(i.name)) + '" style="display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #16233f;border-radius:12px;background:#ffffff;color:#16233f;font:inherit;font-size:15px;font-weight:800;cursor:pointer">' + esc(i.name) + '</button>';
+        }).join('');
+        mc.querySelectorAll('[data-menucol]').forEach(function (b) {
+          b.onclick = function () {
+            var item = c.menuColumns.filter(function (i) { return (i.id || slug(i.name)) === b.dataset.menucol; })[0];
+            document.querySelectorAll('.tab-pane').forEach(function (x) { x.style.display = 'none'; });
+            var pane = document.querySelector('[data-tab="menucol"]');
+            if (!pane) { pane = document.createElement('section'); pane.className = 'drop-sec tab-pane'; pane.dataset.tab = 'menucol'; var mp = document.getElementById('menuPanel'); if (mp) mp.appendChild(pane); }
+            pane.innerHTML = '<h4>' + esc(item.name) + '</h4>' + String(item.meta || '').split(/\n\s*\n/).map(function (para) { return '<p>' + esc(para).replace(/\n/g, '<br>') + '</p>'; }).join('');
+            pane.style.display = ''; window.scrollTo(0, 0);
+          };
+        });
+      }
+    }
     var ann = c.announcement;
     var bar = document.getElementById('siteAnnouncement');
     if (ann && ann.visible && ann.text) {
@@ -112,7 +130,7 @@
   function defaultsFromDom() {
     var c = { version: 1, announcement: { text: '', url: '', visible: false },
       links: { telegramChannel: 'https://t.me/airdropchipset', telegramGroup: '', x: 'https://x.com/dzao_web3', discord: '', github: 'https://github.com/Dropzdao' },
-      support: [], sections: {} };
+      support: [], sections: {}, menuColumns: [] };
     SECTIONS.forEach(function (sec) {
       c.sections[sec.key] = [];
       if (!sec.sel) return;
@@ -224,7 +242,7 @@
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
-      .concat([{ key: 'support', label: 'Support contact' }, { key: 'links', label: 'Link komunitas' }, { key: 'announcement', label: 'Pengumuman' }]);
+      .concat([{ key: 'support', label: 'Support contact' }, { key: 'links', label: 'Link komunitas' }, { key: 'announcement', label: 'Pengumuman' }, { key: 'menuColumns', label: 'Kolom garis tiga' }]);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
@@ -250,7 +268,8 @@
       list.appendChild(d2);
       return;
     }
-    var arr = activeTab === 'support' ? draft.support : draft.sections[activeTab];
+    if (!draft.menuColumns) draft.menuColumns = [];
+    var arr = activeTab === 'support' ? draft.support : activeTab === 'menuColumns' ? draft.menuColumns : draft.sections[activeTab];
     arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets')); });
     var add = el('<button style="width:100%;padding:14px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Tambah item</button>');
     add.onclick = function () { arr.push({ id: 'item-baru', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); };
