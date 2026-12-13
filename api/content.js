@@ -126,7 +126,15 @@ export default async function handler(req, res) {
     }
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false, reason: 'method' });
-  const owner = await verifyOwner(req.body?.idToken).catch(() => null);
+  let owner = await verifyOwner(req.body?.idToken).catch(() => null);
+  if (!owner && req.body?.adminToken) {
+    const [pl, sg] = String(req.body.adminToken).split('.');
+    const secret = process.env.CODE_SECRET || process.env.BREVO_API_KEY || '';
+    const exp2 = crypto.createHmac('sha256', secret).update(pl || '').digest('base64url');
+    if (pl && sg && exp2.length === sg.length && crypto.timingSafeEqual(Buffer.from(exp2), Buffer.from(sg))) {
+      try { const d = JSON.parse(Buffer.from(pl, 'base64url').toString('utf8')); if (d.admin && d.email === OWNER_EMAIL && Date.now() < d.exp) owner = d; } catch {}
+    }
+  }
   if (!owner) return res.status(403).json({ ok: false, reason: 'not_owner' });
   const content = cleanContent(req.body?.content);
   if (!content) return res.status(400).json({ ok: false, reason: 'invalid_content' });

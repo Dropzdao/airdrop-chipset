@@ -160,7 +160,7 @@
   }).catch(function () { /* fallback: static HTML stays */ });
 
   /* ================= ADMIN PANEL ================= */
-  var idToken = null, draft = null, activeTab = 'december';
+  var idToken = null, adminToken = null, draft = null, activeTab = 'december';
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
@@ -174,13 +174,17 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:22px">Panel Admin</h2>' +
       '<button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Tutup</button></div>' +
       '<p style="color:#5b6b82;font-size:13.5px;line-height:1.55">Login pakai Gmail pemilik (<b>' + OWNER + '</b>), edit isi situs, tekan Simpan. Perubahan langsung tampil tanpa deploy ulang. Logo kosong = logo asli yang sudah ada; isi URL logo untuk item baru/ganti logo.</p>' +
-      '<div id="admLogin"></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
+      '<div id="admLogin"></div>' +
+      '<div style="margin:16px 0;padding:14px;background:#fff;border:1px solid #e2eaf4;border-radius:14px"><b>Atau login admin via kode email</b><p style="color:#5b6b82;font-size:13px">Kode dikirim ke Gmail pemilik.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="admSendCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Kirim kode</button><input id="admCode" inputmode="numeric" maxlength="6" placeholder="6 digit kode" style="width:150px;padding:11px 14px;border:1px solid #d7e0ec;border-radius:999px"><button id="admVerifyCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Verifikasi</button></div></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
       '<div id="admBody" style="display:none"></div></div>' +
       '<div id="admSaveBar" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2eaf4;padding:12px 14px">' +
       '<div style="max-width:760px;margin:0 auto"><button id="admSave" style="width:100%;padding:15px;border:0;border-radius:14px;background:#16233f;color:#fff;font-weight:800;font-size:16px">Simpan perubahan</button></div></div></div>');
     document.body.appendChild(panel);
     panel.querySelector('#admClose').onclick = function () { location.hash = ''; location.reload(); };
     renderEditor();
+    var codeToken='';
+    panel.querySelector('#admSendCode').onclick=function(){status('Mengirim kode...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('Kode dikirim ke Gmail pemilik.',true);}else status('Kode gagal dikirim.',false);}).catch(function(){status('Kode gagal dikirim.',false);});};
+    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;status('Login admin via kode email berhasil.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Kode salah atau kedaluwarsa.',false);}).catch(function(){status('Verifikasi gagal.',false);});};
     loadGis();
   }
   function status(msg, ok) {
@@ -278,9 +282,9 @@
     if (save) save.onclick = saveContent;
   }
   function saveContent() {
-    if (!idToken) { status('Login dulu pakai Gmail pemilik.', false); return; }
+    if (!idToken && !adminToken) { status('Login dulu pakai Gmail pemilik.', false); return; }
     status('Menyimpan…', true);
-    fetch('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: idToken, content: draft }) })
+    fetch('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: idToken, adminToken: adminToken, content: draft }) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
         if (r.j && r.j.ok) { currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Tersimpan. Isi situs sudah berubah.', true); }
