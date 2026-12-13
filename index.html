@@ -1730,7 +1730,7 @@ padding: 5px 12px; background: #ffffff;
 <div class="menu-cards">
 <button type="button" id="guideBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="mc-title">Guide</span><span class="mc-desc">How to use every feature</span></button>
 
-<button type="button" id="settingsBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span><span class="mc-title">Pengaturan</span><span class="mc-desc">Keamanan &amp; privasi</span></button>
+<button type="button" id="settingsBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span><span class="mc-title">Settings</span><span class="mc-desc">Security &amp; privacy</span></button>
 </div><div id="menuColumns" style="margin:10px 0"></div><div class="menu-grid"><button type="button" id="logoutBtn" class="menu-card mc-wide"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span><span class="mc-title">Log Out</span><br><span class="mc-desc">Sign out of this device</span></span></button></div>
             <!-- Airdrop board, in neat aligned rows: Project data, the onchain
                  network list (logo beside every name), then
@@ -1755,39 +1755,39 @@ padding: 5px 12px; background: #ffffff;
 <p><strong>Faucet</strong> — free testnet tokens for trying networks without real money. Tap Claim, paste your wallet address on the faucet site, and the test tokens arrive in your wallet. Testnet tokens have no real value.</p>
 <p><strong>Wallet</strong> — your Chipset Wallet. Create a new wallet, import one you already have, connect your own wallet app, or paste an address to watch its balance. Add networks, manage tokens, receive with the QR barcode, and send tokens — you always sign in your own wallet. Never share your seed phrase with anyone, including us.</p>
 </section>
-<section class="drop-sec tab-pane" data-tab="settings"><button type="button" class="page-back" data-back="settings">&#8592; Back</button><h4><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Pengaturan — Keamanan &amp; Privasi</h4><div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
-<h5 style="margin:0 0 6px;font-size:16px">Keamanan — Autentikasi Gmail pemulihan</h5>
-<p style="margin:0 0 12px;color:#5b6b82">Tambahkan Gmail pemulihan buat autentikasi akun. Kami kirim kode 6 digit ke Gmail itu, masukkan kodenya buat verifikasi.</p>
-<label style="display:block;font-weight:800;margin-bottom:6px">Gmail pemulihan</label>
-<div style="display:flex;gap:8px;margin-bottom:12px"><input id="recoveryGmail" type="email" placeholder="nama@gmail.com" autocomplete="email" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit"><button type="button" id="recoverySendCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Kirim kode</button></div>
+<section class="drop-sec tab-pane" data-tab="settings"><button type="button" class="page-back" data-back="settings">&#8592; Back</button><h4><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Settings — Security &amp; Privacy</h4><div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
+<h5 style="margin:0 0 6px;font-size:16px">Security — Recovery Gmail authentication</h5>
+<p style="margin:0 0 12px;color:#5b6b82">Add a recovery Gmail for account authentication. We send a 6-digit code to that Gmail, enter it to verify.</p>
+<label style="display:block;font-weight:800;margin-bottom:6px">Recovery Gmail</label>
+<div style="display:flex;gap:8px;margin-bottom:12px"><input id="recoveryGmail" type="email" placeholder="name@gmail.com" autocomplete="email" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit"><button type="button" id="recoverySendCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Send code</button></div>
 <div id="recoveryCodeRow" style="display:none">
-<label style="display:block;font-weight:800;margin-bottom:6px">Kode verifikasi</label>
-<div style="display:flex;gap:8px"><input id="recoveryCode" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
+<label style="display:block;font-weight:800;margin-bottom:6px">Verification code</label>
+<div style="display:flex;gap:8px"><input id="recoveryCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verify</button></div>
 </div>
 <p id="recoveryMsg" style="margin:10px 0 0;color:#5b6b82"></p>
 </div>
 <div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
-<h5 style="margin:0 0 6px;font-size:16px">Autentikasi 2 faktor (2FA)</h5>
-<p style="margin:0 0 12px;color:#5b6b82">Demi keamanan, verifikasi kode Gmail pemulihan di atas dulu, baru aktifkan 2FA pakai aplikasi autentikator seperti Google Authenticator.</p>
+<h5 style="margin:0 0 6px;font-size:16px">Two-factor authentication (2FA)</h5>
+<p style="margin:0 0 12px;color:#5b6b82">Demi keamanan, verifikasi kode Recovery Gmail di atas dulu, baru aktifkan 2FA pakai aplikasi autentikator seperti Google Authenticator.</p>
 <div id="twoFactorOff">
-<button type="button" id="twoFactorSetup" style="padding:13px 20px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Aktifkan 2FA</button>
+<button type="button" id="twoFactorSetup" style="padding:13px 20px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Enable 2FA</button>
 <div id="twoFactorSetupBox" style="display:none;margin-top:14px">
 <div id="twoFactorQr" style="display:flex;justify-content:center;margin-bottom:10px"></div>
-<p style="margin:0 0 6px;color:#5b6b82">Kunci rahasia (simpan baik-baik):</p>
+<p style="margin:0 0 6px;color:#5b6b82">Secret key (keep it safe):</p>
 <code id="twoFactorSecret" style="display:block;word-break:break-all;background:#f3f6fb;border-radius:12px;padding:12px;margin-bottom:12px"></code>
-<label style="display:block;font-weight:800;margin-bottom:6px">Kode dari aplikasi autentikator</label>
-<div style="display:flex;gap:8px"><input id="twoFactorCode" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="twoFactorVerify" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
+<label style="display:block;font-weight:800;margin-bottom:6px">Code from authenticator app</label>
+<div style="display:flex;gap:8px"><input id="twoFactorCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="twoFactorVerify" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verify</button></div>
 </div>
 </div>
 <div id="twoFactorOn" style="display:none">
-<p style="margin:0 0 12px;color:#166534;font-weight:800">2FA aktif di perangkat ini.</p>
-<button type="button" id="twoFactorDisable" style="padding:13px 20px;border-radius:999px;border:1px solid #b91c1c;background:#fff;color:#b91c1c;font:inherit;font-weight:800;cursor:pointer">Matikan 2FA</button>
+<p style="margin:0 0 12px;color:#166534;font-weight:800">2FA is active on this device.</p>
+<button type="button" id="twoFactorDisable" style="padding:13px 20px;border-radius:999px;border:1px solid #b91c1c;background:#fff;color:#b91c1c;font:inherit;font-weight:800;cursor:pointer">Disable 2FA</button>
 </div>
 <p id="twoFactorMsg" style="margin:10px 0 0;color:#5b6b82"></p>
 </div>
 <div id="recoveryOtpRow" style="display:none">
 <label style="display:block;font-weight:800;margin-bottom:6px">Kode OTP</label>
-<div style="display:flex;gap:8px"><input id="recoveryOtp" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyOtp" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verifikasi</button></div>
+<div style="display:flex;gap:8px"><input id="recoveryOtp" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyOtp" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verify</button></div>
 </div>
 <p id="recoveryMsg" style="margin:10px 0 0;color:#5b6b82"></p>
 </div>
@@ -4571,7 +4571,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
  var send=document.getElementById('recoverySendCode');if(!send)return;
  var msg=document.getElementById('recoveryMsg'),token='';
  var saved=null;try{saved=localStorage.getItem('chipset-recovery-gmail');}catch(e){}
- if(saved)msg.textContent='Gmail pemulihan terverifikasi: '+saved;
+ if(saved)msg.textContent='Recovery Gmail terverifikasi: '+saved;
  send.addEventListener('click',async function(){
   var email=document.getElementById('recoveryGmail').value.trim().toLowerCase();
   if(!/^[a-z0-9](?:[a-z0-9.]{4,}[a-z0-9])@gmail\.com$/.test(email)||email.indexOf('..')>=0){msg.textContent='Isi alamat Gmail yang benar dulu.';return;}
@@ -4591,7 +4591,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
   try{
    var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
    var d=await r.json();
-   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');}catch(e){}msg.textContent='Gmail pemulihan terverifikasi: '+email;}
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');}catch(e){}msg.textContent='Recovery Gmail terverifikasi: '+email;}
    else msg.textContent='Kode salah atau kedaluwarsa. Minta kode baru.';
   }catch(e){msg.textContent='Verifikasi gagal. Coba lagi.';}
  });
@@ -4620,7 +4620,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
  }
  setup.addEventListener('click',function(){
   var verified=false;try{verified=sessionStorage.getItem('chipset-gmail-verified')==='1';}catch(e){}
-  if(!verified){msg.textContent='Verifikasi kode Gmail pemulihan dulu di atas, baru 2FA bisa diaktifkan.';document.getElementById('recoveryGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(!verified){msg.textContent='Verifikasi kode Recovery Gmail dulu di atas, baru 2FA bisa diaktifkan.';document.getElementById('recoveryGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var bytes=new Uint8Array(20);crypto.getRandomValues(bytes);
   pendingSecret=b32(bytes);
   document.getElementById('twoFactorSecret').textContent=pendingSecret;
@@ -4631,7 +4631,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
  });
  document.getElementById('twoFactorVerify').addEventListener('click',async function(){
   var code=document.getElementById('twoFactorCode').value.trim();
-  if(!pendingSecret){msg.textContent='Klik Aktifkan 2FA dulu.';return;}
+  if(!pendingSecret){msg.textContent='Klik Enable 2FA dulu.';return;}
   var ok=false;
   for(var i=-1;i<=1;i++){if(await totp(pendingSecret,i)===code)ok=true;}
   if(ok){try{localStorage.setItem('chipset-2fa-secret',pendingSecret);}catch(e){}pendingSecret='';msg.textContent='2FA berhasil diaktifkan.';refresh();}
