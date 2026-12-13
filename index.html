@@ -1768,7 +1768,7 @@ padding: 5px 12px; background: #ffffff;
 </div>
 <div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
 <h5 style="margin:0 0 6px;font-size:16px">Autentikasi 2 faktor (2FA)</h5>
-<p style="margin:0 0 12px;color:#5b6b82">Lapisan keamanan kedua pakai aplikasi autentikator seperti Google Authenticator. Scan QR atau masukkan kunci rahasia, lalu verifikasi kode 6 digit yang muncul.</p>
+<p style="margin:0 0 12px;color:#5b6b82">Demi keamanan, verifikasi kode Gmail pemulihan di atas dulu, baru aktifkan 2FA pakai aplikasi autentikator seperti Google Authenticator.</p>
 <div id="twoFactorOff">
 <button type="button" id="twoFactorSetup" style="padding:13px 20px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Aktifkan 2FA</button>
 <div id="twoFactorSetupBox" style="display:none;margin-top:14px">
@@ -4591,7 +4591,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
   try{
    var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
    var d=await r.json();
-   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);}catch(e){}msg.textContent='Gmail pemulihan terverifikasi: '+email;}
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');}catch(e){}msg.textContent='Gmail pemulihan terverifikasi: '+email;}
    else msg.textContent='Kode salah atau kedaluwarsa. Minta kode baru.';
   }catch(e){msg.textContent='Verifikasi gagal. Coba lagi.';}
  });
@@ -4619,6 +4619,8 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
   document.getElementById('twoFactorOn').style.display=on?'block':'none';
  }
  setup.addEventListener('click',function(){
+  var verified=false;try{verified=sessionStorage.getItem('chipset-gmail-verified')==='1';}catch(e){}
+  if(!verified){msg.textContent='Verifikasi kode Gmail pemulihan dulu di atas, baru 2FA bisa diaktifkan.';document.getElementById('recoveryGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var bytes=new Uint8Array(20);crypto.getRandomValues(bytes);
   pendingSecret=b32(bytes);
   document.getElementById('twoFactorSecret').textContent=pendingSecret;
