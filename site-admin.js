@@ -104,7 +104,7 @@
         mc.querySelectorAll('[data-menucol]').forEach(function (b) {
           b.onclick = function () {
             var item = c.menuColumns.filter(function (i) { return (i.id || slug(i.name)) === b.dataset.menucol; })[0];
-            document.querySelectorAll('.tab-pane').forEach(function (x) { x.style.display = 'none'; });
+            document.body.classList.add('pane-open'); document.querySelectorAll('.tab-pane').forEach(function (x) { x.style.display = 'none'; });
             var pane = document.querySelector('[data-tab="menucol"]');
             if (!pane) { pane = document.createElement('section'); pane.className = 'drop-sec tab-pane'; pane.dataset.tab = 'menucol'; var mp = document.getElementById('menuPanel'); if (mp) mp.appendChild(pane); }
             pane.innerHTML = '<h4>' + esc(item.name) + '</h4>' + String(item.meta || '').split(/\n\s*\n/).map(function (para) { return '<p>' + esc(para).replace(/\n/g, '<br>') + '</p>'; }).join('');
