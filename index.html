@@ -1767,7 +1767,7 @@ padding: 5px 12px; background: #ffffff;
 <h5 style="margin:0 0 6px;font-size:16px">Security — Recovery Gmail authentication</h5>
 <p style="margin:0 0 12px;color:#5b6b82">Your registered Gmail is shown below. We send a 6-digit code to that Gmail; enter it to verify.</p>
 <label style="display:block;font-weight:800;margin-bottom:6px">Registered Gmail</label>
-<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"><div id="registeredGmail" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;background:#f8fafc;color:#334155;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Loading registered Gmail...</div><input id="recoveryGmail" type="hidden"><button type="button" id="recoverySendCode" style="align-self:flex-end;padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Send code</button></div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"><div id="registeredGmail" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;background:#f8fafc;color:#334155;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Loading registered Gmail...</div><input id="recoveryGmail" type="hidden"></div>
 <div id="recoveryCodeRow" style="display:none">
 <label style="display:block;font-weight:800;margin-bottom:6px">Verification code</label>
 <div style="display:flex;gap:8px"><input id="recoveryCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verify</button></div>
@@ -4615,26 +4615,32 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 
 <script>
 (function(){
- var send=document.getElementById('recoverySendCode');if(!send)return;
+ var sending=false;
  var msg=document.getElementById('recoveryMsg'),token='';
  function registeredEmail(){try{return (localStorage.getItem('chipset-email')||localStorage.getItem('chipset-recovery-gmail')||'').trim().toLowerCase();}catch(e){return '';}}
  var saved=registeredEmail();
  var registeredBox=document.getElementById('registeredGmail');
  if(registeredBox)registeredBox.textContent=saved||'No registered Gmail found on this device';
  document.getElementById('recoveryGmail').value=saved;
- if(saved)msg.textContent='Code will be sent to your registered Gmail.';
- send.addEventListener('click',async function(){
+ if(saved)msg.textContent='A code will be sent to this Gmail when you enable 2FA.';
+ async function sendCode(){
   var email=registeredEmail();
   if(!/^[a-z0-9](?:[a-z0-9.]{4,}[a-z0-9])@gmail\.com$/.test(email)||email.indexOf('..')>=0){msg.textContent='No registered Gmail found on this device. Sign in with Gmail or Google first.';return;}
-  send.disabled=true;msg.textContent='Sending code...';
+  if(sending)return;sending=true;msg.textContent='Sending code...';
   try{
    var r=await fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email})});
    var d=await r.json();
-   if(d.ok){token=d.token;document.getElementById('recoveryCodeRow').style.display='block';msg.textContent='Code sent to '+email+'. Check your Gmail inbox.';}
+   if(d.ok){token=d.token;try{sessionStorage.setItem('chipset-recovery-code',JSON.stringify({email:email,token:token,at:Date.now()}));}catch(e){}document.getElementById('recoveryCodeRow').style.display='block';msg.textContent='Code sent to '+email+'. Check your Gmail inbox.';}
    else msg.textContent=d.reason==='cooldown'?'Wait 60 seconds before requesting another code.':'Could not send the code. Please try again.';
   }catch(e){msg.textContent='Could not send the code. Please try again.';}
-  send.disabled=false;
- });
+  sending=false;
+ }
+ function maybeSendCode(){
+  var email=registeredEmail();if(!email)return;
+  try{var last=JSON.parse(sessionStorage.getItem('chipset-recovery-code')||'null');if(last&&last.email===email&&Date.now()-last.at<60000){token=last.token;document.getElementById('recoveryCodeRow').style.display='block';msg.textContent='Code sent to '+email+'. Check your Gmail inbox.';return;}}catch(e){}
+  sendCode();
+ }
+ window.__requestRegisteredGmailCode=maybeSendCode;
  document.getElementById('recoveryVerifyCode').addEventListener('click',async function(){
   var email=registeredEmail();
   var code=document.getElementById('recoveryCode').value.trim();
@@ -4642,8 +4648,8 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
   try{
    var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
    var d=await r.json();
-   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}msg.textContent='Registered Gmail verified: '+email;}
-   else msg.textContent='Wrong or expired code. Request a new code.';
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}msg.textContent='Registered Gmail verified: '+email;try{if(sessionStorage.getItem('chipset-2fa-pending')==='1'){sessionStorage.removeItem('chipset-2fa-pending');setTimeout(function(){var b=document.getElementById('twoFactorSetup');if(b)b.click();},100);}}catch(e){}}
+   else msg.textContent='Wrong or expired code. Click Enable 2FA again for a new code.';
   }catch(e){msg.textContent='Verification failed. Please try again.';}
  });
 })();
@@ -4671,25 +4677,25 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
  }
  setup.addEventListener('click',function(){
   var verified=false;try{verified=sessionStorage.getItem('chipset-gmail-verified')==='1';}catch(e){}
-  if(!verified){msg.textContent='Verify the code sent to your registered Gmail above before enabling 2FA.';document.getElementById('registeredGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(!verified){try{sessionStorage.setItem('chipset-2fa-pending','1');}catch(e){}msg.textContent='Enter the code sent to your registered Gmail above to continue.';if(window.__requestRegisteredGmailCode)window.__requestRegisteredGmailCode();document.getElementById('registeredGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var bytes=new Uint8Array(20);crypto.getRandomValues(bytes);
   pendingSecret=b32(bytes);
   document.getElementById('twoFactorSecret').textContent=pendingSecret;
   var uri='otpauth://totp/Airdrop%20Chipset:member?secret='+pendingSecret+'&issuer=Airdrop%20Chipset';
   document.getElementById('twoFactorQr').innerHTML='<img alt="QR 2FA" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(uri)+'">';
   document.getElementById('twoFactorSetupBox').style.display='block';
-  msg.textContent='Scan QR di aplikasi autentikator, lalu masukkan kodenya.';
+  msg.textContent='Scan the QR code in your authenticator app, then enter its code.';
  });
  document.getElementById('twoFactorVerify').addEventListener('click',async function(){
   var code=document.getElementById('twoFactorCode').value.trim();
-  if(!pendingSecret){msg.textContent='Klik Enable 2FA dulu.';return;}
+  if(!pendingSecret){msg.textContent='Click Enable 2FA first.';return;}
   var ok=false;
   for(var i=-1;i<=1;i++){if(await totp(pendingSecret,i)===code)ok=true;}
-  if(ok){try{localStorage.setItem('chipset-2fa-secret',pendingSecret);}catch(e){}pendingSecret='';msg.textContent='2FA berhasil diaktifkan.';refresh();}
-  else msg.textContent='Kode salah. Cek kode terbaru di aplikasi autentikator.';
+  if(ok){try{localStorage.setItem('chipset-2fa-secret',pendingSecret);}catch(e){}pendingSecret='';msg.textContent='2FA is now active.';refresh();}
+  else msg.textContent='Wrong code. Check the latest code in your authenticator app.';
  });
  document.getElementById('twoFactorDisable').addEventListener('click',function(){
-  if(confirm('Matikan autentikasi 2 faktor di perangkat ini?')){try{localStorage.removeItem('chipset-2fa-secret');}catch(e){}msg.textContent='2FA dimatikan.';refresh();}
+  if(confirm('Disable two-factor authentication on this device?')){try{localStorage.removeItem('chipset-2fa-secret');}catch(e){}msg.textContent='2FA has been disabled.';refresh();}
  });
  refresh();
 })();
