@@ -1731,7 +1731,7 @@ padding: 5px 12px; background: #ffffff;
 <button type="button" id="guideBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="mc-title">Guide</span><span class="mc-desc">How to use every feature</span></button>
 
 <button type="button" id="settingsBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span><span class="mc-title">Settings</span><span class="mc-desc">Security &amp; privacy</span></button>
-<button type="button" id="adminBtn" class="menu-card" onclick="location.hash='#/admin'"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="mc-title">Panel Admin</span><span class="mc-desc">Khusus admin</span></button>
+<button type="button" id="adminBtn" class="menu-card" style="display:none" onclick="location.hash='#/admin'"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="mc-title">Panel Admin</span><span class="mc-desc">Khusus admin</span></button>
 </div><div id="menuColumns" style="margin:10px 0"></div><div class="menu-grid"><button type="button" id="logoutBtn" class="menu-card mc-wide"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span><span class="mc-title">Log Out</span><br><span class="mc-desc">Sign out of this device</span></span></button></div>
             <!-- Airdrop board, in neat aligned rows: Project data, the onchain
                  network list (logo beside every name), then
@@ -3847,7 +3847,7 @@ document.addEventListener('click',function(e){
               setGoogleStatus('That Google account does not use a verified Gmail address. Use the Gmail option instead.', false);
               return;
             }
-            inputs.gmail.value = email;
+            inputs.gmail.value = email;try{localStorage.setItem('chipset-email',email);}catch(e){}var ab=document.getElementById('adminBtn');if(ab)ab.style.display=(email==='dropzdao@gmail.com')?'':'none';
             emailVerified = true;
             verifiedEmail = email;
             googleVerified = true;
@@ -4714,7 +4714,7 @@ if(btn){
  };
 }
 </script>
-</body>
+<script>try{if(localStorage.getItem('chipset-email')==='dropzdao@gmail.com'){var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}</script></body>
 </html>
 
 <!-- wallet -->
