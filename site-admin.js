@@ -128,14 +128,13 @@
     }
     if (c.pageTitle) document.title = c.pageTitle;
     if (c.pageHeading) { var h1 = document.querySelector('.hero h1'); if (h1) h1.textContent = c.pageHeading; }
-    var theme = ['light','dark','navy','mono'].includes(c.theme) ? c.theme : 'light';
+    var theme = ['light','dark','navy','mono','ocean','emerald','purple','sunset','rose','gold','cyber','forest'].includes(c.theme) ? c.theme : 'light';
     document.body.dataset.siteTheme = theme;
     var themeStyle = document.getElementById('siteThemeStyle');
     if (!themeStyle) { themeStyle = document.createElement('style'); themeStyle.id = 'siteThemeStyle'; document.head.appendChild(themeStyle); }
-    themeStyle.textContent =
-      theme === 'dark' ? 'body{background:#0b1220!important;color:#e5edf8}.hero,.drop-sec,.detail-card{background:#111827!important;color:#e5edf8!important}' :
-      theme === 'navy' ? 'body{background:#0f1f3d!important}.hero{background:linear-gradient(135deg,#16233f,#2563eb)!important;color:#fff!important}.hero h1,.hero p{color:#fff!important}' :
-      theme === 'mono' ? 'body{background:#111!important}.hero{background:#000!important;color:#fff!important}.hero h1,.hero p{color:#fff!important}' : '';
+    var palettes = { dark:['#0b1220','#111827','#334155'], navy:['#0f1f3d','#16233f','#2563eb'], mono:['#111111','#000000','#737373'], ocean:['#082f49','#082f49','#06b6d4'], emerald:['#052e22','#052e22','#10b981'], purple:['#2e1065','#2e1065','#8b5cf6'], sunset:['#431407','#431407','#f97316'], rose:['#4c0519','#4c0519','#f43f5e'], gold:['#451a03','#451a03','#f59e0b'], cyber:['#020617','#020617','#22d3ee'], forest:['#052e16','#052e16','#65a30d'] };
+    var pal = palettes[theme];
+    themeStyle.textContent = pal ? 'body{background:' + pal[0] + '!important}.hero{background:linear-gradient(135deg,' + pal[1] + ',' + pal[2] + ')!important;color:#fff!important}.hero h1,.hero p{color:#fff!important}' : '';
     var ann = c.announcement;
     var bar = document.getElementById('siteAnnouncement');
     if (ann && ann.visible && ann.text) {
@@ -404,7 +403,7 @@
     }
     if (activeTab === 'theme') {
       if (!draft.theme) draft.theme = 'light';
-      var themes = [['light','Light','linear-gradient(135deg,#fff,#dbeafe)'],['dark','Dark','linear-gradient(135deg,#111,#334155)'],['navy','Navy','linear-gradient(135deg,#16233f,#2563eb)'],['mono','Black & white','linear-gradient(135deg,#000,#737373)']];
+      var themes = [['light','Light','linear-gradient(135deg,#fff,#dbeafe)'],['dark','Dark','linear-gradient(135deg,#111827,#334155)'],['navy','Navy','linear-gradient(135deg,#16233f,#2563eb)'],['mono','Black & white','linear-gradient(135deg,#000,#737373)'],['ocean','Ocean','linear-gradient(135deg,#082f49,#06b6d4)'],['emerald','Emerald','linear-gradient(135deg,#052e22,#10b981)'],['purple','Purple','linear-gradient(135deg,#2e1065,#8b5cf6)'],['sunset','Sunset','linear-gradient(135deg,#431407,#f97316)'],['rose','Rose','linear-gradient(135deg,#4c0519,#f43f5e)'],['gold','Gold','linear-gradient(135deg,#451a03,#f59e0b)'],['cyber','Cyber','linear-gradient(135deg,#020617,#22d3ee)'],['forest','Forest','linear-gradient(135deg,#052e16,#65a30d)']];
       var tw = el('<div class="adm-item"><h3 style="margin:0 0 6px">Edit theme</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Choose the home page theme. It appears on the main site page for all visitors.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">' +
         themes.map(function (t) { return '<button type="button" data-theme="' + t[0] + '" style="border:2px solid ' + (draft.theme === t[0] ? '#16233f' : '#e2e8f2') + ';border-radius:16px;padding:14px;background:#fff;font-weight:900;text-align:left;cursor:pointer"><span style="display:block;height:42px;border-radius:12px;background:' + t[2] + ';margin-bottom:9px"></span>' + t[1] + '</button>'; }).join('') + '</div></div>');
       tw.querySelectorAll('[data-theme]').forEach(function (b) { b.onclick = function () { draft.theme = b.dataset.theme; renderEditor(); status('Theme selected. Press Save changes to publish it.', true); }; });
