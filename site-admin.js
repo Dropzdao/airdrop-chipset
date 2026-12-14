@@ -89,8 +89,9 @@
     if (Array.isArray(c.support)) {
       var sdl = document.getElementById('supportDetailList');
       if (sdl) sdl.innerHTML = c.support.filter(function (i) { return i.visible !== false && i.name; }).map(function (i) {
-        var handle = String(i.url || '').replace(/^https?:\/\/t\.me\//, '@');
-        return '<a class="detail-link" href="' + esc(i.url || '#') + '" target="_blank" rel="noopener"><div class="detail-avatar">' + esc(String(i.name).charAt(0).toUpperCase()) + '</div><div><b>' + esc(i.name) + '</b><span>' + esc(handle) + '</span></div><div class="detail-chev">›</div></a>';
+        var username = String(i.url || '').replace(/^https?:\/\/t\.me\//, '').replace(/\/$/, '');
+        var logo = logoFor('support', i) || (username ? 'https://t.me/i/userpic/320/' + encodeURIComponent(username) + '.jpg' : '');
+        return '<a href="' + esc(i.url || '#') + '" target="_blank" rel="noopener" aria-label="Contact ' + esc(i.name) + ' on Telegram">' + (logo ? '<img src="' + esc(logo) + '" alt="">' : '') + '</a>';
       }).join('');
     }
     if (c.links) {
