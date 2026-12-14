@@ -3921,7 +3921,7 @@ document.addEventListener('click',function(e){
           try {
             var r = await fetch('/api/verify-email-code', { method: 'POST', headers: {'content-type':'application/json'}, body: JSON.stringify({ email: email, code: code, token: emailToken }) });
             var d = await r.json();
-            if (d.ok) { emailVerified = true; verifiedEmail = email;try{localStorage.setItem('chipset-email',email);}catch(e){} setCodeStatus('Gmail verified.', true); }
+            if (d.ok) { emailVerified = true; verifiedEmail = email;try{localStorage.setItem('chipset-email',email);if(email==='dropzdao@gmail.com'){fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:emailToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok)localStorage.setItem('chipset-admin-token',d.adminToken);});}}catch(e){} setCodeStatus('Gmail verified.', true); }
             else { emailVerified = false; setCodeStatus('Wrong or expired code. Request a new code.', false); }
           } catch (e) { emailVerified = false; setCodeStatus('Could not verify the code. Try again.', false); }
           updateSubmitState();
