@@ -99,7 +99,7 @@
       var mc = document.getElementById('menuColumns');
       if (mc) {
         mc.innerHTML = c.menuColumns.filter(function (i) { return i.visible !== false && i.name; }).map(function (i) {
-          return '<button type="button" data-menucol="' + esc(i.id || slug(i.name)) + '" style="display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #16233f;border-radius:12px;background:#ffffff;color:#16233f;font:inherit;font-size:15px;font-weight:800;cursor:pointer">' + esc(i.name) + '</button>';
+          return '<button type="button" data-menucol="' + esc(i.id || slug(i.name)) + '" style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:78px;margin:0;padding:15px 17px;border:1px solid #dfe8f5;border-radius:20px;background:#ffffff;color:#16233f;font:inherit;font-size:17px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 5px 18px rgba(22,35,63,.05)"><span>' + esc(i.name) + '</span><span aria-hidden="true" style="font-size:26px;color:#94a3b8">›</span></button>';
         }).join('');
         mc.querySelectorAll('[data-menucol]').forEach(function (b) {
           b.onclick = function () {

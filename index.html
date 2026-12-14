@@ -1537,19 +1537,24 @@ padding: 5px 12px; background: #ffffff;
     body.wallet-open #menuPanel{padding:0!important;margin:0!important;border:0!important;background:#000!important}body.wallet-open .airdrop-shell,body.wallet-open #airdropPage{padding:0!important;margin:0!important}body.wallet-open .airdrop-shell{background:#000!important;border:0!important;padding:0!important}body.wallet-open #fitWrap,body.wallet-open #fitStage{background:#000!important}body.wallet-open,body.wallet-open #fitWrap,body.wallet-open #fitStage,body.wallet-open #airdropPage,body.wallet-open .airdrop-shell{background:#000!important}body.wallet-open #airdropPage{padding:0!important}body.wallet-open .menu-airdrop{padding:0!important}</style>
   <style id="menuGridCss">
 #menuPanel{display:none}body.menu-open #menuPanel,body.tab-open #menuPanel{display:block}body.tab-open #menuPanel .menu-cards,body.tab-open #menuColumns,body.tab-open #menuPanel .menu-grid{display:none}
-#menuPanel .menu-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
-#menuPanel .menu-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;margin:0;padding:12px 12px;border:1px solid #d7e0ec;border-radius:16px;background:#ffffff;color:#16233f;font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(22,35,63,.06)}
+#menuPanel .menu-cards{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px}
+#menuPanel .menu-card{display:flex;flex-direction:row;align-items:center;gap:16px;width:100%;min-height:78px;margin:0;padding:15px 17px;border:1px solid #dfe8f5;border-radius:20px;background:#ffffff;color:#16233f;font:inherit;text-align:left;cursor:pointer;box-shadow:0 5px 18px rgba(22,35,63,.05)}
 #menuPanel .menu-card:active{transform:scale(.98)}
-#menuPanel .menu-card .mc-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#eef3fa;color:#1d4ed8}
-#menuPanel .menu-card .mc-title{font-size:15px;font-weight:800;line-height:1.25}
-#menuPanel .menu-card .mc-desc{font-size:12.5px;font-weight:500;color:#5b6b82;line-height:1.4}
+#menuPanel .menu-card .mc-icon{display:flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#ffffff}
+#menuPanel .menu-card .mc-icon svg{width:25px;height:25px}
+#menuPanel #adminBtn .mc-icon{background:linear-gradient(135deg,#059669,#34d399)}
+#menuPanel #settingsBtn .mc-icon{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+#menuPanel .menu-card .mc-text{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+#menuPanel .menu-card .mc-title{font-size:17px;font-weight:800;line-height:1.25}
+#menuPanel .menu-card .mc-desc{font-size:13px;font-weight:500;color:#5b6b82;line-height:1.4}
+#menuPanel .menu-card .mc-chev{font-size:26px;line-height:1;color:#94a3b8}
 #menuPanel .menu-card.mc-dark{background:#16233f;border-color:#16233f;color:#ffffff}
 #menuPanel .menu-card.mc-dark .mc-icon{background:rgba(255,255,255,.14);color:#ffffff}
 #menuPanel .menu-card.mc-dark .mc-desc{color:#c3d2e8}
-#menuPanel .menu-card.mc-wide{grid-column:1/-1;flex-direction:row;align-items:center;background:#fff5f5;border-color:#fecaca;color:#dc2626}
-#menuPanel .menu-card.mc-wide .mc-icon{background:#fee2e2;color:#dc2626}
-#menuPanel .menu-card.mc-wide .mc-desc{color:#b91c1c}
-#menuColumns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#menuPanel .menu-card.mc-wide{background:#fff1f2;border-color:#fecdd3;color:#b91c1c}
+#menuPanel .menu-card.mc-wide .mc-icon{background:linear-gradient(135deg,#dc2626,#fb7185);color:#ffffff}
+#menuPanel .menu-card.mc-wide .mc-desc{color:#e11d48}
+#menuColumns{display:grid;grid-template-columns:1fr;gap:12px}
 #menuColumns button{margin:0!important}
 </style>
 </head>
@@ -1728,11 +1733,10 @@ padding: 5px 12px; background: #ffffff;
         </div>
           <nav class="menu-panel" id="menuPanel" aria-label="Airdrop, Protocol and Support">
 <div class="menu-cards">
-<button type="button" id="guideBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="mc-title">Guide</span><span class="mc-desc">How to use every feature</span></button>
-
-<button type="button" id="settingsBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span><span class="mc-title">Settings</span><span class="mc-desc">Security &amp; privacy</span></button>
-<button type="button" id="adminBtn" class="menu-card" style="display:none" onclick="location.hash='#/admin'"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="mc-title">Panel Admin</span><span class="mc-desc">Khusus admin</span></button>
-</div><div id="menuColumns" style="margin:10px 0"></div><div class="menu-grid"><button type="button" id="logoutBtn" class="menu-card mc-wide"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span><span class="mc-title">Log Out</span><br><span class="mc-desc">Sign out of this device</span></span></button></div>
+<button type="button" id="adminBtn" class="menu-card" style="display:none" onclick="location.hash='#/admin'"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="mc-text"><span class="mc-title">Admin</span><span class="mc-desc">Admin only</span></span><span class="mc-chev" aria-hidden="true">›</span></button>
+<button type="button" id="guideBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="mc-text"><span class="mc-title">Guide</span><span class="mc-desc">How to use every feature</span></span><span class="mc-chev" aria-hidden="true">›</span></button>
+<button type="button" id="settingsBtn" class="menu-card"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span><span class="mc-text"><span class="mc-title">Settings</span><span class="mc-desc">Security &amp; privacy</span></span><span class="mc-chev" aria-hidden="true">›</span></button>
+</div><div id="menuColumns" style="margin:10px 0"></div><div class="menu-grid"><button type="button" id="logoutBtn" class="menu-card mc-wide"><span class="mc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="mc-text"><span class="mc-title">Log Out</span><span class="mc-desc">Sign out of this device</span></span><span class="mc-chev" aria-hidden="true">›</span></button></div>
             <!-- Airdrop board, in neat aligned rows: Project data, the onchain
                  network list (logo beside every name), then
                  the faucets below the onchain list. Draft
