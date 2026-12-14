@@ -2553,6 +2553,7 @@ function fmtCurrency(idrValue){
  var decimals=cur==='jpy'?0:2;
  return symbols[cur]+v.toLocaleString(cur==='idr'?'id-ID':'en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
 }
+function fmtVal(idrValue){return fmtCurrency(idrValue).replace(/^(Rp|\$|€|¥|RM|S\$)\s?/,'');}
 function loadPrices(){
  var ids={};
  tokenList().forEach(function(t){if(t.cg)ids[t.cg]=1;});ids['tether']=1;ids['usd-coin']=1;
@@ -2584,11 +2585,11 @@ function renderHome(){
  }else chEl.textContent=acct?'':'Create, import, connect, or watch an address to begin.';
  $('bgwTokenList').innerHTML=toks.length?toks.map(function(t){
   var net=netById(t.netId),price=priceOf(t),ch=changeOf(t),bal=balOf(t);
-  var sub=price?fmtRp(price).replace(/^Rp\s?/,'')+' <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':esc(net?net.name:'');
+  var sub=price?fmtVal(price)+' <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':esc(net?net.name:'');
   return '<button type="button" class="bgw-row" data-token="'+esc(t.key)+'">'
    +'<span class="bgw-logo"><img onerror="this.style.opacity=0" class="main'+((t.native||t.custom)&&net&&net.lightLogo?' lighttile':'')+'" src="'+esc(t.logo)+'" alt="'+esc(t.sym)+' logo" loading="lazy"><img onerror="this.style.opacity=0" class="net'+(net&&net.lightLogo?' lighttile':'')+'" src="'+esc(net?net.logo:'')+'" alt="" loading="lazy"></span>'
    +'<span class="mid"><span class="sym">'+esc(t.sym)+'</span><div class="sub">'+sub+'</div></span>'
-   +'<span class="right"><span class="val">'+(state.hideBal?'••••':fmtRp(bal*price).replace(/^Rp\s?/,''))+'</span><div class="amt">'+(state.hideBal?'••••':fmtAmt(bal))+'</div></span></button>';
+   +'<span class="right"><span class="val">'+(state.hideBal?'••••':fmtVal(bal*price))+'</span><div class="amt">'+(state.hideBal?'••••':fmtAmt(bal))+'</div></span></button>';
  }).join(''):'<div class="bgw-empty">No tokens here yet.<br>Add a network or unhide tokens in Manage tokens.</div>';
  document.querySelectorAll('#bgwTokenList [data-token]').forEach(function(b){
   b.addEventListener('click',function(){openDetail(b.dataset.token);});
@@ -3060,13 +3061,13 @@ function openDetail(key){
  var net=netById(t.netId),acct=activeAccount(),bal=balOf(t),price=priceOf(t),ch=changeOf(t);
  $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="27" height="27" style="object-fit:contain;filter:'+((t.native||t.custom)&&net&&net.lightLogo?'invert(1)':'saturate(1.22) contrast(1.06)')+';vertical-align:-7px"> '+esc(t.sym)+' <small style="color:#a3a3a3;font-weight:400">'+esc(net?net.name:'')+'</small>';
  $('bgwDetailBal').textContent=fmtAmt(bal);
- $('bgwDetailIdr').textContent=price?'≈ '+fmtRp(bal*price).replace(/^Rp\s?/,''):'';
- $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
+ $('bgwDetailIdr').textContent=price?'≈ '+fmtVal(bal*price):'';
+ $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtVal(Math.abs(bal*price*ch/100))+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
  $('bgwDetailAddr').textContent=acct?acct.address:'No wallet yet';
  var expEl=$('bgwTokenExplorer');
  if(expEl){if(net&&net.explorer){expEl.href=net.explorer+(t.addr?'/token/'+t.addr:'');expEl.style.display='';}else expEl.style.display='none';}
  $('bgwPriceTitle').textContent=t.sym+' price';
- $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtRp(price).replace(/^Rp\s?/,'').replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
+ $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtVal(price).replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
  renderHistory(t);
  loadSpark(t);
  loadTokenInfo(t);
@@ -3083,11 +3084,12 @@ function renderHistory(t){
 }
 function fmtCompactRp(v){
  if(!v||!isFinite(v))return '—';
+ v=v*(fxRates[displayCurrency]||1);
  var a=Math.abs(v);
  if(a>=1e12)return ''+(v/1e12).toLocaleString('id-ID',{maximumFractionDigits:2})+' T';
  if(a>=1e9)return ''+(v/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';
  if(a>=1e6)return ''+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt';
- return fmtRp(v).replace(/^Rp\s?/,'').replace(/,00$/,'');
+ return fmtVal(v/(fxRates[displayCurrency]||1)).replace(/,00$/,'');
 }
 function loadTokenInfo(t){
  var el=$('bgwTokenInfo');if(!el)return;
