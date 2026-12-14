@@ -7,7 +7,7 @@
   var CLIENT_ID = '244472557514-k241sjt3lhan2qkprv2af9onc8hf282v.apps.googleusercontent.com';
   var OWNER = 'dropzdao@gmail.com';
   var SECTIONS = [
-    { key: 'december', label: 'Airdrop Chipset Web App', sel: 'section[aria-label="Airdrop Chipset Web App"]', list: 'ul.proj-grid', kind: 'tile' },
+    { key: 'december', label: 'Draft list project', sel: 'section[aria-label="Airdrop Chipset Web App"]', list: 'ul.proj-grid', kind: 'tile' },
     { key: 'bounty', label: 'Bug Bounty', sel: 'section[aria-label="Bug bounty platforms"]', list: 'ul.proj-grid', kind: 'tile' },
     { key: 'endingSoon', label: 'Ending Soon', sel: null, list: 'ul.proj-grid', kind: 'tile' },
     { key: 'onchain', label: 'Onchain Networks', sel: 'section[aria-label="Onchain networks"]', list: 'ul.chain-list', kind: 'chain' },
