@@ -3182,10 +3182,10 @@ $('bgwConfirmGo').addEventListener('click',function(){
   showTxStatus('submitted',p,hash);
   var provider=new ethers.JsonRpcProvider(p.net.rpc[0],p.net.id);
   provider.waitForTransaction(hash).then(function(receipt){
-   if(!receipt||receipt.status===0){showTxStatus('failed',p,hash);return;}
+   if(!receipt||receipt.status===0){state.history.forEach(function(h){if(h.hash===hash)h.status='Failed';});LS.set('bgw-history',state.history);showTxStatus('failed',p,hash);return;}
    var gas='—';
    try{var fee=receipt.gasUsed*receipt.gasPrice;gas=Number(ethers.formatEther(fee)).toPrecision(4).replace(/0+$/,'').replace(/\.$/,'')+' '+p.net.sym;}catch(e){}
-   showTxStatus('confirmed',p,hash,gas);refreshHome();
+   state.history.forEach(function(h){if(h.hash===hash)h.status='Confirmed';});LS.set('bgw-history',state.history);showTxStatus('confirmed',p,hash,gas);refreshHome();
   }).catch(function(){/* keep waiting screen; explorer shows the real status */});
  }
  function fail(e){$('bgwTxWrap').classList.remove('on');$('bgwConfirmWrap').classList.add('on');m.textContent='Cancelled or failed: '+((e&&e.shortMessage)||(e&&e.message)||e);}
