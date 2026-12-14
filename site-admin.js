@@ -359,13 +359,17 @@
       var bv = el('<div class="adm-item"><h3 style="margin:0 0 6px">Banner video</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Admin can change the opening banner video on the home page. Upload a video, preview it, then Save changes.</p>' +
         '<video id="admBannerPreview" src="opening.mp4" controls muted loop playsinline style="width:100%;border-radius:14px;background:#111;margin-top:14px"></video>' +
         '<label style="display:block;margin-top:12px"><span style="display:block;text-align:center;border-radius:14px;padding:14px;background:#16233f;color:#fff;font-weight:800;cursor:pointer">Upload video</span><input type="file" id="admBannerFile" accept="video/mp4,video/webm" style="display:none"></label>' +
-        '<p style="color:#5b6b82;font-size:13px">MP4 / WebM, maximum 10 MB.</p><p id="admBannerName" style="font-size:13px;color:#43536e"></p></div>');
+        '<p style="color:#5b6b82;font-size:13px">MP4 / WebM, maximum 3 minutes / 25 MB.</p><p id="admBannerName" style="font-size:13px;color:#43536e"></p></div>');
       var chosen = null;
       bv.querySelector('#admBannerFile').onchange = function (e) {
         chosen = e.target.files[0] || null;
         if (!chosen) return;
-        if (chosen.size > 10 * 1024 * 1024) { status('Video is larger than 10 MB.', false); chosen = null; return; }
-        bv.querySelector('#admBannerPreview').src = URL.createObjectURL(chosen);
+        if (chosen.size > 25 * 1024 * 1024) { status('Video is larger than 25 MB.', false); chosen = null; return; }
+        var preview = bv.querySelector('#admBannerPreview');
+        preview.src = URL.createObjectURL(chosen);
+        preview.onloadedmetadata = function () {
+          if (preview.duration > 180) { status('Video is longer than 3 minutes.', false); chosen = null; preview.src = 'opening.mp4'; bv.querySelector('#admBannerName').textContent = ''; }
+        };
         bv.querySelector('#admBannerName').textContent = chosen.name;
         status('Video ready. Press Save changes to publish it.', true);
       };

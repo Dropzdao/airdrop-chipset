@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 const OWNER_EMAIL = 'dropzdao@gmail.com';
 const REPO = 'Dropzdao/airdrop-chipset';
-export const config = { api: { bodyParser: { sizeLimit: '15mb' } } };
+export const config = { api: { bodyParser: { sizeLimit: '35mb' } } };
 async function admins() {
   try {
     const r = await fetch('https://raw.githubusercontent.com/Dropzdao/airdrop-chipset/main/content.json');
@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   const data = String(req.body?.dataBase64 || '');
   const type = String(req.body?.type || '');
   if (!/^video\/(mp4|webm)$/.test(type)) return res.status(400).json({ ok: false, reason: 'bad_type' });
-  if (!data || data.length > 14_000_000) return res.status(400).json({ ok: false, reason: 'too_large' });
+  if (!data || data.length > 34_000_000) return res.status(400).json({ ok: false, reason: 'too_large' });
   const token = process.env.GITHUB_TOKEN;
   if (!token) return res.status(503).json({ ok: false, reason: 'not_configured' });
   const headers = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'airdrop-chipset' };
