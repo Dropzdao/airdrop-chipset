@@ -3871,7 +3871,6 @@ document.addEventListener('click',function(e){
         function initGoogleSignIn() {
           if (!GOOGLE_CLIENT_ID || !window.google || !window.google.accounts) return;
           window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential, itp_support: true });
-          renderGoogleButton();
           var resizeTimer = null;
           window.addEventListener('resize', function () {
             clearTimeout(resizeTimer);
