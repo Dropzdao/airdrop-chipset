@@ -174,7 +174,7 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:22px">Admin Panel</h2>' +
       '<button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Close</button></div>' +
       '<div id="admLogin" style="display:none"></div>' +
-      '<div style="display:none;margin:16px 0;padding:14px;background:#fff;border:1px solid #e2eaf4;border-radius:14px"><b>Or log in with an email code</b><p style="color:#5b6b82;font-size:13px">A code is sent to the owner Gmail.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="admSendCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Send code</button><input id="admCode" inputmode="numeric" maxlength="6" placeholder="6 digit kode" style="width:150px;padding:11px 14px;border:1px solid #d7e0ec;border-radius:999px"><button id="admVerifyCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Verify</button></div></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
+      '<div style="display:none;margin:16px 0;padding:14px;background:#fff;border:1px solid #e2eaf4;border-radius:14px"><b>Or log in with an email code</b><p style="color:#5b6b82;font-size:13px">A code is sent to the owner Gmail.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="admSendCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Send code</button><input id="admCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:150px;padding:11px 14px;border:1px solid #d7e0ec;border-radius:999px"><button id="admVerifyCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Verify</button></div></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
       '<div id="admBody" style="display:none"></div></div>' +
       '<div id="admSaveBar" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2eaf4;padding:12px 14px">' +
       '<div style="max-width:760px;margin:0 auto"><button id="admSave" style="width:100%;padding:15px;border:0;border-radius:14px;background:#16233f;color:#fff;font-weight:800;font-size:16px">Save changes</button></div></div></div>');
@@ -182,9 +182,9 @@
     panel.querySelector('#admClose').onclick = function () { location.hash = ''; location.reload(); };
     renderEditor();
     var codeToken='';
-    panel.querySelector('#admSendCode').onclick=function(){status('Mengirim kode...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('A code is sent to the owner Gmail.',true);}else status('Kode gagal dikirim.',false);}).catch(function(){status('Kode gagal dikirim.',false);});};
-    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Login admin via kode email berhasil.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Kode salah atau kedaluwarsa.',false);}).catch(function(){status('Verify gagal.',false);});};
-    if(ownerKnown()||adminToken||idToken){showEditor();}if(adminToken){status('Sesi admin aktif. Save changes bisa dipakai.',true);}else if(ownerKnown()){status('Mengaktifkan sesi admin dari akun yang sudah login...',true);}loadGis();
+    panel.querySelector('#admSendCode').onclick=function(){status('Sending code...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('A code is sent to the owner Gmail.',true);}else status('Could not send the code.',false);}).catch(function(){status('Could not send the code.',false);});};
+    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Admin session active. Save changes is ready.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Wrong or expired code.',false);}).catch(function(){status('Verification failed.',false);});};
+    if(ownerKnown()||adminToken||idToken){showEditor();}if(adminToken){status('Admin session active. Save changes is ready.',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}loadGis();
   }
   function status(msg, ok) {
     var s = document.getElementById('admStatus');
@@ -213,22 +213,22 @@
     if (!resp || !resp.credential) return;
     try {
       var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-      if (String(p.email || '').toLowerCase() !== OWNER) { status('Akun Google yang aktif bukan akun admin.', false); pendingSave = false; return; }
+      if (String(p.email || '').toLowerCase() !== OWNER) { status('The active Google account is not the admin account.', false); pendingSave = false; return; }
     } catch (e) { /* server tetap memverifikasi */ }
     idToken = resp.credential;
     try { localStorage.setItem('chipset-email', OWNER); localStorage.setItem('chipset-admin-idtoken', idToken); } catch (e) {}
     exchangeCredential(idToken).then(function (ok) {
-      if (!ok) { status('Sesi admin belum bisa diaktifkan dari akun Google ini.', false); pendingSave = false; return; }
-      status('Sesi admin aktif. Save changes bisa dipakai.', true);
+      if (!ok) { status('The admin session could not be activated from this Google account.', false); pendingSave = false; return; }
+      status('Admin session active. Save changes is ready.', true);
       if (pendingSave) { pendingSave = false; saveContent(); }
     });
   }
   function promptGoogle() {
     if (!gisReady || !window.google || !window.google.accounts) { loadGis(); return; }
-    status('Mengaktifkan sesi admin dari akun yang sudah login...', true);
+    status('Activating the admin session from the signed-in account...', true);
     window.google.accounts.id.prompt(function (n) {
       if (n.isNotDisplayed() || n.isSkippedMoment()) {
-        status('Google belum menampilkan pilihan akun admin. Ketuk Save changes sekali lagi.', false);
+        status('Google has not shown the admin account yet. Tap Save changes once more.', false);
       }
     });
   }
@@ -237,7 +237,7 @@
     if (gisLoading) return;
     var start = function () {
       gisLoading = false;
-      if (!window.google || !window.google.accounts) { status('Script Google gagal dimuat. Cek koneksi lalu refresh panel.', false); return; }
+      if (!window.google || !window.google.accounts) { status('Google script could not load. Check your connection and refresh the panel.', false); return; }
       window.google.accounts.id.initialize({
         client_id: CLIENT_ID,
         callback: handleAdminCredential,
@@ -250,7 +250,7 @@
       if (adminToken) return;
       if (idToken) {
         exchangeCredential(idToken).then(function (ok) {
-          if (ok) { status('Sesi admin aktif. Save changes bisa dipakai.', true); if (pendingSave) { pendingSave = false; saveContent(); } }
+          if (ok) { status('Admin session active. Save changes is ready.', true); if (pendingSave) { pendingSave = false; saveContent(); } }
           else if (ownerKnown()) promptGoogle();
         });
       } else if (ownerKnown()) promptGoogle();
@@ -259,21 +259,21 @@
     gisLoading = true;
     var s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = start;
-    s.onerror = function () { gisLoading = false; status('Script Google gagal dimuat. Cek koneksi lalu refresh panel.', false); };
+    s.onerror = function () { gisLoading = false; status('Google script could not load. Check your connection and refresh the panel.', false); };
     document.head.appendChild(s);
   }
   function itemEditor(list, i, withMeta) {
     var it = list[i];
     var d = el('<div class="adm-item">' +
-      '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:15px">' + esc(it.name || '(baru)') + '</b>' +
+      '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:15px">' + esc(it.name || '(new)') + '</b>' +
       '<button data-a="up" style="padding:6px 10px;border-radius:8px;border:1px solid #d7e0ec;background:#fff">↑</button>' +
       '<button data-a="down" style="padding:6px 10px;border-radius:8px;border:1px solid #d7e0ec;background:#fff">↓</button>' +
-      '<button data-a="del" style="padding:6px 10px;border-radius:8px;border:1px solid #f0c9c9;background:#fff;color:#b3261e;font-weight:700">Hapus</button></div>' +
-      '<label>Nama</label><input type="text" data-f="name" value="' + esc(it.name) + '">' +
+      '<button data-a="del" style="padding:6px 10px;border-radius:8px;border:1px solid #f0c9c9;background:#fff;color:#b3261e;font-weight:700">Delete</button></div>' +
+      '<label>Name</label><input type="text" data-f="name" value="' + esc(it.name) + '">' +
       '<label>Link (https://…)</label><input type="url" data-f="url" value="' + esc(it.url) + '">' +
-      '<label>URL logo (kosong = logo asli)</label><input type="url" data-f="logo" value="' + esc(it.logo) + '" placeholder="https://…/logo.png">' +
-      (withMeta ? '<label>Keterangan</label><input type="text" data-f="meta" value="' + esc(it.meta) + '">' : '') +
-      '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (it.visible !== false ? 'checked' : '') + '> Tampil di situs</label></div>');
+      '<label>Logo URL (empty = original logo)</label><input type="url" data-f="logo" value="' + esc(it.logo) + '" placeholder="https://…/logo.png">' +
+      (withMeta ? '<label>Description</label><input type="text" data-f="meta" value="' + esc(it.meta) + '">' : '') +
+      '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (it.visible !== false ? 'checked' : '') + '> Show on site</label></div>');
     d.querySelectorAll('[data-f]').forEach(function (inp) {
       inp.oninput = inp.onchange = function () {
         it[inp.dataset.f] = inp.type === 'checkbox' ? inp.checked : inp.value;
@@ -294,7 +294,7 @@
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
-      .concat([{ key: 'support', label: 'Support contact' }, { key: 'links', label: 'Link komunitas' }, { key: 'announcement', label: 'Pengumuman' }, { key: 'menuColumns', label: 'Kolom garis tiga' }]);
+      .concat([{ key: 'support', label: 'Support contact' }, { key: 'links', label: 'Community links' }, { key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
@@ -311,9 +311,9 @@
     }
     if (activeTab === 'announcement') {
       var a = draft.announcement;
-      var d2 = el('<div class="adm-item"><label style="margin-top:0">Teks pengumuman (banner di atas situs)</label><input type="text" data-f="text" value="' + esc(a.text) + '">' +
-        '<label>Link (boleh kosong)</label><input type="url" data-f="url" value="' + esc(a.url) + '">' +
-        '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (a.visible ? 'checked' : '') + '> Tampilkan banner</label></div>');
+      var d2 = el('<div class="adm-item"><label style="margin-top:0">Announcement text (banner at the top of the site)</label><input type="text" data-f="text" value="' + esc(a.text) + '">' +
+        '<label>Link (optional)</label><input type="url" data-f="url" value="' + esc(a.url) + '">' +
+        '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (a.visible ? 'checked' : '') + '> Show banner</label></div>');
       d2.querySelectorAll('[data-f]').forEach(function (inp) {
         inp.oninput = inp.onchange = function () { a[inp.dataset.f] = inp.type === 'checkbox' ? inp.checked : inp.value; };
       });
@@ -335,9 +335,9 @@
       idToken = localStorage.getItem('chipset-admin-idtoken') || idToken;
     } catch (e) {}
     if (adminToken) { doSave(); return; }
-    if (!ownerKnown()) { status('Panel ini khusus akun admin.', false); return; }
+    if (!ownerKnown()) { status('This panel is for the admin account only.', false); return; }
     pendingSave = true;
-    status('Mengaktifkan sesi admin dari akun yang sudah login...', true);
+    status('Activating the admin session from the signed-in account...', true);
     if (idToken) {
       exchangeCredential(idToken).then(function (ok) {
         if (ok && pendingSave) { pendingSave = false; doSave(); }
@@ -351,15 +351,15 @@
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
         if (r.j && r.j.ok) { authRetried = false; currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Saved. Site content updated.', true); }
-        else if (r.j && r.j.reason === 'not_configured') status('Penyimpanan belum aktif: token GitHub belum dipasang di Vercel (env GITHUB_TOKEN). Perubahan BELUM tersimpan.', false);
+        else if (r.j && r.j.reason === 'not_configured') status('Storage is not active yet. Your changes have NOT been saved.', false);
         else if (r.j && r.j.reason === 'not_owner' && !authRetried) {
           authRetried = true; adminToken = null; idToken = null;
           try { localStorage.removeItem('chipset-admin-token'); localStorage.removeItem('chipset-admin-idtoken'); } catch (e) {}
           pendingSave = true; promptGoogle();
         }
-        else if (r.j && r.j.reason === 'not_owner') status('Server belum menerima sesi admin. Perubahan belum tersimpan.', false);
-        else status('Gagal simpan (' + ((r.j && r.j.reason) || r.s) + '). Perubahan belum tersimpan.', false);
-      }).catch(function () { status('Gagal simpan: koneksi bermasalah. Perubahan belum tersimpan.', false); });
+        else if (r.j && r.j.reason === 'not_owner') status('The server did not accept the admin session. Your changes have not been saved.', false);
+        else status('Save failed (' + ((r.j && r.j.reason) || r.s) + '). Your changes have not been saved.', false);
+      }).catch(function () { status('Save failed: connection problem. Your changes have not been saved.', false); });
   }
   function checkHash() { if (location.hash === '#/admin') openAdmin(); }
   window.addEventListener('hashchange', checkHash);
