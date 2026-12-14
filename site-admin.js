@@ -313,10 +313,10 @@
   function renderEditor() {
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
-    if (activeTab === 'links' && !isOwnerAdmin()) activeTab = 'december';
+    if ((activeTab === 'links' || activeTab === 'admins') && !isOwnerAdmin()) activeTab = 'december';
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
       .concat([{ key: 'support', label: 'Support contact' }])
-      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }] : [])
+      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'admins', label: 'Add admin' }] : [])
       .concat([{ key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
@@ -330,6 +330,29 @@
         d.querySelector('input').oninput = function (e) { draft.links[f[0]] = e.target.value; };
         list.appendChild(d);
       });
+      return;
+    }
+    if (activeTab === 'admins') {
+      if (!Array.isArray(draft.admins) || !draft.admins.length) draft.admins = [OWNER];
+      var wrap = el('<div class="adm-item"><h3 style="margin:0 0 6px">Add admin</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Owner can add up to 5 admins. New admin signs in with their Gmail and is approved automatically.</p>' +
+        '<div style="display:flex;gap:8px;margin-top:14px"><input type="text" id="admNewEmail" placeholder="Admin Gmail" style="flex:1"><button id="admAddBtn" style="border:0;border-radius:10px;padding:10px 16px;background:#16233f;color:#fff;font-weight:800">Add</button></div>' +
+        '<div id="admAdminList"></div><p style="color:#5b6b82;font-size:13px">Admins: ' + draft.admins.length + ' / 5. Press Save changes to activate.</p></div>');
+      var renderAdmins = function () {
+        wrap.querySelector('#admAdminList').innerHTML = draft.admins.map(function (e, i) {
+          return '<div style="display:flex;align-items:center;gap:10px;border:1px solid #e2eaf4;border-radius:12px;padding:10px;margin-top:10px"><div style="flex:1;min-width:0"><b>' + esc(e) + '</b><div style="color:#5b6b82;font-size:12.5px">' + (e === OWNER ? 'Owner · full power' : 'Admin ' + (i + 1) + ' · limited') + '</div></div>' +
+            (e === OWNER ? '<span style="background:#e7f6ee;color:#137547;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800">Owner</span>' : '<button data-del-admin="' + i + '" style="background:#fff;color:#b42318;border:1px solid #f0c9c5;border-radius:10px;padding:8px 11px;font-weight:700">Remove</button>') + '</div>';
+        }).join('');
+        wrap.querySelectorAll('[data-del-admin]').forEach(function (b) { b.onclick = function () { draft.admins.splice(Number(b.dataset.delAdmin), 1); renderEditor(); }; });
+      };
+      renderAdmins();
+      wrap.querySelector('#admAddBtn').onclick = function () {
+        var v = wrap.querySelector('#admNewEmail').value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { status('Enter a valid Gmail address.', false); return; }
+        if (draft.admins.includes(v)) { status('That admin is already added.', false); return; }
+        if (draft.admins.length >= 5) { status('Maximum 5 admins.', false); return; }
+        draft.admins.push(v); renderEditor(); status('Admin added. Press Save changes to activate.', true);
+      };
+      list.appendChild(wrap);
       return;
     }
     if (activeTab === 'announcement') {

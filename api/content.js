@@ -88,8 +88,11 @@ function cleanContent(c) {
   }
   const annUrl = cleanStr(c.announcement?.url, 500).trim();
   if (annUrl && !isHttpsUrl(annUrl)) return null;
+  const admins = [...new Set((Array.isArray(c.admins) ? c.admins : []).map((e) => String(e || '').trim().toLowerCase()).filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)))].slice(0, 5);
+  if (!admins.includes(OWNER_EMAIL)) admins.unshift(OWNER_EMAIL);
   return {
     version: 1,
+    admins: admins.slice(0, 5),
     announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
     links,
     support,
@@ -132,11 +135,19 @@ export default async function handler(req, res) {
     const secret = process.env.CODE_SECRET || process.env.BREVO_API_KEY || '';
     const exp2 = crypto.createHmac('sha256', secret).update(pl || '').digest('base64url');
     if (secret && pl && sg && exp2.length === sg.length && crypto.timingSafeEqual(Buffer.from(exp2), Buffer.from(sg))) {
-      try { const d = JSON.parse(Buffer.from(pl, 'base64url').toString('utf8')); if (d.admin && d.email === OWNER_EMAIL) owner = d; } catch {}
+      try { const d = JSON.parse(Buffer.from(pl, 'base64url').toString('utf8')); if (d.admin && d.email) owner = d; } catch {}
     }
   }
   if (!owner) return res.status(403).json({ ok: false, reason: 'not_owner' });
   const content = cleanContent(req.body?.content);
+  const existing = await readContent().catch(() => ({ content: null }));
+  const existingAdmins = Array.isArray(existing.content?.admins) ? existing.content.admins.map((e) => String(e).toLowerCase()) : [OWNER_EMAIL];
+  const actorEmail = String(owner.email || '').toLowerCase();
+  if (actorEmail !== OWNER_EMAIL && !existingAdmins.includes(actorEmail)) return res.status(403).json({ ok: false, reason: 'not_owner' });
+  if (content && actorEmail !== OWNER_EMAIL) {
+    content.admins = existingAdmins.slice(0, 5);
+    if (existing.content?.links) content.links = existing.content.links;
+  }
   if (!content) return res.status(400).json({ ok: false, reason: 'invalid_content' });
   const token = process.env.GITHUB_TOKEN;
   if (!token) return res.status(503).json({ ok: false, reason: 'not_configured' });

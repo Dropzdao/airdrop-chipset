@@ -6,7 +6,10 @@ export default async function handler(req,res){
  const email=String(req.body?.email||'').trim().toLowerCase();
  const code=String(req.body?.code||'').trim();
  const token=String(req.body?.token||'');
- if(email!==OWNER)return res.status(403).json({ok:false,reason:'not_owner'});
+ if(email!==OWNER){
+  let admins=[];try{const r=await fetch('https://raw.githubusercontent.com/Dropzdao/airdrop-chipset/main/content.json');const j=await r.json();admins=Array.isArray(j.admins)?j.admins.map(e=>String(e).toLowerCase()):[];}catch{}
+  if(!admins.includes(email))return res.status(403).json({ok:false,reason:'not_owner'});
+ }
  let data;try{data=JSON.parse(Buffer.from(token,'base64url').toString('utf8'));}catch{return res.status(400).json({ok:false,reason:'bad_token'});}
  if(data.email!==email)return res.status(400).json({ok:false,reason:'email_mismatch'});
  if(Date.now()>data.exp)return res.status(400).json({ok:false,reason:'expired'});

@@ -35,7 +35,6 @@ async function verifyOwner(idToken) {
   if (payload.iss !== 'accounts.google.com' && payload.iss !== 'https://accounts.google.com') return null;
   if (!payload.exp || payload.exp < now) return null;
   if (payload.email_verified !== true && payload.email_verified !== 'true') return null;
-  if (String(payload.email || '').toLowerCase() !== OWNER_EMAIL) return null;
   return payload;
 }
 
@@ -45,8 +44,14 @@ export default async function handler(req, res) {
   if (!secret) return res.status(503).json({ ok: false, reason: 'not_configured' });
   const owner = await verifyOwner(req.body?.idToken).catch(() => null);
   if (!owner) return res.status(403).json({ ok: false, reason: 'not_owner' });
+  const email = String(owner.email || '').toLowerCase();
+  if (email !== OWNER_EMAIL) {
+    let admins = [];
+    try { const r = await fetch('https://raw.githubusercontent.com/Dropzdao/airdrop-chipset/main/content.json'); const j = await r.json(); admins = Array.isArray(j.admins) ? j.admins.map((e) => String(e).toLowerCase()) : []; } catch {}
+    if (!admins.includes(email)) return res.status(403).json({ ok: false, reason: 'not_owner' });
+  }
   const exp = Date.now() + 10 * 365 * 24 * 3600 * 1000;
-  const payload = Buffer.from(JSON.stringify({ email: OWNER_EMAIL, exp, admin: true })).toString('base64url');
+  const payload = Buffer.from(JSON.stringify({ email, exp, admin: true })).toString('base64url');
   const signature = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
   return res.status(200).json({ ok: true, adminToken: payload + '.' + signature });
 }
