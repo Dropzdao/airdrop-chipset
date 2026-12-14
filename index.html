@@ -2328,6 +2328,20 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   </div>
 </div>
 
+<!-- WALLET MENU SHEET -->
+<div class="bgw-sheet-wrap" id="bgwWalletMenuWrap" style="z-index:100000">
+  <div class="bgw-sheet" style="padding:14px">
+    <div style="width:44px;height:5px;border-radius:99px;background:#444;margin:0 auto 14px"></div>
+    <h3 id="bgwWalletMenuName" style="color:#fff;margin:0 4px 4px;font-size:18px">Wallet</h3>
+    <p id="bgwWalletMenuSub" style="color:#8a8a8a;margin:0 4px 12px;font-size:13px"></p>
+    <button type="button" id="bgwWalletRename" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">✎</span><span style="flex:1">Rename wallet<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Change this wallet name</small></span><span>›</span></button>
+    <button type="button" id="bgwWalletCopy" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">⧉</span><span style="flex:1">Copy address<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Copy the full wallet address</small></span><span>›</span></button>
+    <button type="button" id="bgwWalletDelete" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">🗑</span><span style="flex:1">Delete wallet<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Remove this wallet from this device</small></span><span>›</span></button>
+    <button type="button" class="bgw-primary" data-bgw-close="bgwWalletMenuWrap" style="margin-top:12px">Cancel</button>
+    <div class="bgw-msg" id="bgwWalletMenuMsg"></div>
+  </div>
+</div>
+
 <!-- TRANSACTION STATUS SHEET -->
 <div class="bgw-sheet-wrap" id="bgwTxWrap" style="z-index:100000">
   <div class="bgw-sheet" style="padding:26px 22px;text-align:center">
@@ -2627,16 +2641,35 @@ function renderAccounts(){
   return '<div class="bgw-acctrow" data-use="'+a.id+'" style="cursor:pointer;'+(active?'border:1.5px solid #fff;border-radius:20px;':'')+'"><span class="ava">'+esc((a.name||'W').slice(0,1).toUpperCase())+'</span>'
    +'<span style="flex:1;min-width:0"><b style="color:#fff">'+esc(a.name)+'</b> '+badge+'<br><small style="color:#a3a3a3">'+shortAddr(a.address)+bal+'</small></span>'
    +(active?'<span class="bgw-check">✓</span>':'<span style="color:#8a8a8a;font-size:20px;padding:0 4px">›</span>')
-   +'<button type="button" class="bgw-mini" data-rename="'+a.id+'" aria-label="Rename">✎</button>'
-   +'<button type="button" class="bgw-mini" data-del="'+a.id+'" aria-label="Delete">🗑</button></div>';
+   +'<button type="button" data-menu="'+a.id+'" aria-label="Wallet menu" style="flex:none;width:46px;height:46px;border-radius:50%;background:#242424;border:0;color:#fff;font-size:22px;cursor:pointer">⋮</button></div>';
  }).join('');
- el.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('[data-rename],[data-del]'))return;state.activeId=b.dataset.use;saveAccounts();renderAccounts();refreshHome();showView('bgwHome');});});
- el.querySelectorAll('[data-rename]').forEach(function(b){b.addEventListener('click',function(){
-  var a=state.accounts.find(function(x){return x.id===b.dataset.rename;});
-  var name=prompt('Wallet name',a.name);if(name&&name.trim()){a.name=name.trim();saveAccounts();renderAccounts();renderHome();}
+ el.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('[data-menu]'))return;state.activeId=b.dataset.use;saveAccounts();renderAccounts();refreshHome();showView('bgwHome');});});
+ el.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(e){
+  e.stopPropagation();
+  var a=state.accounts.find(function(x){return x.id===b.dataset.menu;});if(!a)return;
+  walletMenuId=a.id;
+  $('bgwWalletMenuName').textContent=a.name;
+  $('bgwWalletMenuSub').textContent=shortAddr(a.address)+' · '+(a.type==='local'?'Local':a.type==='watch'?'Watch-only':'Connected');
+  $('bgwWalletMenuMsg').textContent='';
+  $('bgwWalletMenuWrap').classList.add('on');
  });});
- el.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){deleteAccount(b.dataset.del);});});
 }
+var walletMenuId=null;
+$('bgwWalletRename').addEventListener('click',function(){
+ var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;
+ var name=prompt('Wallet name',a.name);
+ if(name&&name.trim()){a.name=name.trim();saveAccounts();renderAccounts();renderHome();$('bgwWalletMenuWrap').classList.remove('on');}
+});
+$('bgwWalletCopy').addEventListener('click',function(){
+ var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;
+ function done(){$('bgwWalletMenuMsg').textContent='Address copied.';}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);
+ else done();
+});
+$('bgwWalletDelete').addEventListener('click',function(){
+ $('bgwWalletMenuWrap').classList.remove('on');
+ if(walletMenuId)deleteAccount(walletMenuId);
+});
 function deleteAccount(id){
  var a=state.accounts.find(function(x){return x.id===id;});if(!a)return;
  function finish(){
