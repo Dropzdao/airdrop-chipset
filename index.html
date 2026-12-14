@@ -2129,9 +2129,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwAccounts" aria-label="Back">←</button><h3>Create wallet</h3><span style="width:40px"></span></div>
     <div id="bgwCreateStep1">
       <div class="bgw-field"><label>Wallet name</label><input id="bgwCreateName" placeholder="Wallet 1" autocomplete="off"></div>
-      <div class="bgw-field"><label>Password (encrypts this wallet on this device)</label><input id="bgwCreatePass" type="password" autocomplete="new-password" placeholder="Minimum 8 characters"></div>
-      <div class="bgw-field"><label>Confirm password</label><input id="bgwCreatePass2" type="password" autocomplete="new-password"></div>
-      <div class="bgw-danger">Seed phrase dibuat hanya di browser ini dan disimpan terenkripsi dengan password kamu. Kalau seed hilang dan password lupa, wallet tidak bisa dipulihkan — tidak ada reset.</div>
+      <div class="bgw-danger">Seed phrase is created only in this browser. No wallet password is used, so anyone who can open this browser can use this wallet. Back up your seed phrase offline; without it, the wallet cannot be recovered.</div>
       <button type="button" class="bgw-primary" id="bgwCreateGo">Create</button>
       <div class="bgw-msg" id="bgwCreateMsg"></div>
     </div>
@@ -2155,7 +2153,6 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-tabs" id="bgwImportTabs"><button type="button" data-imp="seed" class="on">Seed phrase</button><button type="button" data-imp="key">Private key</button></div>
     <div class="bgw-field"><label id="bgwImportLabel">Seed phrase (12 or 24 words)</label><textarea id="bgwImportSecret" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="word1 word2 word3 ..."></textarea></div>
     <div class="bgw-field"><label>Wallet name</label><input id="bgwImportName" placeholder="Imported wallet" autocomplete="off"></div>
-    <div class="bgw-field"><label>Password (encrypts this wallet on this device)</label><input id="bgwImportPass" type="password" autocomplete="new-password" placeholder="Minimum 8 characters"></div>
     <div class="bgw-danger">Jangan pernah paste seed / private key di situs lain. Di sini prosesnya hanya di browser ini, disimpan terenkripsi, tidak dikirim ke server.</div>
     <button type="button" class="bgw-primary" id="bgwImportGo">Import</button>
     <div class="bgw-msg" id="bgwImportMsg"></div>
@@ -2433,6 +2430,7 @@ var state={
  pendingCreate:null, quizIdx:[]
 };
 try{var __savedUnlock=JSON.parse(sessionStorage.getItem('bgw-unlocked')||'null');if(__savedUnlock&&state.accounts.some(function(a){return a.id===__savedUnlock.id&&a.type==='local';}))state.unlocked={id:__savedUnlock.id,wallet:new ethers.Wallet(__savedUnlock.privateKey)};}catch(e){}
+function deviceKey(){try{var k=localStorage.getItem('bgw-device-key');if(!k){k=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(function(b){return b.toString(16).padStart(2,'0');}).join('');localStorage.setItem('bgw-device-key',k);}return k;}catch(e){return 'chipset-device-key';}}
 function rememberUnlock(acct,wallet){state.unlocked={id:acct.id,wallet:wallet};try{sessionStorage.setItem('bgw-unlocked',JSON.stringify({id:acct.id,privateKey:wallet.privateKey}));}catch(e){}}
 function allNets(){return BGW_NETS.concat(state.customNets);}
 function netById(id){return allNets().find(function(n){return n.id===id;});}
@@ -2631,6 +2629,12 @@ function deleteAccount(id){
 var unlockResolve=null,unlockReject=null,unlockTarget=null;
 function requestUnlock(acct,title){
  if(state.unlocked&&state.unlocked.id===acct.id){armAutoLock();return Promise.resolve(state.unlocked.wallet);}
+ return decryptSecret(acct.enc,deviceKey()).then(function(secret){
+  var wallet=secret.type==='mnemonic'?ethers.Wallet.fromPhrase(secret.phrase):new ethers.Wallet(secret.privateKey);
+  rememberUnlock(acct,wallet);return wallet;
+ }).catch(function(){return promptUnlock(acct,title);});
+}
+function promptUnlock(acct,title){
  unlockTarget=acct;
  $('bgwUnlockTitle').textContent=title||('Unlock '+acct.name);
  $('bgwUnlockPass').value='';$('bgwUnlockMsg').textContent='';
@@ -2644,7 +2648,7 @@ $('bgwUnlockGo').addEventListener('click',function(){
  $('bgwUnlockMsg').textContent='Unlocking…';
  decryptSecret(acct.enc,pass).then(function(secret){
   var wallet=secret.type==='mnemonic'?ethers.Wallet.fromPhrase(secret.phrase):new ethers.Wallet(secret.privateKey);
-  rememberUnlock(acct,wallet);
+  rememberUnlock(acct,wallet);encryptSecret(secret,deviceKey()).then(function(enc){acct.enc=enc;saveAccounts();}).catch(function(){});
   $('bgwUnlockWrap').classList.remove('on');$('bgwUnlockPass').value='';
   renderHome();
   if(unlockResolve)unlockResolve(wallet);
@@ -2663,9 +2667,7 @@ $('bgwCreateBtn').addEventListener('click',function(){
  showView('bgwCreate');
 });
 $('bgwCreateGo').addEventListener('click',function(){
- var name=$('bgwCreateName').value.trim()||'Wallet',p1=$('bgwCreatePass').value,p2=$('bgwCreatePass2').value,m=$('bgwCreateMsg');
- if(p1.length<8){m.textContent='Password must be at least 8 characters.';return;}
- if(p1!==p2){m.textContent='Passwords do not match.';return;}
+ var name=$('bgwCreateName').value.trim()||'Wallet',p1=deviceKey(),m=$('bgwCreateMsg');
  var entropy=crypto.getRandomValues(new Uint8Array(16));
  var mnemonic=ethers.Mnemonic.fromEntropy(entropy);
  var wallet=ethers.Wallet.fromPhrase(mnemonic.phrase);
@@ -2696,7 +2698,7 @@ $('bgwSeedConfirm').addEventListener('click',function(){
   var acct={id:'a'+Date.now(),type:'local',name:pc.name,address:pc.address,enc:enc};
   state.accounts.push(acct);state.activeId=acct.id;saveAccounts();rememberUnlock(acct,ethers.Wallet.fromPhrase(pc.phrase));
   state.pendingCreate=null;
-  $('bgwCreatePass').value='';$('bgwCreatePass2').value='';
+  
   showView('bgwHome');refreshHome();
   $('bgwHomeMsg').textContent='Wallet created: '+shortAddr(acct.address);
  });
@@ -2713,8 +2715,7 @@ document.querySelectorAll('#bgwImportTabs button').forEach(function(b){
  });
 });
 $('bgwImportGo').addEventListener('click',function(){
- var secret=$('bgwImportSecret').value.trim(),name=$('bgwImportName').value.trim()||'Imported wallet',pass=$('bgwImportPass').value,m=$('bgwImportMsg');
- if(pass.length<8){m.textContent='Password must be at least 8 characters.';return;}
+ var secret=$('bgwImportSecret').value.trim(),name=$('bgwImportName').value.trim()||'Imported wallet',pass=deviceKey(),m=$('bgwImportMsg');
  var wallet,obj;
  try{
   if(state.importMode==='seed'){
@@ -2728,7 +2729,7 @@ $('bgwImportGo').addEventListener('click',function(){
  encryptSecret(obj,pass).then(function(enc){
   var acct={id:'a'+Date.now(),type:'local',name:name,address:wallet.address,enc:enc};
   state.accounts.push(acct);state.activeId=acct.id;saveAccounts();rememberUnlock(acct,wallet);
-  $('bgwImportSecret').value='';$('bgwImportPass').value='';
+  $('bgwImportSecret').value='';
   showView('bgwHome');refreshHome();
   $('bgwHomeMsg').textContent='Wallet imported: '+shortAddr(acct.address);
  });
