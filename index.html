@@ -3177,7 +3177,7 @@ $('bgwConfirmGo').addEventListener('click',function(){
  var units;
  try{units=ethers.parseUnits(p.amtStr,p.t.dec);}catch(e){m.textContent='Invalid amount.';return;}
  function record(hash){
-  state.history.push({from:p.acct.address,to:p.to,amount:p.amtStr,sym:p.t.sym,netId:p.net.id,hash:hash,date:new Date().toLocaleString('id-ID')});
+  state.history.push({kind:'send',status:'Submitted',from:p.acct.address,to:p.to,amount:p.amtStr,sym:p.t.sym,netId:p.net.id,hash:hash,date:new Date().toLocaleString('id-ID')});
   LS.set('bgw-history',state.history);
   showTxStatus('submitted',p,hash);
   var provider=new ethers.JsonRpcProvider(p.net.rpc[0],p.net.id);
@@ -3355,7 +3355,7 @@ $('bgwSwapGo').addEventListener('click',function(){
  }).then(function(tx){
   var link=pair.net.explorer?' <a href="'+esc(pair.net.explorer)+'/tx/'+esc(tx.hash)+'" target="_blank" rel="noopener">View on explorer</a>':'';
   m.innerHTML='Swap terkirim. Tx: '+esc(tx.hash)+link;
-  state.history.push({from:acct.address,to:pair.dex.router,amount:amtStr,sym:pair.f.sym+'→'+pair.t.sym,netId:swapState.netId,hash:tx.hash,date:new Date().toLocaleString('id-ID')});
+  state.history.push({kind:'swap',status:'Submitted',from:acct.address,to:pair.dex.router,amount:amtStr,sym:pair.f.sym+'→'+pair.t.sym,netId:swapState.netId,hash:tx.hash,date:new Date().toLocaleString('id-ID')});
   LS.set('bgw-history',state.history);
   setTimeout(refreshHome,5000);
  }).catch(function(e){m.textContent='Dibatalkan atau gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
