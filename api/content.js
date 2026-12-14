@@ -95,6 +95,7 @@ function cleanContent(c) {
     version: 1,
     admins: admins.slice(0, 5),
     theme: ['light','dark','navy','mono','ocean','emerald','purple','sunset','rose','gold','cyber','forest','midnight-gold','royal-sapphire','emerald-luxe','amethyst','rose-gold','platinum','ocean-glass','sunset-premium','cyber-neon','forest-royal','ruby','pearl'].includes(c.theme) ? c.theme : 'light',
+    autoTheme: c.autoTheme !== false,
     pageTitle: cleanStr(c.pageTitle, 120),
     pageHeading: cleanStr(c.pageHeading, 160),
     announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
@@ -154,6 +155,7 @@ export default async function handler(req, res) {
     if (existing.content?.links) content.links = existing.content.links;
     content.menuColumns = Array.isArray(existing.content?.menuColumns) ? existing.content.menuColumns : [];
     content.theme = existing.content?.theme || 'light';
+    content.autoTheme = existing.content?.autoTheme !== false;
     content.pageTitle = existing.content?.pageTitle || '';
     content.pageHeading = existing.content?.pageHeading || '';
   }
