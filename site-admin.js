@@ -160,7 +160,7 @@
   }).catch(function () { /* fallback: static HTML stays */ });
 
   /* ================= ADMIN PANEL ================= */
-  var idToken = null, adminToken = null, draft = null, activeTab = 'december';
+  var idToken = null, adminToken = null;try{adminToken=localStorage.getItem('chipset-admin-token')||null;}catch(e){} draft = null, activeTab = 'december';
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
@@ -184,8 +184,8 @@
     renderEditor();
     var codeToken='';
     panel.querySelector('#admSendCode').onclick=function(){status('Mengirim kode...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('Kode dikirim ke Gmail pemilik.',true);}else status('Kode gagal dikirim.',false);}).catch(function(){status('Kode gagal dikirim.',false);});};
-    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;status('Login admin via kode email berhasil.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Kode salah atau kedaluwarsa.',false);}).catch(function(){status('Verifikasi gagal.',false);});};
-    loadGis();
+    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Login admin via kode email berhasil.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Kode salah atau kedaluwarsa.',false);}).catch(function(){status('Verifikasi gagal.',false);});};
+    if(adminToken){document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';status('Sudah login admin.',true);}loadGis();
   }
   function status(msg, ok) {
     var s = document.getElementById('admStatus');
@@ -200,7 +200,7 @@
           var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
           if (String(p.email || '').toLowerCase() !== OWNER) { status('Akun ' + (p.email || '') + ' bukan pemilik. Login pakai ' + OWNER + '.', false); idToken = null; return; }
         } catch (e) { /* server tetap memverifikasi */ }
-        status('Login sebagai pemilik. Silakan edit, lalu Simpan.', true);
+        try{localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Login sebagai pemilik. Silakan edit, lalu Simpan.', true);
         document.getElementById('admBody').style.display = '';
         document.getElementById('admSaveBar').style.display = '';
       } });
