@@ -132,7 +132,7 @@ export default async function handler(req, res) {
     const secret = process.env.CODE_SECRET || process.env.BREVO_API_KEY || '';
     const exp2 = crypto.createHmac('sha256', secret).update(pl || '').digest('base64url');
     if (pl && sg && exp2.length === sg.length && crypto.timingSafeEqual(Buffer.from(exp2), Buffer.from(sg))) {
-      try { const d = JSON.parse(Buffer.from(pl, 'base64url').toString('utf8')); if (d.admin && d.email === OWNER_EMAIL && Date.now() < d.exp) owner = d; } catch {}
+      try { const d = JSON.parse(Buffer.from(pl, 'base64url').toString('utf8')); if (d.admin && d.email === OWNER_EMAIL) owner = d; } catch {}
     }
   }
   if (!owner) return res.status(403).json({ ok: false, reason: 'not_owner' });
