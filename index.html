@@ -3863,7 +3863,7 @@ document.addEventListener('click',function(e){
           googleBtnReal.innerHTML = '';
           window.google.accounts.id.renderButton(googleBtnReal, {
             type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
-            text: 'continue_with', logo_alignment: 'left',
+            text: 'signin_with', logo_alignment: 'center',
             width: Math.max(200, Math.min(400, googleWrap.clientWidth || 320)),
             click_listener: function () { setGoogleStatus('Opening Google sign-in...', true); }
           });
