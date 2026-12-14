@@ -2593,9 +2593,30 @@ function armAutoLock(){
  if(state.unlockTimer)clearTimeout(state.unlockTimer);
  /* no auto-lock: sending does not ask for the password again in this session */
 }
+var walletTotalsLoading=false,walletTotalsAt=0;
+function loadWalletTotals(){
+ if(walletTotalsLoading||Date.now()-walletTotalsAt<60000||!state.accounts.length)return;
+ walletTotalsLoading=true;walletTotalsAt=Date.now();
+ loadPrices().then(function(){
+  var toks=tokenList(),byNet={};
+  toks.forEach(function(t){(byNet[t.netId]=byNet[t.netId]||[]).push(t);});
+  return Promise.all(state.accounts.map(function(acct){
+   var total=0;
+   return Promise.all(Object.keys(byNet).map(function(nid){
+    var net=netById(+nid),list=byNet[nid];
+    var calls=list.map(function(t){return t.native?['eth_getBalance',[acct.address,'latest']]:['eth_call',[{to:t.addr,data:erc20CallData(acct.address)},'latest']];});
+    return rpcBatch(net,calls).then(function(res){
+     list.forEach(function(t,i){try{total+=Number(BigInt(res[i]||'0x0'))/Math.pow(10,t.dec)*priceOf(t);}catch(e){}});
+    }).catch(function(){});
+   })).then(function(){acct.cachedTotal=total;});
+  }));
+ }).then(function(){saveAccounts();walletTotalsLoading=false;renderAccounts();})
+ .catch(function(){walletTotalsLoading=false;});
+}
 function renderAccounts(){
  var el=$('bgwAcctList');
  if(!state.accounts.length){el.innerHTML='<div class="bgw-empty">No wallet yet.<br>Create one, import one, connect an external wallet, or add a watch-only address.</div>';return;}
+ loadWalletTotals();
  var totalAll=state.accounts.reduce(function(sum,a){return sum+(a.cachedTotal||0);},0);
  var totalEl=$('bgwWalletsTotal');if(totalEl)totalEl.textContent=state.hideBal?'Rp••••••':fmtRp(totalAll);
  var countEl=$('bgwWalletsCount');if(countEl)countEl.textContent=state.accounts.length+' wallet'+(state.accounts.length===1?'':'s');
