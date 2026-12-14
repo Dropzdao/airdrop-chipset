@@ -165,7 +165,21 @@ export default async function handler(req, res) {
       body: JSON.stringify(body),
     });
     if (!r.ok) return res.status(502).json({ ok: false, reason: 'github_write_' + r.status });
-    return res.status(200).json({ ok: true });
+    const newAdmins = actorEmail === OWNER_EMAIL ? content.admins.filter((e) => e !== OWNER_EMAIL && !existingAdmins.includes(e)) : [];
+    if (newAdmins.length && process.env.BREVO_API_KEY) {
+      await Promise.allSettled(newAdmins.map((email) => fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          sender: { name: 'Airdrop Chipset', email: process.env.BREVO_SENDER_EMAIL || OWNER_EMAIL },
+          to: [{ email }],
+          subject: 'You are now an admin of Airdrop Chipset',
+          textContent: 'Hello,\n\nThe Owner has added your Gmail as an admin of Airdrop Chipset. Sign in with this Gmail, open the menu, and choose Admin to start.\n\nPlease keep the community safe. Never ask members for seed phrases or private keys.\n\nOpen Airdrop Chipset: https://airdrop-chipset.vercel.app/',
+          htmlContent: '<p>Hello,</p><p>The Owner has added your Gmail as an admin of Airdrop Chipset. Sign in with this Gmail, open the menu, and choose Admin to start.</p><p>Please keep the community safe. Never ask members for seed phrases or private keys.</p><p><a href="https://airdrop-chipset.vercel.app/" style="display:inline-block;background:#16233f;color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700">Open Airdrop Chipset</a></p>',
+        }),
+      })));
+    }
+    return res.status(200).json({ ok: true, notifiedAdmins: newAdmins });
   } catch {
     return res.status(502).json({ ok: false, reason: 'write_failed' });
   }
