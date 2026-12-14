@@ -2339,7 +2339,6 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       <button type="button" id="bgwWalletCopyBtn" style="flex:none;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-weight:900;padding:10px 16px;cursor:pointer">Copy</button>
     </div>
     <button type="button" id="bgwWalletRename" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">✎</span><span style="flex:1">Rename wallet<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Change this wallet name</small></span><span>›</span></button>
-    <button type="button" id="bgwWalletCopy" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">⧉</span><span style="flex:1">Copy address<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Copy the full wallet address</small></span><span>›</span></button>
     <button type="button" id="bgwWalletDelete" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">🗑</span><span style="flex:1">Delete wallet<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Remove this wallet from this device</small></span><span>›</span></button>
     <button type="button" class="bgw-primary" data-bgw-close="bgwWalletMenuWrap" style="margin-top:12px">Cancel</button>
     <div class="bgw-msg" id="bgwWalletMenuMsg"></div>
@@ -2665,12 +2664,6 @@ $('bgwWalletRename').addEventListener('click',function(){
  if(name&&name.trim()){a.name=name.trim();saveAccounts();renderAccounts();renderHome();$('bgwWalletMenuWrap').classList.remove('on');}
 });
 $('bgwWalletCopyBtn').addEventListener('click',function(){var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;var btn=this;function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy';},1600);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);else done();});
-$('bgwWalletCopy').addEventListener('click',function(){
- var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;
- function done(){$('bgwWalletMenuMsg').textContent='Address copied.';}
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);
- else done();
-});
 $('bgwWalletDelete').addEventListener('click',function(){
  $('bgwWalletMenuWrap').classList.remove('on');
  if(walletMenuId)deleteAccount(walletMenuId);
