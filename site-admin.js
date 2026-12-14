@@ -322,10 +322,10 @@
     }
     if (!draft.menuColumns) draft.menuColumns = [];
     var arr = activeTab === 'support' ? draft.support : activeTab === 'menuColumns' ? draft.menuColumns : draft.sections[activeTab];
-    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets')); });
-    var add = el('<button style="width:100%;padding:14px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Add item</button>');
-    add.onclick = function () { arr.push({ id: 'item-baru', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); };
+    var add = el('<button style="width:100%;padding:14px;margin:0 0 10px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Add item</button>');
+    add.onclick = function () { arr.push({ id: 'new-item', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); var items = document.querySelectorAll('#admList .adm-item'); if (items.length) items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     list.appendChild(add);
+    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets')); });
     var save = document.getElementById('admSave');
     if (save) save.onclick = saveContent;
   }
