@@ -2100,6 +2100,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   <!-- ACCOUNTS -->
   <div class="bgw-view" id="bgwAccounts">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Wallets</h3><span style="width:40px"></span></div>
+    <div style="text-align:center;padding:6px 0 16px"><div style="color:#8a8a8a;font-size:13px">Total balance</div><div id="bgwWalletsTotal" style="color:#fff;font-size:30px;font-weight:900;margin:4px 0">Rp0.00</div><div id="bgwWalletsCount" style="color:#8a8a8a;font-size:13px"></div></div>
     <div id="bgwAcctList"></div>
     <button type="button" class="bgw-primary" id="bgwCreateBtn">Create wallet</button>
     <button type="button" class="bgw-ghost" id="bgwImportBtn">Import wallet</button>
@@ -2595,6 +2596,9 @@ function armAutoLock(){
 function renderAccounts(){
  var el=$('bgwAcctList');
  if(!state.accounts.length){el.innerHTML='<div class="bgw-empty">No wallet yet.<br>Create one, import one, connect an external wallet, or add a watch-only address.</div>';return;}
+ var totalAll=state.accounts.reduce(function(sum,a){return sum+(a.cachedTotal||0);},0);
+ var totalEl=$('bgwWalletsTotal');if(totalEl)totalEl.textContent=state.hideBal?'Rp••••••':fmtRp(totalAll);
+ var countEl=$('bgwWalletsCount');if(countEl)countEl.textContent=state.accounts.length+' wallet'+(state.accounts.length===1?'':'s');
  el.innerHTML=state.accounts.map(function(a){
   var badge=a.type==='local'?'<span class="bgw-badge">Local</span>':a.type==='watch'?'<span class="bgw-badge watch">Watch-only</span>':'<span class="bgw-badge ext">Connected</span>';
   var bal=(a.cachedTotal!=null)?' · '+fmtRp(a.cachedTotal):'';
