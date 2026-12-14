@@ -2101,11 +2101,13 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   <div class="bgw-view" id="bgwAccounts">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Wallets</h3><span style="width:40px"></span></div>
     <div id="bgwAcctList"></div>
-    <div class="bgw-warn">No wallet password is used for creating, importing, connecting, sending, or trading. Anyone who can open this browser can use this wallet, so use it for small funds / testnet only and back up your seed phrase offline. This site never sends your seed / private key to any server.</div>
-    <button type="button" class="bgw-primary" id="bgwCreateBtn">Create wallet</button>
-    <button type="button" class="bgw-ghost" id="bgwImportBtn">Import wallet</button>
-    <button type="button" class="bgw-ghost" id="bgwConnectBtn">Connect wallet</button>
-    <button type="button" class="bgw-ghost" id="bgwWatchBtn">Add watch-only address</button>
+    <button type="button" class="bgw-primary" id="bgwAddWalletBtn">+ Add wallet</button>
+    <div id="bgwAddGrid" style="display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <button type="button" id="bgwCreateBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Create wallet</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Create a new wallet, no password</span></button>
+      <button type="button" id="bgwImportBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Import wallet</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Seed phrase or private key</span></button>
+      <button type="button" id="bgwConnectBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Connect wallet</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Bitget or browser wallet</span></button>
+      <button type="button" id="bgwWatchBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Watch-only</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Track an address, no private key</span></button>
+    </div>
     <button type="button" class="bgw-ghost" id="wcConnectBtn">WalletConnect — connect to a project</button>
     <div id="wcBox" style="display:none;margin-top:10px;background:#10202b;border-radius:20px;padding:22px 16px;text-align:center">
 <div style="position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto 18px">
@@ -2520,14 +2522,14 @@ function renderHome(){
  var chip=$('bgwAcctChip');
  if(acct){
   var badge=acct.type==='local'?'<span class="bgw-badge">Local</span>':acct.type==='watch'?'<span class="bgw-badge watch">Watch-only</span>':'<span class="bgw-badge ext">Connected</span>';
-  var lock=acct.type==='local'?(state.unlocked&&state.unlocked.id===acct.id?' 🔓':' 🔒'):'';
-  chip.innerHTML='<span class="ava">'+esc((acct.name||'W').slice(0,1).toUpperCase())+'</span><b>'+esc(acct.name)+lock+'</b><span>'+shortAddr(acct.address)+'</span>'+badge+'<span>▾</span>';
+  chip.innerHTML='<span class="ava">'+esc((acct.name||'W').slice(0,1).toUpperCase())+'</span><b>'+esc(acct.name)+'</b><span>'+shortAddr(acct.address)+'</span>'+badge+'<span>▾</span>';
  }else{
   chip.innerHTML='<span class="ava">+</span><b>Create or connect a wallet</b><span>▾</span>';
  }
  var toks=visibleTokens().slice().sort(function(a,b){return balOf(b)*priceOf(b)-balOf(a)*priceOf(a);});
  var total=0,totalChange=0;
  toks.forEach(function(t){var v=balOf(t)*priceOf(t);total+=v;totalChange+=v*changeOf(t)/100;});
+ if(acct&&Object.keys(state.balances).length){acct.cachedTotal=total;saveAccounts();}
  $('bgwTotal').textContent=state.hideBal?'Rp••••••':fmtRp(total);
  var chEl=$('bgwTotalChange');
  if(total>0&&!state.hideBal){
@@ -2598,14 +2600,15 @@ function renderAccounts(){
  if(!state.accounts.length){el.innerHTML='<div class="bgw-empty">No wallet yet.<br>Create one, import one, connect an external wallet, or add a watch-only address.</div>';return;}
  el.innerHTML=state.accounts.map(function(a){
   var badge=a.type==='local'?'<span class="bgw-badge">Local</span>':a.type==='watch'?'<span class="bgw-badge watch">Watch-only</span>':'<span class="bgw-badge ext">Connected</span>';
-  var lock=a.type==='local'?(state.unlocked&&state.unlocked.id===a.id?' 🔓':' 🔒'):'';
-  return '<div class="bgw-acctrow"><span class="ava">'+esc((a.name||'W').slice(0,1).toUpperCase())+'</span>'
-   +'<span style="flex:1;min-width:0"><b style="color:#fff">'+esc(a.name)+lock+'</b> '+badge+'<br><small style="color:#a3a3a3">'+shortAddr(a.address)+'</small></span>'
-   +(a.id===state.activeId?'<span class="bgw-check">✓</span>':'<button type="button" class="bgw-mini" data-use="'+a.id+'" style="width:auto;padding:0 12px;font-weight:700">Use</button>')
+  var bal=(a.cachedTotal!=null)?' · '+fmtRp(a.cachedTotal):'';
+  var active=a.id===state.activeId;
+  return '<div class="bgw-acctrow" data-use="'+a.id+'" style="cursor:pointer;'+(active?'border:1.5px solid #fff;border-radius:20px;':'')+'"><span class="ava">'+esc((a.name||'W').slice(0,1).toUpperCase())+'</span>'
+   +'<span style="flex:1;min-width:0"><b style="color:#fff">'+esc(a.name)+'</b> '+badge+'<br><small style="color:#a3a3a3">'+shortAddr(a.address)+bal+'</small></span>'
+   +(active?'<span class="bgw-check">✓</span>':'<span style="color:#8a8a8a;font-size:20px;padding:0 4px">›</span>')
    +'<button type="button" class="bgw-mini" data-rename="'+a.id+'" aria-label="Rename">✎</button>'
    +'<button type="button" class="bgw-mini" data-del="'+a.id+'" aria-label="Delete">🗑</button></div>';
  }).join('');
- el.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){state.activeId=b.dataset.use;saveAccounts();renderAccounts();refreshHome();});});
+ el.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('[data-rename],[data-del]'))return;state.activeId=b.dataset.use;saveAccounts();renderAccounts();refreshHome();showView('bgwHome');});});
  el.querySelectorAll('[data-rename]').forEach(function(b){b.addEventListener('click',function(){
   var a=state.accounts.find(function(x){return x.id===b.dataset.rename;});
   var name=prompt('Wallet name',a.name);if(name&&name.trim()){a.name=name.trim();saveAccounts();renderAccounts();renderHome();}
@@ -2660,6 +2663,8 @@ document.querySelector('[data-bgw-close="bgwUnlockWrap"]').addEventListener('cli
  unlockResolve=unlockReject=null;
 });
 
+/* add wallet grid */
+$('bgwAddWalletBtn').addEventListener('click',function(){var g=$('bgwAddGrid');g.style.display=g.style.display==='none'?'grid':'none';});
 /* create */
 $('bgwCreateBtn').addEventListener('click',function(){
  $('bgwCreateStep1').style.display='';$('bgwCreateStep2').style.display='none';$('bgwCreateStep3').style.display='none';
