@@ -174,8 +174,8 @@ export default async function handler(req, res) {
           sender: { name: 'Airdrop Chipset', email: process.env.BREVO_SENDER_EMAIL || OWNER_EMAIL },
           to: [{ email }],
           subject: 'You are now an admin of Airdrop Chipset',
-          textContent: `Hello ${nick},\n\nThe Owner has added ${email} as an admin of Airdrop Chipset. Sign in with ${email}, open the menu, and choose Admin to start.\n\nOpen Airdrop Chipset: https://airdrop-chipset.vercel.app/`,
-          htmlContent: `<p>Hello <b>${nick}</b>,</p><p>The Owner has added <b>${email}</b> as an admin of Airdrop Chipset. Sign in with <b>${email}</b>, open the menu, and choose Admin to start.</p>` + '<p><a href="https://airdrop-chipset.vercel.app/" style="display:inline-block;background:#16233f;color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700">Open Airdrop Chipset</a></p>',
+          textContent: `Hello ${nick},\n\nThe Owner has added ${email} as an admin of Airdrop Chipset. Sign in with ${email}, open the menu, and choose Admin to start.\n\nOpen web app Airdrop Chipset: https://airdrop-chipset.vercel.app/`,
+          htmlContent: `<p>Hello <b>${nick}</b>,</p><p>The Owner has added <b>${email}</b> as an admin of Airdrop Chipset. Sign in with <b>${email}</b>, open the menu, and choose Admin to start.</p>` + '<p><a href="https://airdrop-chipset.vercel.app/" style="display:inline-block;background:#16233f;color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700">Open web app Airdrop Chipset</a></p>',
         }),
       }); }));
     }
