@@ -2234,8 +2234,14 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       </div>
     </div>
     <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Swap tersedia khusus wallet terdaftar (create/import) di semua jaringan yang didukung. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
-    <div class="bgw-card"><h5>Transaction history</h5><div id="bgwHistory"></div></div>
-    <div class="bgw-card" id="bgwPriceCard" role="button" tabindex="0" style="cursor:pointer"><h5 id="bgwPriceTitle"></h5><div id="bgwPriceNow" style="color:#fff;font-weight:800;font-size:18px"></div><svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg></div>
+    <div class="bgw-card">
+      <h5>Transaction history</h5><div id="bgwHistory"></div>
+      <div id="bgwPriceCard" role="button" tabindex="0" style="cursor:pointer;margin-top:16px">
+        <h5 id="bgwPriceTitle" style="margin:0"></h5>
+        <div id="bgwPriceNow" style="color:#fff;font-weight:900;font-size:26px;margin-top:6px"></div>
+        <svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
   </div>
 
   <!-- SEND -->
@@ -3021,7 +3027,7 @@ function openDetail(key){
  $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
  $('bgwDetailAddr').textContent=acct?acct.address:'No wallet yet';
  $('bgwPriceTitle').textContent=t.sym+' price';
- $('bgwPriceNow').innerHTML=price?fmtRp(price)+' <span class="'+(ch>=0?'up':'down')+'" style="font-size:13px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':'Price unavailable';
+ $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtRp(price).replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
  renderHistory(t);
  loadSpark(t);
  showView('bgwDetail');
@@ -3032,7 +3038,7 @@ function renderHistory(t){
  $('bgwHistory').innerHTML=rows.length?rows.slice().reverse().map(function(h){
   var net=netById(h.netId);
   var link=net&&net.explorer?'<a href="'+esc(net.explorer)+'/tx/'+esc(h.hash)+'" target="_blank" rel="noopener" style="color:#ffffff">View</a>':'';
-  return '<div class="bgw-hist-row"><span class="bgw-hist-ic">↑</span><span style="flex:1;min-width:0"><b style="color:#fff">Transfer</b><br><small style="color:#a3a3a3">To '+shortAddr(h.to)+' · '+esc(h.date)+'</small></span><span style="text-align:right"><span class="down">-'+esc(h.amount)+' '+esc(h.sym)+'</span><br>'+link+'</span></div>';
+  var isSwap=h.kind==='swap';return '<div class="bgw-hist-row"><span class="bgw-hist-ic">'+(isSwap?'⇄':'↑')+'</span><span style="flex:1;min-width:0"><b style="color:#fff">'+(isSwap?'Swap '+esc(h.sym):'Send '+esc(h.sym))+'</b><br><small style="color:#a3a3a3">'+shortAddr(h.hash)+' · '+(h.status||'Submitted')+'</small></span><span style="text-align:right"><b style="color:#fff">-'+esc(h.amount)+' '+esc(h.sym)+'</b><br>'+link+'</span></div>';
  }).join(''):'<p style="color:#a3a3a3;font-size:13px">No transactions sent from this site yet. Full history lives in your wallet / block explorer.</p>';
 }
 function loadSpark(t){
