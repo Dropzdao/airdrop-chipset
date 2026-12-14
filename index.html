@@ -2101,13 +2101,10 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   <div class="bgw-view" id="bgwAccounts">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Wallets</h3><span style="width:40px"></span></div>
     <div id="bgwAcctList"></div>
-    <button type="button" class="bgw-primary" id="bgwAddWalletBtn">+ Add wallet</button>
-    <div id="bgwAddGrid" style="display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-      <button type="button" id="bgwCreateBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Create wallet</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Create a new wallet, no password</span></button>
-      <button type="button" id="bgwImportBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Import wallet</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Seed phrase or private key</span></button>
-      <button type="button" id="bgwConnectBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Connect wallet</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Bitget or browser wallet</span></button>
-      <button type="button" id="bgwWatchBtn" style="background:#1a1a1a;border:1px solid #2c2c2c;border-radius:18px;padding:15px;text-align:left;color:#fff;font:inherit;cursor:pointer"><b style="display:block;margin-bottom:4px">Watch-only</b><span style="color:#8a8a8a;font-size:12.5px;line-height:1.4">Track an address, no private key</span></button>
-    </div>
+    <button type="button" class="bgw-primary" id="bgwCreateBtn">Create wallet</button>
+    <button type="button" class="bgw-ghost" id="bgwImportBtn">Import wallet</button>
+    <button type="button" class="bgw-ghost" id="bgwConnectBtn">Connect wallet</button>
+    <button type="button" class="bgw-ghost" id="bgwWatchBtn">Add watch-only address</button>
     <button type="button" class="bgw-ghost" id="wcConnectBtn">WalletConnect — connect to a project</button>
     <div id="wcBox" style="display:none;margin-top:10px;background:#10202b;border-radius:20px;padding:22px 16px;text-align:center">
 <div style="position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto 18px">
@@ -2663,8 +2660,6 @@ document.querySelector('[data-bgw-close="bgwUnlockWrap"]').addEventListener('cli
  unlockResolve=unlockReject=null;
 });
 
-/* add wallet grid */
-$('bgwAddWalletBtn').addEventListener('click',function(){var g=$('bgwAddGrid');g.style.display=g.style.display==='none'?'grid':'none';});
 /* create */
 $('bgwCreateBtn').addEventListener('click',function(){
  $('bgwCreateStep1').style.display='';$('bgwCreateStep2').style.display='none';$('bgwCreateStep3').style.display='none';
