@@ -1,5 +1,8 @@
 {
  "version": 1,
+ "admins": [
+  "dropzdao@gmail.com"
+ ],
  "announcement": {
   "text": "",
   "url": "",
