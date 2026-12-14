@@ -4948,7 +4948,7 @@ if(btn){
  }
  var scanBtn=document.getElementById('bgwScanBtn');
  if(scanBtn)scanBtn.onclick=()=>{
-  const b=document.getElementById('wcBox');
+  const b=document.getElementById('wcBox');document.getElementById('bgwApp').appendChild(b);
   b.style.cssText='display:block;position:fixed;inset:0;z-index:90;margin:0;background:#000;border-radius:0;padding:76px 16px 110px;text-align:center;overflow:auto';
   document.getElementById('wcMsg').textContent='Scan QR untuk konek wallet atau membayar pembayaran.';
   document.getElementById('wcScanBtn').click();
