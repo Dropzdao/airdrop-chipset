@@ -4948,11 +4948,10 @@ if(btn){
  }
  var scanBtn=document.getElementById('bgwScanBtn');
  if(scanBtn)scanBtn.onclick=()=>{
-  document.querySelectorAll('.bgw-view').forEach(function(v){v.classList.toggle('on',v.id==='bgwAccounts');});
-  const b=document.getElementById('wcBox');b.style.display='block';
+  const b=document.getElementById('wcBox');
+  b.style.cssText='display:block;position:fixed;inset:0;z-index:90;margin:0;background:#000;border-radius:0;padding:76px 16px 110px;text-align:center;overflow:auto';
   document.getElementById('wcMsg').textContent='Scan QR untuk konek wallet atau membayar pembayaran.';
   document.getElementById('wcScanBtn').click();
-  b.scrollIntoView({behavior:'smooth',block:'center'});
  };
  document.getElementById('wcScanBtn').onclick=async()=>{
   const msg=document.getElementById('wcMsg');const video=document.getElementById('wcVideo');
