@@ -2239,7 +2239,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       <div id="bgwPriceCard" role="button" tabindex="0" style="cursor:pointer;margin-top:16px">
         <h5 id="bgwPriceTitle" style="margin:0"></h5>
         <div id="bgwPriceNow" style="color:#fff;font-weight:900;font-size:26px;margin-top:6px"></div>
-        <svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg>
+        <svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg><div id="bgwSparkRange" style="display:flex;gap:10px;color:#8a8a8a;font-size:12.5px;margin-top:6px"></div>
       </div>
     </div>
     <div class="bgw-card"><div style="display:flex;align-items:center;gap:10px"><h5 style="flex:1;margin:0">Token info</h5><a id="bgwTokenExplorer" href="#" target="_blank" rel="noopener" style="background:#242424;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;text-decoration:none">View Explorer ↗</a></div><div id="bgwTokenInfo" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div></div>
@@ -3079,9 +3079,15 @@ function loadSpark(t){
   if(pts.length<2)return;
   var min=Math.min.apply(null,pts),max=Math.max.apply(null,pts),range=(max-min)||1;
   var step=320/(pts.length-1);
-  var d=pts.map(function(v,i){return (i?'L':'M')+(i*step).toFixed(1)+' '+(58-((v-min)/range)*52).toFixed(1);}).join(' ');
+  var xy=pts.map(function(v,i){return [(i*step),58-((v-min)/range)*52];});
+  var d=xy.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' ');
   var up=pts[pts.length-1]>=pts[0];
-  svg.innerHTML='<path d="'+d+'" fill="none" stroke="'+(up?'#2ebd85':'#f6465d')+'" stroke-width="2"/>';
+  var color=up?'#2ebd85':'#f6465d';
+  var area=d+' L320 64 L0 64 Z';
+  var last=xy[xy.length-1];
+  svg.innerHTML='<path d="'+area+'" fill="'+(up?'rgba(46,189,133,.18)':'rgba(246,70,93,.18)')+'"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="3.5" fill="#fff"/>';
+  var rangeEl=$('bgwSparkRange');
+  if(rangeEl)rangeEl.innerHTML='<span style="flex:1">Low '+fmtRp(min).replace(/,00$/,'')+'</span><span>High '+fmtRp(max).replace(/,00$/,'')+'</span>';
  }).catch(function(){});
 }
 function openReceive(key){
