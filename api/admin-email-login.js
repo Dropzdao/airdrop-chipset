@@ -13,7 +13,7 @@ export default async function handler(req,res){
  const expected=sign(`${email}|${code}|${data.exp}`);
  const a=Buffer.from(expected),b=Buffer.from(String(data.codeHash||''));
  if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(400).json({ok:false,reason:'wrong_code'});
- const exp=Date.now()+12*3600*1000;
+ const exp=Date.now()+10*365*24*3600*1000;
  const payload=Buffer.from(JSON.stringify({email,exp,admin:true})).toString('base64url');
  return res.status(200).json({ok:true,adminToken:payload+'.'+sign(payload)});
 }
