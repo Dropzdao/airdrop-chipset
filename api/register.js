@@ -6,6 +6,13 @@ export default async function handler(req,res){
  const body=req.body||{};
  if(body.website||body.hp)return res.status(403).json({ok:false,error:'blocked'});
  if(body.elapsed!=null&&Number(body.elapsed)<3000)return res.status(403).json({ok:false,error:'blocked'});
+ if(process.env.TURNSTILE_SECRET_KEY){
+  const token=String(body.turnstileToken||'');
+  if(!token)return res.status(403).json({ok:false,error:'turnstile'});
+  const vr=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({secret:process.env.TURNSTILE_SECRET_KEY,response:token})});
+  const vd=await vr.json().catch(()=>({}));
+  if(!vd.success)return res.status(403).json({ok:false,error:'turnstile'});
+ }
  const {gmail}=req.body||{};
  const text=`Pendaftar baru Airdrop Chipset\nGmail: ${gmail||'-'}`;
  let sent=false;
