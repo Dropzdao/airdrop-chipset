@@ -749,7 +749,7 @@ padding: 5px 12px; background: #ffffff;
          (The old code called accounts.id.prompt() — One Tap —
          which often never appears on phones, so the pill looked
          dead.) */
-      #googleBtnReal{position:absolute;inset:0;opacity:1;overflow:hidden;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+      #googleBtnReal{display:none;position:absolute;inset:0;opacity:1;overflow:hidden;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
       #googleBtnReal iframe{width:100%!important;height:100%!important}
       #manualPanel[hidden]{display:none}
       .code-row input{flex:1}.code-status{margin-top:6px;font-size:13px}.code-status.ok{color:#146c43}.code-status.bad{color:var(--danger)}
@@ -3892,7 +3892,7 @@ document.addEventListener('click',function(e){
            script has not loaded (or failed), say so instead of
            silently doing nothing. */
         if (googleWrap) googleWrap.addEventListener('click', function () {
-          if (googleRendered) return;
+          if (window.google && window.google.accounts) { setGoogleStatus('Opening Google sign-in...', true); window.google.accounts.id.prompt(function(n){ if(n.isNotDisplayed()||n.isSkippedMoment()) setGoogleStatus('Google popup was blocked. Allow popups for this site, or use the email option.', false); }); return; }
           if (!GOOGLE_CLIENT_ID) setGoogleStatus('Google sign-in is not activated yet. Please use the Gmail option for now.', false);
           else setGoogleStatus('Google sign-in is still loading. Try again in a moment, or use the email option.', false);
         });
