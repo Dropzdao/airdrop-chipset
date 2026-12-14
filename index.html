@@ -2081,7 +2081,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-head">
       <button type="button" class="bgw-iconbtn" id="bgwAccountsBtn" aria-label="Accounts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
       <div class="bgw-brand"><img id="bgwBrandLogo" alt="Airdrop Chipset"><span>Chipset<small>Wallet</small></span></div>
-      <button type="button" class="bgw-iconbtn" id="bgwNetBtn" aria-label="Select network"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></button>
+      <button type="button" class="bgw-iconbtn" id="bgwScanBtn" aria-label="Scan QR"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg></button><button type="button" class="bgw-iconbtn" id="bgwNetBtn" aria-label="Select network"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></button>
     </div>
     <div class="bgw-balance"><div style="display:flex;gap:8px;align-items:stretch;margin-bottom:16px"><button type="button" class="bgw-acct" id="bgwAcctChip" style="flex:1;margin:0;min-height:52px;font-size:15px;min-width:0;overflow:hidden"></button><button type="button" id="bgwCopyAddr" aria-label="Copy address" style="flex:0 0 auto;width:52px;min-height:52px;padding:0;font-size:20px;border-radius:50%;border:0;background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer">⧉</button></div><div style="display:flex;align-items:center;gap:10px"><div class="lbl" style="flex:1">Total value</div><select id="bgwCurrency" aria-label="Currency" style="background:#242424;color:transparent;border:0;border-radius:999px;width:44px;height:34px;padding:0 8px;font:inherit;font-weight:900;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 18px) 14px,calc(100% - 12px) 14px;background-size:6px 6px;background-repeat:no-repeat"><option value="idr">Rp</option><option value="usd">$</option><option value="eur">€</option><option value="jpy">¥</option><option value="myr">RM</option><option value="sgd">S$</option></select></div>
     <div class="bgw-total"><span id="bgwTotal">Rp0.00</span><button type="button" class="eye" id="bgwEye" style="display:none" aria-label="Hide balances"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 11c2.5 3.2 5.5 4.8 9 4.8s6.5-1.6 9-4.8"/><path d="M6 14.5 4.8 17M12 15.8V19M18 14.5l1.2 2.5"/></svg></button></div>
@@ -2117,7 +2117,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
 <span style="position:absolute;bottom:-4px;left:-4px;width:52px;height:52px;border-bottom:7px solid #19d7e6;border-left:7px solid #19d7e6;border-bottom-left-radius:22px"></span>
 <span style="position:absolute;bottom:-4px;right:-4px;width:52px;height:52px;border-bottom:7px solid #19d7e6;border-right:7px solid #19d7e6;border-bottom-right-radius:22px"></span>
 </div>
-<p style="color:#c7d3de;margin:0 0 20px">Scan to connect to a DApp project</p>
+<p style="color:#c7d3de;margin:0 0 20px">Scan QR to connect wallet or pay</p>
 <div style="display:flex;justify-content:flex-end;align-items:center;padding:0 6px">
 <button type="button" id="wcScanBtn" style="display:none" data-hidden="1"  aria-label="Camera" style="width:58px;height:58px;border-radius:50%;border:0;background:#46525c;color:#fff;font-size:24px;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l1 5H8z"/><path d="M10 7v13a2 2 0 0 0 4 0V7"/></svg></button>
 <label aria-label="Album" style="width:58px;height:58px;border-radius:50%;background:#46525c;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><input type="file" id="wcAlbum" accept="image/*" style="display:none"></label>
@@ -4931,6 +4931,29 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 const btn=document.getElementById('wcConnectBtn');
 if(btn){
  btn.onclick=()=>{const b=document.getElementById('wcBox');const open=b.style.display==='none';b.style.display=open?'block':'none';if(open)document.getElementById('wcScanBtn').click();};
+
+ function handleQr(value){
+  value=(value||'').trim();
+  if(value.startsWith('wc:')){document.getElementById('wcUri').value=value;msg.textContent='QR WalletConnect terbaca. Klik Connect untuk konek wallet.';return;}
+  var m=value.match(/(0x[a-fA-F0-9]{40})/);
+  if(m){
+   var amt='';try{var u=new URL(value.replace(/^ethereum:/,'https://x/'));amt=u.searchParams.get('amount')||u.searchParams.get('value')||'';}catch(e){}
+   document.querySelectorAll('.bgw-view').forEach(function(v){v.classList.toggle('on',v.id==='bgwSend');});
+   document.getElementById('bgwSendTo').value=m[1];
+   if(amt)document.getElementById('bgwSendAmt').value=amt;
+   var info=document.getElementById('bgwSendInfo');if(info)info.textContent='QR pembayaran terbaca. Periksa alamat, token, jaringan, dan jumlah sebelum kirim.';
+   return;
+  }
+  msg.textContent='QR terbaca, tapi bukan WalletConnect atau alamat pembayaran.';
+ }
+ var scanBtn=document.getElementById('bgwScanBtn');
+ if(scanBtn)scanBtn.onclick=()=>{
+  document.querySelectorAll('.bgw-view').forEach(function(v){v.classList.toggle('on',v.id==='bgwAccounts');});
+  const b=document.getElementById('wcBox');b.style.display='block';
+  document.getElementById('wcMsg').textContent='Scan QR untuk konek wallet atau membayar pembayaran.';
+  document.getElementById('wcScanBtn').click();
+  b.scrollIntoView({behavior:'smooth',block:'center'});
+ };
  document.getElementById('wcScanBtn').onclick=async()=>{
   const msg=document.getElementById('wcMsg');const video=document.getElementById('wcVideo');
   try{
@@ -4939,7 +4962,7 @@ if(btn){
    const detector=new BarcodeDetector({formats:['qr_code']});
    const tick=async()=>{
      try{const codes=await detector.detect(video);
-       if(codes.length){document.getElementById('wcUri').value=codes[0].rawValue;stream.getTracks().forEach(t=>t.stop());video.style.display='none';msg.textContent='QR terbaca. Klik Connect.';return;}
+       if(codes.length){stream.getTracks().forEach(t=>t.stop());video.style.display='none';handleQr(codes[0].rawValue);return;}
      }catch(e){}
      requestAnimationFrame(tick);
    };tick();
@@ -4959,7 +4982,7 @@ if(btn){
      const found=jsQR(img.data,img.width,img.height);
      if(found)value=found.data;
    }
-   if(value){document.getElementById('wcUri').value=value;msg.textContent='QR dari album terbaca. Klik Connect.';}
+   if(value){handleQr(value);}
    else msg.textContent='QR tidak terbaca dari foto itu. Coba foto yang lebih jelas.';
   }catch(err){msg.textContent='Gagal membaca QR dari album.';}
  };
