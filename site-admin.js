@@ -204,7 +204,7 @@
         document.getElementById('admBody').style.display = '';
         document.getElementById('admSaveBar').style.display = '';
       } });
-      var admLogin=document.getElementById('admLogin');admLogin.style.position='relative';admLogin.style.zIndex='99999';window.google.accounts.id.renderButton(admLogin, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', width: 320 });var fb=document.createElement('button');fb.textContent='Login Google (klik di sini kalau tombol di atas tidak bereaksi)';fb.style.cssText='display:block;margin:10px auto;padding:12px 18px;border-radius:999px;border:1px solid #333;background:#fff;font-weight:700;cursor:pointer;position:relative;z-index:99999';fb.onclick=function(){status('Membuka pilihan akun Google...',true);window.google.accounts.id.prompt(function(n){if(n.isNotDisplayed()||n.isSkippedMoment())status('Popup Google diblokir browser. Izinkan popup untuk situs ini, atau pakai login kode email.',false);});};admLogin.parentNode.insertBefore(fb,admLogin.nextSibling);window.google.accounts.id.prompt();
+      var admLogin=document.getElementById('admLogin');admLogin.style.position='relative';admLogin.style.zIndex='99999';window.google.accounts.id.renderButton(admLogin, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', width: 320 });
     };
     if (window.google && window.google.accounts) start();
     else {
