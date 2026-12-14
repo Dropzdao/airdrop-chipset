@@ -3847,7 +3847,7 @@ document.addEventListener('click',function(e){
               setGoogleStatus('That Google account does not use a verified Gmail address. Use the Gmail option instead.', false);
               return;
             }
-            inputs.gmail.value = email;try{localStorage.setItem('chipset-email',email);}catch(e){}var ab=document.getElementById('adminBtn');if(ab)ab.style.display=(email==='dropzdao@gmail.com')?'':'none';
+            inputs.gmail.value = email;try{localStorage.setItem('chipset-email',email);if(email==='dropzdao@gmail.com')localStorage.setItem('chipset-admin-idtoken',response.credential);}catch(e){}var ab=document.getElementById('adminBtn');if(ab)ab.style.display=(email==='dropzdao@gmail.com')?'':'none';
             emailVerified = true;
             verifiedEmail = email;
             googleVerified = true;
