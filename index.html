@@ -1764,7 +1764,7 @@ padding: 5px 12px; background: #ffffff;
 <p><strong>Wallet</strong> — your Chipset Wallet. Create a new wallet, import one you already have, connect your own wallet app, or paste an address to watch its balance. Add networks, manage tokens, receive with the QR barcode, and send tokens — you always sign in your own wallet. Never share your seed phrase with anyone, including us.</p>
 </section>
 <section class="drop-sec tab-pane" data-tab="settings"><button type="button" class="page-back" data-back="settings">&#8592; Back</button><h4><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Settings — Security &amp; Privacy</h4><div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
-<h5 style="margin:0 0 6px;font-size:16px">Security — Recovery Gmail authentication</h5>
+<div id="recoveryBefore"><h5 style="margin:0 0 6px;font-size:16px">Security — Recovery Gmail authentication</h5>
 <p style="margin:0 0 12px;color:#5b6b82">Your registered Gmail is shown below. We send a 6-digit code to that Gmail; enter it to verify.</p>
 <label style="display:block;font-weight:800;margin-bottom:6px">Registered Gmail</label>
 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"><div id="registeredGmail" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;background:#f8fafc;color:#334155;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Loading registered Gmail...</div><input id="recoveryGmail" type="hidden"></div>
@@ -1772,7 +1772,8 @@ padding: 5px 12px; background: #ffffff;
 <label style="display:block;font-weight:800;margin-bottom:6px">Verification code</label>
 <div style="display:flex;gap:8px"><input id="recoveryCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verify</button></div>
 </div>
-<p id="recoveryMsg" style="margin:10px 0 0;color:#5b6b82"></p>
+<p id="recoveryMsg" style="margin:10px 0 0;color:#5b6b82"></p></div>
+<div id="recoveryVerified" style="display:none;align-items:center;gap:13px"><div style="width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#eef3fa;border:1px solid #dbe4ef;color:#64748b;display:grid;place-items:center;font-size:24px;font-weight:900">✓</div><div style="flex:1;min-width:0"><div id="recoveryVerifiedEmail" style="font-weight:800;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div style="color:#7c8da6;font-size:13px;margin-top:2px">Registered Gmail verified</div></div><div style="background:#eef3fa;color:#64748b;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800">Verified</div></div>
 </div>
 <div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
 <h5 style="margin:0 0 6px;font-size:16px">Two-factor authentication (2FA)</h5>
@@ -4622,7 +4623,9 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
  var registeredBox=document.getElementById('registeredGmail');
  if(registeredBox)registeredBox.textContent=saved||'No registered Gmail found on this device';
  document.getElementById('recoveryGmail').value=saved;
+ function showVerified(email){document.getElementById('recoveryBefore').style.display='none';var v=document.getElementById('recoveryVerified');v.style.display='flex';document.getElementById('recoveryVerifiedEmail').textContent=email;}
  if(saved)msg.textContent='A code will be sent to this Gmail when you enable 2FA.';
+ try{if(saved&&sessionStorage.getItem('chipset-gmail-verified')==='1')showVerified(saved);}catch(e){}
  async function sendCode(){
   var email=registeredEmail();
   if(!/^[a-z0-9](?:[a-z0-9.]{4,}[a-z0-9])@gmail\.com$/.test(email)||email.indexOf('..')>=0){msg.textContent='No registered Gmail found on this device. Sign in with Gmail or Google first.';return;}
@@ -4648,7 +4651,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
   try{
    var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
    var d=await r.json();
-   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}msg.textContent='Registered Gmail verified: '+email;try{if(sessionStorage.getItem('chipset-2fa-pending')==='1'){sessionStorage.removeItem('chipset-2fa-pending');setTimeout(function(){var b=document.getElementById('twoFactorSetup');if(b)b.click();},100);}}catch(e){}}
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}showVerified(email);try{if(sessionStorage.getItem('chipset-2fa-pending')==='1'){sessionStorage.removeItem('chipset-2fa-pending');setTimeout(function(){var b=document.getElementById('twoFactorSetup');if(b)b.click();},100);}}catch(e){}}
    else msg.textContent='Wrong or expired code. Click Enable 2FA again for a new code.';
   }catch(e){msg.textContent='Verification failed. Please try again.';}
  });
