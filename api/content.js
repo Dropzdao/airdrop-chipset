@@ -80,6 +80,7 @@ function cleanContent(c) {
     sections[key] = arr.map(cleanItem).filter(Boolean);
   }
   const support = (Array.isArray(c.support) ? c.support : []).slice(0, 20).map(cleanItem).filter(Boolean);
+  const menuColumns = (Array.isArray(c.menuColumns) ? c.menuColumns : []).slice(0, 30).map(cleanItem).filter(Boolean);
   const links = {};
   for (const key of ['telegramChannel', 'telegramGroup', 'x', 'discord', 'github']) {
     const v = cleanStr(c.links?.[key], 500).trim();
@@ -96,6 +97,7 @@ function cleanContent(c) {
     announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
     links,
     support,
+    menuColumns,
     sections,
   };
 }
