@@ -2101,7 +2101,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   <div class="bgw-view" id="bgwAccounts">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Back">←</button><h3>Wallets</h3><span style="width:40px"></span></div>
     <div id="bgwAcctList"></div>
-    <div class="bgw-warn">Wallet di browser ini berisiko: siapa pun yang pegang perangkat ini dan tahu password bisa membukanya. Pakai untuk dana kecil / testnet saja, dan catat seed phrase offline. Situs ini tidak pernah mengirim seed / private key ke server mana pun.</div>
+    <div class="bgw-warn">No wallet password is used for creating, importing, connecting, sending, or trading. Anyone who can open this browser can use this wallet, so use it for small funds / testnet only and back up your seed phrase offline. This site never sends your seed / private key to any server.</div>
     <button type="button" class="bgw-primary" id="bgwCreateBtn">Create wallet</button>
     <button type="button" class="bgw-ghost" id="bgwImportBtn">Import wallet</button>
     <button type="button" class="bgw-ghost" id="bgwConnectBtn">Connect wallet</button>
@@ -2622,7 +2622,7 @@ function deleteAccount(id){
   $('bgwAcctMsg').textContent='Wallet removed from this device.';
  }
  if(a.type==='local'){
-  requestUnlock(a,'Enter password to delete “'+a.name+'”').then(function(){if(confirm('Delete local wallet “'+a.name+'” from this device? Without your seed backup it cannot be recovered.'))finish();})
+  requestUnlock(a,'Unlock to delete “'+a.name+'”').then(function(){if(confirm('Delete local wallet “'+a.name+'” from this device? Without your seed backup it cannot be recovered.'))finish();})
   .catch(function(e){$('bgwAcctMsg').textContent=e.message;});
  }else if(confirm('Remove “'+a.name+'” from this device?'))finish();
 }
@@ -3081,7 +3081,7 @@ function updateSendInfo(){
  state.sendKey=t?t.key:null;
  var info='';
  if(acct&&acct.type==='watch')info='Watch-only address cannot send. Switch to a local or connected wallet in Wallets.';
- else if(t)info='Balance: '+fmtAmt(balOf(t))+' '+t.sym+' on '+(net?net.name:'')+'. '+(acct&&acct.type==='local'?'You will sign in this browser without entering your password again.':'You will confirm and sign in your connected wallet.');
+ else if(t)info='Balance: '+fmtAmt(balOf(t))+' '+t.sym+' on '+(net?net.name:'')+'. '+(acct&&acct.type==='local'?'No wallet password is needed to send.':'You will confirm and sign in your connected wallet.');
  $('bgwSendInfo').textContent=info;
  $('bgwSendGo').disabled=!!(acct&&acct.type==='watch');
 }
