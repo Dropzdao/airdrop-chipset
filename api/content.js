@@ -153,6 +153,9 @@ export default async function handler(req, res) {
     content.admins = existingAdmins.slice(0, 5);
     if (existing.content?.links) content.links = existing.content.links;
     content.menuColumns = Array.isArray(existing.content?.menuColumns) ? existing.content.menuColumns : [];
+    content.theme = existing.content?.theme || 'light';
+    content.pageTitle = existing.content?.pageTitle || '';
+    content.pageHeading = existing.content?.pageHeading || '';
   }
   if (!content) return res.status(400).json({ ok: false, reason: 'invalid_content' });
   const token = process.env.GITHUB_TOKEN;
