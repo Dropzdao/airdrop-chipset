@@ -2221,11 +2221,11 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div class="bgw-detail-bal" id="bgwDetailBal">0</div>
     <div class="bgw-detail-idr" id="bgwDetailIdr"></div>
     <div class="bgw-change" id="bgwDetailChange"></div>
-    <div class="bgw-actions">
+    <div class="bgw-actions" style="grid-template-columns:repeat(4,1fr)">
       <button type="button" class="bgw-pill" id="bgwDetailDeposit"><span class="ic">↓</span>Deposit</button>
       <button type="button" class="bgw-pill" id="bgwDetailTransfer"><span class="ic">↑</span>Transfer</button>
       <button type="button" class="bgw-pill" id="bgwDetailTrade"><span class="ic">⇄</span>Trade</button>
-      <button type="button" class="bgw-pill" id="bgwDetailHistory"><span class="ic">↺</span>History</button>
+      <button type="button" class="bgw-pill" id="bgwDetailHistory"><span class="ic">◷</span>History</button>
     </div>
     <div class="bgw-card">
       <p>Receiving address</p>
@@ -3060,13 +3060,13 @@ function openDetail(key){
  var net=netById(t.netId),acct=activeAccount(),bal=balOf(t),price=priceOf(t),ch=changeOf(t);
  $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="27" height="27" style="object-fit:contain;filter:'+((t.native||t.custom)&&net&&net.lightLogo?'invert(1)':'saturate(1.22) contrast(1.06)')+';vertical-align:-7px"> '+esc(t.sym)+' <small style="color:#a3a3a3;font-weight:400">'+esc(net?net.name:'')+'</small>';
  $('bgwDetailBal').textContent=fmtAmt(bal);
- $('bgwDetailIdr').textContent=price?'≈ '+fmtRp(bal*price):'';
+ $('bgwDetailIdr').textContent=price?'≈ '+fmtRp(bal*price).replace(/^Rp\s?/,''):'';
  $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
  $('bgwDetailAddr').textContent=acct?acct.address:'No wallet yet';
  var expEl=$('bgwTokenExplorer');
  if(expEl){if(net&&net.explorer){expEl.href=net.explorer+(t.addr?'/token/'+t.addr:'');expEl.style.display='';}else expEl.style.display='none';}
  $('bgwPriceTitle').textContent=t.sym+' price';
- $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtRp(price).replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
+ $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtRp(price).replace(/^Rp\s?/,'').replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
  renderHistory(t);
  loadSpark(t);
  loadTokenInfo(t);
@@ -3074,7 +3074,7 @@ function openDetail(key){
 }
 function renderHistory(t){
  var acct=activeAccount();
- var rows=state.history.filter(function(h){return acct&&h.from===acct.address&&h.netId===t.netId&&h.sym===t.sym;});
+ var rows=state.history.filter(function(h){return acct&&h.from===acct.address&&h.netId===t.netId&&(h.sym===t.sym||(h.kind==='swap'&&h.sym&&h.sym.indexOf(t.sym)!==-1));});
  $('bgwHistory').innerHTML=rows.length?rows.slice().reverse().map(function(h){
   var net=netById(h.netId);
   var link=net&&net.explorer?'<a href="'+esc(net.explorer)+'/tx/'+esc(h.hash)+'" target="_blank" rel="noopener" style="color:#ffffff">View</a>':'';
@@ -3084,10 +3084,10 @@ function renderHistory(t){
 function fmtCompactRp(v){
  if(!v||!isFinite(v))return '—';
  var a=Math.abs(v);
- if(a>=1e12)return 'Rp'+(v/1e12).toLocaleString('id-ID',{maximumFractionDigits:2})+' T';
- if(a>=1e9)return 'Rp'+(v/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';
- if(a>=1e6)return 'Rp'+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt';
- return fmtRp(v).replace(/,00$/,'');
+ if(a>=1e12)return ''+(v/1e12).toLocaleString('id-ID',{maximumFractionDigits:2})+' T';
+ if(a>=1e9)return ''+(v/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';
+ if(a>=1e6)return ''+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt';
+ return fmtRp(v).replace(/^Rp\s?/,'').replace(/,00$/,'');
 }
 function loadTokenInfo(t){
  var el=$('bgwTokenInfo');if(!el)return;
