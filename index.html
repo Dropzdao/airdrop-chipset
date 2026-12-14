@@ -2639,7 +2639,7 @@ function renderAccounts(){
  var countEl=$('bgwWalletsCount');if(countEl)countEl.textContent=state.accounts.length+' wallet'+(state.accounts.length===1?'':'s');
  el.innerHTML=state.accounts.map(function(a){
   var badge=a.type==='local'?'<span class="bgw-badge">Local</span>':a.type==='watch'?'<span class="bgw-badge watch">Watch-only</span>':'<span class="bgw-badge ext">Connected</span>';
-  var bal=(a.cachedTotal!=null)?' · '+fmtRp(a.cachedTotal):'';
+  var bal=(a.cachedTotal!=null)?' · '+fmtRp(a.cachedTotal).replace(/,00$/,''):'';
   var active=a.id===state.activeId;
   return '<div class="bgw-acctrow" data-use="'+a.id+'" style="cursor:pointer;'+(active?'border:1.5px solid #fff;border-radius:20px;':'')+'"><span class="ava">'+esc((a.name||'W').slice(0,1).toUpperCase())+'</span>'
    +'<span style="flex:1;min-width:0"><b style="color:#fff">'+esc(a.name)+'</b> '+badge+'<br><small style="color:#a3a3a3">'+shortAddr(a.address)+bal+'</small></span>'
