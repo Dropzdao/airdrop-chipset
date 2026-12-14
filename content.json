@@ -840,14 +840,6 @@
   ],
   "faucets": [
    {
-    "id": "abstract-testnet",
-    "name": "Abstract Testnet",
-    "url": "https://faucets.chain.link/abstract-testnet",
-    "logo": "",
-    "meta": "Chain ID 11124 · test ETH · Chainlink faucet",
-    "visible": true
-   },
-   {
     "id": "aptos-testnet",
     "name": "Aptos Testnet",
     "url": "https://aptos.dev/network/faucet",
