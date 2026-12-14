@@ -94,7 +94,7 @@ function cleanContent(c) {
   return {
     version: 1,
     admins: admins.slice(0, 5),
-    theme: ['light','dark','navy','mono','ocean','emerald','purple','sunset','rose','gold','cyber','forest'].includes(c.theme) ? c.theme : 'light',
+    theme: ['light','dark','navy','mono','ocean','emerald','purple','sunset','rose','gold','cyber','forest','midnight-gold','royal-sapphire','emerald-luxe','amethyst','rose-gold','platinum','ocean-glass','sunset-premium','cyber-neon','forest-royal','ruby','pearl'].includes(c.theme) ? c.theme : 'light',
     pageTitle: cleanStr(c.pageTitle, 120),
     pageHeading: cleanStr(c.pageHeading, 160),
     announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
