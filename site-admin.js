@@ -86,11 +86,22 @@
         }).join('');
       });
     }
+    if (Array.isArray(c.support)) {
+      var sdl = document.getElementById('supportDetailList');
+      if (sdl) sdl.innerHTML = c.support.filter(function (i) { return i.visible !== false && i.name; }).map(function (i) {
+        var handle = String(i.url || '').replace(/^https?:\/\/t\.me\//, '@');
+        return '<a class="detail-link" href="' + esc(i.url || '#') + '" target="_blank" rel="noopener"><div class="detail-avatar">' + esc(String(i.name).charAt(0).toUpperCase()) + '</div><div><b>' + esc(i.name) + '</b><span>' + esc(handle) + '</span></div><div class="detail-chev">›</div></a>';
+      }).join('');
+    }
     if (c.links) {
       var setHref = function (sel, url) { if (url) document.querySelectorAll(sel).forEach(function (a) { a.href = url; }); };
       setHref('.foot-social a[title="X"]', c.links.x);
       setHref('.foot-social a[title="GitHub"]', c.links.github);
       setHref('.foot-social a[title="Discord"]', c.links.discord);
+      setHref('[data-community-link="telegram"]', c.links.telegramChannel);
+      setHref('[data-community-link="x"]', c.links.x);
+      setHref('[data-community-link="discord"]', c.links.discord);
+      setHref('[data-community-link="github"]', c.links.github);
       document.querySelectorAll('a').forEach(function (a) {
         if (/Open Telegram Channel/.test(a.textContent) && c.links.telegramChannel) a.href = c.links.telegramChannel;
       });
