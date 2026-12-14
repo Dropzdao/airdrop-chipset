@@ -2651,7 +2651,7 @@ function renderAccounts(){
  el.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(e){
   e.stopPropagation();
   var a=state.accounts.find(function(x){return x.id===b.dataset.copy;});if(!a)return;
-  function done(){var old=b.innerHTML;b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';setTimeout(function(){b.innerHTML=old;},1600);}
+  function done(){var old=b.innerHTML,oldStyle=b.getAttribute('style');b.textContent='Copied ✓';b.style.width='auto';b.style.padding='0 16px';b.style.borderRadius='999px';b.style.fontWeight='900';b.style.fontSize='14px';setTimeout(function(){b.innerHTML=old;b.setAttribute('style',oldStyle);},1600);}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);else done();
  });});
  el.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(e){
@@ -2670,7 +2670,7 @@ $('bgwWalletRename').addEventListener('click',function(){
  var name=prompt('Wallet name',a.name);
  if(name&&name.trim()){a.name=name.trim();saveAccounts();renderAccounts();renderHome();$('bgwWalletMenuWrap').classList.remove('on');}
 });
-$('bgwWalletCopyBtn').addEventListener('click',function(){var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;var btn=this;function done(){btn.innerHTML=checkIconSvg;setTimeout(function(){btn.innerHTML=copyIconSvg;},1600);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);else done();});
+$('bgwWalletCopyBtn').addEventListener('click',function(){var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;var btn=this;function done(){var oldStyle=btn.getAttribute('style');btn.textContent='Copied ✓';btn.style.width='auto';btn.style.padding='0 16px';btn.style.borderRadius='999px';btn.style.fontWeight='900';btn.style.fontSize='14px';setTimeout(function(){btn.innerHTML=copyIconSvg;btn.setAttribute('style',oldStyle);},1600);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);else done();});
 $('bgwWalletDelete').addEventListener('click',function(){
  $('bgwWalletMenuWrap').classList.remove('on');
  if(walletMenuId)deleteAccount(walletMenuId);
