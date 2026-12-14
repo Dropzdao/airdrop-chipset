@@ -2242,6 +2242,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
         <svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg>
       </div>
     </div>
+    <div class="bgw-card"><h5>Token info</h5><div id="bgwTokenInfo" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div></div>
   </div>
 
   <!-- SEND -->
@@ -3030,6 +3031,7 @@ function openDetail(key){
  $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtRp(price).replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
  renderHistory(t);
  loadSpark(t);
+ loadTokenInfo(t);
  showView('bgwDetail');
 }
 function renderHistory(t){
@@ -3040,6 +3042,31 @@ function renderHistory(t){
   var link=net&&net.explorer?'<a href="'+esc(net.explorer)+'/tx/'+esc(h.hash)+'" target="_blank" rel="noopener" style="color:#ffffff">View</a>':'';
   var isSwap=h.kind==='swap';return '<div class="bgw-hist-row"><span class="bgw-hist-ic">'+(isSwap?'⇄':'↑')+'</span><span style="flex:1;min-width:0"><b style="color:#fff">'+(isSwap?'Swap '+esc(h.sym):'Send '+esc(h.sym))+'</b><br><small style="color:#a3a3a3">'+shortAddr(h.hash)+' · '+(h.status||'Submitted')+'</small></span><span style="text-align:right"><b style="color:#fff">-'+esc(h.amount)+' '+esc(h.sym)+'</b><br>'+link+'</span></div>';
  }).join(''):'<p style="color:#a3a3a3;font-size:13px">No transactions sent from this site yet. Full history lives in your wallet / block explorer.</p>';
+}
+function fmtCompactRp(v){
+ if(!v||!isFinite(v))return '—';
+ var a=Math.abs(v);
+ if(a>=1e12)return 'Rp'+(v/1e12).toLocaleString('id-ID',{maximumFractionDigits:2})+' T';
+ if(a>=1e9)return 'Rp'+(v/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';
+ if(a>=1e6)return 'Rp'+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt';
+ return fmtRp(v).replace(/,00$/,'');
+}
+function loadTokenInfo(t){
+ var el=$('bgwTokenInfo');if(!el)return;
+ function stat(label,value){return '<div style="background:#1e1e1e;border:1px solid #2c2c2c;border-radius:17px;padding:13px"><span style="color:#8a8a8a;font-size:12px;display:block;margin-bottom:5px">'+label+'</span><b style="color:#fff;font-size:15px">'+value+'</b></div>';}
+ if(!t.cg){el.innerHTML=stat('Market cap','—')+stat('24h volume','—')+stat('24h high','—')+stat('24h low','—')+stat('All-time high','—')+stat('Circulating supply','—');return;}
+ el.innerHTML=stat('Market cap','Loading…')+stat('24h volume','Loading…')+stat('24h high','Loading…')+stat('24h low','Loading…')+stat('All-time high','Loading…')+stat('Circulating supply','Loading…');
+ fetch('https://api.coingecko.com/api/v3/coins/'+t.cg+'?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false')
+ .then(function(r){return r.json();}).then(function(j){
+  var m=j.market_data||{};
+  var supply=m.circulating_supply?Number(m.circulating_supply).toLocaleString('id-ID',{maximumFractionDigits:1})+' '+t.sym:'—';
+  el.innerHTML=stat('Market cap',fmtCompactRp(m.market_cap&&m.market_cap.idr))
+   +stat('24h volume',fmtCompactRp(m.total_volume&&m.total_volume.idr))
+   +stat('24h high',fmtCompactRp(m.high_24h&&m.high_24h.idr))
+   +stat('24h low',fmtCompactRp(m.low_24h&&m.low_24h.idr))
+   +stat('All-time high',fmtCompactRp(m.ath&&m.ath.idr))
+   +stat('Circulating supply',supply);
+ }).catch(function(){el.innerHTML=stat('Market cap','—')+stat('24h volume','—')+stat('24h high','—')+stat('24h low','—')+stat('All-time high','—')+stat('Circulating supply','—');});
 }
 function loadSpark(t){
  var svg=$('bgwSpark');svg.innerHTML='';
