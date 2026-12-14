@@ -2336,7 +2336,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <p id="bgwWalletMenuSub" style="color:#8a8a8a;margin:0 4px 12px;font-size:13px"></p>
     <div style="display:flex;align-items:center;gap:10px;background:#111;border:1px solid #333;border-radius:17px;padding:13px 14px;margin:0 0 4px">
       <span id="bgwWalletMenuAddr" style="flex:1;min-width:0;color:#fff;font-size:12.5px;line-height:1.5;word-break:break-all;font-family:monospace"></span>
-      <button type="button" id="bgwWalletCopyBtn" style="flex:none;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-weight:900;padding:10px 16px;cursor:pointer">Copy</button>
+      <button type="button" id="bgwWalletCopyBtn" aria-label="Copy address" style="flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
     </div>
     <button type="button" id="bgwWalletRename" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">✎</span><span style="flex:1">Rename wallet<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Change this wallet name</small></span><span>›</span></button>
     <button type="button" id="bgwWalletDelete" style="width:100%;display:flex;align-items:center;gap:13px;background:#242424;border:0;border-radius:17px;padding:15px;margin-top:9px;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center">🗑</span><span style="flex:1">Delete wallet<small style="display:block;color:#8a8a8a;font-weight:400;margin-top:2px">Remove this wallet from this device</small></span><span>›</span></button>
@@ -2652,18 +2652,18 @@ function renderAccounts(){
   var a=state.accounts.find(function(x){return x.id===b.dataset.menu;});if(!a)return;
   walletMenuId=a.id;
   $('bgwWalletMenuName').textContent=a.name;
-  $('bgwWalletMenuSub').textContent=(a.type==='local'?'Local':a.type==='watch'?'Watch-only':'Connected');$('bgwWalletMenuAddr').textContent=a.address;$('bgwWalletCopyBtn').textContent='Copy';
+  $('bgwWalletMenuSub').textContent=(a.type==='local'?'Local':a.type==='watch'?'Watch-only':'Connected');$('bgwWalletMenuAddr').textContent=a.address;$('bgwWalletCopyBtn').innerHTML=copyIconSvg;
   $('bgwWalletMenuMsg').textContent='';
   $('bgwWalletMenuWrap').classList.add('on');
  });});
 }
-var walletMenuId=null;
+var walletMenuId=null;var copyIconSvg='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';var checkIconSvg='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 $('bgwWalletRename').addEventListener('click',function(){
  var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;
  var name=prompt('Wallet name',a.name);
  if(name&&name.trim()){a.name=name.trim();saveAccounts();renderAccounts();renderHome();$('bgwWalletMenuWrap').classList.remove('on');}
 });
-$('bgwWalletCopyBtn').addEventListener('click',function(){var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;var btn=this;function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy';},1600);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);else done();});
+$('bgwWalletCopyBtn').addEventListener('click',function(){var a=state.accounts.find(function(x){return x.id===walletMenuId;});if(!a)return;var btn=this;function done(){btn.innerHTML=checkIconSvg;setTimeout(function(){btn.innerHTML=copyIconSvg;},1600);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a.address).then(done).catch(done);else done();});
 $('bgwWalletDelete').addEventListener('click',function(){
  $('bgwWalletMenuWrap').classList.remove('on');
  if(walletMenuId)deleteAccount(walletMenuId);
