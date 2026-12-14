@@ -274,19 +274,19 @@
     if (!draft.menuColumns) draft.menuColumns = [];
     var arr = activeTab === 'support' ? draft.support : activeTab === 'menuColumns' ? draft.menuColumns : draft.sections[activeTab];
     arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets')); });
-    var add = el('<button style="width:100%;padding:14px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Tambah item</button>');
+    var add = el('<button style="width:100%;padding:14px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Add item</button>');
     add.onclick = function () { arr.push({ id: 'item-baru', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); };
     list.appendChild(add);
     var save = document.getElementById('admSave');
     if (save) save.onclick = saveContent;
   }
   function saveContent() {
-    if (!idToken && !adminToken) { status('Login dulu pakai Gmail pemilik.', false); return; }
-    status('Menyimpan…', true);
+    if (!idToken && !adminToken) { status('Admin session expired. Log in again with Google on the main page.', false); return; }
+    status('Saving...', true);
     fetch('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: idToken, adminToken: adminToken, content: draft }) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
-        if (r.j && r.j.ok) { currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Tersimpan. Isi situs sudah berubah.', true); }
+        if (r.j && r.j.ok) { currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Saved. Site content updated.', true); }
         else if (r.j && r.j.reason === 'not_configured') status('Penyimpanan belum aktif: token GitHub belum dipasang di Vercel (env GITHUB_TOKEN). Perubahan BELUM tersimpan.', false);
         else if (r.j && r.j.reason === 'not_owner') status('Ditolak server: akun bukan pemilik atau sesi Google kedaluwarsa. Login ulang.', false);
         else status('Gagal simpan (' + ((r.j && r.j.reason) || r.s) + '). Perubahan belum tersimpan.', false);
