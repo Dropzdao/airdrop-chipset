@@ -2242,7 +2242,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
         <svg class="bgw-spark" id="bgwSpark" viewBox="0 0 320 64" preserveAspectRatio="none"></svg>
       </div>
     </div>
-    <div class="bgw-card"><h5>Token info</h5><div id="bgwTokenInfo" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div></div>
+    <div class="bgw-card"><div style="display:flex;align-items:center;gap:10px"><h5 style="flex:1;margin:0">Token info</h5><a id="bgwTokenExplorer" href="#" target="_blank" rel="noopener" style="background:#242424;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;text-decoration:none">View Explorer ↗</a></div><div id="bgwTokenInfo" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div></div>
   </div>
 
   <!-- SEND -->
@@ -3027,6 +3027,8 @@ function openDetail(key){
  $('bgwDetailIdr').textContent=price?'≈ '+fmtRp(bal*price):'';
  $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtRp(Math.abs(bal*price*ch/100)).slice(2)+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
  $('bgwDetailAddr').textContent=acct?acct.address:'No wallet yet';
+ var expEl=$('bgwTokenExplorer');
+ if(expEl){if(net&&net.explorer){expEl.href=net.explorer+(t.addr?'/token/'+t.addr:'');expEl.style.display='';}else expEl.style.display='none';}
  $('bgwPriceTitle').textContent=t.sym+' price';
  $('bgwPriceNow').innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtRp(price).replace(/,00$/,'')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';
  renderHistory(t);
