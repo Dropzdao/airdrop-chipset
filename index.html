@@ -3839,7 +3839,7 @@ document.addEventListener('click',function(e){
         var googleRendered = false;
         var googleStatus = byId('googleStatus');
         function setGoogleStatus(msg, ok) { if (googleStatus) { googleStatus.textContent = msg; googleStatus.className = 'code-status ' + (ok ? 'ok' : 'bad'); } }
-        function handleGoogleCredential(response) {
+        try{var gc=localStorage.getItem('chipset-google-credential');if(gc){localStorage.removeItem('chipset-google-credential');setTimeout(function(){handleGoogleCredential({credential:gc});},500);}}catch(e){}function handleGoogleCredential(response) {
           try {
             var payload = JSON.parse(decodeURIComponent(escape(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
             var email = String(payload.email || '').trim().toLowerCase();
