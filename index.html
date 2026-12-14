@@ -2091,7 +2091,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       <button type="button" class="bgw-pill" id="bgwAddFunds"><span class="ic">↓</span>Deposit</button>
       <button type="button" class="bgw-pill" id="bgwSendBtn"><span class="ic">↑</span>Send</button>
       <button type="button" class="bgw-pill" id="bgwTradeBtn"><span class="ic">⇄</span>Trade</button>
-      <button type="button" class="bgw-pill" id="bgwHistoryBtn"><span class="ic">↺</span>History</button>
+      <button type="button" class="bgw-pill" id="bgwHistoryBtn" style="position:relative"><span class="ic">↺</span>History<span id="bgwHistoryCount" style="display:none;position:absolute;top:8px;right:8px;background:#fff;color:#111;border-radius:999px;min-width:20px;height:20px;padding:0 6px;font-size:11px;font-weight:900;align-items:center;justify-content:center"></span></button>
     </div>
     <div id="bgwTokenList"></div>
     <div class="bgw-msg" id="bgwHomeMsg"></div>
@@ -2577,6 +2577,7 @@ function renderHome(){
  toks.forEach(function(t){var v=balOf(t)*priceOf(t);total+=v;totalChange+=v*changeOf(t)/100;});
  if(acct&&Object.keys(state.balances).length){acct.cachedTotal=total;saveAccounts();}
  var curSel=$('bgwCurrency');if(curSel)curSel.value=displayCurrency;
+ var hc=$('bgwHistoryCount');if(hc){var hn=acct?state.history.filter(function(h){return h.from===acct.address;}).length:0;hc.textContent=hn;hc.style.display=hn?'inline-flex':'none';}
  $('bgwTotal').textContent=state.hideBal?'••••••':fmtCurrency(total);
  var chEl=$('bgwTotalChange');
  if(total>0&&!state.hideBal){
