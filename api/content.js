@@ -131,7 +131,7 @@ export default async function handler(req, res) {
     const [pl, sg] = String(req.body.adminToken).split('.');
     const secret = process.env.CODE_SECRET || process.env.BREVO_API_KEY || '';
     const exp2 = crypto.createHmac('sha256', secret).update(pl || '').digest('base64url');
-    if (pl && sg && exp2.length === sg.length && crypto.timingSafeEqual(Buffer.from(exp2), Buffer.from(sg))) {
+    if (secret && pl && sg && exp2.length === sg.length && crypto.timingSafeEqual(Buffer.from(exp2), Buffer.from(sg))) {
       try { const d = JSON.parse(Buffer.from(pl, 'base64url').toString('utf8')); if (d.admin && d.email === OWNER_EMAIL) owner = d; } catch {}
     }
   }

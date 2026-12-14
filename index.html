@@ -3847,7 +3847,7 @@ document.addEventListener('click',function(e){
               setGoogleStatus('That Google account does not use a verified Gmail address. Use the Gmail option instead.', false);
               return;
             }
-            inputs.gmail.value = email;try{localStorage.setItem('chipset-email',email);if(email==='dropzdao@gmail.com')localStorage.setItem('chipset-admin-idtoken',response.credential);}catch(e){}var ab=document.getElementById('adminBtn');if(ab)ab.style.display=(email==='dropzdao@gmail.com')?'':'none';
+            inputs.gmail.value = email;try{localStorage.setItem('chipset-email',email);if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-admin-idtoken',response.credential);fetch('/api/admin-google-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:response.credential})}).then(function(r){return r.json();}).then(function(d){if(d.ok&&d.adminToken)localStorage.setItem('chipset-admin-token',d.adminToken);}).catch(function(){});}}catch(e){}var ab=document.getElementById('adminBtn');if(ab)ab.style.display=(email==='dropzdao@gmail.com')?'':'none';
             emailVerified = true;
             verifiedEmail = email;
             googleVerified = true;
@@ -4600,7 +4600,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
   try{
    var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
    var d=await r.json();
-   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');}catch(e){}msg.textContent='Recovery Gmail terverifikasi: '+email;}
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}msg.textContent='Recovery Gmail terverifikasi: '+email;}
    else msg.textContent='Kode salah atau kedaluwarsa. Minta kode baru.';
   }catch(e){msg.textContent='Verifikasi gagal. Coba lagi.';}
  });

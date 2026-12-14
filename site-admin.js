@@ -160,7 +160,7 @@
   }).catch(function () { /* fallback: static HTML stays */ });
 
   /* ================= ADMIN PANEL ================= */
-  var idToken = null, adminToken = null, draft = null, activeTab = 'december';try{adminToken=localStorage.getItem('chipset-admin-token')||null;idToken=localStorage.getItem('chipset-admin-idtoken')||null;}catch(e){}
+  var idToken = null, adminToken = null, draft = null, activeTab = 'december', pendingSave = false, gisReady = false, gisLoading = false, authRetried = false;try{adminToken=localStorage.getItem('chipset-admin-token')||null;idToken=localStorage.getItem('chipset-admin-idtoken')||null;}catch(e){}
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
@@ -184,34 +184,83 @@
     var codeToken='';
     panel.querySelector('#admSendCode').onclick=function(){status('Mengirim kode...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('A code is sent to the owner Gmail.',true);}else status('Kode gagal dikirim.',false);}).catch(function(){status('Kode gagal dikirim.',false);});};
     panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Login admin via kode email berhasil.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Kode salah atau kedaluwarsa.',false);}).catch(function(){status('Verify gagal.',false);});};
-    try{if(localStorage.getItem('chipset-email')===OWNER){document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}}catch(e){}if(adminToken||idToken){document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';status('Sudah login admin.',true);}loadGis();
+    if(ownerKnown()||adminToken||idToken){showEditor();}if(adminToken){status('Sesi admin aktif. Save changes bisa dipakai.',true);}else if(ownerKnown()){status('Mengaktifkan sesi admin dari akun yang sudah login...',true);}loadGis();
   }
   function status(msg, ok) {
     var s = document.getElementById('admStatus');
     if (s) { s.textContent = msg; s.style.color = ok ? '#0a7d4f' : '#b3261e'; }
   }
+  function ownerKnown() {
+    try { return localStorage.getItem('chipset-email') === OWNER || localStorage.getItem('chipset-recovery-gmail') === OWNER; } catch (e) { return false; }
+  }
+  function showEditor() {
+    var body = document.getElementById('admBody'), bar = document.getElementById('admSaveBar');
+    if (body) body.style.display = '';
+    if (bar) bar.style.display = '';
+  }
+  function storeAdminToken(token) {
+    adminToken = token;
+    try { localStorage.setItem('chipset-admin-token', token); localStorage.setItem('chipset-email', OWNER); } catch (e) {}
+    showEditor();
+  }
+  function exchangeCredential(credential) {
+    return fetch('/api/admin-google-login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: credential }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok && d.adminToken) { storeAdminToken(d.adminToken); return true; } return false; })
+      .catch(function () { return false; });
+  }
+  function handleAdminCredential(resp) {
+    if (!resp || !resp.credential) return;
+    try {
+      var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      if (String(p.email || '').toLowerCase() !== OWNER) { status('Akun Google yang aktif bukan akun admin.', false); pendingSave = false; return; }
+    } catch (e) { /* server tetap memverifikasi */ }
+    idToken = resp.credential;
+    try { localStorage.setItem('chipset-email', OWNER); localStorage.setItem('chipset-admin-idtoken', idToken); } catch (e) {}
+    exchangeCredential(idToken).then(function (ok) {
+      if (!ok) { status('Sesi admin belum bisa diaktifkan dari akun Google ini.', false); pendingSave = false; return; }
+      status('Sesi admin aktif. Save changes bisa dipakai.', true);
+      if (pendingSave) { pendingSave = false; saveContent(); }
+    });
+  }
+  function promptGoogle() {
+    if (!gisReady || !window.google || !window.google.accounts) { loadGis(); return; }
+    status('Mengaktifkan sesi admin dari akun yang sudah login...', true);
+    window.google.accounts.id.prompt(function (n) {
+      if (n.isNotDisplayed() || n.isSkippedMoment()) {
+        status('Google belum menampilkan pilihan akun admin. Ketuk Save changes sekali lagi.', false);
+      }
+    });
+  }
   function loadGis() {
+    if (gisReady) { if (!adminToken && ownerKnown()) promptGoogle(); return; }
+    if (gisLoading) return;
     var start = function () {
-      if (!window.google || !window.google.accounts) { status('Script Google gagal dimuat. Cek koneksi lalu refresh.', false); return; }
-      window.google.accounts.id.initialize({ ux_mode: 'redirect', login_uri: 'https://airdrop-chipset.vercel.app/api/google-callback', client_id: CLIENT_ID, callback: function (resp) {
-        idToken = resp.credential;
-        try {
-          var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-          if (String(p.email || '').toLowerCase() !== OWNER) { status('Akun ' + (p.email || '') + ' bukan pemilik. Login pakai ' + OWNER + '.', false); idToken = null; return; }
-        } catch (e) { /* server tetap memverifikasi */ }
-        try{localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Login sebagai pemilik. Silakan edit, lalu Simpan.', true);
-        document.getElementById('admBody').style.display = '';
-        document.getElementById('admSaveBar').style.display = '';
-      } });
-      var admLogin=document.getElementById('admLogin');admLogin.style.position='relative';admLogin.style.zIndex='99999';window.google.accounts.id.renderButton(admLogin, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', width: 320 });
+      gisLoading = false;
+      if (!window.google || !window.google.accounts) { status('Script Google gagal dimuat. Cek koneksi lalu refresh panel.', false); return; }
+      window.google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: handleAdminCredential,
+        auto_select: true,
+        cancel_on_tap_outside: false,
+        itp_support: true,
+        ux_mode: 'popup'
+      });
+      gisReady = true;
+      if (adminToken) return;
+      if (idToken) {
+        exchangeCredential(idToken).then(function (ok) {
+          if (ok) { status('Sesi admin aktif. Save changes bisa dipakai.', true); if (pendingSave) { pendingSave = false; saveContent(); } }
+          else if (ownerKnown()) promptGoogle();
+        });
+      } else if (ownerKnown()) promptGoogle();
     };
-    if (window.google && window.google.accounts) start();
-    else {
-      var s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = start;
-      s.onerror = function () { status('Script Google gagal dimuat. Cek koneksi lalu refresh.', false); };
-      document.head.appendChild(s);
-    }
+    if (window.google && window.google.accounts) { start(); return; }
+    gisLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = start;
+    s.onerror = function () { gisLoading = false; status('Script Google gagal dimuat. Cek koneksi lalu refresh panel.', false); };
+    document.head.appendChild(s);
   }
   function itemEditor(list, i, withMeta) {
     var it = list[i];
@@ -281,14 +330,34 @@
     if (save) save.onclick = saveContent;
   }
   function saveContent() {
-    try{adminToken=localStorage.getItem('chipset-admin-token')||adminToken;idToken=localStorage.getItem('chipset-admin-idtoken')||idToken;}catch(e){}if (!idToken && !adminToken) { status('Admin session expired. Log in again with Google on the main page.', false); return; }
+    try {
+      adminToken = localStorage.getItem('chipset-admin-token') || adminToken;
+      idToken = localStorage.getItem('chipset-admin-idtoken') || idToken;
+    } catch (e) {}
+    if (adminToken) { doSave(); return; }
+    if (!ownerKnown()) { status('Panel ini khusus akun admin.', false); return; }
+    pendingSave = true;
+    status('Mengaktifkan sesi admin dari akun yang sudah login...', true);
+    if (idToken) {
+      exchangeCredential(idToken).then(function (ok) {
+        if (ok && pendingSave) { pendingSave = false; doSave(); }
+        else if (!ok) promptGoogle();
+      });
+    } else promptGoogle();
+  }
+  function doSave() {
     status('Saving...', true);
     fetch('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: idToken, adminToken: adminToken, content: draft }) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
-        if (r.j && r.j.ok) { currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Saved. Site content updated.', true); }
+        if (r.j && r.j.ok) { authRetried = false; currentContent = JSON.parse(JSON.stringify(draft)); applyContent(draft); status('Saved. Site content updated.', true); }
         else if (r.j && r.j.reason === 'not_configured') status('Penyimpanan belum aktif: token GitHub belum dipasang di Vercel (env GITHUB_TOKEN). Perubahan BELUM tersimpan.', false);
-        else if (r.j && r.j.reason === 'not_owner') status('Ditolak server: akun bukan pemilik atau sesi Google kedaluwarsa. Login ulang.', false);
+        else if (r.j && r.j.reason === 'not_owner' && !authRetried) {
+          authRetried = true; adminToken = null; idToken = null;
+          try { localStorage.removeItem('chipset-admin-token'); localStorage.removeItem('chipset-admin-idtoken'); } catch (e) {}
+          pendingSave = true; promptGoogle();
+        }
+        else if (r.j && r.j.reason === 'not_owner') status('Server belum menerima sesi admin. Perubahan belum tersimpan.', false);
         else status('Gagal simpan (' + ((r.j && r.j.reason) || r.s) + '). Perubahan belum tersimpan.', false);
       }).catch(function () { status('Gagal simpan: koneksi bermasalah. Perubahan belum tersimpan.', false); });
   }
