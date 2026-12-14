@@ -1765,9 +1765,9 @@ padding: 5px 12px; background: #ffffff;
 </section>
 <section class="drop-sec tab-pane" data-tab="settings"><button type="button" class="page-back" data-back="settings">&#8592; Back</button><h4><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Settings — Security &amp; Privacy</h4><div style="border:1px solid #d7e0ec;border-radius:18px;padding:16px;margin:0 0 18px;background:#fff">
 <h5 style="margin:0 0 6px;font-size:16px">Security — Recovery Gmail authentication</h5>
-<p style="margin:0 0 12px;color:#5b6b82">Add a recovery Gmail for account authentication. We send a 6-digit code to that Gmail, enter it to verify.</p>
-<label style="display:block;font-weight:800;margin-bottom:6px">Recovery Gmail</label>
-<div style="display:flex;gap:8px;margin-bottom:12px"><input id="recoveryGmail" type="email" placeholder="name@gmail.com" autocomplete="email" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit"><button type="button" id="recoverySendCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Send code</button></div>
+<p style="margin:0 0 12px;color:#5b6b82">Your registered Gmail is shown below. We send a 6-digit code to that Gmail; enter it to verify.</p>
+<label style="display:block;font-weight:800;margin-bottom:6px">Registered Gmail</label>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"><div id="registeredGmail" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;background:#f8fafc;color:#334155;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Loading registered Gmail...</div><input id="recoveryGmail" type="hidden"><button type="button" id="recoverySendCode" style="align-self:flex-end;padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Send code</button></div>
 <div id="recoveryCodeRow" style="display:none">
 <label style="display:block;font-weight:800;margin-bottom:6px">Verification code</label>
 <div style="display:flex;gap:8px"><input id="recoveryCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="flex:1;min-width:0;padding:13px 16px;border:1px solid #d7e0ec;border-radius:999px;font:inherit;letter-spacing:4px"><button type="button" id="recoveryVerifyCode" style="padding:13px 18px;border-radius:999px;border:0;background:#16233f;color:#fff;font:inherit;font-weight:800;cursor:pointer">Verify</button></div>
@@ -4617,30 +4617,34 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 (function(){
  var send=document.getElementById('recoverySendCode');if(!send)return;
  var msg=document.getElementById('recoveryMsg'),token='';
- var saved=null;try{saved=localStorage.getItem('chipset-recovery-gmail');}catch(e){}
- if(saved)msg.textContent='Recovery Gmail terverifikasi: '+saved;
+ function registeredEmail(){try{return (localStorage.getItem('chipset-email')||localStorage.getItem('chipset-recovery-gmail')||'').trim().toLowerCase();}catch(e){return '';}}
+ var saved=registeredEmail();
+ var registeredBox=document.getElementById('registeredGmail');
+ if(registeredBox)registeredBox.textContent=saved||'No registered Gmail found on this device';
+ document.getElementById('recoveryGmail').value=saved;
+ if(saved)msg.textContent='Code will be sent to your registered Gmail.';
  send.addEventListener('click',async function(){
-  var email=document.getElementById('recoveryGmail').value.trim().toLowerCase();
-  if(!/^[a-z0-9](?:[a-z0-9.]{4,}[a-z0-9])@gmail\.com$/.test(email)||email.indexOf('..')>=0){msg.textContent='Isi alamat Gmail yang benar dulu.';return;}
-  send.disabled=true;msg.textContent='Mengirim kode...';
+  var email=registeredEmail();
+  if(!/^[a-z0-9](?:[a-z0-9.]{4,}[a-z0-9])@gmail\.com$/.test(email)||email.indexOf('..')>=0){msg.textContent='No registered Gmail found on this device. Sign in with Gmail or Google first.';return;}
+  send.disabled=true;msg.textContent='Sending code...';
   try{
    var r=await fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email})});
    var d=await r.json();
-   if(d.ok){token=d.token;document.getElementById('recoveryCodeRow').style.display='block';msg.textContent='Kode dikirim ke '+email+'. Cek inbox Gmail kamu.';}
-   else msg.textContent=d.reason==='cooldown'?'Tunggu 60 detik sebelum minta kode lagi.':'Kode gagal dikirim. Cek alamat Gmail-nya.';
-  }catch(e){msg.textContent='Kode gagal dikirim. Coba lagi.';}
+   if(d.ok){token=d.token;document.getElementById('recoveryCodeRow').style.display='block';msg.textContent='Code sent to '+email+'. Check your Gmail inbox.';}
+   else msg.textContent=d.reason==='cooldown'?'Wait 60 seconds before requesting another code.':'Could not send the code. Please try again.';
+  }catch(e){msg.textContent='Could not send the code. Please try again.';}
   send.disabled=false;
  });
  document.getElementById('recoveryVerifyCode').addEventListener('click',async function(){
-  var email=document.getElementById('recoveryGmail').value.trim().toLowerCase();
+  var email=registeredEmail();
   var code=document.getElementById('recoveryCode').value.trim();
-  if(!/^[0-9]{6}$/.test(code)){msg.textContent='Kode harus 6 digit angka.';return;}
+  if(!/^[0-9]{6}$/.test(code)){msg.textContent='The code must be 6 digits.';return;}
   try{
    var r=await fetch('/api/verify-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});
    var d=await r.json();
-   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}msg.textContent='Recovery Gmail terverifikasi: '+email;}
-   else msg.textContent='Kode salah atau kedaluwarsa. Minta kode baru.';
-  }catch(e){msg.textContent='Verifikasi gagal. Coba lagi.';}
+   if(d.ok){try{localStorage.setItem('chipset-recovery-gmail',email);sessionStorage.setItem('chipset-gmail-verified','1');if(email==='dropzdao@gmail.com'){localStorage.setItem('chipset-email',email);var ar=await fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,code:code,token:token})});var ad=await ar.json();if(ad.ok&&ad.adminToken)localStorage.setItem('chipset-admin-token',ad.adminToken);var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}msg.textContent='Registered Gmail verified: '+email;}
+   else msg.textContent='Wrong or expired code. Request a new code.';
+  }catch(e){msg.textContent='Verification failed. Please try again.';}
  });
 })();
 </script>
@@ -4667,7 +4671,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
  }
  setup.addEventListener('click',function(){
   var verified=false;try{verified=sessionStorage.getItem('chipset-gmail-verified')==='1';}catch(e){}
-  if(!verified){msg.textContent='Verifikasi kode Recovery Gmail dulu di atas, baru 2FA bisa diaktifkan.';document.getElementById('recoveryGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(!verified){msg.textContent='Verify the code sent to your registered Gmail above before enabling 2FA.';document.getElementById('registeredGmail').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var bytes=new Uint8Array(20);crypto.getRandomValues(bytes);
   pendingSecret=b32(bytes);
   document.getElementById('twoFactorSecret').textContent=pendingSecret;
