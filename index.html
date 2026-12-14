@@ -1796,7 +1796,7 @@ padding: 5px 12px; background: #ffffff;
 </div>
 <p id="twoFactorMsg" style="margin:10px 0 0;color:#5b6b82"></p>
 </div>
-<p><strong>Your wallet keys stay on your device.</strong> If you create or import a Chipset Wallet, its seed phrase is encrypted with your password and stored only in this browser. It is never sent to our server and never visible to admins. The wallet locks itself after 5 minutes idle.</p>
+<p><strong>Your wallet keys stay on your device.</strong> If you create or import a Chipset Wallet, its seed phrase is encrypted with your password and stored only in this browser. It is never sent to our server and never visible to admins. After unlocking once, sending does not ask for your password again in this browser session.</p>
 <p><strong>Seed phrase safety.</strong> Never share your seed phrase, private key, password, or verification codes with anyone — including admins. Anyone asking is an impersonator. Keep your backup offline, on paper, somewhere only you can reach.</p>
 <p><strong>Before every transaction.</strong> Check the network, address, amount, gas fee, and mint price. Airdrop claims and NFT mints that ask you to send crypto to receive crypto are scams. Verify links in the official Telegram channel before connecting your wallet.</p>
 <p><strong>What this site stores.</strong> Your joined status and preferences in this browser, and your encrypted wallet if you made one. The join form collects only your Gmail address. Read the full <a href="#/privacy">Privacy Policy</a> and <a href="#/terms">Terms &amp; Conditions</a>.</p>
@@ -2413,6 +2413,8 @@ var state={
  unlocked:null, unlockTimer:null, netEdit:false, addCat:'trending', importMode:'seed',
  pendingCreate:null, quizIdx:[]
 };
+try{var __savedUnlock=JSON.parse(sessionStorage.getItem('bgw-unlocked')||'null');if(__savedUnlock&&state.accounts.some(function(a){return a.id===__savedUnlock.id&&a.type==='local';}))state.unlocked={id:__savedUnlock.id,wallet:new ethers.Wallet(__savedUnlock.privateKey)};}catch(e){}
+function rememberUnlock(acct,wallet){state.unlocked={id:acct.id,wallet:wallet};try{sessionStorage.setItem('bgw-unlocked',JSON.stringify({id:acct.id,privateKey:wallet.privateKey}));}catch(e){}}
 function allNets(){return BGW_NETS.concat(state.customNets);}
 function netById(id){return allNets().find(function(n){return n.id===id;});}
 function activeAccount(){return state.accounts.find(function(a){return a.id===state.activeId;})||state.accounts[0]||null;}
@@ -2569,10 +2571,10 @@ function decryptSecret(enc,pass){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(enc.iv)},key,unb64(enc.data));
  }).then(function(buf){return JSON.parse(new TextDecoder().decode(buf));});
 }
-function lockWallet(){state.unlocked=null;if(state.unlockTimer)clearTimeout(state.unlockTimer);renderHome();}
+function lockWallet(){state.unlocked=null;try{sessionStorage.removeItem('bgw-unlocked');}catch(e){}if(state.unlockTimer)clearTimeout(state.unlockTimer);renderHome();}
 function armAutoLock(){
  if(state.unlockTimer)clearTimeout(state.unlockTimer);
- state.unlockTimer=setTimeout(lockWallet,5*60*1000);
+ /* no auto-lock: sending does not ask for the password again in this session */
 }
 function renderAccounts(){
  var el=$('bgwAcctList');
@@ -2598,7 +2600,7 @@ function deleteAccount(id){
  function finish(){
   state.accounts=state.accounts.filter(function(x){return x.id!==id;});
   if(state.activeId===id)state.activeId=state.accounts.length?state.accounts[0].id:null;
-  if(state.unlocked&&state.unlocked.id===id)state.unlocked=null;
+  if(state.unlocked&&state.unlocked.id===id){state.unlocked=null;try{sessionStorage.removeItem('bgw-unlocked');}catch(e){}}
   saveAccounts();renderAccounts();refreshHome();
   $('bgwAcctMsg').textContent='Wallet removed from this device.';
  }
@@ -2623,7 +2625,7 @@ $('bgwUnlockGo').addEventListener('click',function(){
  $('bgwUnlockMsg').textContent='Unlocking…';
  decryptSecret(acct.enc,pass).then(function(secret){
   var wallet=secret.type==='mnemonic'?ethers.Wallet.fromPhrase(secret.phrase):new ethers.Wallet(secret.privateKey);
-  state.unlocked={id:acct.id,wallet:wallet};armAutoLock();
+  rememberUnlock(acct,wallet);
   $('bgwUnlockWrap').classList.remove('on');$('bgwUnlockPass').value='';
   renderHome();
   if(unlockResolve)unlockResolve(wallet);
@@ -2673,7 +2675,7 @@ $('bgwSeedConfirm').addEventListener('click',function(){
  var pc=state.pendingCreate;
  encryptSecret({type:'mnemonic',phrase:pc.phrase},pc.pass).then(function(enc){
   var acct={id:'a'+Date.now(),type:'local',name:pc.name,address:pc.address,enc:enc};
-  state.accounts.push(acct);state.activeId=acct.id;saveAccounts();
+  state.accounts.push(acct);state.activeId=acct.id;saveAccounts();rememberUnlock(acct,ethers.Wallet.fromPhrase(pc.phrase));
   state.pendingCreate=null;
   $('bgwCreatePass').value='';$('bgwCreatePass2').value='';
   showView('bgwHome');refreshHome();
@@ -2706,7 +2708,7 @@ $('bgwImportGo').addEventListener('click',function(){
  }catch(e){m.textContent='Invalid '+(state.importMode==='seed'?'seed phrase':'private key')+'. Check it and try again.';return;}
  encryptSecret(obj,pass).then(function(enc){
   var acct={id:'a'+Date.now(),type:'local',name:name,address:wallet.address,enc:enc};
-  state.accounts.push(acct);state.activeId=acct.id;saveAccounts();
+  state.accounts.push(acct);state.activeId=acct.id;saveAccounts();rememberUnlock(acct,wallet);
   $('bgwImportSecret').value='';$('bgwImportPass').value='';
   showView('bgwHome');refreshHome();
   $('bgwHomeMsg').textContent='Wallet imported: '+shortAddr(acct.address);
@@ -3033,7 +3035,7 @@ function updateSendInfo(){
  state.sendKey=t?t.key:null;
  var info='';
  if(acct&&acct.type==='watch')info='Watch-only address cannot send. Switch to a local or connected wallet in Wallets.';
- else if(t)info='Balance: '+fmtAmt(balOf(t))+' '+t.sym+' on '+(net?net.name:'')+'. '+(acct&&acct.type==='local'?'You will unlock with your password, then sign in this browser.':'You will confirm and sign in your connected wallet.');
+ else if(t)info='Balance: '+fmtAmt(balOf(t))+' '+t.sym+' on '+(net?net.name:'')+'. '+(acct&&acct.type==='local'?'You will sign in this browser without entering your password again.':'You will confirm and sign in your connected wallet.');
  $('bgwSendInfo').textContent=info;
  $('bgwSendGo').disabled=!!(acct&&acct.type==='watch');
 }
