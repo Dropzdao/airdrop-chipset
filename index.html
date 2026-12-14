@@ -2083,14 +2083,15 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       <div class="bgw-brand"><img id="bgwBrandLogo" alt="Airdrop Chipset"><span>Chipset<small>Wallet</small></span></div>
       <button type="button" class="bgw-iconbtn" id="bgwNetBtn" aria-label="Select network"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></button>
     </div>
-    <div class="bgw-balance"><div style="display:flex;gap:8px;align-items:stretch;margin-bottom:16px"><button type="button" class="bgw-acct" id="bgwAcctChip" style="flex:1;margin:0;min-height:52px;font-size:15px;min-width:0;overflow:hidden"></button><button type="button" id="bgwCopyAddr" aria-label="Copy address" style="flex:0 0 auto;min-height:52px;padding:0 16px;font-size:18px;border-radius:999px;border:1px solid #333;background:#000;color:#fff;font:inherit;font-weight:900;cursor:pointer">⧉</button></div><div class="lbl">Total value</div>
+    <div class="bgw-balance"><div style="display:flex;gap:8px;align-items:stretch;margin-bottom:16px"><button type="button" class="bgw-acct" id="bgwAcctChip" style="flex:1;margin:0;min-height:52px;font-size:15px;min-width:0;overflow:hidden"></button><button type="button" id="bgwCopyAddr" aria-label="Copy address" style="flex:0 0 auto;min-height:52px;padding:0 16px;font-size:18px;border-radius:999px;border:1px solid #333;background:#000;color:#fff;font:inherit;font-weight:900;cursor:pointer">⧉</button></div><div style="display:flex;align-items:center;gap:10px"><div class="lbl" style="flex:1">Total value</div><select id="bgwCurrency" aria-label="Currency" style="background:#242424;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:900;cursor:pointer"><option value="idr">Rp IDR</option><option value="usd">$ USD</option><option value="eur">€ EUR</option><option value="jpy">¥ JPY</option><option value="myr">RM MYR</option><option value="sgd">S$ SGD</option></select></div>
     <div class="bgw-total"><span id="bgwTotal">Rp0.00</span><button type="button" class="eye" id="bgwEye" aria-label="Hide balances"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="bgw-change" id="bgwTotalChange"></div>
     </div>
-    <div class="bgw-actions">
-      <button type="button" class="bgw-pill" id="bgwAddFunds"><span class="ic">↓</span>Add funds</button>
+    <div class="bgw-actions" style="grid-template-columns:repeat(4,1fr)">
+      <button type="button" class="bgw-pill" id="bgwAddFunds"><span class="ic">↓</span>Deposit</button>
       <button type="button" class="bgw-pill" id="bgwSendBtn"><span class="ic">↑</span>Send</button>
       <button type="button" class="bgw-pill" id="bgwTradeBtn"><span class="ic">⇄</span>Trade</button>
+      <button type="button" class="bgw-pill" id="bgwHistoryBtn"><span class="ic">↺</span>History</button>
     </div>
     <div id="bgwTokenList"></div>
     <div class="bgw-msg" id="bgwHomeMsg"></div>
@@ -2335,6 +2336,16 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   </div>
 </div>
 
+<!-- HISTORY SHEET -->
+<div class="bgw-sheet-wrap" id="bgwHistoryWrap" style="z-index:100000">
+  <div class="bgw-sheet" style="padding:16px;max-height:82vh;overflow:auto">
+    <div style="width:44px;height:5px;border-radius:99px;background:#444;margin:0 auto 14px"></div>
+    <h3 style="color:#fff;margin:0 4px 12px">Transaction history</h3>
+    <div id="bgwHistoryAll"></div>
+    <button type="button" class="bgw-primary" data-bgw-close="bgwHistoryWrap" style="margin-top:12px">Close</button>
+  </div>
+</div>
+
 <!-- WALLET MENU SHEET -->
 <div class="bgw-sheet-wrap" id="bgwWalletMenuWrap" style="z-index:100000">
   <div class="bgw-sheet" style="padding:14px">
@@ -2529,6 +2540,19 @@ function loadBalances(){
   }).catch(function(){list.forEach(function(t){state.balances[t.key]=0;});});
  }));
 }
+var fxRates={idr:1},displayCurrency=LS.get('bgw-currency','idr');
+function loadFx(){
+ return fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=idr,usd,eur,jpy,myr,sgd')
+ .then(function(r){return r.json();}).then(function(j){
+  var t=j.tether||{};if(t.idr){fxRates={idr:1,usd:t.usd/t.idr,eur:t.eur/t.idr,jpy:t.jpy/t.idr,myr:t.myr/t.idr,sgd:t.sgd/t.idr};}
+ }).catch(function(){});
+}
+function fmtCurrency(idrValue){
+ var cur=displayCurrency||'idr',rate=fxRates[cur]||1,v=idrValue*rate;
+ var symbols={idr:'Rp',usd:'$',eur:'€',jpy:'¥',myr:'RM',sgd:'S$'};
+ var decimals=cur==='jpy'?0:2;
+ return symbols[cur]+v.toLocaleString(cur==='idr'?'id-ID':'en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+}
 function loadPrices(){
  var ids={};
  tokenList().forEach(function(t){if(t.cg)ids[t.cg]=1;});ids['tether']=1;ids['usd-coin']=1;
@@ -2552,11 +2576,12 @@ function renderHome(){
  var total=0,totalChange=0;
  toks.forEach(function(t){var v=balOf(t)*priceOf(t);total+=v;totalChange+=v*changeOf(t)/100;});
  if(acct&&Object.keys(state.balances).length){acct.cachedTotal=total;saveAccounts();}
- $('bgwTotal').textContent=state.hideBal?'Rp••••••':fmtRp(total);
+ var curSel=$('bgwCurrency');if(curSel)curSel.value=displayCurrency;
+ $('bgwTotal').textContent=state.hideBal?'••••••':fmtCurrency(total);
  var chEl=$('bgwTotalChange');
  if(total>0&&!state.hideBal){
   var pct=totalChange/(total-totalChange)*100;
-  chEl.innerHTML='<span class="'+(totalChange>=0?'up':'down')+'">'+(totalChange>=0?'+':'−')+fmtRp(Math.abs(totalChange)).slice(2)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)</span>';
+  chEl.innerHTML=(displayCurrency!=='idr'&&!state.hideBal?'<span style="color:#8a8a8a">≈ '+fmtRp(total)+' · </span>':'')+'<span class="'+(totalChange>=0?'up':'down')+'">'+(totalChange>=0?'+':'−')+fmtCurrency(Math.abs(totalChange))+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%) 24h</span>';
  }else chEl.textContent=acct?'':'Create, import, connect, or watch an address to begin.';
  $('bgwTokenList').innerHTML=toks.length?toks.map(function(t){
   var net=netById(t.netId),price=priceOf(t),ch=changeOf(t),bal=balOf(t);
@@ -2572,9 +2597,21 @@ function renderHome(){
 }
 function refreshHome(){
  renderHome();
- return Promise.all([loadPrices(),loadBalances()]).then(renderHome);
+ return Promise.all([loadPrices(),loadBalances(),loadFx()]).then(renderHome);
 }
 
+$('bgwCurrency').addEventListener('change',function(){displayCurrency=this.value;LS.set('bgw-currency',displayCurrency);loadFx().then(renderHome);});
+$('bgwHistoryBtn').addEventListener('click',function(){
+ var acct=activeAccount();
+ var rows=state.history.filter(function(h){return acct&&h.from===acct.address;}).slice().reverse();
+ $('bgwHistoryAll').innerHTML=rows.length?rows.map(function(h){
+  var net=netById(h.netId);
+  var link=net&&net.explorer?'<a href="'+esc(net.explorer)+'/tx/'+esc(h.hash)+'" target="_blank" rel="noopener" style="color:#fff">View</a>':'';
+  var isSwap=h.kind==='swap';
+  return '<div class="bgw-hist-row"><span class="bgw-hist-ic">'+(isSwap?'⇄':'↑')+'</span><span style="flex:1;min-width:0"><b style="color:#fff">'+(isSwap?'Swap ':'Send ')+esc(h.sym)+'</b><br><small style="color:#a3a3a3">'+shortAddr(h.hash)+' · '+(h.status||'Submitted')+'</small></span><span style="text-align:right"><b style="color:#fff">-'+esc(h.amount)+' '+esc(h.sym)+'</b><br>'+link+'</span></div>';
+ }).join(''):'<p style="color:#a3a3a3;font-size:13px">No transactions sent from this site yet. Full history lives in your wallet / block explorer.</p>';
+ $('bgwHistoryWrap').classList.add('on');
+});
 $('bgwCopyAddr').addEventListener('click',function(){
  var acct=activeAccount();if(!acct)return;
  var btn=this;
