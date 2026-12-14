@@ -126,6 +126,8 @@
         });
       }
     }
+    if (c.pageTitle) document.title = c.pageTitle;
+    if (c.pageHeading) { var h1 = document.querySelector('.hero h1'); if (h1) h1.textContent = c.pageHeading; }
     var theme = ['light','dark','navy','mono'].includes(c.theme) ? c.theme : 'light';
     document.body.dataset.siteTheme = theme;
     var themeStyle = document.getElementById('siteThemeStyle');
@@ -326,7 +328,7 @@
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
       .concat([{ key: 'support', label: 'Support contact' }])
       .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'admins', label: 'Add admin' }] : [])
-      .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'theme', label: 'Edit theme' }, { key: 'announcement', label: 'Announcement' }])
+      .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'theme', label: 'Edit theme' }, { key: 'pageTitle', label: 'Edit page title' }, { key: 'announcement', label: 'Announcement' }])
       .concat(isOwnerAdmin() ? [{ key: 'menuColumns', label: 'Menu columns' }] : []);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
@@ -407,6 +409,17 @@
         themes.map(function (t) { return '<button type="button" data-theme="' + t[0] + '" style="border:2px solid ' + (draft.theme === t[0] ? '#16233f' : '#e2e8f2') + ';border-radius:16px;padding:14px;background:#fff;font-weight:900;text-align:left;cursor:pointer"><span style="display:block;height:42px;border-radius:12px;background:' + t[2] + ';margin-bottom:9px"></span>' + t[1] + '</button>'; }).join('') + '</div></div>');
       tw.querySelectorAll('[data-theme]').forEach(function (b) { b.onclick = function () { draft.theme = b.dataset.theme; renderEditor(); status('Theme selected. Press Save changes to publish it.', true); }; });
       list.appendChild(tw);
+      return;
+    }
+    if (activeTab === 'pageTitle') {
+      if (!draft.pageTitle) draft.pageTitle = document.title;
+      if (!draft.pageHeading) draft.pageHeading = 'Building the Future of Airdrop Hunting';
+      var pw = el('<div class="adm-item"><h3 style="margin:0 0 6px">Edit page title</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Edit here, then press Save changes.</p>' +
+        '<label>Browser tab title</label><input type="text" id="admPageTitle" value="' + esc(draft.pageTitle) + '">' +
+        '<label>Main page heading</label><input type="text" id="admPageHeading" value="' + esc(draft.pageHeading) + '"></div>');
+      pw.querySelector('#admPageTitle').oninput = function (e) { draft.pageTitle = e.target.value; };
+      pw.querySelector('#admPageHeading').oninput = function (e) { draft.pageHeading = e.target.value; };
+      list.appendChild(pw);
       return;
     }
     if (activeTab === 'announcement') {

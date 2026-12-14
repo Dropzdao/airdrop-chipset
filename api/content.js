@@ -95,6 +95,8 @@ function cleanContent(c) {
     version: 1,
     admins: admins.slice(0, 5),
     theme: ['light','dark','navy','mono'].includes(c.theme) ? c.theme : 'light',
+    pageTitle: cleanStr(c.pageTitle, 120),
+    pageHeading: cleanStr(c.pageHeading, 160),
     announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
     links,
     support,
