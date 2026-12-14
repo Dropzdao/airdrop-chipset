@@ -3,6 +3,9 @@
  "admins": [
   "dropzdao@gmail.com"
  ],
+ "theme": "navy",
+ "pageTitle": "",
+ "pageHeading": "",
  "announcement": {
   "text": "",
   "url": "",
@@ -12,7 +15,7 @@
   "telegramChannel": "https://t.me/airdropchipset",
   "telegramGroup": "",
   "x": "https://x.com/dzao_web3",
-  "discord": "https://discord.com/users/1198062882441658508",
+  "discord": "",
   "github": "https://github.com/Dropzdao"
  },
  "support": [
@@ -49,8 +52,17 @@
    "visible": true
   }
  ],
+ "menuColumns": [],
  "sections": {
   "december": [
+   {
+    "id": "genlayer",
+    "name": "GenLayer",
+    "url": "https://portal.genlayer.foundation/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
    {
     "id": "ammora-season-2",
     "name": "Ammora — Season 2",
@@ -392,7 +404,7 @@
    {
     "id": "make-fun",
     "name": "make.fun",
-    "url": "https://make.fun",
+    "url": "https://make.fun/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -400,7 +412,7 @@
    {
     "id": "hackenproof",
     "name": "HackenProof",
-    "url": "https://hackenproof.com",
+    "url": "https://hackenproof.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -416,7 +428,7 @@
    {
     "id": "immunefi",
     "name": "Immunefi",
-    "url": "https://immunefi.com",
+    "url": "https://immunefi.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -424,7 +436,7 @@
    {
     "id": "cantina",
     "name": "Cantina",
-    "url": "https://www.cantina.security",
+    "url": "https://www.cantina.security/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -432,7 +444,7 @@
    {
     "id": "sherlock",
     "name": "Sherlock",
-    "url": "https://sherlock.xyz",
+    "url": "https://sherlock.xyz/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -440,7 +452,7 @@
    {
     "id": "hackerone",
     "name": "HackerOne",
-    "url": "https://www.hackerone.com",
+    "url": "https://www.hackerone.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -448,7 +460,7 @@
    {
     "id": "bugcrowd",
     "name": "Bugcrowd",
-    "url": "https://www.bugcrowd.com",
+    "url": "https://www.bugcrowd.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -456,7 +468,7 @@
    {
     "id": "guardian",
     "name": "Guardian",
-    "url": "https://guardian.security",
+    "url": "https://guardian.security/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -464,7 +476,7 @@
    {
     "id": "intigriti",
     "name": "Intigriti",
-    "url": "https://www.intigriti.com",
+    "url": "https://www.intigriti.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -472,7 +484,7 @@
    {
     "id": "yeswehack",
     "name": "YesWeHack",
-    "url": "https://www.yeswehack.com",
+    "url": "https://www.yeswehack.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -480,7 +492,7 @@
    {
     "id": "remedy",
     "name": "Remedy",
-    "url": "https://r.xyz",
+    "url": "https://r.xyz/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -488,7 +500,7 @@
    {
     "id": "taskmarket",
     "name": "Taskmarket",
-    "url": "https://taskmarket.dev",
+    "url": "https://taskmarket.dev/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -496,7 +508,7 @@
    {
     "id": "moltjobs",
     "name": "MoltJobs",
-    "url": "https://moltjobs.io",
+    "url": "https://moltjobs.io/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -504,7 +516,7 @@
    {
     "id": "near-ai-agent-market",
     "name": "NEAR AI Agent Market",
-    "url": "https://market.near.ai",
+    "url": "https://market.near.ai/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -512,7 +524,7 @@
    {
     "id": "frantic",
     "name": "Frantic",
-    "url": "https://gofrantic.com",
+    "url": "https://gofrantic.com/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -520,7 +532,7 @@
    {
     "id": "dialectica",
     "name": "Dialectica",
-    "url": "https://dialectica.xyz",
+    "url": "https://dialectica.xyz/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -528,7 +540,7 @@
    {
     "id": "genlayer-portal",
     "name": "GenLayer Portal",
-    "url": "https://portal.genlayer.foundation",
+    "url": "https://portal.genlayer.foundation/",
     "logo": "",
     "meta": "",
     "visible": true
@@ -843,6 +855,14 @@
   ],
   "faucets": [
    {
+    "id": "abstract-testnet",
+    "name": "Abstract Testnet",
+    "url": "https://faucets.chain.link/abstract-testnet",
+    "logo": "",
+    "meta": "Chain ID 11124 · test ETH · Chainlink faucet",
+    "visible": true
+   },
+   {
     "id": "aptos-testnet",
     "name": "Aptos Testnet",
     "url": "https://aptos.dev/network/faucet",
@@ -941,7 +961,7 @@
    {
     "id": "giwa-sepolia",
     "name": "GIWA Sepolia",
-    "url": "https://faucet.giwa.io",
+    "url": "https://faucet.giwa.io/",
     "logo": "",
     "meta": "Chain ID 91342 · 0.005 test ETH / 24h",
     "visible": true
@@ -997,7 +1017,7 @@
    {
     "id": "monad-testnet",
     "name": "Monad Testnet",
-    "url": "https://testnet.monad.xyz",
+    "url": "https://testnet.monad.xyz/",
     "logo": "",
     "meta": "Chain ID 10143 · test MON / 24h",
     "visible": true
@@ -1053,7 +1073,7 @@
    {
     "id": "solana-devnet",
     "name": "Solana Devnet",
-    "url": "https://faucet.solana.com",
+    "url": "https://faucet.solana.com/",
     "logo": "",
     "meta": "2 requests / 8h, more with GitHub",
     "visible": true
@@ -1069,7 +1089,7 @@
    {
     "id": "sui-testnet",
     "name": "Sui Testnet",
-    "url": "https://faucet.sui.io",
+    "url": "https://faucet.sui.io/",
     "logo": "",
     "meta": "free test SUI · proof-of-work faucet",
     "visible": true
