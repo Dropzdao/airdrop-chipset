@@ -281,7 +281,7 @@
     if (save) save.onclick = saveContent;
   }
   function saveContent() {
-    if (!idToken && !adminToken) { status('Admin session expired. Log in again with Google on the main page.', false); return; }
+    try{adminToken=localStorage.getItem('chipset-admin-token')||adminToken;idToken=localStorage.getItem('chipset-admin-idtoken')||idToken;}catch(e){}if (!idToken && !adminToken) { status('Admin session expired. Log in again with Google on the main page.', false); return; }
     status('Saving...', true);
     fetch('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: idToken, adminToken: adminToken, content: draft }) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
