@@ -317,7 +317,7 @@
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
       .concat([{ key: 'support', label: 'Support contact' }])
       .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'admins', label: 'Add admin' }] : [])
-      .concat([{ key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
+      .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
@@ -353,6 +353,37 @@
         draft.admins.push(v); renderEditor(); status('Admin added. Press Save changes to activate.', true);
       };
       list.appendChild(wrap);
+      return;
+    }
+    if (activeTab === 'bannerVideo') {
+      var bv = el('<div class="adm-item"><h3 style="margin:0 0 6px">Banner video</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Admin can change the opening banner video on the home page. Upload a video, preview it, then Save changes.</p>' +
+        '<video id="admBannerPreview" src="opening.mp4" controls muted loop playsinline style="width:100%;border-radius:14px;background:#111;margin-top:14px"></video>' +
+        '<label style="display:block;margin-top:12px"><span style="display:block;text-align:center;border-radius:14px;padding:14px;background:#16233f;color:#fff;font-weight:800;cursor:pointer">Upload video</span><input type="file" id="admBannerFile" accept="video/mp4,video/webm" style="display:none"></label>' +
+        '<p style="color:#5b6b82;font-size:13px">MP4 / WebM, maximum 10 MB.</p><p id="admBannerName" style="font-size:13px;color:#43536e"></p></div>');
+      var chosen = null;
+      bv.querySelector('#admBannerFile').onchange = function (e) {
+        chosen = e.target.files[0] || null;
+        if (!chosen) return;
+        if (chosen.size > 10 * 1024 * 1024) { status('Video is larger than 10 MB.', false); chosen = null; return; }
+        bv.querySelector('#admBannerPreview').src = URL.createObjectURL(chosen);
+        bv.querySelector('#admBannerName').textContent = chosen.name;
+        status('Video ready. Press Save changes to publish it.', true);
+      };
+      list.appendChild(bv);
+      var saveBtn = document.getElementById('admSave');
+      if (saveBtn) saveBtn.onclick = function () {
+        if (!chosen) { status('Choose a video first.', false); return; }
+        status('Uploading banner video...', true);
+        var reader = new FileReader();
+        reader.onload = function () {
+          var data = String(reader.result).split(',')[1] || '';
+          fetch('/api/banner-video', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ adminToken: adminToken, type: chosen.type, dataBase64: data }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { status(j.ok ? 'Banner video saved. It will appear on the home page after deploy.' : 'Upload failed (' + (j.reason || 'error') + ').', !!j.ok); })
+            .catch(function () { status('Upload failed: connection problem.', false); });
+        };
+        reader.readAsDataURL(chosen);
+      };
       return;
     }
     if (activeTab === 'announcement') {
