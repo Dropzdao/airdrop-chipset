@@ -94,6 +94,7 @@ function cleanContent(c) {
   return {
     version: 1,
     admins: admins.slice(0, 5),
+    theme: ['light','dark','navy','mono'].includes(c.theme) ? c.theme : 'light',
     announcement: { text: cleanStr(c.announcement?.text, 300), url: annUrl, visible: c.announcement?.visible === true },
     links,
     support,
@@ -149,6 +150,7 @@ export default async function handler(req, res) {
   if (content && actorEmail !== OWNER_EMAIL) {
     content.admins = existingAdmins.slice(0, 5);
     if (existing.content?.links) content.links = existing.content.links;
+    content.menuColumns = Array.isArray(existing.content?.menuColumns) ? existing.content.menuColumns : [];
   }
   if (!content) return res.status(400).json({ ok: false, reason: 'invalid_content' });
   const token = process.env.GITHUB_TOKEN;

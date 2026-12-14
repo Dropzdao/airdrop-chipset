@@ -111,6 +111,7 @@
       var mc = document.getElementById('menuColumns');
       if (mc) {
         mc.innerHTML = c.menuColumns.filter(function (i) { return i.visible !== false && i.name; }).map(function (i) {
+          if (!i.url && !i.meta) return '<div style="padding:10px 4px 2px;font-weight:900;color:#16233f">' + esc(i.name) + '</div>';
           return '<button type="button" data-menucol="' + esc(i.id || slug(i.name)) + '" style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:78px;margin:0;padding:15px 17px;border:1px solid #dfe8f5;border-radius:20px;background:#ffffff;color:#16233f;font:inherit;font-size:17px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 5px 18px rgba(22,35,63,.05)"><span>' + esc(i.name) + '</span><span aria-hidden="true" style="font-size:26px;color:#94a3b8">›</span></button>';
         }).join('');
         mc.querySelectorAll('[data-menucol]').forEach(function (b) {
@@ -125,6 +126,14 @@
         });
       }
     }
+    var theme = ['light','dark','navy','mono'].includes(c.theme) ? c.theme : 'light';
+    document.body.dataset.siteTheme = theme;
+    var themeStyle = document.getElementById('siteThemeStyle');
+    if (!themeStyle) { themeStyle = document.createElement('style'); themeStyle.id = 'siteThemeStyle'; document.head.appendChild(themeStyle); }
+    themeStyle.textContent =
+      theme === 'dark' ? 'body{background:#0b1220!important;color:#e5edf8}.hero,.drop-sec,.detail-card{background:#111827!important;color:#e5edf8!important}' :
+      theme === 'navy' ? 'body{background:#0f1f3d!important}.hero{background:linear-gradient(135deg,#16233f,#2563eb)!important;color:#fff!important}.hero h1,.hero p{color:#fff!important}' :
+      theme === 'mono' ? 'body{background:#111!important}.hero{background:#000!important;color:#fff!important}.hero h1,.hero p{color:#fff!important}' : '';
     var ann = c.announcement;
     var bar = document.getElementById('siteAnnouncement');
     if (ann && ann.visible && ann.text) {
@@ -313,11 +322,12 @@
   function renderEditor() {
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
-    if ((activeTab === 'links' || activeTab === 'admins') && !isOwnerAdmin()) activeTab = 'december';
+    if ((activeTab === 'links' || activeTab === 'admins' || activeTab === 'menuColumns') && !isOwnerAdmin()) activeTab = 'december';
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
       .concat([{ key: 'support', label: 'Support contact' }])
       .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'admins', label: 'Add admin' }] : [])
-      .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
+      .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'theme', label: 'Edit theme' }, { key: 'announcement', label: 'Announcement' }])
+      .concat(isOwnerAdmin() ? [{ key: 'menuColumns', label: 'Menu columns' }] : []);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
@@ -388,6 +398,15 @@
         };
         reader.readAsDataURL(chosen);
       };
+      return;
+    }
+    if (activeTab === 'theme') {
+      if (!draft.theme) draft.theme = 'light';
+      var themes = [['light','Light','linear-gradient(135deg,#fff,#dbeafe)'],['dark','Dark','linear-gradient(135deg,#111,#334155)'],['navy','Navy','linear-gradient(135deg,#16233f,#2563eb)'],['mono','Black & white','linear-gradient(135deg,#000,#737373)']];
+      var tw = el('<div class="adm-item"><h3 style="margin:0 0 6px">Edit theme</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Choose the home page theme. It appears on the main site page for all visitors.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">' +
+        themes.map(function (t) { return '<button type="button" data-theme="' + t[0] + '" style="border:2px solid ' + (draft.theme === t[0] ? '#16233f' : '#e2e8f2') + ';border-radius:16px;padding:14px;background:#fff;font-weight:900;text-align:left;cursor:pointer"><span style="display:block;height:42px;border-radius:12px;background:' + t[2] + ';margin-bottom:9px"></span>' + t[1] + '</button>'; }).join('') + '</div></div>');
+      tw.querySelectorAll('[data-theme]').forEach(function (b) { b.onclick = function () { draft.theme = b.dataset.theme; renderEditor(); status('Theme selected. Press Save changes to publish it.', true); }; });
+      list.appendChild(tw);
       return;
     }
     if (activeTab === 'announcement') {
