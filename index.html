@@ -2540,7 +2540,7 @@ function loadBalances(){
   }).catch(function(){list.forEach(function(t){state.balances[t.key]=0;});});
  }));
 }
-var fxRates={idr:1},displayCurrency=LS.get('bgw-currency','idr');
+var fxRates={idr:1},displayCurrency='idr';LS.set('bgw-currency','idr');
 function loadFx(){
  return fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=idr,usd,eur,jpy,myr,sgd')
  .then(function(r){return r.json();}).then(function(j){
@@ -2584,11 +2584,11 @@ function renderHome(){
  }else chEl.textContent=acct?'':'Create, import, connect, or watch an address to begin.';
  $('bgwTokenList').innerHTML=toks.length?toks.map(function(t){
   var net=netById(t.netId),price=priceOf(t),ch=changeOf(t),bal=balOf(t);
-  var sub=price?fmtRp(price)+' <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':esc(net?net.name:'');
+  var sub=price?fmtRp(price).replace(/^Rp\s?/,'')+' <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':esc(net?net.name:'');
   return '<button type="button" class="bgw-row" data-token="'+esc(t.key)+'">'
    +'<span class="bgw-logo"><img onerror="this.style.opacity=0" class="main'+((t.native||t.custom)&&net&&net.lightLogo?' lighttile':'')+'" src="'+esc(t.logo)+'" alt="'+esc(t.sym)+' logo" loading="lazy"><img onerror="this.style.opacity=0" class="net'+(net&&net.lightLogo?' lighttile':'')+'" src="'+esc(net?net.logo:'')+'" alt="" loading="lazy"></span>'
    +'<span class="mid"><span class="sym">'+esc(t.sym)+'</span><div class="sub">'+sub+'</div></span>'
-   +'<span class="right"><span class="val">'+(state.hideBal?'••••':fmtRp(bal*price))+'</span><div class="amt">'+(state.hideBal?'••••':fmtAmt(bal))+'</div></span></button>';
+   +'<span class="right"><span class="val">'+(state.hideBal?'••••':fmtRp(bal*price).replace(/^Rp\s?/,''))+'</span><div class="amt">'+(state.hideBal?'••••':fmtAmt(bal))+'</div></span></button>';
  }).join(''):'<div class="bgw-empty">No tokens here yet.<br>Add a network or unhide tokens in Manage tokens.</div>';
  document.querySelectorAll('#bgwTokenList [data-token]').forEach(function(b){
   b.addEventListener('click',function(){openDetail(b.dataset.token);});
