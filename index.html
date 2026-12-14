@@ -2580,7 +2580,7 @@ function renderHome(){
  var chEl=$('bgwTotalChange');
  if(total>0&&!state.hideBal){
   var pct=totalChange/(total-totalChange)*100;
-  chEl.innerHTML=(displayCurrency!=='idr'&&!state.hideBal?'<span style="color:#8a8a8a">≈ '+fmtRp(total)+' · </span>':'')+'<span class="'+(totalChange>=0?'up':'down')+'">'+(totalChange>=0?'+':'−')+fmtCurrency(Math.abs(totalChange))+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%) 24h</span>';
+  chEl.innerHTML='<span class="'+(totalChange>=0?'up':'down')+'">'+(totalChange>=0?'+':'−')+fmtCurrency(Math.abs(totalChange)).replace(/^(Rp|\$|€|¥|RM|S\$)\s?/,'')+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%) 24h</span>';
  }else chEl.textContent=acct?'':'Create, import, connect, or watch an address to begin.';
  $('bgwTokenList').innerHTML=toks.length?toks.map(function(t){
   var net=netById(t.netId),price=priceOf(t),ch=changeOf(t),bal=balOf(t);
