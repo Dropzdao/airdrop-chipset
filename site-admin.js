@@ -160,7 +160,7 @@
   }).catch(function () { /* fallback: static HTML stays */ });
 
   /* ================= ADMIN PANEL ================= */
-  var idToken = null, adminToken = null;try{adminToken=localStorage.getItem('chipset-admin-token')||null;}catch(e){} draft = null, activeTab = 'december';
+  var idToken = null, adminToken = null, draft = null, activeTab = 'december';try{adminToken=localStorage.getItem('chipset-admin-token')||null;}catch(e){}
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
