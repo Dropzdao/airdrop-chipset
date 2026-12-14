@@ -193,6 +193,14 @@
   function ownerKnown() {
     try { return localStorage.getItem('chipset-email') === OWNER || localStorage.getItem('chipset-recovery-gmail') === OWNER; } catch (e) { return false; }
   }
+  function isOwnerAdmin() {
+    if (ownerKnown()) return true;
+    try {
+      if (!adminToken) return false;
+      var d = JSON.parse(atob(adminToken.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
+      return d.admin === true && String(d.email || '').toLowerCase() === OWNER;
+    } catch (e) { return false; }
+  }
   function showEditor() {
     var body = document.getElementById('admBody'), bar = document.getElementById('admSaveBar');
     if (body) body.style.display = '';
@@ -293,8 +301,11 @@
   function renderEditor() {
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
+    if (activeTab === 'links' && !isOwnerAdmin()) activeTab = 'december';
     var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
-      .concat([{ key: 'support', label: 'Support contact' }, { key: 'links', label: 'Community links' }, { key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
+      .concat([{ key: 'support', label: 'Support contact' }])
+      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }] : [])
+      .concat([{ key: 'announcement', label: 'Announcement' }, { key: 'menuColumns', label: 'Menu columns' }]);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
