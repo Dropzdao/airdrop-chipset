@@ -183,8 +183,8 @@
     renderEditor();
     var codeToken='';
     panel.querySelector('#admSendCode').onclick=function(){status('Sending code...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('A code is sent to the owner Gmail.',true);}else status('Could not send the code.',false);}).catch(function(){status('Could not send the code.',false);});};
-    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('Admin session active. Save changes is ready.',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Wrong or expired code.',false);}).catch(function(){status('Verification failed.',false);});};
-    if(ownerKnown()||adminToken||idToken){showEditor();}if(adminToken){status('Admin session active. Save changes is ready.',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}loadGis();
+    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Wrong or expired code.',false);}).catch(function(){status('Verification failed.',false);});};
+    if(ownerKnown()||adminToken||idToken){showEditor();}if(adminToken){status('',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}loadGis();
   }
   function status(msg, ok) {
     var s = document.getElementById('admStatus');
@@ -219,7 +219,7 @@
     try { localStorage.setItem('chipset-email', OWNER); localStorage.setItem('chipset-admin-idtoken', idToken); } catch (e) {}
     exchangeCredential(idToken).then(function (ok) {
       if (!ok) { status('The admin session could not be activated from this Google account.', false); pendingSave = false; return; }
-      status('Admin session active. Save changes is ready.', true);
+      status('', true);
       if (pendingSave) { pendingSave = false; saveContent(); }
     });
   }
@@ -250,7 +250,7 @@
       if (adminToken) return;
       if (idToken) {
         exchangeCredential(idToken).then(function (ok) {
-          if (ok) { status('Admin session active. Save changes is ready.', true); if (pendingSave) { pendingSave = false; saveContent(); } }
+          if (ok) { status('', true); if (pendingSave) { pendingSave = false; saveContent(); } }
           else if (ownerKnown()) promptGoogle();
         });
       } else if (ownerKnown()) promptGoogle();
