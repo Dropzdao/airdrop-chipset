@@ -194,7 +194,7 @@
   function loadGis() {
     var start = function () {
       if (!window.google || !window.google.accounts) { status('Script Google gagal dimuat. Cek koneksi lalu refresh.', false); return; }
-      window.google.accounts.id.initialize({ client_id: CLIENT_ID, callback: function (resp) {
+      window.google.accounts.id.initialize({ ux_mode: 'redirect', login_uri: 'https://airdrop-chipset.vercel.app/', client_id: CLIENT_ID, callback: function (resp) {
         idToken = resp.credential;
         try {
           var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));

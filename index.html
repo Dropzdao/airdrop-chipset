@@ -3871,7 +3871,7 @@ document.addEventListener('click',function(e){
         }
         function initGoogleSignIn() {
           if (!GOOGLE_CLIENT_ID || !window.google || !window.google.accounts) return;
-          window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential, itp_support: true });
+          window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential, itp_support: true, ux_mode: 'redirect', login_uri: 'https://airdrop-chipset.vercel.app/' });
           renderGoogleButton();
           var resizeTimer = null;
           window.addEventListener('resize', function () {
