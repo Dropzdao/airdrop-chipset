@@ -259,7 +259,8 @@
     status('Activating the admin session from the signed-in account...', true);
     window.google.accounts.id.prompt(function (n) {
       if (n.isNotDisplayed() || n.isSkippedMoment()) {
-        status('Google has not shown the admin account yet. Tap Save changes once more.', false);
+        var nonce = Math.random().toString(36).slice(2) + Date.now();
+        location.href = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + encodeURIComponent(CLIENT_ID) + '&redirect_uri=' + encodeURIComponent('https://airdrop-chipset.vercel.app/') + '&response_type=id_token&scope=' + encodeURIComponent('openid email') + '&nonce=' + encodeURIComponent(nonce);
       }
     });
   }

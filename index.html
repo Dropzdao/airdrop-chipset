@@ -4206,26 +4206,9 @@ document.addEventListener('click',function(e){
           }
           updateSubmitState();
         }
-        function renderGoogleButton() {
-          if (!window.google || !window.google.accounts || !googleBtnReal || !googleWrap) return;
-          googleBtnReal.innerHTML = '';
-          window.google.accounts.id.renderButton(googleBtnReal, {
-            type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
-            text: 'signin_with', logo_alignment: 'center',
-            width: Math.max(200, Math.min(400, googleWrap.clientWidth || 320)),
-            click_listener: function () { setGoogleStatus('Opening Google sign-in...', true); }
-          });
-          googleRendered = true;
-        }
         function initGoogleSignIn() {
           if (!GOOGLE_CLIENT_ID || !window.google || !window.google.accounts) return;
           window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential, itp_support: true, ux_mode: 'redirect', login_uri: 'https://airdrop-chipset.vercel.app/api/google-callback' });
-          renderGoogleButton();
-          var resizeTimer = null;
-          window.addEventListener('resize', function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(renderGoogleButton, 250);
-          });
         }
         if (GOOGLE_CLIENT_ID) {
           var gsi = document.createElement('script');
