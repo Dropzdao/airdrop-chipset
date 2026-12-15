@@ -1844,7 +1844,7 @@ items.forEach(function(it){
  b.style.cssText='display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e5edf7;border-radius:16px;padding:16px;cursor:pointer';
  var src=document.querySelector('[data-bottom="'+it[0]+'"] svg');var logo=src?src.outerHTML:'';b.setAttribute('aria-label',it[1]);b.innerHTML='<span style="width:44px;height:44px;border-radius:12px;background:#eef3fa;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none">'+logo+'</span><span style="color:#94a3b8;font-size:20px;margin-left:auto">›</span>';
  b.addEventListener('click',function(){var t=document.querySelector('[data-bottom="'+it[0]+'"]');if(t)t.click();});
- var lg=b.querySelector('svg');if(lg){lg.setAttribute('width','24');lg.setAttribute('height','24');}box.appendChild(b);
+ var lg=b.querySelector('svg');if(lg){lg.setAttribute('width','24');lg.setAttribute('height','24');lg.style.width='24px';lg.style.height='24px';lg.style.color='#334155';}box.appendChild(b);
 });
 })();
 </script>
@@ -5138,8 +5138,5 @@ if(btn){
  });
 })();
 </script>
-<script>try{if((localStorage.getItem('chipset-email')==='dropzdao@gmail.com'||localStorage.getItem('chipset-recovery-gmail')==='dropzdao@gmail.com')){var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}</script></body>
+<script>try{if((localStorage.getItem('chipset-email')==='dropzdao@gmail.com'||localStorage.getItem('chipset-recovery-gmail')==='dropzdao@gmail.com')){var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}</script><style>#bottomNav{display:none!important}</style></body>
 </html>
-
-<!-- wallet -->
-</style><style>#bottomNav{display:none!important}</style>
