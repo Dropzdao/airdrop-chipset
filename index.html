@@ -3704,7 +3704,7 @@ function render(kind){
  fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids).then(function(r){return r.json();}).then(function(m){
   rows.forEach(function(d,i){var c=m.find(function(x){return x.id===d[2];});var el=document.getElementById('expPrice'+i);if(!c||!el)return;
    var ch=c.price_change_percentage_24h||0;
-   var lg=document.getElementById('expLogo'+i);if(lg&&c.image)lg.src=c.image;el.innerHTML='$'+Number(c.current_price).toLocaleString('en-US',{maximumFractionDigits:4})+'<br><span class="exp-chg" style="color:'+(ch>=0?'#0891b2':'#e11d48')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>';});
+   var lg=document.getElementById('expLogo'+i);if(lg&&c.image)lg.src=c.image;var vl=document.getElementById('expVol'+i);if(vl&&c.total_volume)vl.textContent='Vol $'+Number(c.total_volume).toLocaleString('en-US',{maximumFractionDigits:0});el.innerHTML='$'+Number(c.current_price).toLocaleString('en-US',{maximumFractionDigits:4})+'<br><span class="exp-chg" style="color:'+(ch>=0?'#0891b2':'#e11d48')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>';});
  }).catch(function(){});
 }
 document.querySelectorAll('.exp-tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.exp-tab').forEach(function(x){x.classList.remove('on');});b.classList.add('on');render(b.dataset.exp);});});
