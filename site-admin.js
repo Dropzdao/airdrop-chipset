@@ -217,7 +217,6 @@
     try { return localStorage.getItem('chipset-email') === OWNER || localStorage.getItem('chipset-recovery-gmail') === OWNER; } catch (e) { return false; }
   }
   function isOwnerAdmin() {
-    if (ownerKnown()) return true;
     try {
       if (!adminToken) return false;
       var d = JSON.parse(atob(adminToken.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
