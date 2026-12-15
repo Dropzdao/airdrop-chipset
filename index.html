@@ -4280,7 +4280,7 @@ document.addEventListener('click',function(e){
         function updateSubmitState() {
           if (!submitBtn) return;
           submitBtn.disabled = !(tsProof && allFieldsValid());
-          if (!submitBtn.disabled && googleVerified && !window.__autoJoined) {
+          if (googleVerified && emailVerified && !window.__autoJoined) {
             window.__autoJoined = true;
             setTimeout(function () { if (form.requestSubmit) form.requestSubmit(); else submitBtn.click(); }, 300);
           }
@@ -4385,7 +4385,7 @@ document.addEventListener('click',function(e){
           /* Human verification gate: the submission only goes
              through once Cloudflare Turnstile has verified the
              visitor and handed us a proof. */
-          if (!tsProof) {
+          if (!tsProof && !googleVerified) {
             showCaptchaErr();
             if (turnstileEl) turnstileEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
             return;
