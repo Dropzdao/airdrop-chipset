@@ -3712,7 +3712,7 @@ render('token');
 var oldChains=[];document.addEventListener('DOMContentLoaded',function(){oldChains=[];
 document.querySelectorAll('#chainList .chain-link').forEach(function(a){var img=a.querySelector('img');var name=(a.getAttribute('aria-label')||'').replace(' explorer — view onchain transactions (opens in a new tab)','');var dup=['Ethereum','Solana','BNB Chain','Bitcoin','Cardano','Dogecoin','Avalanche','XRP','Hyperliquid','Chainlink','1inch'];if(name&&dup.indexOf(name)<0)oldChains.push([name,img?img.src:'',a.href]);});
 var baseRender=render;
-render=function(kind){baseRender(kind);if(kind==='token'){list.innerHTML+=oldChains.map(function(d,i){return '<a class="exp-row" href="'+d[2]+'" target="_blank" rel="noopener"><span class="exp-rank">'+(12+i)+'</span><img src="'+d[1]+'" alt=""><span><span class="exp-name">'+d[0]+'</span></span></a>';}).join('');}};
+render=function(kind){baseRender(kind);if(kind==='token'){list.innerHTML+=oldChains.map(function(d,i){return '<a class="exp-row" href="'+d[2]+'" target="_blank" rel="noopener"><span class="exp-rank">'+(11+i)+'</span><img src="'+d[1]+'" alt=""><span><span class="exp-name">'+d[0]+'</span></span></a>';}).join('');}};
 render('token');});
 })();
 </script>
