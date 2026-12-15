@@ -1886,14 +1886,14 @@ try{var m=await (await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_
 document.getElementById('ecoPrice').textContent=fmt(c0.current_price);
 var ch=document.getElementById('ecoChg');ch.textContent=(c0.price_change_percentage_24h>=0?'+':'')+Number(c0.price_change_percentage_24h||0).toFixed(2)+'% 24H';ch.className='eco-chg '+(c0.price_change_percentage_24h>=0?'eco-up':'eco-down');
 document.getElementById('ecoStats').innerHTML=
-'<div class="eco-box"><div class="eco-num">'+fmt(c0.total_volume)+'</div><div class="eco-sub">Volume 24 jam</div></div>'+
+'<div class="eco-box"><div class="eco-num">'+fmt(c0.total_volume)+'</div><div class="eco-sub">24h Volume</div></div>'+
 '<div class="eco-box"><div class="eco-num">'+fmt(c0.market_cap)+'</div><div class="eco-sub">Market cap</div></div>'+
-'<div class="eco-box"><div class="eco-num">'+fmt(c0.high_24h)+' / '+fmt(c0.low_24h)+'</div><div class="eco-sub">Tertinggi / terendah 24H</div></div>'+
-'<div class="eco-box"><div class="eco-num">'+Number(c0.circulating_supply||0).toLocaleString('en-US',{maximumFractionDigits:0})+' '+n[2]+'</div><div class="eco-sub">Supply beredar</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoBlock">…</div><div class="eco-sub">Blok terakhir</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoGas">…</div><div class="eco-sub">Gas sekarang</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoTx24">…</div><div class="eco-sub">Tx chain blok terakhir</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoAddr">…</div><div class="eco-sub">Alamat aktif blok terakhir</div></div>';
+'<div class="eco-box"><div class="eco-num">'+fmt(c0.high_24h)+' / '+fmt(c0.low_24h)+'</div><div class="eco-sub">24h High / Low</div></div>'+
+'<div class="eco-box"><div class="eco-num">'+Number(c0.circulating_supply||0).toLocaleString('en-US',{maximumFractionDigits:0})+' '+n[2]+'</div><div class="eco-sub">Circulating Supply</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoBlock">…</div><div class="eco-sub">Latest Block</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoGas">…</div><div class="eco-sub">Current Gas</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoTx24">…</div><div class="eco-sub">Transactions in Latest Block</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoAddr">…</div><div class="eco-sub">Active Addresses in Latest Block</div></div>';
 }catch(e){}
 if(n[6]){try{
 var bn=await rpc(n[6],'eth_blockNumber');var gas=await rpc(n[6],'eth_gasPrice');
@@ -1906,15 +1906,15 @@ if(el=document.getElementById('ecoGas'))el.textContent=(parseInt(gas,16)/1e9).to
 if(el=document.getElementById('ecoTx24'))el.textContent=txs.length.toLocaleString('en-US')+' tx';
 if(el=document.getElementById('ecoAddr'))el.textContent=Object.keys(addrs).length.toLocaleString('en-US');
 var txRoot=document.getElementById('ecoTx');
-txRoot.innerHTML='<div class="eco-sec">Transaksi terakhir</div>'+txs.slice(0,8).map(function(t){return '<button type="button" class="eco-row" data-addr="'+t.from+'"><span><span class="eco-mono">'+short(t.hash)+'</span><br><span class="eco-sub">dari '+short(t.from)+'</span></span><span class="eco-amt">'+(parseInt(t.value,16)/1e18).toFixed(4)+' '+n[2]+'</span></button>';}).join('')+
-'<div class="eco-sec">Riwayat alamat</div>'+Object.keys(addrs).slice(0,5).map(function(a){return '<button type="button" class="eco-row" data-addr="'+a+'"><span class="eco-mono">'+short(a)+'</span><span class="eco-amt">Lihat ›</span></button>';}).join('');
+txRoot.innerHTML='<div class="eco-sec">Latest Transactions</div>'+txs.slice(0,8).map(function(t){return '<button type="button" class="eco-row" data-addr="'+t.from+'"><span><span class="eco-mono">'+short(t.hash)+'</span><br><span class="eco-sub">from '+short(t.from)+'</span></span><span class="eco-amt">'+(parseInt(t.value,16)/1e18).toFixed(4)+' '+n[2]+'</span></button>';}).join('')+
+'<div class="eco-sec">Address History</div>'+Object.keys(addrs).slice(0,5).map(function(a){return '<button type="button" class="eco-row" data-addr="'+a+'"><span class="eco-mono">'+short(a)+'</span><span class="eco-amt">View ›</span></button>';}).join('');
 txRoot.querySelectorAll('[data-addr]').forEach(function(b){b.addEventListener('click',function(){address(n,b.dataset.addr);});});
 }catch(e){}}
 }
 async function address(n,addr){
-var r=root();r.innerHTML='<button type="button" class="eco-pill" id="ecoBack2">← '+n[0]+'</button><div class="eco-title">Alamat</div><div class="eco-mono">'+addr+'</div><div class="eco-stats"><div class="eco-box"><div class="eco-num" id="addrBal">…</div><div class="eco-sub">Saldo</div></div><div class="eco-box"><div class="eco-num" id="addrTx">…</div><div class="eco-sub">Total transaksi</div></div></div><div><a class="eco-pill" style="text-decoration:none" target="_blank" rel="noopener" href="'+n[5]+'/address/'+addr+'">Buka di Explorer ↗</a><button type="button" class="eco-pill" id="addrCopy">Salin alamat</button></div>';
+var r=root();r.innerHTML='<button type="button" class="eco-pill" id="ecoBack2">← '+n[0]+'</button><div class="eco-title">Address</div><div class="eco-mono">'+addr+'</div><div class="eco-stats"><div class="eco-box"><div class="eco-num" id="addrBal">…</div><div class="eco-sub">Balance</div></div><div class="eco-box"><div class="eco-num" id="addrTx">…</div><div class="eco-sub">Total Transactions</div></div></div><div><a class="eco-pill" style="text-decoration:none" target="_blank" rel="noopener" href="'+n[5]+'/address/'+addr+'">Open in Explorer ↗</a><button type="button" class="eco-pill" id="addrCopy">Copy Address</button></div>';
 document.getElementById('ecoBack2').addEventListener('click',function(){detail(n);});
-document.getElementById('addrCopy').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(addr);this.textContent='Tersalin ✓';});
+document.getElementById('addrCopy').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(addr);this.textContent='Copied ✓';});
 if(n[6]){try{var bal=await rpc(n[6],'eth_getBalance',[addr,'latest']);var cnt=await rpc(n[6],'eth_getTransactionCount',[addr,'latest']);
 document.getElementById('addrBal').textContent=(parseInt(bal,16)/1e18).toFixed(4)+' '+n[2];
 document.getElementById('addrTx').textContent=parseInt(cnt,16).toLocaleString('en-US');}catch(e){}}
@@ -2323,7 +2323,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
         <button type="button" class="bgw-mini" id="bgwDetailQr" aria-label="Show QR">▦</button>
       </div>
     </div>
-    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung dari wallet kamu. Swap tersedia khusus wallet terdaftar (create/import) di semua jaringan yang didukung. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
+    <div class="bgw-card"><h5>Chipset Wallet</h5><p>Deposit dan send berjalan langsung from wallet kamu. Swap tersedia khusus wallet terdaftar (create/import) di semua jaringan yang didukung. Selalu periksa jaringan tujuan sebelum mengirim.</p></div>
     <div class="bgw-card">
       <h5>Transaction history</h5><div id="bgwHistory"></div>
       <div id="bgwPriceCard" role="button" tabindex="0" style="cursor:pointer;margin-top:16px">
@@ -3444,7 +3444,7 @@ function updateSwapQuote(){
  if(pair.f.sym===pair.t.sym){q.textContent='Pilih token tujuan yang berbeda.';return;}
  var amt=parseFloat(amtStr);
  if(!(amt>0)){q.textContent='Pilih jaringan, token, lalu masukkan jumlah. Biaya pool '+pair.dex.name+' '+pair.dex.fee+', situs 0%.';return;}
- q.textContent='Mengambil quote dari '+pair.dex.name+'…';
+ q.textContent='Mengambil quote from '+pair.dex.name+'…';
  var path=[pair.f.addr||pair.dex.wrapped,pair.t.addr||pair.dex.wrapped];
  var units;try{units=ethers.parseUnits(amtStr,pair.f.dec);}catch(e){q.textContent='Jumlah tidak valid.';return;}
  function quoteWith(url){var provider=new ethers.JsonRpcProvider(url,swapState.netId);var router=new ethers.Contract(pair.dex.router,['function getAmountsOut(uint amountIn,address[] path) view returns (uint[] amounts)'],provider);return router.getAmountsOut(units,path);}
@@ -3485,7 +3485,7 @@ $('bgwSwapGo').addEventListener('click',function(){
  m.textContent='';
  if(!acct||acct.type!=='local'){m.textContent='Swap khusus wallet terdaftar (create/import lokal).';return;}
  if(!pair.f||!pair.t||pair.f.sym===pair.t.sym){m.textContent='Pilih token yang berbeda.';return;}
- var amt=parseFloat(amtStr);if(!(amt>0)){m.textContent='Masukkan jumlah lebih dari 0.';return;}
+ var amt=parseFloat(amtStr);if(!(amt>0)){m.textContent='Masukkan jumlah lebih from 0.';return;}
  if(amt>(state.balances[pair.f.key]||0)){m.textContent='Jumlah melebihi saldo '+pair.f.sym+'.';return;}
  if(!swapState.quoteOut){m.textContent='Tunggu quote dulu.';return;}
  if(!confirm('Swap '+amtStr+' '+pair.f.sym+' → ±'+ethers.formatUnits(swapState.quoteOut,pair.t.dec)+' '+pair.t.sym+' di '+pair.net.name+' lewat '+pair.dex.name+'? Biaya pool '+pair.dex.fee+' + gas.'))return;
@@ -5089,8 +5089,8 @@ if(btn){
      if(found)value=found.data;
    }
    if(value){handleQr(value);}
-   else msg.textContent='QR tidak terbaca dari foto itu. Coba foto yang lebih jelas.';
-  }catch(err){msg.textContent='Gagal membaca QR dari album.';}
+   else msg.textContent='QR tidak terbaca from foto itu. Coba foto yang lebih jelas.';
+  }catch(err){msg.textContent='Gagal membaca QR from album.';}
  };
  document.getElementById('wcPairBtn').onclick=async()=>{
   const msg=document.getElementById('wcMsg');const uri=document.getElementById('wcUri').value.trim();
@@ -5109,7 +5109,7 @@ if(btn){
      }else await wallet.rejectSession({id:e.id,reason:{code:5000,message:'Rejected'}});
    });
    wallet.on('session_request',async e=>{
-     msg.textContent='Permintaan tanda tangan dari project: '+e.params.request.method+' — periksa baik-baik sebelum menyetujui di wallet.';
+     msg.textContent='Permintaan tanda tangan from project: '+e.params.request.method+' — periksa baik-baik sebelum menyetujui di wallet.';
    });
    await wallet.pair({uri});
    msg.textContent='Menunggu persetujuan koneksi...';
