@@ -326,9 +326,10 @@
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
     if ((activeTab === 'links' || activeTab === 'admins' || activeTab === 'menuColumns' || activeTab === 'theme' || activeTab === 'pageTitle') && !isOwnerAdmin()) activeTab = 'december';
-    var tabs = SECTIONS.map(function (s) { return { key: s.key, label: s.label }; })
+    var tabs = (isOwnerAdmin() ? [{ key: 'admins', label: 'Active admins' }] : [])
+      .concat(SECTIONS.map(function (s) { return { key: s.key, label: s.label }; }))
       .concat([{ key: 'support', label: 'Support contact' }])
-      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'admins', label: 'Add admin' }] : [])
+      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }] : [])
       .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'announcement', label: 'Announcement' }])
       .concat(isOwnerAdmin() ? [{ key: 'theme', label: 'Edit theme' }, { key: 'pageTitle', label: 'Edit page title' }, { key: 'menuColumns', label: 'Menu columns' }] : []);
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
