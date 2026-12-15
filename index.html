@@ -4243,7 +4243,7 @@ document.addEventListener('click',function(e){
         if (googleWrap) googleWrap.addEventListener('click', function () {
           setGoogleStatus('Opening Google sign-in...', true);
           var nonce=Math.random().toString(36).slice(2)+Date.now();
-          location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(GOOGLE_CLIENT_ID)+'&redirect_uri='+encodeURIComponent('https://airdrop-chipset.vercel.app/')+'&response_type=id_token&scope='+encodeURIComponent('openid email')+'&nonce='+encodeURIComponent(nonce)+'&prompt=select_account';
+          location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(GOOGLE_CLIENT_ID)+'&redirect_uri='+encodeURIComponent('https://airdrop-chipset.vercel.app/')+'&response_type=id_token&scope='+encodeURIComponent('openid email')+'&nonce='+encodeURIComponent(nonce);
         });
         function setCodeStatus(msg, ok) { if (codeStatus) { codeStatus.textContent = msg; codeStatus.className = 'code-status ' + (ok ? 'ok' : 'bad'); } }
         if (inputs.gmail) inputs.gmail.addEventListener('keydown', function (e) {
