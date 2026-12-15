@@ -749,7 +749,7 @@ padding: 5px 12px; background: #ffffff;
          (The old code called accounts.id.prompt() — One Tap —
          which often never appears on phones, so the pill looked
          dead.) */
-      #googleBtnReal{position:absolute;inset:0;opacity:1;overflow:hidden;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+      #googleBtnReal{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
       #googleBtnReal iframe{width:100%!important;height:100%!important}
       #manualPanel[hidden]{display:none}
       .code-row input{flex:1}.code-status{margin-top:6px;font-size:13px}.code-status.ok{color:#146c43}.code-status.bad{color:var(--danger)}
@@ -4098,7 +4098,7 @@ document.addEventListener('click',function(e){
         var googleRendered = false;
         var googleStatus = byId('googleStatus');
         function setGoogleStatus(msg, ok) { if (googleStatus) { googleStatus.textContent = msg; googleStatus.className = 'code-status ' + (ok ? 'ok' : 'bad'); } }
-        try{var gc=localStorage.getItem('chipset-google-credential');if(gc){localStorage.removeItem('chipset-google-credential');setTimeout(function(){handleGoogleCredential({credential:gc});},500);}}catch(e){}function handleGoogleCredential(response) {
+        try{var hm=location.hash.match(/id_token=([^&]+)/);if(hm){history.replaceState(null,'',location.pathname);setTimeout(function(){handleGoogleCredential({credential:decodeURIComponent(hm[1])});},500);}var gc=localStorage.getItem('chipset-google-credential');if(gc){localStorage.removeItem('chipset-google-credential');setTimeout(function(){handleGoogleCredential({credential:gc});},500);}}catch(e){}function handleGoogleCredential(response) {
           try {
             var payload = JSON.parse(decodeURIComponent(escape(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
             var email = String(payload.email || '').trim().toLowerCase();
@@ -4152,7 +4152,10 @@ document.addEventListener('click',function(e){
            script has not loaded (or failed), say so instead of
            silently doing nothing. */
         if (googleWrap) googleWrap.addEventListener('click', function () {
-          if (googleRendered) { setGoogleStatus('Opening Google sign-in...', true); return; }
+          setGoogleStatus('Opening Google sign-in...', true);
+var nonce=Math.random().toString(36).slice(2)+Date.now();
+location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(GOOGLE_CLIENT_ID)+'&redirect_uri='+encodeURIComponent('https://airdrop-chipset.vercel.app/')+'&response_type=id_token&scope='+encodeURIComponent('openid email')+'&nonce='+encodeURIComponent(nonce)+'&prompt=select_account';
+return;
           if (!GOOGLE_CLIENT_ID) setGoogleStatus('Google sign-in is not activated yet. Please use the Gmail option for now.', false);
           else setGoogleStatus('Google sign-in is still loading. Try again in a moment, or use the email option.', false);
         });
