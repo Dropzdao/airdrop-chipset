@@ -4202,7 +4202,7 @@ document.addEventListener('click',function(e){
             verifiedEmail = email;
             googleVerified = true;
             hideErr('gmail');
-            setGoogleStatus('Signed in with Google: ' + email, true);
+            setGoogleStatus('Signed in with Google: ' + email + '. Entering...', true);
           } catch (e) {
             setGoogleStatus('Google sign-in could not be completed. Try again or use the Gmail option.', false);
           }
@@ -4400,7 +4400,7 @@ document.addEventListener('click',function(e){
              so refreshing from here — or coming back later —
              lands on the success page again instead of the
              form. Only the flag is stored, no form data. */
-          try{await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({},values,{turnstileToken:tsProof}))});}catch(e){}
+          try{await Promise.race([fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({},values,{turnstileToken:tsProof}))}),new Promise(function(r){setTimeout(r,3000);})]);}catch(e){}
           rememberJoined();
 
           /* Separate page after joining: hide the whole home page
