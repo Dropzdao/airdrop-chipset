@@ -4152,7 +4152,7 @@ document.addEventListener('click',function(e){
            script has not loaded (or failed), say so instead of
            silently doing nothing. */
         if (googleWrap) googleWrap.addEventListener('click', function () {
-          if (window.google && window.google.accounts) { setGoogleStatus('Opening Google sign-in...', true); window.google.accounts.id.prompt(function(n){ if(n.isNotDisplayed()||n.isSkippedMoment()) setGoogleStatus('Google popup was blocked. Allow popups for this site, or use the email option.', false); }); return; }
+          if (googleRendered) { setGoogleStatus('Opening Google sign-in...', true); return; }
           if (!GOOGLE_CLIENT_ID) setGoogleStatus('Google sign-in is not activated yet. Please use the Gmail option for now.', false);
           else setGoogleStatus('Google sign-in is still loading. Try again in a moment, or use the email option.', false);
         });
