@@ -1,8 +1,7 @@
 {
  "version": 1,
  "admins": [
-  "dropzdao@gmail.com",
-  "mekhanaysalafy@gmail.com"
+  "dropzdao@gmail.com"
  ],
  "theme": "midnight-gold",
  "autoTheme": true,
