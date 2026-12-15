@@ -4811,7 +4811,7 @@ body:
           if (window.location.hash) history.replaceState(null,'',location.pathname+location.search);
           showHome();
         }
-        menuBtn.addEventListener('click', function () { document.body.classList.remove('wallet-open'); document.querySelectorAll('#tabBar button').forEach(function(y){y.style.display='';y.style.background='#fff';y.style.color='#16233f';}); document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display='none';});
+        menuBtn.addEventListener('click', function () { if(window.__fromBottom) return; document.body.classList.remove('wallet-open'); document.querySelectorAll('#tabBar button').forEach(function(y){y.style.display='';y.style.background='#fff';y.style.color='#16233f';}); document.querySelectorAll('.tab-pane').forEach(function(x){x.style.display='none';});
           airdropFromHome = true;
           if (window.location.hash === '#/airdrop') showAirdrop();
           else window.location.hash = '#/airdrop';
@@ -4918,7 +4918,7 @@ function menuHash(){var h=location.hash.replace('#/','');if(['guide','sponsor','
 window.addEventListener('hashchange',menuHash);menuHash();
 (function(){try{
  var h=location.hash.match(/^#\/tab-([a-z]+)$/);
- var tab=h?h[1]:sessionStorage.getItem('chipset-tab');
+ var tab=h?h[1]:(location.hash.indexOf('#/menu')===0||location.hash.indexOf('#/guide')===0||location.hash.indexOf('#/settings')===0?null:sessionStorage.getItem('chipset-tab'));
  if(tab&&tab!=='home'&&document.querySelector('[data-bottom="'+tab+'"]')){
   setTimeout(function(){document.querySelector('[data-bottom="'+tab+'"]').click();},350);
  }
