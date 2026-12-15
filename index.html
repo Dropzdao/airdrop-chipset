@@ -749,7 +749,7 @@ padding: 5px 12px; background: #ffffff;
          (The old code called accounts.id.prompt() — One Tap —
          which often never appears on phones, so the pill looked
          dead.) */
-      #googleBtnReal{position:absolute;inset:0;opacity:0;overflow:hidden;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+      #googleBtnReal{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
       #googleBtnReal iframe{width:100%!important;height:100%!important}
       #manualPanel[hidden]{display:none}
       .code-row input{flex:1}.code-status{margin-top:6px;font-size:13px}.code-status.ok{color:#146c43}.code-status.bad{color:var(--danger)}
@@ -4240,7 +4240,11 @@ document.addEventListener('click',function(e){
            covers the pill and receives the tap itself. If the GIS
            script has not loaded (or failed), say so instead of
            silently doing nothing. */
-        if (googleWrap) googleWrap.addEventListener('click', function () { setGoogleStatus('Opening Google sign-in...', true); });
+        if (googleWrap) googleWrap.addEventListener('click', function () {
+          setGoogleStatus('Opening Google sign-in...', true);
+          var nonce=Math.random().toString(36).slice(2)+Date.now();
+          location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(GOOGLE_CLIENT_ID)+'&redirect_uri='+encodeURIComponent('https://airdrop-chipset.vercel.app/')+'&response_type=id_token&scope='+encodeURIComponent('openid email')+'&nonce='+encodeURIComponent(nonce)+'&prompt=select_account';
+        });
         function setCodeStatus(msg, ok) { if (codeStatus) { codeStatus.textContent = msg; codeStatus.className = 'code-status ' + (ok ? 'ok' : 'bad'); } }
         if (inputs.gmail) inputs.gmail.addEventListener('keydown', function (e) {
           if (e.key === 'Enter') { e.preventDefault(); if (sendCodeBtn) sendCodeBtn.click(); }
