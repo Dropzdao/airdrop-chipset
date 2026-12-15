@@ -3699,10 +3699,10 @@ function render(kind){
  if(kind==='dapp'){list.innerHTML=DATA.dapp.map(function(d,i){return '<a class="exp-row" href="'+d[2]+'" target="_blank" rel="noopener"><span class="exp-rank">'+(i+1)+'</span><img src="'+logo(d[3])+'" alt=""><span><span class="exp-name">'+d[0]+'</span><br><span class="exp-sub">'+d[1]+'</span></span></a>';}).join('');return;}
  var rows=DATA[kind];
  list.innerHTML=rows.map(function(d,i){return '<div class="exp-row"><span class="exp-rank">'+(i+1)+'</span><img id="expLogo'+i+'" src="'+(LOGOS[d[0]]||'')+'" alt=""><span><span class="exp-name">'+d[0]+'</span>'+(kind==='perps'?' <span class="exp-sub">'+d[1]+'</span>':'')+'<br><span class="exp-sub" id="expVol'+i+'">'+(kind==='stocks'?d[1]:'Vol —')+'</span></span><span class="exp-price" id="expPrice'+i+'"></span></div>';}).join('');
- var ids=rows.map(function(d){return d[2]||'';}).filter(Boolean).join(',');
+ var ids=rows.map(function(d){return (kind==='token'?d[1]:d[2])||'';}).filter(Boolean).join(',');
  if(!ids)return;
  fetch('/api/market?ids='+ids).then(function(r){return r.json();}).then(function(m){
-  rows.forEach(function(d,i){var c=m.find(function(x){return x.id===d[2];});var el=document.getElementById('expPrice'+i);if(!c||!el)return;
+  rows.forEach(function(d,i){var c=m.find(function(x){return x.id===(kind==='token'?d[1]:d[2]);});var el=document.getElementById('expPrice'+i);if(!c||!el)return;
    var ch=c.price_change_percentage_24h||0;
    var lg=document.getElementById('expLogo'+i);if(lg&&c.image)lg.src=c.image;var vl=document.getElementById('expVol'+i);if(vl&&c.total_volume)vl.textContent='Vol $'+Number(c.total_volume).toLocaleString('en-US',{maximumFractionDigits:0});el.innerHTML='$'+Number(c.current_price).toLocaleString('en-US',{maximumFractionDigits:4})+'<br><span class="exp-chg" style="color:'+(ch>=0?'#0891b2':'#e11d48')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>';});
  }).catch(function(){});
