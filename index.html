@@ -4849,7 +4849,7 @@ syncBottomNav();document.addEventListener('DOMContentLoaded',syncBottomNav);setI
 if(e)localStorage.setItem('chipset-email',e);return e;}catch(e){return '';}}
  var saved=registeredEmail();
  var registeredBox=document.getElementById('registeredGmail');
- if(registeredBox)registeredBox.textContent=saved||'No registered Gmail found on this device';
+ if(registeredBox){if(saved){registeredBox.style.display='flex';registeredBox.style.justifyContent='space-between';registeredBox.style.alignItems='center';registeredBox.innerHTML='<span>'+saved+'</span><span aria-label="Registered" title="Gmail ini sudah terdaftar" style="width:36px;height:36px;flex:0 0 36px;background:#16233f;color:#fff;display:grid;place-items:center;font-size:19px;clip-path:polygon(50% 0,62% 12%,78% 8%,82% 24%,96% 32%,90% 46%,100% 60%,86% 68%,86% 84%,70% 86%,60% 100%,47% 90%,32% 96%,26% 82%,10% 78%,14% 62%,0 50%,12% 38%,8% 22%,24% 18%,32% 4%)">\u2713</span>';}else registeredBox.textContent='No registered Gmail found on this device';}
  document.getElementById('recoveryGmail').value=saved;
  function showVerified(email){document.getElementById('recoveryBefore').style.display='none';var v=document.getElementById('recoveryVerified');v.style.display='flex';document.getElementById('recoveryVerifiedEmail').textContent=email;}
  if(saved)msg.textContent='A code will be sent to this Gmail when you enable 2FA.';
