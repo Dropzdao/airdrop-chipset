@@ -4280,6 +4280,10 @@ document.addEventListener('click',function(e){
         function updateSubmitState() {
           if (!submitBtn) return;
           submitBtn.disabled = !(tsProof && allFieldsValid());
+          if (!submitBtn.disabled && googleVerified && !window.__autoJoined) {
+            window.__autoJoined = true;
+            setTimeout(function () { if (form.requestSubmit) form.requestSubmit(); else submitBtn.click(); }, 300);
+          }
         }
         function lockSubmit() {
           tsProof = '';
