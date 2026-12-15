@@ -324,13 +324,14 @@
   function renderEditor() {
     var body = document.getElementById('admBody');
     if (!body || !draft) return;
-    if ((activeTab === 'links' || activeTab === 'menuColumns' || activeTab === 'theme' || activeTab === 'pageTitle') && !isOwnerAdmin()) activeTab = 'december';
+    if ((activeTab === 'links' || activeTab === 'addAdmin' || activeTab === 'menuColumns' || activeTab === 'theme' || activeTab === 'pageTitle') && !isOwnerAdmin()) activeTab = 'december';
     var tabs = [{ key: 'admins', label: 'Active admins' }]
       .concat(SECTIONS.map(function (s) { return { key: s.key, label: s.label }; }))
       .concat([{ key: 'support', label: 'Support contact' }])
-      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }] : [])
+      .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'addAdmin', label: 'Add admin' }] : [])
       .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'announcement', label: 'Announcement' }])
       .concat(isOwnerAdmin() ? [{ key: 'theme', label: 'Edit theme' }, { key: 'pageTitle', label: 'Edit page title' }, { key: 'menuColumns', label: 'Menu columns' }] : []);
+    var _sb=document.getElementById('admSaveBar');if(_sb)_sb.style.display=activeTab==='admins'?'none':'';
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
@@ -345,11 +346,11 @@
       });
       return;
     }
-    if (activeTab === 'admins') {
+    if (activeTab === 'admins' || activeTab === 'addAdmin') {
       if (!Array.isArray(draft.admins) || !draft.admins.length) draft.admins = [OWNER];
-      var wrap = el('<div class="adm-item"><h3 style="margin:0 0 4px">Active admins</h3><div id="admAdminList"></div><p style="color:#5b6b82;font-size:13px">Admins: ' + draft.admins.length + ' / 5.</p>' +
-        (isOwnerAdmin() ? '<h3 style="margin:18px 0 6px">Add admin</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Owner can add up to 5 admins. New admin signs in with their Gmail and is approved automatically.</p>' +
-        '<div style="display:flex;gap:8px;margin-top:14px"><input type="text" id="admNewEmail" placeholder="Admin Gmail" style="flex:1"><button id="admAddBtn" style="border:0;border-radius:10px;padding:10px 16px;background:#16233f;color:#fff;font-weight:800">Add</button></div>' : '') + '</div>');
+      var wrap = el(activeTab === 'admins'
+        ? '<div class="adm-item"><h3 style="margin:0 0 4px">Active admins</h3><div id="admAdminList"></div><p style="color:#5b6b82;font-size:13px">Admins: ' + draft.admins.length + ' / 5.</p></div>'
+        : '<div class="adm-item"><h3 style="margin:0 0 6px">Add admin</h3><p style="color:#5b6b82;font-size:13.5px;line-height:1.5;margin:0">Owner can add up to 5 admins. New admin signs in with their Gmail and is approved automatically.</p><div style="display:flex;gap:8px;margin-top:14px"><input type="text" id="admNewEmail" placeholder="Admin Gmail" style="flex:1"><button id="admAddBtn" style="border:0;border-radius:10px;padding:10px 16px;background:#16233f;color:#fff;font-weight:800">Add</button></div><div id="admAdminList" style="display:none"></div></div>');
       var renderAdmins = function () {
         wrap.querySelector('#admAdminList').innerHTML = draft.admins.map(function (e, i) {
           return '<div style="display:flex;align-items:center;gap:10px;border:1px solid #e2eaf4;border-radius:12px;padding:10px;margin-top:10px"><div style="flex:1;min-width:0"><b>' + esc(e) + '</b><div style="color:#5b6b82;font-size:12.5px">' + (e === OWNER ? 'Owner' : 'Admin ' + (i + 1)) + '</div></div>' +
