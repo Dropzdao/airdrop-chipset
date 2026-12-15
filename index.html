@@ -1915,7 +1915,7 @@ if(el=document.getElementById('ecoGas'+i))el.textContent=(parseInt(gas,16)/1e9).
 if(el=document.getElementById('ecoTx24'+i))el.textContent=txs.length.toLocaleString('en-US')+' tx';
 if(el=document.getElementById('ecoAddr'+i))el.textContent=Object.keys(addrs).length.toLocaleString('en-US');
 var txRoot=document.getElementById('ecoTx'+i);
-if(txRoot){txRoot.innerHTML='<div class="eco-sec">Latest Transactions</div>'+txs.slice(0,8).map(function(t){return '<button type="button" class="eco-row" data-addr="'+t.from+'"><span><span class="eco-mono">'+short(t.hash)+'</span><br><span class="eco-sub">from '+short(t.from)+'</span></span><span class="eco-amt">'+(parseInt(t.value,16)/1e18).toFixed(4)+' '+n[2]+'</span></button>';}).join('')+
+if(txRoot){txRoot.innerHTML='<div class="eco-sec">Latest Transactions</div>'+txs.slice(0,8).map(function(t){return '<button type="button" class="eco-row" data-addr="'+t.from+'"><span><span class="eco-mono">'+short(t.hash)+'</span><br><span class="eco-sub">from '+short(t.from)+'</span></span><span class="eco-amt">'+(parseInt(t.value,16)/1e18).toFixed(6)+' '+n[2]+'</span></button>';}).join('')+
 '<div class="eco-sec">Address History</div>'+Object.keys(addrs).slice(0,5).map(function(a){return '<button type="button" class="eco-row" data-addr="'+a+'"><span class="eco-mono">'+short(a)+'</span><span class="eco-amt">View ›</span></button>';}).join('');
 txRoot.querySelectorAll('[data-addr]').forEach(function(b){b.addEventListener('click',function(){address(n,b.dataset.addr);});});}
 }catch(e){}}
@@ -1955,7 +1955,7 @@ if(el=document.getElementById('ecoGas'))el.textContent=(parseInt(gas,16)/1e9).to
 if(el=document.getElementById('ecoTx24'))el.textContent=txs.length.toLocaleString('en-US')+' tx';
 if(el=document.getElementById('ecoAddr'))el.textContent=Object.keys(addrs).length.toLocaleString('en-US');
 var txRoot=document.getElementById('ecoTx');
-txRoot.innerHTML='<div class="eco-sec">Latest Transactions</div>'+txs.slice(0,8).map(function(t){return '<button type="button" class="eco-row" data-addr="'+t.from+'"><span><span class="eco-mono">'+short(t.hash)+'</span><br><span class="eco-sub">from '+short(t.from)+'</span></span><span class="eco-amt">'+(parseInt(t.value,16)/1e18).toFixed(4)+' '+n[2]+'</span></button>';}).join('')+
+txRoot.innerHTML='<div class="eco-sec">Latest Transactions</div>'+txs.slice(0,8).map(function(t){return '<button type="button" class="eco-row" data-addr="'+t.from+'"><span><span class="eco-mono">'+short(t.hash)+'</span><br><span class="eco-sub">from '+short(t.from)+'</span></span><span class="eco-amt">'+(parseInt(t.value,16)/1e18).toFixed(6)+' '+n[2]+'</span></button>';}).join('')+
 '<div class="eco-sec">Address History</div>'+Object.keys(addrs).slice(0,5).map(function(a){return '<button type="button" class="eco-row" data-addr="'+a+'"><span class="eco-mono">'+short(a)+'</span><span class="eco-amt">View ›</span></button>';}).join('');
 txRoot.querySelectorAll('[data-addr]').forEach(function(b){b.addEventListener('click',function(){address(n,b.dataset.addr);});});
 }catch(e){}}
