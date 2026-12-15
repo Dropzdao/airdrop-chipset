@@ -1836,7 +1836,7 @@ padding: 5px 12px; background: #ffffff;
 </section>
 <section class="drop-sec tab-pane" data-tab="menu-overview"><button type="button" class="page-back">&#8592;</button><div id="ecoRoot"></div><div id="overviewList" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"></div></section>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
 var items=[['airdrop','Airdrop','Draft list project'],['onchain','Block Explorer','Onchain networks'],['faucet','Faucet','Testnet faucet'],['wallet','Wallet','Chipset wallet']];
 var box=document.getElementById('overviewList');if(!box)return;
 items.forEach(function(it){
@@ -1846,7 +1846,7 @@ items.forEach(function(it){
  b.addEventListener('click',function(){var t=document.querySelector('[data-bottom="'+it[0]+'"]');if(t)t.click();});
  var lg=b.querySelector('svg');if(lg){lg.setAttribute('width','24');lg.setAttribute('height','24');lg.style.width='24px';lg.style.height='24px';lg.style.color='#334155';}box.appendChild(b);
 });
-})();
+});
 </script>
 <style>
 #ecoRoot{font:inherit;color:#16233f}.eco-title{font-size:22px;font-weight:900;margin:10px 0 4px}.eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin-top:18px;text-align:center}.eco-item{background:none;border:0;cursor:pointer;font:inherit;color:inherit}.eco-item img{width:54px;height:54px;object-fit:contain}.eco-item div{font-size:12px;font-weight:700;margin-top:5px}.eco-head{display:flex;align-items:center;gap:14px;margin-top:12px}.eco-head img{width:50px;height:50px;object-fit:contain}.eco-name{font-size:23px;font-weight:900}.eco-sub{color:#64748b;font-size:12.5px}.eco-price{margin-left:auto;text-align:right}.eco-chg{font-size:12.5px;font-weight:800}.eco-up{color:#16a34a}.eco-down{color:#dc2626}.eco-canvas{width:100%;height:150px;margin-top:10px;cursor:crosshair}.eco-pill{display:inline-block;background:#f1f5f9;border:0;border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:800;margin:10px 6px 0 0;cursor:pointer;font-family:inherit;color:#16233f}.eco-pill.on{background:#16233f;color:#fff}.eco-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.eco-box{background:#f6f9fd;border:1px solid #e2eaf5;border-radius:18px;padding:14px}.eco-num{font-size:18px;font-weight:900}.eco-sec{font-size:16px;font-weight:900;margin:20px 0 4px}.eco-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #edf2f8;padding:12px 2px;font:inherit;color:inherit;text-align:left;cursor:pointer}.eco-mono{font-family:monospace;font-size:13px;font-weight:700;word-break:break-all}.eco-amt{font-weight:900;text-align:right;white-space:nowrap}
@@ -5138,5 +5138,5 @@ if(btn){
  });
 })();
 </script>
-<script>try{if((localStorage.getItem('chipset-email')==='dropzdao@gmail.com'||localStorage.getItem('chipset-recovery-gmail')==='dropzdao@gmail.com')){var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}</script><style>#bottomNav{display:none!important}</style></body>
+<script>try{if((localStorage.getItem('chipset-email')==='dropzdao@gmail.com'||localStorage.getItem('chipset-recovery-gmail')==='dropzdao@gmail.com')){var ab=document.getElementById('adminBtn');if(ab)ab.style.display='';}}catch(e){}</script><style>body #bottomNav{display:none!important}</style></body>
 </html>
