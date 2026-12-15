@@ -3698,7 +3698,7 @@ function logo(domain){return 'https://www.google.com/s2/favicons?domain='+domain
 function render(kind){
  if(kind==='dapp'){list.innerHTML=DATA.dapp.map(function(d,i){return '<a class="exp-row" href="'+d[2]+'" target="_blank" rel="noopener"><span class="exp-rank">'+(i+1)+'</span><img src="'+logo(d[3])+'" alt=""><span><span class="exp-name">'+d[0]+'</span><br><span class="exp-sub">'+d[1]+'</span></span></a>';}).join('');return;}
  var rows=DATA[kind];
- list.innerHTML=rows.map(function(d,i){return '<div class="exp-row"><span class="exp-rank">'+(i+1)+'</span><img id="expLogo'+i+'" alt=""><span><span class="exp-name">'+d[0]+'</span>'+(kind==='perps'?' <span class="exp-sub">'+d[1]+'</span>':'')+'<br><span class="exp-sub">'+(kind==='stocks'?d[1]:'Vol —')+'</span></span><span class="exp-price" id="expPrice'+i+'"></span></div>';}).join('');
+ list.innerHTML=rows.map(function(d,i){return '<div class="exp-row"><span class="exp-rank">'+(i+1)+'</span><img id="expLogo'+i+'" src="'+(LOGOS[d[0]]||'')+'" alt=""><span><span class="exp-name">'+d[0]+'</span>'+(kind==='perps'?' <span class="exp-sub">'+d[1]+'</span>':'')+'<br><span class="exp-sub">'+(kind==='stocks'?d[1]:'Vol —')+'</span></span><span class="exp-price" id="expPrice'+i+'"></span></div>';}).join('');
  var ids=rows.map(function(d){return d[2]||'';}).filter(Boolean).join(',');
  if(!ids)return;
  fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids).then(function(r){return r.json();}).then(function(m){
