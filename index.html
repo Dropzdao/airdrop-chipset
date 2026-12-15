@@ -1898,15 +1898,16 @@ var st=document.getElementById('ecoStats'+i);if(st)st.innerHTML=
 '<div class="eco-box"><div class="eco-num">'+fmt(c0.market_cap)+'</div><div class="eco-sub">Market cap</div></div>'+
 '<div class="eco-box"><div class="eco-num">'+fmt(c0.high_24h)+' / '+fmt(c0.low_24h)+'</div><div class="eco-sub">24h High / Low</div></div>'+
 '<div class="eco-box"><div class="eco-num">'+Number(c0.circulating_supply||0).toLocaleString('en-US',{maximumFractionDigits:0})+' '+n[2]+'</div><div class="eco-sub">Circulating Supply</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoBlock'+i+'">…</div><div class="eco-sub">Latest Block</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoGas'+i+'">…</div><div class="eco-sub">Current Gas</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoTx24'+i+'">…</div><div class="eco-sub">Transactions in Latest Block</div></div>'+
-'<div class="eco-box"><div class="eco-num" id="ecoAddr'+i+'">…</div><div class="eco-sub">Active Addresses in Latest Block</div></div>';
+'<div class="eco-box"><div class="eco-num" id="ecoBlock'+i+'"></div><div class="eco-sub">Latest Block</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoGas'+i+'"></div><div class="eco-sub">Current Gas</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoTx24'+i+'"></div><div class="eco-sub">Transactions in Latest Block</div></div>'+
+'<div class="eco-box"><div class="eco-num" id="ecoAddr'+i+'"></div><div class="eco-sub">Active Addresses in Latest Block</div></div>';
 }catch(e){}
 if(n[6]){try{
-var bn=await rpc(n[6],'eth_blockNumber');var gas=await rpc(n[6],'eth_gasPrice');
-var block=await rpc(n[6],'eth_getBlockByNumber',[bn,true]);
-var txs=(block&&block.transactions)||[];
+var cached=window.__ecoTxCache&&window.__ecoTxCache[i];
+var bn,gas,txs;
+if(cached){bn=cached.bn;gas=cached.gas;txs=cached.txs;}
+else{bn=await rpc(n[6],'eth_blockNumber');gas=await rpc(n[6],'eth_gasPrice');var block=await rpc(n[6],'eth_getBlockByNumber',[bn,true]);txs=(block&&block.transactions)||[];}
 var addrs={};txs.forEach(function(t){addrs[t.from]=1;if(t.to)addrs[t.to]=1;});
 var el;
 if(el=document.getElementById('ecoBlock'+i))el.textContent=parseInt(bn,16).toLocaleString('en-US');
@@ -1968,6 +1969,8 @@ document.getElementById('addrBal').textContent=(parseInt(bal,16)/1e18).toFixed(4
 document.getElementById('addrTx').textContent=parseInt(cnt,16).toLocaleString('en-US');}catch(e){}}
 }
 window.__ecoMarket=null;(async function(){try{var ids=NETS.map(function(n){return n[3];}).join(',');window.__ecoMarket=await (await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids)).json();}catch(e){}})();
+window.__ecoTxCache={};
+NETS.forEach(function(n,i){if(!n[6])return;(async function(){try{var bn=await rpc(n[6],'eth_blockNumber');var gas=await rpc(n[6],'eth_gasPrice');var block=await rpc(n[6],'eth_getBlockByNumber',[bn,true]);window.__ecoTxCache[i]={bn:bn,gas:gas,txs:(block&&block.transactions)||[]};}catch(e){}})();});
 window.__ecoReset=function(){grid(false);};document.addEventListener('DOMContentLoaded',function(){grid(false);});grid(false);
 })();
 </script>
