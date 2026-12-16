@@ -1891,7 +1891,7 @@ NETS.forEach(function(n,i){fillDetail(n,i);});
 (async function(){try{var ids=NETS.map(function(n){return n[3];}).join(',');var m=window.__ecoMarket||await (await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids)).json();m.forEach(function(c0){var i=NETS.findIndex(function(n){return n[3]===c0.id;});if(i<0)return;var pe=document.getElementById('ecoPrice'+i);if(pe){pe.textContent=fmt(c0.current_price);pe.style.fontSize='';pe.style.color='';}var ch=document.getElementById('ecoChg'+i);if(ch){ch.textContent=(c0.price_change_percentage_24h>=0?'+':'')+Number(c0.price_change_percentage_24h||0).toFixed(2)+'% 24H';ch.className='eco-chg '+(c0.price_change_percentage_24h>=0?'eco-up':'eco-down');}});}catch(e){}})();
 }
 async function fillDetail(n,i){
-try{var d=await (await fetch('https://api.coingecko.com/api/v3/coins/'+n[3]+'/market_chart?vs_currency=usd&days=1')).json();var prices=d.prices||[];var c=document.getElementById('ecoChart'+i);if(c&&prices.length){var x=c.getContext('2d');var vals=prices.map(function(q){return q[1];});var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);var up=vals[vals.length-1]>=vals[0];x.beginPath();vals.forEach(function(v,j){var px=j/(vals.length-1)*680+10,py=280-((v-min)/((max-min)||1))*250;j?x.lineTo(px,py):x.moveTo(px,py);});x.strokeStyle=up?'#16a34a':'#dc2626';x.lineWidth=5;x.lineJoin='round';x.stroke();}}catch(e){}
+try{var d=await (await fetch('https://api.coingecko.com/api/v3/coins/'+n[3]+'/market_chart?vs_currency='+(displayCurrency||'idr')+'&days=1')).json();var prices=d.prices||[];var c=document.getElementById('ecoChart'+i);if(c&&prices.length){var x=c.getContext('2d');var vals=prices.map(function(q){return q[1];});var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);var up=vals[vals.length-1]>=vals[0];x.beginPath();vals.forEach(function(v,j){var px=j/(vals.length-1)*680+10,py=280-((v-min)/((max-min)||1))*250;j?x.lineTo(px,py):x.moveTo(px,py);});x.strokeStyle=up?'#16a34a':'#dc2626';x.lineWidth=5;x.lineJoin='round';x.stroke();}}catch(e){}
 try{var m=await (await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+n[3])).json();var c0=m[0]||{};
 var pe=document.getElementById('ecoPrice'+i);if(pe)pe.textContent=fmt(c0.current_price);
 var ch=document.getElementById('ecoChg'+i);if(ch){ch.textContent=(c0.price_change_percentage_24h>=0?'+':'')+Number(c0.price_change_percentage_24h||0).toFixed(2)+'% 24H';ch.className='eco-chg '+(c0.price_change_percentage_24h>=0?'eco-up':'eco-down');}
@@ -2230,7 +2230,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     </div>
     <div class="bgw-balance"><div style="display:flex;gap:8px;align-items:stretch;margin-bottom:16px"><button type="button" class="bgw-acct" id="bgwAcctChip" style="flex:1;margin:0;min-height:52px;font-size:15px;min-width:0;overflow:hidden"></button><button type="button" id="bgwCopyAddr" aria-label="Copy address" style="flex:0 0 auto;width:52px;min-height:52px;padding:0;font-size:20px;border-radius:50%;border:0;background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer">⧉</button></div><div style="display:flex;align-items:center;gap:10px"><div class="lbl" style="flex:1">Total value</div><select id="bgwCurrency" aria-label="Currency" style="background:#242424;color:transparent;border:0;border-radius:999px;width:44px;height:34px;padding:0 8px;font:inherit;font-weight:900;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 18px) 14px,calc(100% - 12px) 14px;background-size:6px 6px;background-repeat:no-repeat"><option value="idr">Rp</option><option value="usd">$</option><option value="eur">€</option><option value="jpy">¥</option><option value="myr">RM</option><option value="sgd">S$</option></select></div>
     <div class="bgw-total"><span id="bgwTotal">Rp0.00</span><button type="button" class="eye" id="bgwEye" style="display:none" aria-label="Hide balances"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 11c2.5 3.2 5.5 4.8 9 4.8s6.5-1.6 9-4.8"/><path d="M6 14.5 4.8 17M12 15.8V19M18 14.5l1.2 2.5"/></svg></button></div>
-    <div class="bgw-change" id="bgwTotalChange"></div>
+    <div id="bgwTotalUsd" style="color:#cbd5e1;font-weight:700;margin-top:2px"></div><div class="bgw-change" id="bgwTotalChange"></div>
     </div>
     <div class="bgw-actions" style="grid-template-columns:repeat(4,1fr)">
       <button type="button" class="bgw-pill" id="bgwAddFunds"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M15.5 17H7v-8.5"/></svg></span>Deposit</button>
@@ -2362,7 +2362,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
   <div class="bgw-view" id="bgwDetail">
     <div class="bgw-head"><button type="button" class="bgw-iconbtn" data-bgw-back="bgwHome" aria-label="Close">✕</button><h3 id="bgwDetailTitle"></h3><span style="width:40px"></span></div>
     <div class="bgw-detail-bal" id="bgwDetailBal">0</div>
-    <div class="bgw-detail-idr" id="bgwDetailIdr"></div>
+    <div class="bgw-detail-idr" id="bgwDetailIdr"></div><div id="bgwDetailUsd" style="color:#94a3b8;font-weight:700"></div>
     <div class="bgw-change" id="bgwDetailChange"></div>
     <div class="bgw-actions" style="grid-template-columns:repeat(4,1fr)">
       <button type="button" class="bgw-pill" id="bgwDetailDeposit"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M15.5 17H7v-8.5"/></svg></span>Deposit</button>
@@ -2736,11 +2736,11 @@ function renderHome(){
  var total=0,totalChange=0;
  toks.forEach(function(t){var v=balOf(t)*priceOf(t);total+=v;totalChange+=v*changeOf(t)/100;});
  if(acct&&Object.keys(state.balances).length){acct.cachedTotal=total;saveAccounts();}
- var curSel=$('bgwCurrency');if(curSel)curSel.value=displayCurrency; $('bgwTotal').textContent=state.hideBal?'••••••':fmtCurrency(total).replace(/^(Rp|\$|€|¥|RM|S\$)\s?/,'');
+ var curSel=$('bgwCurrency');if(curSel)curSel.value=displayCurrency; $('bgwTotal').textContent=state.hideBal?'••••••':fmtCurrency(total); var tu=$('bgwTotalUsd'); if(tu)tu.textContent=(state.hideBal||displayCurrency==='usd')?'':'≈ '+fmtUsd(total*(fxRates.usd||0));
  var chEl=$('bgwTotalChange');
  if(total>0&&!state.hideBal){
   var pct=totalChange/(total-totalChange)*100;
-  chEl.innerHTML='<span class="'+(totalChange>=0?'up':'down')+'">'+(totalChange>=0?'+':'−')+fmtCurrency(Math.abs(totalChange)).replace(/^(Rp|\$|€|¥|RM|S\$)\s?/,'')+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%) 24h</span>';
+  chEl.innerHTML='<span class="'+(totalChange>=0?'up':'down')+'">'+(totalChange>=0?'+':'−')+fmtCurrency(Math.abs(totalChange))+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%) 24h</span>';
  }else chEl.textContent=acct?'':'Create, import, connect, or watch an address to begin.';
  $('bgwTokenList').innerHTML=toks.length?toks.map(function(t){
   var net=netById(t.netId),price=priceOf(t),ch=changeOf(t),bal=balOf(t);
@@ -2759,7 +2759,7 @@ function refreshHome(){
  return Promise.all([loadPrices(),loadBalances(),loadFx()]).then(renderHome);
 }
 
-$('bgwCurrency').addEventListener('change',function(){displayCurrency=this.value;LS.set('bgw-currency',displayCurrency);loadFx().then(renderHome);});
+$('bgwCurrency').addEventListener('change',function(){displayCurrency=this.value;LS.set('bgw-currency',displayCurrency);loadFx().then(function(){renderHome();if(state.detailKey)openDetail(state.detailKey);});});
 $('bgwHistoryBtn').addEventListener('click',function(){
  var acct=activeAccount();
  var rows=state.history.filter(function(h){return acct&&h.from===acct.address;}).slice().reverse();
@@ -3220,14 +3220,14 @@ function openDetail(key){
  var net=netById(t.netId),acct=activeAccount(),bal=balOf(t),price=priceOf(t),ch=changeOf(t);
  $('bgwDetailTitle').innerHTML='<img onerror="this.style.opacity=0" src="'+esc(t.logo)+'" width="27" height="27" style="object-fit:contain;filter:'+((t.native||t.custom)&&net&&net.lightLogo?'invert(1)':'saturate(1.22) contrast(1.06)')+';vertical-align:-7px"> '+esc(t.sym)+' <small style="color:#a3a3a3;font-weight:400">'+esc(net?net.name:'')+'</small>';
  $('bgwDetailBal').textContent=fmtAmt(bal);
- $('bgwDetailIdr').textContent=price?'≈ '+fmtVal(bal*price):'';
+ $('bgwDetailIdr').textContent=price?'≈ '+fmtVal(bal*price):''; var du=$('bgwDetailUsd'); if(du)du.textContent=(price&&displayCurrency!=='usd'&&fxRates.usd)?'≈ '+fmtUsd(bal*price*fxRates.usd):'';
  $('bgwDetailChange').innerHTML=price?'<span style="color:#a3a3a3">Today\'s change</span> <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+fmtVal(Math.abs(bal*price*ch/100))+' ('+(ch>=0?'+':'')+ch.toFixed(2)+'%)</span>':'';
  $('bgwDetailAddr').textContent=acct?acct.address:'No wallet yet';
  var expEl=$('bgwTokenExplorer');
  if(expEl){if(net&&net.explorer){expEl.href=net.explorer+(t.addr?'/token/'+t.addr:'');expEl.style.display='';}else expEl.style.display='none';}
  $('bgwPriceTitle').textContent=t.sym+' price';
- var renderPriceNow=function(){var el=$('bgwPriceNow');if(el)el.innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+(fxRates.usd?fmtUsd(price*fxRates.usd):'Loading…')+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';};
- renderPriceNow();if(price&&!fxRates.usd)loadFx().then(renderPriceNow);
+ var renderPriceNow=function(){var el=$('bgwPriceNow');if(el)el.innerHTML=price?'<span style="display:flex;align-items:baseline;gap:10px"><span style="flex:1">'+fmtVal(price)+'</span><span class="'+(ch>=0?'up':'down')+'" style="font-size:15px">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></span>':'Price unavailable';};
+ renderPriceNow();if(price)loadFx().then(renderPriceNow);
  renderHistory(t);
  loadSpark(t);
  loadTokenInfo(t);
@@ -3242,6 +3242,12 @@ function renderHistory(t){
   var isSwap=h.kind==='swap';return '<div class="bgw-hist-row"><span class="bgw-hist-ic">'+(isSwap?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="M13.5 3.5 17 7l-3.5 3.5"/><path d="M20 17H7"/><path d="M10.5 13.5 7 17l3.5 3.5"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg>')+'</span><span style="flex:1;min-width:0"><b style="color:#fff">'+(isSwap?'Swap '+esc(h.sym):'Send '+esc(h.sym))+'</b><br><small style="color:#a3a3a3">'+shortAddr(h.hash)+' · '+(h.status||'Submitted')+'</small></span><span style="text-align:right"><b style="color:#fff">-'+esc(h.amount)+' '+esc(h.sym)+'</b><br>'+link+'</span></div>';
  }).join(''):'<p style="color:#a3a3a3;font-size:13px">No transactions sent from this site yet. Full history lives in your wallet / block explorer.</p>';
 }
+function fmtCompactCur(v){ if(!v||!isFinite(v))return '—'; var sym={idr:'Rp',usd:'$',eur:'€',jpy:'¥',myr:'RM',sgd:'S$'}[displayCurrency||'idr']; var a=Math.abs(v);
+ if(a>=1e12)return sym+(v/1e12).toLocaleString('en-US',{maximumFractionDigits:2})+'T';
+ if(a>=1e9)return sym+(v/1e9).toLocaleString('en-US',{maximumFractionDigits:2})+'B';
+ if(a>=1e6)return sym+(v/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+'M';
+ if(a>=1e3)return sym+(v/1e3).toLocaleString('en-US',{maximumFractionDigits:2})+'K';
+ return sym+v.toLocaleString(displayCurrency==='idr'?'id-ID':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function fmtCompactUsd(v){
  if(!v||!isFinite(v))return '—';
  var a=Math.abs(v);
@@ -3261,11 +3267,11 @@ function loadTokenInfo(t){
  .then(function(r){return r.json();}).then(function(j){
   var m=j.market_data||{};
   var supply=m.circulating_supply?Number(m.circulating_supply).toLocaleString('en-US',{maximumFractionDigits:1})+' '+t.sym:'—';
-  el.innerHTML=stat('Market cap',fmtCompactUsd(m.market_cap&&m.market_cap.usd))
-   +stat('24h volume',fmtCompactUsd(m.total_volume&&m.total_volume.usd))
-   +stat('24h high',fmtCompactUsd(m.high_24h&&m.high_24h.usd))
-   +stat('24h low',fmtCompactUsd(m.low_24h&&m.low_24h.usd))
-   +stat('All-time high',fmtCompactUsd(m.ath&&m.ath.usd))
+  el.innerHTML=stat('Market cap',fmtCompactCur(m.market_cap&&m.market_cap[displayCurrency||'idr']))
+   +stat('24h volume',fmtCompactCur(m.total_volume&&m.total_volume[displayCurrency||'idr']))
+   +stat('24h high',fmtCompactCur(m.high_24h&&m.high_24h[displayCurrency||'idr']))
+   +stat('24h low',fmtCompactCur(m.low_24h&&m.low_24h[displayCurrency||'idr']))
+   +stat('All-time high',fmtCompactCur(m.ath&&m.ath[displayCurrency||'idr']))
    +stat('Circulating supply',supply);
  }).catch(function(){el.innerHTML=stat('Market cap','—')+stat('24h volume','—')+stat('24h high','—')+stat('24h low','—')+stat('All-time high','—')+stat('Circulating supply','—');});
 }
@@ -3286,7 +3292,7 @@ function loadSpark(t){
   var last=xy[xy.length-1];
   svg.innerHTML='<path d="'+area+'" fill="'+(up?'rgba(46,189,133,.18)':'rgba(246,70,93,.18)')+'"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="3.5" fill="#fff"/>';
   var rangeEl=$('bgwSparkRange');
-  if(rangeEl)rangeEl.innerHTML='<span style="flex:1">Low '+fmtUsd(min)+'</span><span>High '+fmtUsd(max)+'</span>';
+  if(rangeEl)var ssym={idr:'Rp',usd:'$',eur:'€',jpy:'¥',myr:'RM',sgd:'S$'}[displayCurrency||'idr'];var sf=function(v){return ssym+v.toLocaleString(displayCurrency==='idr'?'id-ID':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};rangeEl.innerHTML='<span style="flex:1">Low '+sf(min)+'</span><span>High '+sf(max)+'</span>';
  }).catch(function(){});
 }
 function openReceive(key){
