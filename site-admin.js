@@ -354,7 +354,7 @@
       var renderAdmins = function () {
         wrap.querySelector('#admAdminList').innerHTML = draft.admins.map(function (e, i) {
           return '<div style="display:flex;align-items:center;gap:10px;border:1px solid #e2eaf4;border-radius:12px;padding:10px;margin-top:10px"><div style="flex:1;min-width:0"><b>' + esc(e) + '</b><div style="color:#5b6b82;font-size:12.5px">' + (e === OWNER ? 'Owner' : 'Admin ' + (i + 1)) + '</div></div>' +
-            (e === OWNER || !isOwnerAdmin() ? '<span style="background:#e7f6ee;color:#137547;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800">Owner</span>' : '<button data-del-admin="' + i + '" style="background:#fff;color:#b42318;border:1px solid #f0c9c5;border-radius:10px;padding:8px 11px;font-weight:700">Remove</button>') + '</div>';
+            (e === OWNER ? '<span style="background:#e7f6ee;color:#137547;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800">Owner</span>' : !isOwnerAdmin() ? '<span style="background:#e7f6ee;color:#137547;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800">Active</span>' : '<button data-del-admin="' + i + '" style="background:#fff;color:#b42318;border:1px solid #f0c9c5;border-radius:10px;padding:8px 11px;font-weight:700">Remove</button>') + '</div>';
         }).join('');
         wrap.querySelectorAll('[data-del-admin]').forEach(function (b) { b.onclick = function () { draft.admins.splice(Number(b.dataset.delAdmin), 1); renderEditor(); }; });
       };
