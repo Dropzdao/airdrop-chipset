@@ -191,7 +191,7 @@
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
     draft = JSON.parse(JSON.stringify(currentContent || defaultsFromDom()));
-    fetch('/api/content',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.content){currentContent=j.content;draft=JSON.parse(JSON.stringify(j.content));renderEditor();}}).catch(function(){});
+    fetch('/api/content',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.content){currentContent=j.content;draft=JSON.parse(JSON.stringify(j.content));if(((draft.admins)||[]).map(function(x){return String(x).toLowerCase();}).indexOf(String(localStorage.getItem('chipset-email')||'').toLowerCase())>=0)showEditor();renderEditor();}}).catch(function(){});
     var panel = el('<div id="adminPanel" style="position:fixed;inset:0;z-index:9999;background:#f4f7fc;overflow:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:#16233f">' +
       '<style>#adminPanel input[type=text],#adminPanel input[type=url]{width:100%;padding:9px 11px;border:1px solid #d7e0ec;border-radius:10px;font-size:14px;box-sizing:border-box;background:#fff}' +
       '#adminPanel button{cursor:pointer}#adminPanel .adm-tab{padding:9px 13px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700;font-size:13px;white-space:nowrap}' +
@@ -211,7 +211,7 @@
     var codeToken='';
     panel.querySelector('#admSendCode').onclick=function(){status('Sending code...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('A code is sent to the owner Gmail.',true);}else status('Could not send the code.',false);}).catch(function(){status('Could not send the code.',false);});};
     panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Wrong or expired code.',false);}).catch(function(){status('Verification failed.',false);});};
-    if(ownerKnown()||adminToken||idToken){showEditor();}if(adminToken){status('',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}if(!adminToken)loadGis();
+    if(ownerKnown()||adminToken||idToken||((draft&&draft.admins)||[]).map(function(x){return String(x).toLowerCase();}).indexOf(String(localStorage.getItem('chipset-email')||'').toLowerCase())>=0){showEditor();}if(adminToken){status('',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}if(!adminToken)loadGis();
   }
   function status(msg, ok) {
     var s = document.getElementById('admStatus');
