@@ -183,7 +183,7 @@
   }).catch(function () { /* fallback: static HTML stays */ });
 
   /* ================= ADMIN PANEL ================= */
-  var idToken = null, adminToken = null, draft = null, activeTab = 'december', pendingSave = false, gisReady = false, gisLoading = false, authRetried = false;try{adminToken=localStorage.getItem('chipset-admin-token')||null;idToken=localStorage.getItem('chipset-admin-idtoken')||null;
+  var idToken = null, adminToken = null, draft = null, activeTab = 'december', pendingSave = false, gisReady = false, gisLoading = false, authRetried = false, verifiedEmail = '', verifiedOwner = false;try{adminToken=localStorage.getItem('chipset-admin-token')||null;idToken=localStorage.getItem('chipset-admin-idtoken')||null;
     var _cur=String(localStorage.getItem('chipset-email')||'').toLowerCase();
     if(adminToken&&_cur){var _td=JSON.parse(atob(adminToken.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));if(String(_td.email||'').toLowerCase()!==_cur){adminToken=null;idToken=null;localStorage.removeItem('chipset-admin-token');localStorage.removeItem('chipset-admin-idtoken');}}
   }catch(e){}
@@ -199,7 +199,7 @@
       '#adminPanel label{font-size:11px;font-weight:700;color:#5b6b82;display:block;margin:8px 0 3px}</style>' +
       '<div style="max-width:760px;margin:0 auto;padding:18px 14px 90px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:22px">Admin Panel</h2>' +
-      '<span style="color:#5b6b82;font-size:12px;font-weight:700">' + esc(String(localStorage.getItem('chipset-email')||'')) + '</span><button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Close</button></div>' +
+      '<span id="admWho" style="color:#5b6b82;font-size:12px;font-weight:700"></span><button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Close</button></div>' +
       '<div id="admLogin" style="display:none"></div>' +
       '<div style="display:none;margin:16px 0;padding:14px;background:#fff;border:1px solid #e2eaf4;border-radius:14px"><b>Or log in with an email code</b><p style="color:#5b6b82;font-size:13px">A code is sent to the owner Gmail.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="admSendCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Send code</button><input id="admCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:150px;padding:11px 14px;border:1px solid #d7e0ec;border-radius:999px"><button id="admVerifyCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Verify</button></div></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
       '<div id="admBody" style="display:none"></div></div>' +
@@ -210,8 +210,8 @@
     renderEditor();
     var codeToken='';
     panel.querySelector('#admSendCode').onclick=function(){status('Sending code...',true);fetch('/api/send-email-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER})}).then(function(r){return r.json();}).then(function(d){if(d.ok){codeToken=d.token;status('A code is sent to the owner Gmail.',true);}else status('Could not send the code.',false);}).catch(function(){status('Could not send the code.',false);});};
-    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);localStorage.setItem('chipset-email',OWNER);}catch(e){}status('',true);document.getElementById('admBody').style.display='';document.getElementById('admSaveBar').style.display='';}else status('Wrong or expired code.',false);}).catch(function(){status('Verification failed.',false);});};
-    showEditor();if(adminToken){status('',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}if(!adminToken)loadGis();
+    panel.querySelector('#admVerifyCode').onclick=function(){var code=panel.querySelector('#admCode').value.trim();fetch('/api/admin-email-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:OWNER,code:code,token:codeToken})}).then(function(r){return r.json();}).then(function(d){if(d.ok){adminToken=d.adminToken;try{localStorage.setItem('chipset-admin-token',adminToken);}catch(e){}status('',true);document.getElementById('admBody').style.display='';verifyAdminSession();}else status('Wrong or expired code.',false);}).catch(function(){status('Verification failed.',false);});};
+    showEditor();verifyAdminSession();if(adminToken){status('',true);}else if(ownerKnown()){status('Activating the admin session from the signed-in account...',true);}if(!adminToken)loadGis();
   }
   function status(msg, ok) {
     var s = document.getElementById('admStatus');
@@ -220,12 +220,25 @@
   function ownerKnown() {
     try { return localStorage.getItem('chipset-email') === OWNER || localStorage.getItem('chipset-recovery-gmail') === OWNER; } catch (e) { return false; }
   }
-  function isOwnerAdmin() {
-    try {
-      if (!adminToken) return false;
-      var d = JSON.parse(atob(adminToken.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
-      return d.admin === true && String(d.email || '').toLowerCase() === OWNER && String(localStorage.getItem('chipset-email')||'').toLowerCase() === OWNER;
-    } catch (e) { return false; }
+  function isOwnerAdmin() { return verifiedOwner === true; }
+  function verifyAdminSession() {
+    verifiedEmail = ''; verifiedOwner = false;
+    if (!adminToken) { renderEditor(); return Promise.resolve(false); }
+    return fetch('/api/admin-verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ adminToken: adminToken }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) {
+          verifiedEmail = String(d.email || '').toLowerCase();
+          verifiedOwner = d.isOwner === true;
+          try { localStorage.setItem('chipset-email', verifiedEmail); } catch (e) {}
+          var who = document.getElementById('admWho'); if (who) who.textContent = verifiedEmail;
+          showEditor(); renderEditor(); return true;
+        }
+        adminToken = null; verifiedEmail = ''; verifiedOwner = false;
+        try { localStorage.removeItem('chipset-admin-token'); } catch (e) {}
+        renderEditor(); return false;
+      })
+      .catch(function () { verifiedOwner = false; renderEditor(); return false; });
   }
   function showEditor() {
     var body = document.getElementById('admBody'), bar = document.getElementById('admSaveBar');
@@ -234,8 +247,8 @@
   }
   function storeAdminToken(token) {
     adminToken = token;
-    try { localStorage.setItem('chipset-admin-token', token); var _d=JSON.parse(atob(token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))); if(_d.email)localStorage.setItem('chipset-email',String(_d.email).toLowerCase()); } catch (e) {}
-    showEditor();
+    try { localStorage.setItem('chipset-admin-token', token); } catch (e) {}
+    showEditor(); verifyAdminSession();
   }
   function exchangeCredential(credential) {
     return fetch('/api/admin-google-login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: credential }) })
@@ -249,7 +262,7 @@
       var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
       var _em=String(p.email || '').toLowerCase(); var _adm=(draft&&draft.admins)||[OWNER];
       if (_adm.map(function(x){return String(x).toLowerCase();}).indexOf(_em)<0) { status('The active Google account is not an admin account.', false); pendingSave = false; return; }
-      try{localStorage.setItem('chipset-email',_em);}catch(e){}
+      try{localStorage.setItem('chipset-email',_em);if(adminToken){var _od=JSON.parse(atob(adminToken.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));if(String(_od.email||'').toLowerCase()!==_em){adminToken=null;verifiedEmail='';verifiedOwner=false;localStorage.removeItem('chipset-admin-token');renderEditor();}}}catch(e){}
     } catch (e) { /* server tetap memverifikasi */ }
     idToken = resp.credential;
     try { localStorage.setItem('chipset-admin-idtoken', idToken); } catch (e) {}
@@ -299,12 +312,13 @@
     s.onerror = function () { gisLoading = false; status('Google script could not load. Check your connection and refresh the panel.', false); };
     document.head.appendChild(s);
   }
-  function itemEditor(list, i, withMeta) {
+  function itemEditor(list, i, withMeta, showMark) {
     var it = list[i];
     var d = el('<div class="adm-item">' +
       '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:15px">' + esc(it.name || '(new)') + '</b>' +
       '<button data-a="up" style="padding:6px 10px;border-radius:8px;border:1px solid #d7e0ec;background:#fff">↑</button>' +
       '<button data-a="down" style="padding:6px 10px;border-radius:8px;border:1px solid #d7e0ec;background:#fff">↓</button>' +
+      (showMark ? '<label style="display:flex;gap:5px;align-items:center;font-size:12.5px;font-weight:800;color:#16233f;margin:0"><input type="checkbox" data-mark ' + (it._marked ? 'checked' : '') + '> Mark</label>' : '') +
       '<button data-a="del" style="padding:6px 10px;border-radius:8px;border:1px solid #f0c9c9;background:#fff;color:#b3261e;font-weight:700">Delete</button></div>' +
       '<label>Name</label><input type="text" data-f="name" value="' + esc(it.name) + '">' +
       '<label>Link (https://…)</label><input type="url" data-f="url" value="' + esc(it.url) + '">' +
@@ -317,6 +331,14 @@
         if (inp.dataset.f === 'name') it.id = slug(inp.value);
       };
     });
+    var markBox = d.querySelector('[data-mark]');
+    if (markBox) markBox.onchange = function () {
+      it._marked = markBox.checked;
+      var n = list.filter(function (x) { return x._marked; }).length;
+      var db = document.getElementById('admDeleteMarked'), mb = document.getElementById('admMarkAll');
+      if (db) { db.textContent = 'Delete marked (' + n + ')'; db.style.background = n ? '#b3261e' : '#cbd5e1'; }
+      if (mb) mb.textContent = (list.length && n === list.length) ? 'Unmark all' : 'Mark all';
+    };
     d.querySelectorAll('[data-a]').forEach(function (b) {
       b.onclick = function () {
         if (b.dataset.a === 'del') list.splice(i, 1);
@@ -337,7 +359,7 @@
       .concat(isOwnerAdmin() ? [{ key: 'links', label: 'Community links' }, { key: 'addAdmin', label: 'Add admin' }] : [])
       .concat([{ key: 'bannerVideo', label: 'Banner video' }, { key: 'announcement', label: 'Announcement' }])
       .concat(isOwnerAdmin() ? [{ key: 'theme', label: 'Edit theme' }, { key: 'pageTitle', label: 'Edit page title' }, { key: 'menuColumns', label: 'Menu columns' }] : []);
-    var _sb=document.getElementById('admSaveBar');if(_sb)_sb.style.display=activeTab==='admins'?'none':'';
+    var _sb=document.getElementById('admSaveBar');if(_sb)_sb.style.display=(activeTab==='admins'||activeTab==='addAdmin')?'none':'';
     body.innerHTML = '<div style="display:flex;gap:8px;overflow:auto;padding:4px 0 12px">' + tabs.map(function (t) {
       return '<button class="adm-tab' + (t.key === activeTab ? ' on' : '') + '" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
     }).join('') + '</div><div id="admList"></div>';
@@ -444,10 +466,26 @@
     }
     if (!draft.menuColumns) draft.menuColumns = [];
     var arr = activeTab === 'support' ? draft.support : activeTab === 'menuColumns' ? draft.menuColumns : draft.sections[activeTab];
+    var markable = ['december', 'bounty', 'endingSoon', 'faucets'].indexOf(activeTab) >= 0;
+    if (markable) {
+      var markedCount = arr.filter(function (x) { return x._marked; }).length;
+      var allMarked = arr.length > 0 && markedCount === arr.length;
+      var bar = el('<div style="display:flex;gap:8px;margin:0 0 10px"><button id="admMarkAll" style="flex:1;padding:12px;border-radius:12px;border:1px solid #d7e0ec;background:#fff;font-weight:800;color:#16233f">' + (allMarked ? 'Unmark all' : 'Mark all') + '</button>' +
+        '<button id="admDeleteMarked" style="flex:1;padding:12px;border-radius:12px;border:0;background:' + (markedCount ? '#b3261e' : '#cbd5e1') + ';color:#fff;font-weight:800">Delete marked (' + markedCount + ')</button></div>');
+      bar.querySelector('#admMarkAll').onclick = function () { arr.forEach(function (x) { x._marked = !allMarked; }); renderEditor(); };
+      var delBtn = bar.querySelector('#admDeleteMarked'), armed = false;
+      delBtn.onclick = function () {
+        if (!markedCount) { status('Mark items first, then delete them together.', false); return; }
+        if (!armed) { armed = true; delBtn.textContent = 'Tap again to delete ' + markedCount + ' item' + (markedCount > 1 ? 's' : ''); return; }
+        for (var k = arr.length - 1; k >= 0; k--) if (arr[k]._marked) arr.splice(k, 1);
+        renderEditor(); status(markedCount + ' item' + (markedCount > 1 ? 's' : '') + ' deleted from the draft. Press Save changes to publish.', true);
+      };
+      list.appendChild(bar);
+    }
     var add = el('<button style="width:100%;padding:14px;margin:0 0 10px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Add item</button>');
     add.onclick = function () { arr.push({ id: 'new-item', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); var items = document.querySelectorAll('#admList .adm-item'); if (items.length) items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     list.appendChild(add);
-    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets')); });
+    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets', markable)); });
     var save = document.getElementById('admSave');
     if (save) save.onclick = saveContent;
   }
