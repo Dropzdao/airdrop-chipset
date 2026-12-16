@@ -369,7 +369,7 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { status('Enter a valid Gmail address.', false); return; }
         if (draft.admins.includes(v)) { status('That admin is already added.', false); return; }
         if (draft.admins.length >= 5) { status('Maximum 5 admins.', false); return; }
-        draft.admins.push(v); renderEditor(); status('Admin added. Press Save changes to activate.', true);
+        draft.admins.push(v); renderEditor(); status('Admin added. Saving...', true); saveContent();
       };
       list.appendChild(wrap);
       return;
