@@ -4,10 +4,10 @@
   "dropzdao@gmail.com",
   "mekhanaysalafy@gmail.com"
  ],
- "theme": "midnight-gold",
+ "theme": "light",
  "autoTheme": true,
- "pageTitle": "Web app airdrop chipset",
- "pageHeading": "Explore the world of Airdrop more advanced",
+ "pageTitle": "",
+ "pageHeading": "",
  "announcement": {
   "text": "",
   "url": "",
@@ -57,6 +57,14 @@
  "menuColumns": [],
  "sections": {
   "december": [
+   {
+    "id": "genlayer",
+    "name": "GenLayer",
+    "url": "https://portal.genlayer.foundation/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
    {
     "id": "ammora-season-2",
     "name": "Ammora — Season 2",
@@ -527,6 +535,14 @@
     "id": "dialectica",
     "name": "Dialectica",
     "url": "https://dialectica.xyz/",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
+    "id": "genlayer-portal",
+    "name": "GenLayer Portal",
+    "url": "https://portal.genlayer.foundation/",
     "logo": "",
     "meta": "",
     "visible": true
