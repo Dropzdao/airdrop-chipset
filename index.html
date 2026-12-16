@@ -3264,15 +3264,15 @@ function loadTokenInfo(t){
  function stat(label,value){return '<div style="background:#1e1e1e;border:1px solid #2c2c2c;border-radius:17px;padding:13px"><span style="color:#8a8a8a;font-size:12px;display:block;margin-bottom:5px">'+label+'</span><b style="color:#fff;font-size:15px">'+value+'</b></div>';}
  if(!t.cg){el.innerHTML=stat('Market cap','—')+stat('24h volume','—')+stat('24h high','—')+stat('24h low','—')+stat('All-time high','—')+stat('Circulating supply','—');return;}
  el.innerHTML=stat('Market cap','Loading…')+stat('24h volume','Loading…')+stat('24h high','Loading…')+stat('24h low','Loading…')+stat('All-time high','Loading…')+stat('Circulating supply','Loading…');
- fetch('https://api.coingecko.com/api/v3/coins/'+t.cg+'?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false')
+ fetch('/api/market?ids='+t.cg+'&vs_currency='+infoCur)
  .then(function(r){return r.json();}).then(function(j){
-  var m=j.market_data||{};
+  var m=(Array.isArray(j)&&j[0])||{};
   var supply=m.circulating_supply?Number(m.circulating_supply).toLocaleString('en-US',{maximumFractionDigits:1})+' '+t.sym:'—';
-  el.innerHTML=stat('Market cap',fmtCompactCur(m.market_cap&&m.market_cap[infoCur],infoCur))
-   +stat('24h volume',fmtCompactCur(m.total_volume&&m.total_volume[infoCur],infoCur))
-   +stat('24h high',fmtCompactCur(m.high_24h&&m.high_24h[infoCur],infoCur))
-   +stat('24h low',fmtCompactCur(m.low_24h&&m.low_24h[infoCur],infoCur))
-   +stat('All-time high',fmtCompactCur(m.ath&&m.ath[infoCur],infoCur))
+  el.innerHTML=stat('Market cap',fmtCompactCur(m.market_cap,infoCur))
+   +stat('24h volume',fmtCompactCur(m.total_volume,infoCur))
+   +stat('24h high',fmtCompactCur(m.high_24h,infoCur))
+   +stat('24h low',fmtCompactCur(m.low_24h,infoCur))
+   +stat('All-time high',fmtCompactCur(m.ath,infoCur))
    +stat('Circulating supply',supply);
  }).catch(function(){el.innerHTML=stat('Market cap','—')+stat('24h volume','—')+stat('24h high','—')+stat('24h low','—')+stat('All-time high','—')+stat('Circulating supply','—');});
 }
@@ -3280,7 +3280,7 @@ function loadSpark(t){
  var svg=$('bgwSpark');svg.innerHTML='';
  if(!t.cg)return;
  var sparkCur=displayCurrency||'idr';
- fetch('https://api.coingecko.com/api/v3/coins/'+t.cg+'/market_chart?vs_currency=usd&days=1')
+ fetch('/api/market?chart=1&ids='+t.cg+'&vs_currency='+sparkCur)
  .then(function(r){return r.json();}).then(function(j){
   var pts=(j.prices||[]).map(function(p){return p[1];});
   if(pts.length<2)return;
