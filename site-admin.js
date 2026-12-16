@@ -191,6 +191,7 @@
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
     draft = JSON.parse(JSON.stringify(currentContent || defaultsFromDom()));
+    fetch('/api/content',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.content){currentContent=j.content;draft=JSON.parse(JSON.stringify(j.content));renderEditor();}}).catch(function(){});
     var panel = el('<div id="adminPanel" style="position:fixed;inset:0;z-index:9999;background:#f4f7fc;overflow:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:#16233f">' +
       '<style>#adminPanel input[type=text],#adminPanel input[type=url]{width:100%;padding:9px 11px;border:1px solid #d7e0ec;border-radius:10px;font-size:14px;box-sizing:border-box;background:#fff}' +
       '#adminPanel button{cursor:pointer}#adminPanel .adm-tab{padding:9px 13px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700;font-size:13px;white-space:nowrap}' +
@@ -198,13 +199,14 @@
       '#adminPanel label{font-size:11px;font-weight:700;color:#5b6b82;display:block;margin:8px 0 3px}</style>' +
       '<div style="max-width:760px;margin:0 auto;padding:18px 14px 90px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:22px">Admin Panel</h2>' +
-      '<button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Close</button></div>' +
+      '<span style="color:#5b6b82;font-size:12px;font-weight:700">' + esc(String(localStorage.getItem('chipset-email')||'')) + '</span><button id="admSwitch" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Switch account</button><button id="admClose" style="padding:9px 14px;border-radius:999px;border:1px solid #d7e0ec;background:#fff;font-weight:700">Close</button></div>' +
       '<div id="admLogin" style="display:none"></div>' +
       '<div style="display:none;margin:16px 0;padding:14px;background:#fff;border:1px solid #e2eaf4;border-radius:14px"><b>Or log in with an email code</b><p style="color:#5b6b82;font-size:13px">A code is sent to the owner Gmail.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="admSendCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Send code</button><input id="admCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:150px;padding:11px 14px;border:1px solid #d7e0ec;border-radius:999px"><button id="admVerifyCode" style="padding:11px 16px;border-radius:999px;border:0;background:#16233f;color:#fff;font-weight:800">Verify</button></div></div><div id="admStatus" style="margin:12px 0;font-size:14px;font-weight:600"></div>' +
       '<div id="admBody" style="display:none"></div></div>' +
       '<div id="admSaveBar" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2eaf4;padding:12px 14px">' +
       '<div style="max-width:760px;margin:0 auto"><button id="admSave" style="width:100%;padding:15px;border:0;border-radius:14px;background:#16233f;color:#fff;font-weight:800;font-size:16px">Save changes</button></div></div></div>');
     document.body.appendChild(panel);
+    panel.querySelector('#admSwitch').onclick = function () { try{localStorage.removeItem('chipset-admin-token');localStorage.removeItem('chipset-admin-idtoken');localStorage.removeItem('chipset-email');localStorage.removeItem('chipset-google-credential');}catch(e){} location.hash=''; location.reload(); };
     panel.querySelector('#admClose').onclick = function () { location.hash = ''; location.reload(); };
     renderEditor();
     var codeToken='';
