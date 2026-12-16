@@ -220,7 +220,7 @@
     try {
       if (!adminToken) return false;
       var d = JSON.parse(atob(adminToken.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
-      return d.admin === true && String(d.email || '').toLowerCase() === OWNER;
+      return d.admin === true && String(d.email || '').toLowerCase() === OWNER && String(localStorage.getItem('chipset-email')||'').toLowerCase() === OWNER;
     } catch (e) { return false; }
   }
   function showEditor() {
@@ -230,7 +230,7 @@
   }
   function storeAdminToken(token) {
     adminToken = token;
-    try { localStorage.setItem('chipset-admin-token', token); localStorage.setItem('chipset-email', OWNER); } catch (e) {}
+    try { localStorage.setItem('chipset-admin-token', token); var _d=JSON.parse(atob(token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))); if(_d.email)localStorage.setItem('chipset-email',String(_d.email).toLowerCase()); } catch (e) {}
     showEditor();
   }
   function exchangeCredential(credential) {
