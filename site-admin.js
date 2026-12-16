@@ -483,13 +483,20 @@
       list.appendChild(bar);
     }
     var add = el('<button style="width:100%;padding:14px;margin:0 0 10px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Add item</button>');
-    add.onclick = function () { arr.push({ id: 'new-item', name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); var items = document.querySelectorAll('#admList .adm-item'); if (items.length) items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    add.onclick = function () { arr.unshift({ id: 'new-item-' + Date.now(), name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); status('New item added at the top. Fill in the name and an https:// link, then press Save changes.', true); var items = document.querySelectorAll('#admList .adm-item'); if (items.length) items[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     list.appendChild(add);
     arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets', markable)); });
     var save = document.getElementById('admSave');
     if (save) save.onclick = saveContent;
   }
   function saveContent() {
+    var bad = null;
+    ['december','bounty','endingSoon','onchain','faucets'].forEach(function (k) {
+      ((draft.sections && draft.sections[k]) || []).forEach(function (it) {
+        if (!bad && (!String(it.name || '').trim() || (it.url && !/^https:\/\//.test(it.url)) || (it.logo && !/^https:\/\//.test(it.logo)))) bad = it;
+      });
+    });
+    if (bad) { status('An item is incomplete: fill in its name and use https:// links only, then save again.', false); return; }
     try {
       adminToken = localStorage.getItem('chipset-admin-token') || adminToken;
       idToken = localStorage.getItem('chipset-admin-idtoken') || idToken;
