@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { notifyAdminLogin } from './_notify-admin.js';
 
 const CLIENT_ID = '244472557514-k241sjt3lhan2qkprv2af9onc8hf282v.apps.googleusercontent.com';
 const OWNER_EMAIL = 'dropzdao@gmail.com';
@@ -53,5 +54,6 @@ export default async function handler(req, res) {
   const exp = Date.now() + 10 * 365 * 24 * 3600 * 1000;
   const payload = Buffer.from(JSON.stringify({ email, exp, admin: true })).toString('base64url');
   const signature = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  await notifyAdminLogin(email, 'Google');
   return res.status(200).json({ ok: true, adminToken: payload + '.' + signature });
 }
