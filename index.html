@@ -3336,8 +3336,8 @@ function renderPick(mode){
  });
 }
 
-function txDiamond(stage){var bg=stage==='failed'?'#dc2626':'#16a34a';var mark=stage==='failed'?'<path d="M35 35l30 30M65 35L35 65" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>':'<path d="M30 52l14 14 27-30" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';return '<svg width="78" height="78" viewBox="0 0 100 100" style="display:block;margin:0 auto" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="'+bg+'"/>'+mark+'</svg>';}
-function txSpinner(){return '<div style="width:72px;height:72px;border:5px solid #333;border-top-color:#fff;border-radius:50%;display:grid;place-items:center;animation:bgwSpin 1s linear infinite"><span style="width:14px;height:14px;border-radius:50%;background:#fff"></span></div><style>@keyframes bgwSpin{to{transform:rotate(360deg)}}</style>';}
+function txDiamond(stage){var bg=stage==='failed'?'#dc2626':'#16a34a';var mark=stage==='failed'?'<path d="M35 35l30 30M65 35L35 65" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>':'<path d="M30 52l14 14 27-30" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';return '<svg width="56" height="56" viewBox="0 0 100 100" style="display:block;margin:0 auto" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="'+bg+'"/>'+mark+'</svg>';}
+function txSpinner(){return '<div style="width:56px;height:56px;border:4px solid #333;border-top-color:#fff;border-radius:50%;display:grid;place-items:center;animation:bgwSpin 1s linear infinite"><span style="width:14px;height:14px;border-radius:50%;background:#fff"></span></div><style>@keyframes bgwSpin{to{transform:rotate(360deg)}}</style>';}
 function showTxStatus(stage,p,hash,gasText){
  var titles={approved:'Transaction approved',submitted:'Waiting for confirmation',confirmed:'Transaction successful',failed:'Transaction failed'};
  var subs={approved:'Sending your transaction to the network…',submitted:'Your transaction is on the network. This usually takes a few seconds.',confirmed:'Your '+p.t.sym+' has been sent.',failed:'The network rejected this transaction.'};
