@@ -4348,7 +4348,18 @@ render('token');});
            covers the pill and receives the tap itself. If the GIS
            script has not loaded (or failed), say so instead of
            silently doing nothing. */
+        window.__chipsetNativeGoogle = function (token) { handleGoogleCredential({ credential: token }); };
+        window.__chipsetNativeGoogleError = function () {
+          setGoogleStatus('Opening Google sign-in...', true);
+          var nonce2=Math.random().toString(36).slice(2)+Date.now();
+          location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(GOOGLE_CLIENT_ID)+'&redirect_uri='+encodeURIComponent('https://airdrop-chipset.vercel.app/')+'&response_type=id_token&scope='+encodeURIComponent('openid email')+'&nonce='+encodeURIComponent(nonce2);
+        };
         if (googleWrap) googleWrap.addEventListener('click', function () {
+          if (window.ChipsetAndroid && window.ChipsetAndroid.signIn) {
+            setGoogleStatus('Opening Google sign-in...', true);
+            window.ChipsetAndroid.signIn();
+            return;
+          }
           setGoogleStatus('Opening Google sign-in...', true);
           var nonce=Math.random().toString(36).slice(2)+Date.now();
           location.href='https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(GOOGLE_CLIENT_ID)+'&redirect_uri='+encodeURIComponent('https://airdrop-chipset.vercel.app/')+'&response_type=id_token&scope='+encodeURIComponent('openid email')+'&nonce='+encodeURIComponent(nonce);
