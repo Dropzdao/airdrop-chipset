@@ -3341,7 +3341,7 @@ function txSpinner(){return '<div style="width:72px;height:72px;border:5px solid
 function showTxStatus(stage,p,hash,gasText){
  var titles={approved:'Transaction approved',submitted:'Waiting for confirmation',confirmed:'Transaction successful',failed:'Transaction failed'};
  var subs={approved:'Sending your transaction to the network…',submitted:'Your transaction is on the network. This usually takes a few seconds.',confirmed:'Your '+p.t.sym+' has been sent.',failed:'The network rejected this transaction.'};
- $('bgwTxIcon').innerHTML=stage==='submitted'?txSpinner():txDiamond(stage);
+ $('bgwTxIcon').innerHTML=(stage==='approved'||stage==='submitted')?txSpinner():txDiamond(stage);
  $('bgwTxTitle').textContent=titles[stage];$('bgwTxSub').textContent=subs[stage];
  var done=stage==='approved'?1:stage==='submitted'?2:3;
  function dot(n){return '<span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none;background:'+(n<=done?'#fff':'#333')+';color:'+(n<=done?'#111':'#777')+'">'+(n<=done?'✓':n)+'</span>';}
