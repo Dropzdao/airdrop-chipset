@@ -183,7 +183,10 @@
   }).catch(function () { /* fallback: static HTML stays */ });
 
   /* ================= ADMIN PANEL ================= */
-  var idToken = null, adminToken = null, draft = null, activeTab = 'december', pendingSave = false, gisReady = false, gisLoading = false, authRetried = false;try{adminToken=localStorage.getItem('chipset-admin-token')||null;idToken=localStorage.getItem('chipset-admin-idtoken')||null;}catch(e){}
+  var idToken = null, adminToken = null, draft = null, activeTab = 'december', pendingSave = false, gisReady = false, gisLoading = false, authRetried = false;try{adminToken=localStorage.getItem('chipset-admin-token')||null;idToken=localStorage.getItem('chipset-admin-idtoken')||null;
+    var _cur=String(localStorage.getItem('chipset-email')||'').toLowerCase();
+    if(adminToken&&_cur){var _td=JSON.parse(atob(adminToken.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));if(String(_td.email||'').toLowerCase()!==_cur){adminToken=null;idToken=null;localStorage.removeItem('chipset-admin-token');localStorage.removeItem('chipset-admin-idtoken');}}
+  }catch(e){}
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   function openAdmin() {
     if (document.getElementById('adminPanel')) return;
