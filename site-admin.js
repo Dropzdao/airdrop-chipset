@@ -247,10 +247,12 @@
     if (!resp || !resp.credential) return;
     try {
       var p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-      if (String(p.email || '').toLowerCase() !== OWNER) { status('The active Google account is not the admin account.', false); pendingSave = false; return; }
+      var _em=String(p.email || '').toLowerCase(); var _adm=(draft&&draft.admins)||[OWNER];
+      if (_adm.map(function(x){return String(x).toLowerCase();}).indexOf(_em)<0) { status('The active Google account is not an admin account.', false); pendingSave = false; return; }
+      try{localStorage.setItem('chipset-email',_em);}catch(e){}
     } catch (e) { /* server tetap memverifikasi */ }
     idToken = resp.credential;
-    try { localStorage.setItem('chipset-email', OWNER); localStorage.setItem('chipset-admin-idtoken', idToken); } catch (e) {}
+    try { localStorage.setItem('chipset-admin-idtoken', idToken); } catch (e) {}
     exchangeCredential(idToken).then(function (ok) {
       if (!ok) { status('The admin session could not be activated from this Google account.', false); pendingSave = false; return; }
       status('', true);
