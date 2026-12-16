@@ -2426,6 +2426,23 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <button type="button" class="bgw-primary" id="bgwSwapGo" style="margin-top:10px">Trade</button>
     <div class="bgw-msg" id="bgwSwapMsg"></div>
     <div class="bgw-card"><h5>Swap info</h5><p>Ketuk token buat memilih jaringan dan token yang mau di-swap. Swap berjalan lewat DEX resmi tiap jaringan (PancakeSwap, Uniswap, QuickSwap, SushiSwap, BaseSwap, Trader Joe). Biaya pool DEX sudah termasuk di quote, ditambah gas jaringan. Situs ini tidak mengambil potongan. Khusus wallet terdaftar (create/import lokal) — watch-only tidak bisa swap. Slippage maksimum 1%.</p></div>
+    <div id="bgwSwapReview" style="display:none;position:fixed;inset:0;background:#000;z-index:70;overflow:auto;padding:18px">
+      <div style="max-width:520px;margin:0 auto">
+        <div class="bgw-head"><button type="button" class="bgw-iconbtn" id="bgwSwapReviewBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg></button><h3>Review Swap</h3><span style="width:40px"></span></div>
+        <div style="background:#1a1a1c;border:1px solid #2a2a2a;border-radius:22px;padding:18px">
+          <div style="color:#a3a3a3;font-size:14px">You pay</div>
+          <div id="bgwReviewPay" style="color:#fff;font-size:28px;font-weight:900;margin-top:6px;word-break:break-all"></div>
+        </div>
+        <div style="text-align:center;color:#fff;font-size:26px;font-weight:900;margin:10px 0">↓</div>
+        <div style="background:#1a1a1c;border:1px solid #2a2a2a;border-radius:22px;padding:18px">
+          <div style="color:#a3a3a3;font-size:14px">You receive (est.)</div>
+          <div id="bgwReviewReceive" style="color:#fff;font-size:28px;font-weight:900;margin-top:6px;word-break:break-all"></div>
+        </div>
+        <div id="bgwReviewMeta" style="color:#a3a3a3;font-size:15px;margin-top:18px;line-height:1.5"></div>
+        <div id="bgwReviewMin" style="color:#a3a3a3;font-size:15px;margin-top:6px;line-height:1.5"></div>
+        <button type="button" class="bgw-primary" id="bgwSwapConfirm" style="margin-top:22px">Confirm Swap</button>
+      </div>
+    </div>
     <div id="bgwSwapBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:59;opacity:0;transition:opacity .28s ease"></div>
     <div id="bgwSwapPicker" style="display:none;position:fixed;inset:auto 0 0 0;max-height:82vh;overflow:auto;background:#0d0d0d;border-top:1px solid #333;border-radius:24px 24px 0 0;padding:16px;z-index:60;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,.24,1)">
       <div style="width:44px;height:5px;border-radius:99px;background:#444;margin:0 auto 14px"></div>
@@ -3506,8 +3523,8 @@ function updateSwapQuote(){
   swapState.quoteOut=amounts[amounts.length-1];$('bgwSwapOut').textContent=fmtAmt(parseFloat(ethers.formatUnits(swapState.quoteOut,pair.t.dec)));
   var outNum=parseFloat(ethers.formatUnits(swapState.quoteOut,pair.t.dec));
   var pIn=priceOf(pair.f),pOut=priceOf(pair.t);
-  $('bgwSwapPriceIn').textContent=pIn?'≈ Rp'+fmtRp(amt*pIn)+' · 1 '+pair.f.sym+' = Rp'+fmtRp(pIn):'';
-  $('bgwSwapPriceOut').textContent=(pOut?'≈ Rp'+fmtRp(outNum*pOut)+' · ':'')+'1 '+pair.f.sym+' ≈ '+fmtAmt(outNum/amt)+' '+pair.t.sym;
+  $('bgwSwapPriceIn').textContent=pIn?'≈ '+fmtRp(amt*pIn)+' · 1 '+pair.f.sym+' = '+fmtRp(pIn):'';
+  $('bgwSwapPriceOut').textContent=(pOut?'≈ '+fmtRp(outNum*pOut)+' · ':'')+'1 '+pair.f.sym+' ≈ '+fmtAmt(outNum/amt)+' '+pair.t.sym;
   q.textContent='Quote '+pair.dex.name+': '+amtStr+' '+pair.f.sym+' ≈ '+fmtAmt(outNum)+' '+pair.t.sym+' di '+pair.net.name+' (sudah termasuk biaya pool '+pair.dex.fee+'). Minimum diterima (slippage 1%): '+fmtAmt(parseFloat(ethers.formatUnits(swapState.quoteOut*99n/100n,pair.t.dec)))+' '+pair.t.sym+'.';
  }).catch(function(e){q.textContent='Quote gagal: '+((e&&e.shortMessage)||(e&&e.message)||e);});
 }
@@ -3532,6 +3549,7 @@ $('bgwSwapBackdrop').addEventListener('click',closeSwapPicker);
 $('bgwSwapSearch').addEventListener('input',renderSwapPicker);
 $('bgwSwapFlip').addEventListener('click',function(){var a=swapState.fromSym;swapState.fromSym=swapState.toSym;swapState.toSym=a;renderSwap();updateSwapQuote();});
 $('bgwSwapMax').addEventListener('click',function(){document.querySelector('#bgwSwapPct [data-pct="100"]').click();});
+var pendingSwap=null;
 $('bgwSwapGo').addEventListener('click',function(){
  var acct=activeAccount(),pair=swapPair(),amtStr=$('bgwSwapAmt').value.trim(),m=$('bgwSwapMsg');
  m.textContent='';
@@ -3540,7 +3558,19 @@ $('bgwSwapGo').addEventListener('click',function(){
  var amt=parseFloat(amtStr);if(!(amt>0)){m.textContent='Masukkan jumlah lebih from 0.';return;}
  if(amt>(state.balances[pair.f.key]||0)){m.textContent='Jumlah melebihi saldo '+pair.f.sym+'.';return;}
  if(!swapState.quoteOut){m.textContent='Tunggu quote dulu.';return;}
- if(!confirm('Swap '+amtStr+' '+pair.f.sym+' → ±'+ethers.formatUnits(swapState.quoteOut,pair.t.dec)+' '+pair.t.sym+' di '+pair.net.name+' lewat '+pair.dex.name+'? Biaya pool '+pair.dex.fee+' + gas.'))return;
+ pendingSwap={acct:acct,pair:pair,amtStr:amtStr,quoteOut:swapState.quoteOut,netId:swapState.netId};
+ $('bgwReviewPay').textContent=amtStr+' '+pair.f.sym;
+ $('bgwReviewReceive').textContent='±'+fmtAmt(parseFloat(ethers.formatUnits(swapState.quoteOut,pair.t.dec)))+' '+pair.t.sym;
+ $('bgwReviewMeta').textContent=pair.net.name+' • '+pair.dex.name+' • Pool fee '+pair.dex.fee+' + gas';
+ $('bgwReviewMin').textContent='Minimum received (slippage 1%): '+fmtAmt(parseFloat(ethers.formatUnits(swapState.quoteOut*99n/100n,pair.t.dec)))+' '+pair.t.sym;
+ var rv=$('bgwSwapReview');rv.style.display='block';rv.scrollTop=0;
+});
+$('bgwSwapReviewBack').addEventListener('click',function(){$('bgwSwapReview').style.display='none';pendingSwap=null;});
+$('bgwSwapConfirm').addEventListener('click',function(){
+ if(!pendingSwap)return;
+ var acct=pendingSwap.acct,pair=pendingSwap.pair,amtStr=pendingSwap.amtStr,m=$('bgwSwapMsg');
+ swapState.quoteOut=pendingSwap.quoteOut;swapState.netId=pendingSwap.netId;
+ $('bgwSwapReview').style.display='none';pendingSwap=null;
  var units=ethers.parseUnits(amtStr,pair.f.dec),minOut=swapState.quoteOut*99n/100n;
  var path=[pair.f.addr||pair.dex.wrapped,pair.t.addr||pair.dex.wrapped];
  var deadline=Math.floor(Date.now()/1000)+1200;
