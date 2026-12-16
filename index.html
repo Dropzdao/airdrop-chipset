@@ -5258,10 +5258,11 @@ if(btn){
     if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});return;}
     var old=document.getElementById('apkHint');if(old)old.remove();
     var hint=document.createElement('div');hint.id='apkHint';
-    hint.style.cssText='position:fixed;left:16px;right:16px;bottom:22px;z-index:99999;background:#16233f;color:#fff;border-radius:16px;padding:15px 17px;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.28)';
+    hint.style.cssText='margin-top:10px;background:#16233f;color:#fff;border-radius:16px;padding:15px 17px;font-size:14px;font-weight:600;line-height:1.5;text-align:left';
     hint.textContent='To install the app: tap the browser menu (\u22ee), then choose "Install app" or "Add to Home screen".';
-    document.body.appendChild(hint);
-    setTimeout(function(){if(hint.parentNode)hint.remove();},7000);
+    (btn.parentNode||btn).insertAdjacentElement('afterend',hint);
+    hint.scrollIntoView({block:'center'});
+    setTimeout(function(){if(hint.parentNode)hint.remove();},9000);
   });
 })();
 </script></body>
