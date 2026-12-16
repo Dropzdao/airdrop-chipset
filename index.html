@@ -1283,7 +1283,7 @@ padding: 5px 12px; background: #ffffff;
       input.mono { font-size: 15px; }
       .err { font-size: 13.5px; line-height: 1.5; }
       .verify-row { gap: 12px; margin-top: 16px; }
-      .cf-turnstile { width: 100%; max-width: 420px; }
+      .cf-turnstile { width: 300px; max-width: 100%; background:#fff; border-radius:8px; overflow:hidden; }
       .submit-btn { min-height: 54px; font-size: 16px; border-radius: 12px; padding: 14px; }
       .form-foot { font-size: 12.5px; margin-top: 10px; }
       @media (min-width: 900px) {
@@ -4412,7 +4412,7 @@ render('token');});
                of its default "auto", which would follow a phone's
                dark mode and turn the widget dark on this page. */
             theme: 'light',
-            size: 'flexible',
+            size: 'normal',
             callback: function (proof) {
               tsProof = proof || '';
               if (tsProof) {
