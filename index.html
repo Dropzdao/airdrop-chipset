@@ -5254,6 +5254,7 @@ if(btn){
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
   var btn=document.getElementById('downloadApkBtn');
+  if(btn&&(/AirdropChipsetApp/i.test(navigator.userAgent)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)))btn.style.display='none';
   if(btn)btn.addEventListener('click',function(){
     var a=document.createElement('a');a.href='/airdrop-chipset.apk';a.download='airdrop-chipset.apk';
     document.body.appendChild(a);a.click();a.remove();
