@@ -394,6 +394,14 @@
     "logo": "",
     "meta": "",
     "visible": true
+   },
+   {
+    "id": "airdrop-chipset",
+    "name": "Airdrop Chipset",
+    "url": "https://airdrop-chipset.vercel.app/",
+    "logo": "",
+    "meta": "",
+    "visible": true
    }
   ],
   "bounty": [
