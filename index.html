@@ -3609,7 +3609,7 @@ $('bgwSwapConfirm').addEventListener('click',function(){
   return doSwap();
  }).then(function(tx){
   var link=pair.net.explorer?' <a href="'+esc(pair.net.explorer)+'/tx/'+esc(tx.hash)+'" target="_blank" rel="noopener">View on explorer</a>':'';
-  m.innerHTML='Swap submitted. Tx: '+esc(tx.hash)+link;
+  m.innerHTML='Swap submitted. Waiting for confirmation… Tx: '+esc(tx.hash)+link;
   state.history.push({kind:'swap',status:'Submitted',from:acct.address,to:pair.dex.router,amount:amtStr,sym:pair.f.sym+'→'+pair.t.sym,netId:swapState.netId,hash:tx.hash,date:new Date().toLocaleString('id-ID')});
   LS.set('bgw-history',state.history);
   if(tx.wait)tx.wait().then(function(receipt){
