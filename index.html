@@ -2414,7 +2414,7 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
     <div style="background:#141414;border:1px solid #2a2a2a;border-radius:20px;padding:16px">
       <button type="button" id="bgwSwapFromBtn" style="display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 16px 8px 8px;font:inherit;font-weight:900;cursor:pointer"></button>
       <div style="text-align:right;font-size:13px;color:#aaa;margin-top:8px"><span id="bgwSwapBal"></span> <button type="button" id="bgwSwapMax" style="background:none;border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer">Max</button></div>
-      <input id="bgwSwapAmt" inputmode="decimal" placeholder="0" autocomplete="off" style="width:100%;box-sizing:border-box;background:none;border:0;color:#fff;font-size:44px;font-weight:900;text-align:center;outline:none;margin:6px 0">
+      <input id="bgwSwapAmt" inputmode="decimal" placeholder="0" autocomplete="off" style="width:100%;box-sizing:border-box;background:none;border:0;color:#fff;font-size:34px;font-weight:900;text-align:center;outline:none;margin:6px 0">
       <div id="bgwSwapPriceIn" style="text-align:center;color:#999;font-size:14px;margin-bottom:10px"></div>
       <div id="bgwSwapPct" style="display:flex;gap:8px"><button type="button" data-pct="10" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">10%</button><button type="button" data-pct="25" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">25%</button><button type="button" data-pct="50" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">50%</button><button type="button" data-pct="100" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #3a3a3a;background:#000;color:#fff;font:inherit;font-weight:800;cursor:pointer">MAX</button></div>
     </div>
@@ -2423,10 +2423,9 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
       <button type="button" id="bgwSwapToBtn" style="display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 16px 8px 8px;font:inherit;font-weight:900;cursor:pointer"></button>
       <div id="bgwSwapOut" style="font-size:30px;font-weight:900;text-align:center;margin:14px 0 4px;color:#fff;word-break:break-all">--</div><div id="bgwSwapPriceOut" style="text-align:center;color:#999;font-size:14px"></div>
     </div>
-    <div class="bgw-msg" id="bgwSwapQuote" style="margin-top:12px"></div>
+    <div class="bgw-msg" id="bgwSwapQuote" style="margin-top:12px;background:#141414;border-radius:16px;padding:14px;color:#cbd5e1;line-height:1.6"></div>
     <button type="button" class="bgw-primary" id="bgwSwapGo" style="margin-top:10px">Review Swap</button>
     <div class="bgw-msg" id="bgwSwapMsg"></div>
-    <div class="bgw-card"><h5>Swap info</h5><p>Tap a token to choose the network and token you want to swap. Swaps run through each network’s official DEX (PancakeSwap, Uniswap, QuickSwap, SushiSwap, BaseSwap, Trader Joe). The DEX pool fee is already included in the quote, plus network gas. This site takes no cut. Registered wallets only (local create/import) — watch-only wallets cannot swap. Maximum slippage 1%.</p></div>
     <div id="bgwSwapReview" style="display:none;position:fixed;inset:0;background:#000;z-index:70;overflow:auto;padding:18px">
       <div style="max-width:520px;margin:0 auto">
         <div class="bgw-head"><button type="button" class="bgw-iconbtn" id="bgwSwapReviewBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg></button><h3>Review Swap</h3><span style="width:40px"></span></div>
@@ -2442,6 +2441,15 @@ body.wallet-open .airdrop-brand img{background:#000000!important}
         <div id="bgwReviewMeta" style="color:#a3a3a3;font-size:15px;margin-top:18px;line-height:1.5"></div>
         <div id="bgwReviewMin" style="color:#a3a3a3;font-size:15px;margin-top:6px;line-height:1.5"></div>
         <button type="button" class="bgw-primary" id="bgwSwapConfirm" style="margin-top:22px">Confirm Swap</button>
+      </div>
+    </div>
+    <div id="bgwSwapStatus" style="display:none;position:fixed;inset:0;background:#000;z-index:71;overflow:auto;padding:18px">
+      <div style="max-width:520px;margin:12vh auto 0;text-align:center">
+        <div id="bgwSwapStatusIcon"></div>
+        <h3 id="bgwSwapStatusTitle" style="color:#fff;font-size:26px;margin:18px 0 8px"></h3>
+        <p id="bgwSwapStatusSub" style="color:#a3a3a3;margin:0;line-height:1.5"></p>
+        <div id="bgwSwapStatusHash" style="color:#cbd5e1;margin-top:16px;font-size:14px;word-break:break-all"></div>
+        <button type="button" class="bgw-primary" id="bgwSwapStatusDone" style="margin-top:22px">Done</button>
       </div>
     </div>
     <div id="bgwSwapBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:59;opacity:0;transition:opacity .28s ease"></div>
@@ -3577,6 +3585,17 @@ $('bgwSwapGo').addEventListener('click',function(){
  var rv=$('bgwSwapReview');rv.style.display='block';rv.scrollTop=0;
 });
 $('bgwSwapReviewBack').addEventListener('click',function(){$('bgwSwapReview').style.display='none';pendingSwap=null;});
+function showSwapStatus(stage,hash,pair){
+ var w=$('bgwSwapStatus');if(!w)return;
+ $('bgwSwapStatusIcon').innerHTML=stage==='waiting'?txSpinner():txDiamond(stage==='failed'?'failed':'confirmed');
+ $('bgwSwapStatusTitle').textContent=stage==='waiting'?'Waiting for confirmation…':stage==='failed'?'Swap failed':'Swap successful';
+ $('bgwSwapStatusSub').textContent=stage==='waiting'?'Swap submitted. Your transaction is being processed by the network.':stage==='failed'?'The network rejected this swap.':(pair?pair.f.sym+' successfully swapped to '+pair.t.sym+'.':'');
+ var ex=pair&&pair.net&&pair.net.explorer;
+ $('bgwSwapStatusHash').innerHTML=hash?('Tx: '+esc(hash.slice(0,6)+'…'+hash.slice(-4))+(stage==='confirmed'?' · Confirmed':'')+(ex?' <a href="'+esc(ex)+'/tx/'+esc(hash)+'" target="_blank" rel="noopener" style="color:#fff;font-weight:800">View explorer</a>':'')):'';
+ $('bgwSwapStatusDone').style.display=stage==='waiting'?'none':'block';
+ w.style.display='block';
+}
+$('bgwSwapStatusDone').addEventListener('click',function(){$('bgwSwapStatus').style.display='none';refreshHome();});
 $('bgwSwapConfirm').addEventListener('click',function(){
  if(!pendingSwap)return;
  var acct=pendingSwap.acct,pair=pendingSwap.pair,amtStr=pendingSwap.amtStr,m=$('bgwSwapMsg');
@@ -3609,13 +3628,13 @@ $('bgwSwapConfirm').addEventListener('click',function(){
   return doSwap();
  }).then(function(tx){
   var link=pair.net.explorer?' <a href="'+esc(pair.net.explorer)+'/tx/'+esc(tx.hash)+'" target="_blank" rel="noopener">View on explorer</a>':'';
-  m.innerHTML='Swap submitted. Waiting for confirmation… Tx: '+esc(tx.hash)+link;
+  m.innerHTML='Swap submitted. Waiting for confirmation… Tx: '+esc(tx.hash)+link;showSwapStatus('waiting',tx.hash,pair);
   state.history.push({kind:'swap',status:'Submitted',from:acct.address,to:pair.dex.router,amount:amtStr,sym:pair.f.sym+'→'+pair.t.sym,netId:swapState.netId,hash:tx.hash,date:new Date().toLocaleString('id-ID')});
   LS.set('bgw-history',state.history);
   if(tx.wait)tx.wait().then(function(receipt){
    state.history.forEach(function(h){if(h.hash===tx.hash)h.status=(!receipt||receipt.status===0)?'Failed':'Confirmed';});
    LS.set('bgw-history',state.history);
-   m.innerHTML=(receipt&&receipt.status!==0?'Swap successful.':'Swap failed.')+' Tx: '+esc(tx.hash)+link;
+   m.innerHTML=(receipt&&receipt.status!==0?'Swap successful.':'Swap failed.')+' Tx: '+esc(tx.hash)+link;showSwapStatus(receipt&&receipt.status!==0?'confirmed':'failed',tx.hash,pair);
    refreshHome();
   }).catch(function(){});
   setTimeout(refreshHome,5000);
