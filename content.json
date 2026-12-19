@@ -61,6 +61,14 @@
  "sections": {
   "december": [
    {
+    "id": "longyu",
+    "name": "LongYu",
+    "url": "https://mine.longyu.network",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
     "id": "ammora-season-2",
     "name": "Ammora — Season 2",
     "url": "https://ammora.org/",
