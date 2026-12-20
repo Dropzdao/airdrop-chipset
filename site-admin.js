@@ -35,14 +35,61 @@
       if (img && m) origLogo['support:' + slug(m[1])] = img.src;
     });
   }
+  /* ---- automatic logo: take the project's own favicon from its site ---- */
+  function autoLogoCandidates(url) {
+    var out = [];
+    try {
+      var u = new URL(String(url || ''));
+      if (u.protocol !== 'https:') return out;
+      var hosts = [u.hostname];
+      var parts = u.hostname.split('.');
+      while (parts.length > 2) { parts = parts.slice(1); hosts.push(parts.join('.')); }
+      ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/favicon.png'].forEach(function (path) {
+        hosts.forEach(function (h) { out.push('https://' + h + path); });
+      });
+    } catch (e) {}
+    return out;
+  }
+  function probeImage(src) {
+    return new Promise(function (resolve) {
+      var img = new Image(), done = false;
+      var finish = function (ok) { if (!done) { done = true; resolve(ok ? src : ''); } };
+      img.onload = function () { finish(img.naturalWidth > 0); };
+      img.onerror = function () { finish(false); };
+      setTimeout(function () { finish(false); }, 5000);
+      img.src = src;
+    });
+  }
+  function findAutoLogo(url) {
+    var candidates = autoLogoCandidates(url);
+    var step = function (i) {
+      if (i >= candidates.length) return Promise.resolve('');
+      return probeImage(candidates[i]).then(function (found) { return found || step(i + 1); });
+    };
+    return step(0);
+  }
   function logoFor(secKey, item) {
     if (item.logo) return item.logo;
-    return origLogo[secKey + ':' + item.id] || origLogo[secKey + ':' + slug(item.name)] || '';
+    var orig = origLogo[secKey + ':' + item.id] || origLogo[secKey + ':' + slug(item.name)];
+    if (orig) return orig;
+    if (secKey === 'support') return '';
+    var auto = autoLogoCandidates(item.url);
+    return auto.length ? auto[0] : '';
   }
+  /* If a logo image fails to load, walk the automatic candidates for that site. */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.dataset || !img.dataset.logoFallbacks) return;
+    var rest = [];
+    try { rest = JSON.parse(img.dataset.logoFallbacks); } catch (err) {}
+    if (rest.length) { img.dataset.logoFallbacks = JSON.stringify(rest.slice(1)); img.src = rest[0]; }
+    else { img.removeAttribute('data-logo-fallbacks'); img.style.display = 'none'; }
+  }, true);
 
   function itemHtml(sec, item) {
     var logo = logoFor(sec.key, item);
-    var img = logo ? '<img class="' + (sec.kind === 'chain' ? 'chain-logo' : sec.kind === 'faucet' ? 'drop-logo' : 'proj-logo') + '" src="' + esc(logo) + '" width="40" height="40" alt="' + esc(item.name) + ' logo" loading="lazy" />' : '';
+    var fallbacks = autoLogoCandidates(item.url).filter(function (c) { return c !== logo; });
+    var img = logo ? '<img class="' + (sec.kind === 'chain' ? 'chain-logo' : sec.kind === 'faucet' ? 'drop-logo' : 'proj-logo') + '" src="' + esc(logo) + '"' + (fallbacks.length ? ' data-logo-fallbacks="' + esc(JSON.stringify(fallbacks)) + '"' : '') + ' width="40" height="40" alt="' + esc(item.name) + ' logo" loading="lazy" />' : '';
     if (sec.kind === 'faucet') {
       return '<li class="drop-item drop-item-faucet">' + img + '<div class="drop-main"><div class="drop-name">' + esc(item.name) +
         '</div>' + (item.meta ? '<div class="drop-meta">' + esc(item.meta) + '</div>' : '') + '</div>' +
@@ -312,7 +359,7 @@
     s.onerror = function () { gisLoading = false; status('Google script could not load. Check your connection and refresh the panel.', false); };
     document.head.appendChild(s);
   }
-  function itemEditor(list, i, withMeta, showMark) {
+  function itemEditor(list, i, withMeta, showMark, secKey) {
     var it = list[i];
     var d = el('<div class="adm-item">' +
       '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:15px">' + esc(it.name || '(new)') + '</b>' +
@@ -322,15 +369,43 @@
       '<button data-a="del" style="padding:6px 10px;border-radius:8px;border:1px solid #f0c9c9;background:#fff;color:#b3261e;font-weight:700">Delete</button></div>' +
       '<label>Name</label><input type="text" data-f="name" value="' + esc(it.name) + '">' +
       '<label>Link (https://…)</label><input type="url" data-f="url" value="' + esc(it.url) + '">' +
-      '<label>Logo URL (empty = original logo)</label><input type="url" data-f="logo" value="' + esc(it.logo) + '" placeholder="https://…/logo.png">' +
+      '<label>Logo URL (empty = automatic from the project site)</label><input type="url" data-f="logo" value="' + esc(it.logo) + '" placeholder="Automatic — or paste https://…/logo.png">' +
+      '<div data-logo-preview style="display:none;align-items:center;gap:10px;margin-top:8px;padding:9px 11px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff"><img alt="" style="width:34px;height:34px;object-fit:contain"><span style="font-size:13px;color:#1d4ed8"><b>Logo found automatically</b><br><span style="color:#5b6b82">You can replace it manually above.</span></span></div>' +
       (withMeta ? '<label>Description</label><input type="text" data-f="meta" value="' + esc(it.meta) + '">' : '') +
       '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#16233f"><input type="checkbox" data-f="visible" ' + (it.visible !== false ? 'checked' : '') + '> Show on site</label></div>');
     d.querySelectorAll('[data-f]').forEach(function (inp) {
       inp.oninput = inp.onchange = function () {
         it[inp.dataset.f] = inp.type === 'checkbox' ? inp.checked : inp.value;
         if (inp.dataset.f === 'name') it.id = slug(inp.value);
+        if (inp.dataset.f === 'logo') { it._autoLogo = ''; refreshLogoPreview(); }
+        if (inp.dataset.f === 'url') scheduleAutoLogo();
       };
     });
+    var logoInput = d.querySelector('[data-f="logo"]');
+    var preview = d.querySelector('[data-logo-preview]');
+    function refreshLogoPreview() {
+      if (!preview) return;
+      var src = it.logo || '';
+      preview.style.display = src ? 'flex' : 'none';
+      if (src) preview.querySelector('img').src = src;
+    }
+    var autoTimer = null;
+    function scheduleAutoLogo() {
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(function () {
+        if (!/^https:\/\//.test(String(it.url || ''))) return;
+        if (origLogo[secKey + ':' + it.id] || origLogo[secKey + ':' + slug(it.name)]) return; /* keep the original embedded logo */
+        if (it.logo && it.logo !== it._autoLogo) return; /* manual logo: never overwrite */
+        findAutoLogo(it.url).then(function (found) {
+          if (!found || (it.logo && it.logo !== it._autoLogo)) return;
+          it.logo = found; it._autoLogo = found;
+          if (logoInput) logoInput.value = found;
+          refreshLogoPreview();
+        });
+      }, 700);
+    }
+    refreshLogoPreview();
+    if (!it.logo && it.url) scheduleAutoLogo();
     var markBox = d.querySelector('[data-mark]');
     if (markBox) markBox.onchange = function () {
       it._marked = markBox.checked;
@@ -485,7 +560,7 @@
     var add = el('<button style="width:100%;padding:14px;margin:0 0 10px;border-radius:14px;border:1.5px dashed #b9c9dd;background:#fff;font-weight:800;color:#16233f">+ Add item</button>');
     add.onclick = function () { arr.unshift({ id: 'new-item-' + Date.now(), name: '', url: '', logo: '', meta: '', visible: true }); renderEditor(); status('New item added at the top. Fill in the name and an https:// link, then press Save changes.', true); var items = document.querySelectorAll('#admList .adm-item'); if (items.length) items[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     list.appendChild(add);
-    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets', markable)); });
+    arr.forEach(function (_, i) { list.appendChild(itemEditor(arr, i, activeTab === 'faucets', markable, activeTab)); });
     var save = document.getElementById('admSave');
     if (save) save.onclick = saveContent;
   }
@@ -497,6 +572,22 @@
       });
     });
     if (bad) { status('An item is incomplete: fill in its name and use https:// links only, then save again.', false); return; }
+    var needLogo = [];
+    ['december','bounty','endingSoon','onchain','faucets'].forEach(function (k) {
+      ((draft.sections && draft.sections[k]) || []).forEach(function (it) {
+        if (!it.logo && /^https:\/\//.test(String(it.url || '')) && !origLogo[k + ':' + it.id] && !origLogo[k + ':' + slug(it.name)]) needLogo.push(it);
+      });
+    });
+    if (needLogo.length) {
+      status('Finding logos automatically from the project sites...', true);
+      Promise.all(needLogo.map(function (it) {
+        return findAutoLogo(it.url).then(function (found) { if (found) { it.logo = found; it._autoLogo = found; } });
+      })).then(function () { renderEditor(); proceedSave(); });
+      return;
+    }
+    proceedSave();
+  }
+  function proceedSave() {
     try {
       adminToken = localStorage.getItem('chipset-admin-token') || adminToken;
       idToken = localStorage.getItem('chipset-admin-idtoken') || idToken;
