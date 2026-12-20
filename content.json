@@ -7,7 +7,7 @@
   "giwabattuya@gmail.com",
   "tanazunetwork@gmail.com"
  ],
- "theme": "pearl",
+ "theme": "light",
  "autoTheme": true,
  "pageTitle": "",
  "pageHeading": "",
@@ -416,7 +416,7 @@
     "id": "surgence",
     "name": "Surgence",
     "url": "https://winterdrop.surgence.io/",
-    "logo": "",
+    "logo": "https://surgence.io/favicon.ico",
     "meta": "",
     "visible": true
    }
