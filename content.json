@@ -8,7 +8,7 @@
   "tanazunetwork@gmail.com"
  ],
  "theme": "mono",
- "autoTheme": false,
+ "autoTheme": true,
  "pageTitle": "",
  "pageHeading": "",
  "announcement": {
