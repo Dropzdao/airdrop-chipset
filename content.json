@@ -7,8 +7,8 @@
   "giwabattuya@gmail.com",
   "tanazunetwork@gmail.com"
  ],
- "theme": "navy",
- "autoTheme": false,
+ "theme": "mono",
+ "autoTheme": true,
  "pageTitle": "",
  "pageHeading": "",
  "announcement": {
