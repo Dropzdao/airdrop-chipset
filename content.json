@@ -61,6 +61,14 @@
  "sections": {
   "december": [
    {
+    "id": "seas",
+    "name": "SEAS",
+    "url": "https://os.seasonsprotocol.com/",
+    "logo": "https://os.seasonsprotocol.com/favicon.svg",
+    "meta": "",
+    "visible": true
+   },
+   {
     "id": "longyu",
     "name": "LongYu",
     "url": "https://mine.longyu.network",
