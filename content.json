@@ -63,8 +63,8 @@
    {
     "id": "mine-kyn",
     "name": "MINE $KYN",
-    "url": "https://mykin.id/@exfander",
-    "logo": "https://scan.kinidentity.com/",
+    "url": "https://scan.kinidentity.com/",
+    "logo": "https://scan.kinidentity.com/favicon.svg",
     "meta": "",
     "visible": true
    },
