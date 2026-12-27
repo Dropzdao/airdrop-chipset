@@ -61,6 +61,14 @@
  "sections": {
   "december": [
    {
+    "id": "mine-kyn",
+    "name": "MINE $KYN",
+    "url": "https://mykin.id/@exfander",
+    "logo": "",
+    "meta": "",
+    "visible": true
+   },
+   {
     "id": "raven-testnet",
     "name": "RAVEN TESTNET",
     "url": "https://ravenetai.app/app/rewards",
