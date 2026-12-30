@@ -61,6 +61,14 @@
  "sections": {
   "december": [
    {
+    "id": "real",
+    "name": "REAL",
+    "url": "https://testnet.quests.real.finance/",
+    "logo": "https://testnet.quests.real.finance/favicon.svg",
+    "meta": "",
+    "visible": true
+   },
+   {
     "id": "mine-kyn",
     "name": "MINE $KYN",
     "url": "https://scan.kinidentity.com/",
